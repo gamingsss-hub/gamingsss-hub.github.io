@@ -1,209 +1,770 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport"
-content="width=device-width,initial-scale=1">
 
-<title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101810">
 
-Indian Army Quiz 2026 | GD • Clerk • Technical • Mock Test | QuizEmpire
+<title>Indian Army Quiz 2026 | GD, Clerk, Technical & Mock Test | Toolora AI</title>
 
-</title>
-  
- <meta
-name="description"
+<meta name="description" content="Prepare for Indian Army Agniveer exams with GD, Clerk, Technical practice quizzes and a full 125-question mock test.">
 
-content="Play Indian Army Quiz 2026 with GD, Clerk, Technical and free mock tests. Practice Army GK and exam preparation questions.">
+<meta name="keywords" content="Indian Army Quiz, Agniveer GD, Army Clerk Quiz, Army Technical Quiz, Army Mock Test, Indian Army Preparation">
 
-<meta
-name="keywords"
+<link rel="canonical" href="https://gamingsss-hub.github.io/army.html">
 
-content="Indian Army Quiz, Army GD Quiz, Army Clerk Quiz, Army Technical Quiz, Army Mock Test 2026"> <style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg:#101810;
+    --panel:#19241a;
+    --panel2:#202d20;
+    --olive:#a3b66a;
+    --lime:#c4d58a;
+    --text:#f2f4e9;
+    --muted:#a8b19e;
+    --border:rgba(196,213,138,.16);
+}
 
 *{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Poppins,sans-serif;
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
 }
 
 body{
+    min-height:100vh;
+    color:var(--text);
+    background:
+        radial-gradient(ellipse at 10% 0%,rgba(124,148,73,.17),transparent 38%),
+        radial-gradient(ellipse at 100% 70%,rgba(81,108,62,.12),transparent 35%),
+        var(--bg);
+    font-family:'DM Sans',sans-serif;
+    overflow-x:hidden;
+}
 
-background:
-linear-gradient(
-135deg,
-#1f2937,
-#111827,
-#0f172a
-);
+/* Background texture */
 
-color:white;
-
-padding:20px;
-
-min-height:100vh;
-
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    opacity:.12;
+    background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:42px 42px;
+    mask-image:linear-gradient(to bottom,black,transparent 90%);
 }
 
 .container{
-
-max-width:1200px;
-
-margin:auto;
-
-text-align:center;
-
+    width:min(1160px,92%);
+    margin:auto;
+    position:relative;
+    z-index:1;
 }
 
-h1{
+/* Navigation */
 
-font-size:60px;
-
-color:#fbbf24;
-
-margin-bottom:15px;
-
+nav{
+    min-height:76px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-bottom:1px solid var(--border);
+    gap:15px;
 }
 
-.sub{
-
-color:#cbd5e1;
-
-font-size:20px;
-
-margin-bottom:40px;
-
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-weight:800;
+    letter-spacing:1px;
+    font-size:17px;
 }
+
+.brand-icon{
+    width:42px;
+    height:42px;
+    display:grid;
+    place-items:center;
+    border:1px solid var(--border);
+    background:#263324;
+    border-radius:12px;
+    font-size:22px;
+}
+
+.brand span{
+    color:var(--lime);
+}
+
+.nav-label{
+    color:var(--muted);
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:2px;
+}
+
+/* Hero */
+
+.hero{
+    padding:76px 0 55px;
+    display:grid;
+    grid-template-columns:1.3fr .7fr;
+    align-items:center;
+    gap:35px;
+}
+
+.eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    border:1px solid var(--border);
+    background:rgba(163,182,106,.08);
+    color:var(--lime);
+    padding:9px 14px;
+    border-radius:5px;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:2px;
+    margin-bottom:22px;
+}
+
+.live-dot{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:#b8d879;
+    box-shadow:0 0 10px #b8d879;
+}
+
+.hero h1{
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:clamp(55px,8vw,96px);
+    line-height:.88;
+    font-weight:900;
+    letter-spacing:1px;
+    text-transform:uppercase;
+}
+
+.hero h1 span{
+    color:var(--olive);
+    display:block;
+}
+
+.hero-description{
+    max-width:560px;
+    color:var(--muted);
+    font-size:15px;
+    line-height:1.8;
+    margin-top:25px;
+}
+
+.hero-buttons{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:28px;
+}
+
+.btn{
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    gap:9px;
+    padding:14px 20px;
+    text-decoration:none;
+    font-weight:800;
+    font-size:13px;
+    border-radius:6px;
+    transition:.25s;
+}
+
+.btn-primary{
+    background:var(--olive);
+    color:#11190e;
+}
+
+.btn-primary:hover{
+    background:var(--lime);
+    transform:translateY(-3px);
+}
+
+.btn-outline{
+    color:var(--text);
+    border:1px solid var(--border);
+    background:rgba(255,255,255,.025);
+}
+
+.btn-outline:hover{
+    border-color:var(--olive);
+    color:var(--lime);
+}
+
+/* Hero side panel */
+
+.mission-panel{
+    background:linear-gradient(145deg,#273526,#182318);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:27px;
+    position:relative;
+    overflow:hidden;
+}
+
+.mission-panel::after{
+    content:"★";
+    position:absolute;
+    right:-15px;
+    bottom:-55px;
+    font-size:190px;
+    color:rgba(196,213,138,.045);
+    pointer-events:none;
+}
+
+.panel-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding-bottom:18px;
+    border-bottom:1px solid var(--border);
+}
+
+.panel-top span:first-child{
+    color:var(--lime);
+    font-size:11px;
+    letter-spacing:2px;
+    font-weight:800;
+}
+
+.status{
+    font-size:10px;
+    color:#b7d58b;
+    background:rgba(163,182,106,.12);
+    padding:6px 9px;
+    border-radius:4px;
+}
+
+.mission-symbol{
+    text-align:center;
+    font-size:78px;
+    padding:30px 0 18px;
+    filter:drop-shadow(0 8px 20px rgba(0,0,0,.3));
+}
+
+.mission-panel h3{
+    text-align:center;
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:28px;
+    letter-spacing:2px;
+}
+
+.mission-panel p{
+    text-align:center;
+    color:var(--muted);
+    font-size:12px;
+    margin-top:8px;
+}
+
+.panel-footer{
+    display:flex;
+    justify-content:space-between;
+    border-top:1px solid var(--border);
+    padding-top:17px;
+    margin-top:23px;
+    color:var(--muted);
+    font-size:10px;
+    letter-spacing:1px;
+}
+
+/* Section */
+
+.section-heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:end;
+    gap:15px;
+    margin-bottom:22px;
+}
+
+.section-heading h2{
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:36px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+}
+
+.section-heading h2 span{
+    color:var(--olive);
+}
+
+.section-heading p{
+    color:var(--muted);
+    font-size:12px;
+    text-align:right;
+}
+
+/* Quiz cards */
 
 .cards{
-
-display:grid;
-
-grid-template-columns:
-repeat(
-auto-fit,
-minmax(260px,1fr)
-);
-
-gap:25px;
-
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:17px;
 }
 
 .card{
+    position:relative;
+    overflow:hidden;
+    text-decoration:none;
+    color:var(--text);
+    background:linear-gradient(145deg,#202d20,#172117);
+    border:1px solid var(--border);
+    border-radius:11px;
+    padding:25px 21px;
+    min-height:235px;
+    transition:.3s;
+}
 
-background:
-linear-gradient(
-145deg,
-#78350f,
-#1e293b
-);
-
-padding:35px;
-
-border-radius:25px;
-
-text-decoration:none;
-
-color:white;
-
-transition:.35s;
-
+.card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:3px;
+    background:var(--olive);
+    transform:scaleX(0);
+    transform-origin:left;
+    transition:.3s;
 }
 
 .card:hover{
-
-transform:
-translateY(-8px);
-
-box-shadow:
-0 0 30px
-rgba(251,191,36,.5);
-
+    transform:translateY(-7px);
+    border-color:rgba(196,213,138,.48);
+    background:linear-gradient(145deg,#293929,#1a271a);
+    box-shadow:0 16px 35px rgba(0,0,0,.2);
 }
 
-.icon{
-
-font-size:70px;
-
-margin-bottom:15px;
-
+.card:hover::before{
+    transform:scaleX(1);
 }
 
-.card h2{
+.card-number{
+    position:absolute;
+    right:16px;
+    top:15px;
+    color:rgba(196,213,138,.3);
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:28px;
+    font-weight:800;
+}
 
-margin-bottom:10px;
+.card-icon{
+    width:54px;
+    height:54px;
+    display:grid;
+    place-items:center;
+    font-size:28px;
+    border-radius:9px;
+    background:rgba(163,182,106,.12);
+    border:1px solid var(--border);
+    margin-bottom:21px;
+}
 
-color:#fde68a;
-
+.card h3{
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:25px;
+    letter-spacing:1px;
+    margin-bottom:7px;
 }
 
 .card p{
-
-color:#e5e7eb;
-
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.6;
 }
 
-.about{
-
-margin-top:40px;
-
-padding:30px;
-
-background:#182338;
-
-border-radius:25px;
-
+.card-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:22px;
+    padding-top:13px;
+    border-top:1px solid var(--border);
+    color:var(--lime);
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:1px;
 }
 
-.back{
-
-margin-top:40px;
-
-display:inline-block;
-
-color:#fbbf24;
-
-font-size:20px;
-
-text-decoration:none;
-
+.arrow{
+    font-size:17px;
+    transition:.2s;
 }
 
-</style></head><body><div class="container"><h1>🪖 INDIAN ARMY
+.card:hover .arrow{
+    transform:translateX(5px);
+}
 
-</h1><div class="sub">Agniveer • GD • Clerk • Technical • Mock Test
+/* Preparation strip */
 
-</div><div class="cards"><a href="gd.html" class="card"><div class="icon">🪖
+.preparation{
+    margin-top:65px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:22px;
+}
 
-</div><h2>Army GD
+.info-box{
+    background:#192519;
+    border:1px solid var(--border);
+    border-radius:11px;
+    padding:27px;
+}
 
-</h2><p>GK • Maths • Reasoning
+.info-box h3{
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:26px;
+    letter-spacing:1px;
+    margin-bottom:13px;
+}
 
-</p></a><a href="clerk.html" class="card"><div class="icon">📚
+.info-box h3 span{
+    color:var(--lime);
+}
 
-</div><h2>Army Clerk
+.info-box p{
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.9;
+}
 
-</h2><p>Computer • English
+.tips{
+    list-style:none;
+    display:grid;
+    gap:12px;
+    margin-top:14px;
+}
 
-</p></a><a href="technical.html" class="card"><div class="icon">⚙️
+.tips li{
+    color:#c5cebb;
+    font-size:12px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
 
-</div><h2>Army Technical
+.tips li span{
+    color:var(--lime);
+    font-size:15px;
+}
 
-</h2><p>Science • Maths
+/* Footer */
 
-</p></a><a href="mocktest.html" class="card"><div class="icon">🏆
+footer{
+    margin-top:65px;
+    padding:25px 0;
+    border-top:1px solid var(--border);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
 
-</div><h2>Full Mock Test
+footer p{
+    color:var(--muted);
+    font-size:11px;
+}
 
-</h2><p>125 Questions
+footer a{
+    color:var(--lime);
+    text-decoration:none;
+    font-size:12px;
+    font-weight:700;
+}
 
-</p></a></div><div class="about"><h2>🔥 About Army Quiz
+footer a:hover{
+    text-decoration:underline;
+}
 
-</h2><br><p>Practice Army GD, Clerk, Technical and Mock Tests.
+/* Responsive */
 
-Improve speed and preparation daily.
+@media(max-width:900px){
+    .hero{
+        grid-template-columns:1fr;
+        padding-top:55px;
+    }
 
-</p></div><br><a
-href="index.html"
-class="back">
+    .mission-panel{
+        max-width:500px;
+    }
 
-🏠 Back To Home
+    .cards{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
 
-</a></div></body></html>
+@media(max-width:560px){
+    .container{
+        width:91%;
+    }
+
+    nav{
+        min-height:65px;
+    }
+
+    .nav-label{
+        font-size:9px;
+        letter-spacing:1px;
+    }
+
+    .brand{
+        font-size:14px;
+    }
+
+    .hero{
+        padding:48px 0 40px;
+    }
+
+    .hero h1{
+        font-size:64px;
+    }
+
+    .hero-description{
+        font-size:13px;
+    }
+
+    .section-heading{
+        align-items:start;
+        flex-direction:column;
+    }
+
+    .section-heading h2{
+        font-size:31px;
+    }
+
+    .section-heading p{
+        text-align:left;
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+        gap:13px;
+    }
+
+    .card{
+        min-height:190px;
+        padding:21px;
+    }
+
+    .card-icon{
+        margin-bottom:15px;
+    }
+
+    .preparation{
+        grid-template-columns:1fr;
+        margin-top:45px;
+    }
+
+    .mission-panel{
+        padding:22px;
+    }
+
+    footer{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <nav>
+        <div class="brand">
+            <div class="brand-icon">🪖</div>
+            <div>TOOLORA <span>DEFENCE</span></div>
+        </div>
+        <div class="nav-label">ARMY PREPARATION ZONE</div>
+    </nav>
+
+    <main>
+
+        <section class="hero">
+
+            <div>
+                <div class="eyebrow">
+                    <span class="live-dot"></span>
+                    MISSION: EXAM PREPARATION
+                </div>
+
+                <h1>
+                    INDIAN
+                    <span>ARMY.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Prepare with purpose. Practice Army GD, Clerk and Technical
+                    quizzes, improve your knowledge and test your preparation
+                    with a complete mock test.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="mocktest.html" class="btn btn-primary">
+                        START MOCK TEST →
+                    </a>
+
+                    <a href="#training" class="btn btn-outline">
+                        EXPLORE QUIZZES
+                    </a>
+                </div>
+            </div>
+
+            <div class="mission-panel">
+                <div class="panel-top">
+                    <span>TRAINING COMMAND</span>
+                    <span class="status">● ACTIVE</span>
+                </div>
+
+                <div class="mission-symbol">🎖️</div>
+
+                <h3>DISCIPLINE • COURAGE • HONOUR</h3>
+
+                <p>Your preparation journey starts here.</p>
+
+                <div class="panel-footer">
+                    <span>ARMY QUIZ CENTRE</span>
+                    <span>2026 EDITION</span>
+                </div>
+            </div>
+
+        </section>
+
+        <section id="training">
+
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow">SELECT YOUR TRAINING</div>
+                    <h2>CHOOSE YOUR <span>MISSION</span></h2>
+                </div>
+
+                <p>Four preparation sections<br>One goal: Better preparation</p>
+            </div>
+
+            <div class="cards">
+
+                <a href="gd.html" class="card">
+                    <span class="card-number">01</span>
+
+                    <div class="card-icon">🪖</div>
+
+                    <h3>ARMY GD</h3>
+
+                    <p>General Knowledge, Mathematics and Reasoning practice.</p>
+
+                    <div class="card-bottom">
+                        <span>GD TRAINING</span>
+                        <span class="arrow">→</span>
+                    </div>
+                </a>
+
+                <a href="clerk.html" class="card">
+                    <span class="card-number">02</span>
+
+                    <div class="card-icon">📚</div>
+
+                    <h3>ARMY CLERK</h3>
+
+                    <p>Computer awareness, English and general subject practice.</p>
+
+                    <div class="card-bottom">
+                        <span>CLERK TRAINING</span>
+                        <span class="arrow">→</span>
+                    </div>
+                </a>
+
+                <a href="technical.html" class="card">
+                    <span class="card-number">03</span>
+
+                    <div class="card-icon">⚙️</div>
+
+                    <h3>ARMY TECHNICAL</h3>
+
+                    <p>Science, Mathematics and technical knowledge practice.</p>
+
+                    <div class="card-bottom">
+                        <span>TECHNICAL TRAINING</span>
+                        <span class="arrow">→</span>
+                    </div>
+                </a>
+
+                <a href="mocktest.html" class="card">
+                    <span class="card-number">04</span>
+
+                    <div class="card-icon">🏆</div>
+
+                    <h3>FULL MOCK TEST</h3>
+
+                    <p>Challenge yourself with a complete 125-question mock test.</p>
+
+                    <div class="card-bottom">
+                        <span>TEST YOURSELF</span>
+                        <span class="arrow">→</span>
+                    </div>
+                </a>
+
+            </div>
+
+        </section>
+
+        <section class="preparation">
+
+            <div class="info-box">
+                <h3>ABOUT <span>ARMY QUIZ</span></h3>
+
+                <p>
+                    Toolora Defence provides online practice sections for
+                    candidates preparing for Indian Army-related examinations.
+                    Explore different subjects, practise regularly and use
+                    mock tests to understand your preparation level.
+                </p>
+            </div>
+
+            <div class="info-box">
+                <h3>PREPARATION <span>CHECKLIST</span></h3>
+
+                <ul class="tips">
+                    <li><span>✓</span> Practise questions consistently.</li>
+                    <li><span>✓</span> Revise important concepts regularly.</li>
+                    <li><span>✓</span> Improve accuracy and time management.</li>
+                    <li><span>✓</span> Attempt mock tests and review mistakes.</li>
+                </ul>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Toolora AI. Army Quiz & Preparation Centre.</p>
+
+        <a href="index.html">← BACK TO HOME</a>
+    </footer>
+
+</div>
+
+</body>
+</html>
