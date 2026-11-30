@@ -1,112 +1,405 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Technical Quiz 2026 | Computer • IT • Internet • Technology Mock Tests | Quiz Empire</title>
 
-<meta
-name="description"
-content="Welcome to Quiz Empire Technical Quiz 2026. Practice free mock tests on computers, internet, programming, AI and technology GK. Improve your technical knowledge with online quizzes and practice tests.">
+<title>Technical Quiz 2026 | Science, Maths, GK & Computer Mock Test | Toolora AI</title>
+<meta name="description" content="Practice technical mock tests with Science, Maths, GK, English, Computer and Reasoning questions. Improve your technical knowledge with Toolora AI.">
+<meta name="keywords" content="Technical Quiz 2026, Computer Quiz, Science Mock Test, Maths Quiz, Technical Practice Test, GK Quiz">
 
-<meta
-name="keywords"
-content="Technical Quiz 2026, Computer GK Test, IT Quiz Questions, Internet Knowledge Quiz, Programming Basics Quiz, Technology Mock Test, Quiz Empire Technical">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9899839569140080"
-     crossorigin="anonymous"></script>  
+<meta name="theme-color" content="#101419">
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9899839569140080" crossorigin="anonymous"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
+:root{
+--bg:#101419;
+--panel:#1b2228;
+--panel2:#242e35;
+--orange:#ff914d;
+--cyan:#55d6d0;
+--white:#f4f2eb;
+--muted:#9ca8ad;
+--green:#39bd83;
+--red:#ed6969;
+}
+
+*{
+box-sizing:border-box;
+}
+
 body{
 margin:0;
-font-family:Arial;
-background:#0b1220;
+min-height:100vh;
+padding:25px 14px;
 display:flex;
 justify-content:center;
 align-items:center;
-height:100vh;
-color:white;
+font-family:'DM Sans',sans-serif;
+color:var(--white);
+background:
+radial-gradient(circle at 10% 10%,#ff914d18,transparent 30%),
+radial-gradient(circle at 90% 85%,#55d6d018,transparent 30%),
+var(--bg);
+overflow-x:hidden;
+}
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+pointer-events:none;
+background-image:
+linear-gradient(#ffffff08 1px,transparent 1px),
+linear-gradient(90deg,#ffffff08 1px,transparent 1px);
+background-size:42px 42px;
+opacity:.35;
 }
 
 .box{
-width:95%;
-max-width:750px;
-background:#1e293b;
-padding:20px;
-border-radius:15px;
-text-align:center;
 position:relative;
+width:100%;
+max-width:790px;
+padding:30px;
+background:linear-gradient(145deg,#20282e,#151b20);
+border:1px solid #ffffff17;
+border-radius:24px;
+box-shadow:0 30px 90px #0009;
+overflow:hidden;
+z-index:1;
+}
+
+.box::before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:4px;
+background:linear-gradient(90deg,var(--orange),var(--cyan),var(--orange));
+}
+
+.box::after{
+content:"TECHNICAL";
+position:absolute;
+right:20px;
+top:105px;
+font-family:'Barlow Condensed',sans-serif;
+font-size:80px;
+font-weight:900;
+letter-spacing:5px;
+color:#ffffff05;
+pointer-events:none;
 }
 
 .top{
-display:flex;
-justify-content:space-between;
-color:#fbbf24;
-margin-bottom:10px;
-font-weight:bold;
+display:grid;
+grid-template-columns:1fr 1fr 1fr;
+gap:12px;
+margin-bottom:30px;
+position:relative;
+z-index:2;
+}
+
+.top div{
+background:#11181d;
+border:1px solid #ffffff12;
+border-radius:13px;
+padding:13px 10px;
+text-align:center;
+font-size:13px;
+font-weight:800;
+color:var(--cyan);
+}
+
+#sec{
+color:var(--orange);
+letter-spacing:1.5px;
+}
+
+#timer{
+color:#f5c66a;
+}
+
+.quiz-heading{
+margin-bottom:25px;
+}
+
+.eyebrow{
+color:var(--orange);
+font-size:11px;
+font-weight:800;
+letter-spacing:3px;
+text-transform:uppercase;
+margin-bottom:8px;
+}
+
+.quiz-heading h1{
+font-family:'Barlow Condensed',sans-serif;
+font-size:36px;
+line-height:1;
+letter-spacing:1px;
+margin:0;
+text-transform:uppercase;
+}
+
+.quiz-heading p{
+font-size:13px;
+color:var(--muted);
+margin:10px 0 0;
+}
+
+#q{
+position:relative;
+z-index:2;
+font-size:25px;
+line-height:1.5;
+font-weight:700;
+margin:0 0 24px;
+color:var(--white);
+}
+
+#opt{
+position:relative;
+z-index:2;
 }
 
 .option{
-background:#111827;
-padding:12px;
-margin-top:10px;
-border-radius:8px;
+position:relative;
+background:linear-gradient(110deg,#29343b,#202930);
+border:1px solid #ffffff12;
+border-radius:13px;
+padding:17px 19px;
+margin-top:12px;
 cursor:pointer;
-transition:0.2s;
+font-size:16px;
+font-weight:600;
+transition:.2s ease;
 }
 
-.option:hover{background:#00e6ff;color:black;}
+.option:hover{
+border-color:var(--cyan);
+background:#263a3c;
+transform:translateX(5px);
+}
 
-.correct{background:#22c55e !important;}
-.wrong{background:#ef4444 !important;}
+.option.correct{
+background:#176c4c!important;
+border-color:var(--green)!important;
+color:white;
+}
+
+.option.wrong{
+background:#803a3a!important;
+border-color:var(--red)!important;
+color:white;
+}
+
+#ansBox{
+position:relative;
+z-index:2;
+margin-top:18px;
+font-size:15px;
+line-height:1.5;
+color:var(--green);
+font-weight:800;
+}
 
 button{
-margin-top:10px;
-padding:8px 12px;
-border:none;
-border-radius:8px;
-background:#00e6ff;
-font-weight:bold;
+position:relative;
+z-index:3;
+margin-top:22px;
+padding:13px 22px;
+border:0;
+border-radius:10px;
+background:var(--orange);
+color:#171b1e;
+font-size:13px;
+font-weight:900;
+letter-spacing:.5px;
 cursor:pointer;
+transition:.2s;
+}
+
+button:hover{
+background:#ffad75;
+transform:translateY(-2px);
+box-shadow:0 8px 25px #ff914d30;
 }
 
 .previewBox{
 position:absolute;
-top:60px;
-left:0;
-right:0;
-background:#0f172a;
-max-height:300px;
+top:125px;
+left:15px;
+right:15px;
+background:#141c22;
+border:1px solid #55d6d055;
+max-height:360px;
 overflow:auto;
+padding:16px;
+border-radius:15px;
 display:none;
-padding:10px;
-border-radius:10px;
-z-index:999;
+z-index:20;
+box-shadow:0 20px 60px #000b;
 }
 
 .previewItem{
-padding:6px;
-margin:5px 0;
-background:#111827;
+padding:13px;
+margin:8px 0;
+background:#232e35;
+border:1px solid #ffffff10;
+border-radius:9px;
 cursor:pointer;
-border-radius:6px;
-font-size:12px;
+font-size:13px;
+line-height:1.5;
+transition:.2s;
+}
+
+.previewItem:hover{
+background:#304448;
+border-color:var(--cyan);
 }
 
 .pop{
 position:fixed;
 top:20px;
 right:20px;
-padding:10px;
-border-radius:8px;
-animation:fade 1s;
+padding:13px 20px;
+border-radius:10px;
+font-weight:900;
+font-size:14px;
+color:white;
+z-index:100;
+box-shadow:0 10px 30px #0008;
+animation:fade .9s ease;
 }
-@keyframes fade{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
+
+@keyframes fade{
+0%{opacity:0;transform:translateY(-15px)}
+20%{opacity:1}
+100%{opacity:0;transform:translateY(-30px)}
+}
+
+#progressWrap{
+height:5px;
+background:#ffffff12;
+border-radius:20px;
+margin-bottom:25px;
+overflow:hidden;
+}
+
+#progressBar{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,var(--orange),var(--cyan));
+transition:width .3s;
+}
+
+.finish{
+text-align:center;
+padding:35px 10px;
+}
+
+.finish h1{
+font-family:'Barlow Condensed',sans-serif;
+font-size:48px;
+color:var(--orange);
+margin:0 0 12px;
+}
+
+.finish p{
+color:var(--muted);
+}
+
+.finish-score{
+font-size:55px;
+font-weight:900;
+color:var(--cyan);
+margin:20px 0;
+}
+
+@media(max-width:600px){
+body{
+padding:12px;
+align-items:flex-start;
+}
+
+.box{
+margin-top:10px;
+padding:19px 15px;
+border-radius:18px;
+}
+
+.top{
+gap:7px;
+margin-bottom:23px;
+}
+
+.top div{
+padding:11px 5px;
+font-size:11px;
+}
+
+.quiz-heading h1{
+font-size:30px;
+}
+
+#q{
+font-size:20px;
+line-height:1.45;
+margin-bottom:18px;
+}
+
+.option{
+padding:14px;
+font-size:14px;
+margin-top:10px;
+}
+
+button{
+padding:12px 16px;
+font-size:12px;
+}
+
+.previewBox{
+top:110px;
+left:8px;
+right:8px;
+max-height:300px;
+}
+
+.box::after{
+font-size:55px;
+}
+}
+
+@media(max-width:350px){
+.top div{
+font-size:10px;
+}
+
+#q{
+font-size:18px;
+}
+}
 </style>
 </head>
 
 <body>
 
-<div class="box">
+<div class="box" id="quizBox">
+
+<div class="quiz-heading">
+<div class="eyebrow">Toolora AI • Exam Training System</div>
+<h1>Technical Challenge</h1>
+<p>Test your knowledge. Improve your skills. Beat the challenge.</p>
+</div>
 
 <div class="top">
 <div id="sec">START</div>
@@ -114,12 +407,16 @@ animation:fade 1s;
 <div id="timer">⏳ 15</div>
 </div>
 
+<div id="progressWrap">
+<div id="progressBar"></div>
+</div>
+
 <h2 id="q"></h2>
 <div id="opt"></div>
 
-<div id="ansBox" style="margin-top:10px;color:#22c55e;font-weight:bold;"></div>
+<div id="ansBox"></div>
 
-<button onclick="togglePreview()">👁 Preview</button>
+<button onclick="togglePreview()">👁 VIEW QUESTIONS</button>
 <div class="previewBox" id="preview"></div>
 
 </div>
@@ -128,7 +425,6 @@ animation:fade 1s;
 <audio id="no" src="https://assets.mixkit.co/active_storage/sfx/2955/2955-preview.mp3"></audio>
 
 <script>
-
 let quiz=[];
 
 function add(sec,arr){
@@ -165,7 +461,8 @@ add("SCIENCE",[
 {q:"Earth is planet number?",o:["3","2","4","5"],c:0},
 {q:"Electric current flows due to?",o:["Electrons","Protons","Neutrons","Atoms"],c:0}
 ]);
-/* ================= MATH 25 REAL ================= */
+
+/* ================= MATHS 25 REAL ================= */
 add("MATHS",[
 {q:"If 3x + 7 = 22, x = ?",o:["5","4","6","7"],c:0},
 {q:"√2025 = ?",o:["45","40","50","55"],c:0},
@@ -193,6 +490,7 @@ add("MATHS",[
 {q:"Mean of 2,4,6,8?",o:["5","4","6","7"],c:0},
 {q:"√81 = ?",o:["9","8","7","6"],c:0}
 ]);
+
 /* ================= GK 25 REAL ================= */
 add("GK",[
 {q:"Capital of India?",o:["New Delhi","Mumbai","Kolkata","Chennai"],c:0},
@@ -221,6 +519,7 @@ add("GK",[
 {q:"UNO HQ?",o:["New York","Geneva","Paris","London"],c:0},
 {q:"National anthem writer?",o:["Rabindranath Tagore","Bankim Chandra","Nehru","Gandhi"],c:0}
 ]);
+
 /* ================= ENGLISH 25 REAL ================= */
 add("ENGLISH",[
 {q:"Synonym of Abundant?",o:["Plentiful","Rare","Small","Empty"],c:0},
@@ -250,7 +549,7 @@ add("ENGLISH",[
 {q:"Meaning of Rapid?",o:["Fast","Slow","Late","Weak"],c:0}
 ]);
 
-/* ================= COMPUTER 25 REAL ================= */  
+/* ================= COMPUTER 25 REAL ================= */
 add("COMPUTER",[
 {q:"Full form of CPU?",o:["Central Processing Unit","Computer Processing Unit","Central Program Unit","Control Processing Unit"],c:0},
 {q:"Which is brain of computer?",o:["CPU","RAM","ROM","HDD"],c:0},
@@ -278,8 +577,8 @@ add("COMPUTER",[
 {q:"Which language runs in browser?",o:["JavaScript","C","Python","Java"],c:0},
 {q:"Which is secure protocol?",o:["HTTPS","HTTP","FTP","TCP"],c:0}
 ]);
-  
-/* ================= REASONING 10 ================= */
+
+/* ================= REASONING ================= */
 add("REASONING",[
 {q:"Series: 2, 4, 8, 16, ?",o:["32","24","30","20"],c:0},
 {q:"Odd one out: Apple, Mango, Carrot, Banana",o:["Carrot","Apple","Mango","Banana"],c:0},
@@ -308,28 +607,39 @@ add("REASONING",[
 {q:"Which is non-verbal?",o:["Picture","Word","Sentence","Number"],c:0}
 ]);
 
-/* SHUFFLE */
+/* SHUFFLE OPTIONS */
 quiz.forEach(q=>{
 let correct=q.o[q.c];
-for(let i=q.o.length-1;i>0;i--){
-let j=Math.floor(Math.random()*i);
-[q.o[i],q.o[j]]=[q.o[j],q.o[i]];
+
+for(let j=q.o.length-1;j>0;j--){
+let k=Math.floor(Math.random()*(j+1));
+[q.o[j],q.o[k]]=[q.o[k],q.o[j]];
 }
+
 q.c=q.o.indexOf(correct);
 });
 
-let i=0,score=0,timer,time=15;
+let i=0,score=0,timer,time=15,answered=false;
 
 function load(){
+
 if(i>=quiz.length){
-document.body.innerHTML=`<h1>Finished</h1><h2>Score: ${score}</h2>`;
+finishQuiz();
 return;
 }
 
+answered=false;
+
 let q=quiz[i];
+
 document.getElementById("sec").innerText=q.sec;
 document.getElementById("q").innerText=q.q;
 document.getElementById("score").innerText=score;
+document.getElementById("timer").innerText="⏳ 15";
+document.getElementById("ansBox").innerHTML="";
+
+document.getElementById("progressBar").style.width=
+((i/quiz.length)*100)+"%";
 
 let box=document.getElementById("opt");
 box.innerHTML="";
@@ -337,7 +647,7 @@ box.innerHTML="";
 q.o.forEach((op,idx)=>{
 let d=document.createElement("div");
 d.className="option";
-d.innerText=op;
+d.innerText=String.fromCharCode(65+idx)+". "+op;
 d.onclick=()=>check(idx);
 box.appendChild(d);
 });
@@ -346,25 +656,38 @@ startTimer();
 }
 
 function startTimer(){
+
 clearInterval(timer);
 time=15;
+
 timer=setInterval(()=>{
 time--;
+
 document.getElementById("timer").innerText="⏳ "+time;
-if(time<=0) next();
+
+if(time<=0){
+clearInterval(timer);
+next();
+}
 },1000);
 }
 
 function pop(msg,color){
+
 let d=document.createElement("div");
 d.className="pop";
 d.style.background=color;
 d.innerText=msg;
+
 document.body.appendChild(d);
-setTimeout(()=>d.remove(),800);
+
+setTimeout(()=>d.remove(),850);
 }
 
 function check(ans){
+
+if(answered)return;
+answered=true;
 
 clearInterval(timer);
 
@@ -378,44 +701,37 @@ opt.forEach(o=>o.style.pointerEvents="none");
 if(ans===q.c){
 
 score++;
-
-document.getElementById("ok").play();
-
-pop("+1 Correct ✔","green");
-
+document.getElementById("ok").play().catch(()=>{});
+pop("+1 CORRECT ✔","#16865a");
 opt[ans].classList.add("correct");
 
 }else{
 
 score--;
-
-document.getElementById("no").play();
-
-pop("-1 Wrong ❌","red");
-
+document.getElementById("no").play().catch(()=>{});
+pop("-1 WRONG","#b84444");
 opt[ans].classList.add("wrong");
-
 opt[q.c].classList.add("correct");
 
 }
 
 document.getElementById("score").innerText=score;
 
-/* show answer */
-
 document.getElementById("ansBox").innerHTML=
-"✅ Correct Answer: "+correctText;
+"✓ Correct Answer: "+correctText;
 
 setTimeout(()=>{
-
-document.getElementById("ansBox").innerHTML="";
-
 i++;
-
 load();
-
 },1500);
+}
 
+function next(){
+if(answered)return;
+answered=true;
+clearInterval(timer);
+i++;
+load();
 }
 
 function togglePreview(){
@@ -433,25 +749,40 @@ p.innerHTML="";
 quiz.forEach((q,idx)=>{
 
 let d=document.createElement("div");
-
 d.className="previewItem";
-
 d.innerText=(idx+1)+". "+q.q;
 
 d.onclick=()=>{
+clearInterval(timer);
 i=idx;
 load();
 p.style.display="none";
 };
 
 p.appendChild(d);
-
 });
-
 }
-  
-load();
 
+function finishQuiz(){
+
+clearInterval(timer);
+
+let percentage=Math.round((score/quiz.length)*100);
+
+document.getElementById("quizBox").innerHTML=`
+<div class="finish">
+<div class="eyebrow">Toolora AI • Challenge Completed</div>
+<h1>MISSION COMPLETE</h1>
+<p>You have completed the Technical Quiz.</p>
+<div class="finish-score">${score}</div>
+<p>Final Score: ${score} / ${quiz.length}</p>
+<p>Percentage: ${percentage}%</p>
+<button onclick="location.reload()">↻ RETAKE QUIZ</button>
+</div>
+`;
+}
+
+load();
 </script>
 
 </body>
