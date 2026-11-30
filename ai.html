@@ -1,296 +1,604 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AGNIVEERX REAL QUIZ PRO</title>
+<meta name="theme-color" content="#090817">
 
- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9899839569140080"
-     crossorigin="anonymous"></script> 
+<title>AI Intelligence Quiz | Artificial Intelligence Test 2026</title>
+<meta name="description" content="Test your knowledge of Artificial Intelligence, Machine Learning, ChatGPT, NLP and modern AI technology with this free AI quiz.">
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9899839569140080" crossorigin="anonymous"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-body{
-margin:0;
-font-family:Arial;
-background:#0b1220;
-display:flex;
-justify-content:center;
-align-items:center;
-height:100vh;
-color:white;
+:root{
+--bg:#090817;
+--panel:#15132a;
+--purple:#a78bfa;
+--violet:#8b5cf6;
+--cyan:#50eaff;
+--text:#f5f3ff;
+--muted:#a49bbf;
+--green:#25d99b;
+--red:#ff5878;
 }
 
-.box{
-width:95%;
-max-width:750px;
-background:#1e293b;
-padding:20px;
-border-radius:15px;
-text-align:center;
+*{box-sizing:border-box}
+
+body{
+margin:0;
+min-height:100vh;
+padding:24px 14px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-family:Inter,Arial,sans-serif;
+color:var(--text);
+background:
+radial-gradient(ellipse at 15% 10%,#5427a755,transparent 38%),
+radial-gradient(ellipse at 90% 85%,#164b8b45,transparent 35%),
+var(--bg);
+}
+
+body:before{
+content:"";
+position:fixed;
+inset:0;
+pointer-events:none;
+background-image:
+linear-gradient(#ffffff08 1px,transparent 1px),
+linear-gradient(90deg,#ffffff08 1px,transparent 1px);
+background-size:38px 38px;
+opacity:.35;
+}
+
+.app{
+width:100%;
+max-width:780px;
 position:relative;
+z-index:1;
+}
+
+.brand{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:18px;
+}
+
+.logo{
+font-size:20px;
+font-weight:900;
+letter-spacing:1px;
+}
+
+.logo span{color:var(--purple)}
+
+.badge{
+padding:8px 13px;
+border:1px solid #a78bfa50;
+background:#a78bfa15;
+border-radius:30px;
+font-size:10px;
+font-weight:900;
+letter-spacing:1px;
+color:#c4b5fd;
+}
+
+.card{
+position:relative;
+overflow:hidden;
+padding:28px;
+border-radius:25px;
+border:1px solid #a78bfa30;
+background:linear-gradient(145deg,#1b1836f5,#100f22f5);
+box-shadow:0 25px 90px #0009,0 0 40px #8b5cf615;
+}
+
+.card:before{
+content:"";
+position:absolute;
+width:230px;
+height:230px;
+top:-130px;
+right:-100px;
+background:var(--violet);
+filter:blur(110px);
+opacity:.22;
+pointer-events:none;
+}
+
+.ai-heading{
+display:flex;
+align-items:center;
+gap:13px;
+margin-bottom:24px;
+}
+
+.ai-icon{
+width:46px;
+height:46px;
+display:grid;
+place-items:center;
+font-size:23px;
+border-radius:14px;
+background:#8b5cf625;
+border:1px solid #a78bfa50;
+}
+
+.ai-heading h3{
+margin:0;
+font-size:14px;
+font-weight:900;
+letter-spacing:1px;
+}
+
+.ai-heading p{
+margin:5px 0 0;
+font-size:11px;
+color:var(--muted);
 }
 
 .top{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:11px;
+margin-bottom:23px;
+}
+
+.stat{
+padding:13px;
+border-radius:14px;
+background:#ffffff08;
+border:1px solid #ffffff10;
+}
+
+.stat small{
+display:block;
+font-size:10px;
+font-weight:800;
+letter-spacing:1px;
+color:var(--muted);
+margin-bottom:7px;
+}
+
+.stat strong{
+font-size:17px;
+color:var(--cyan);
+}
+
+.progress-area{margin-bottom:24px}
+
+.progress-label{
 display:flex;
 justify-content:space-between;
-color:#fbbf24;
-margin-bottom:10px;
-font-weight:bold;
+margin-bottom:9px;
+font-size:11px;
+font-weight:800;
+color:var(--muted);
+}
+
+.progress{
+height:7px;
+border-radius:20px;
+overflow:hidden;
+background:#ffffff12;
+}
+
+.progress-fill{
+height:100%;
+width:0;
+border-radius:20px;
+background:linear-gradient(90deg,var(--violet),var(--cyan));
+box-shadow:0 0 16px #8b5cf6;
+transition:width .3s;
+}
+
+.question-tag{
+display:inline-block;
+padding:7px 12px;
+border-radius:8px;
+background:#8b5cf620;
+border:1px solid #a78bfa40;
+color:#c4b5fd;
+font-size:10px;
+font-weight:900;
+letter-spacing:1.2px;
+margin-bottom:14px;
+}
+
+#q{
+font-size:25px;
+line-height:1.5;
+font-weight:800;
+margin:0 0 22px;
+}
+
+.options{
+display:grid;
+gap:12px;
 }
 
 .option{
-background:#111827;
-padding:12px;
-margin-top:10px;
-border-radius:8px;
+width:100%;
+display:flex;
+align-items:center;
+gap:13px;
+padding:15px;
+text-align:left;
+border-radius:14px;
+border:1px solid #ffffff12;
+background:#ffffff08;
+color:var(--text);
+font-size:14px;
+font-weight:600;
 cursor:pointer;
-transition:0.2s;
+transition:.2s;
 }
 
-.option:hover{background:#00e6ff;color:black;}
+.option:hover:not(.locked){
+border-color:var(--purple);
+background:#8b5cf620;
+transform:translateX(4px);
+}
 
-.correct{background:#22c55e !important;}
-.wrong{background:#ef4444 !important;}
+.letter{
+width:30px;
+height:30px;
+flex-shrink:0;
+display:grid;
+place-items:center;
+border-radius:9px;
+background:#a78bfa18;
+color:#c4b5fd;
+font-size:12px;
+font-weight:900;
+}
 
-button{
-margin-top:10px;
-padding:8px 12px;
-border:none;
-border-radius:8px;
-background:#00e6ff;
-font-weight:bold;
+.correct{
+background:#25d99b18!important;
+border-color:var(--green)!important;
+color:#b8ffe4!important;
+}
+
+.correct .letter{
+background:var(--green);
+color:#071b15;
+}
+
+.wrong{
+background:#ff587818!important;
+border-color:var(--red)!important;
+color:#ffd4df!important;
+}
+
+.wrong .letter{
+background:var(--red);
+color:white;
+}
+
+.locked{cursor:default}
+
+#ansBox{
+min-height:24px;
+margin-top:17px;
+font-size:13px;
+font-weight:800;
+color:var(--green);
+}
+
+.actions{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+flex-wrap:wrap;
+margin-top:18px;
+}
+
+.btn{
+padding:12px 17px;
+border:0;
+border-radius:11px;
+font-size:11px;
+font-weight:900;
 cursor:pointer;
+transition:.2s;
+}
+
+.btn:hover{transform:translateY(-2px)}
+
+.primary{
+background:linear-gradient(100deg,var(--purple),var(--cyan));
+color:#100d20;
+}
+
+.secondary{
+background:#ffffff0b;
+border:1px solid #ffffff20;
+color:#e9e4ff;
 }
 
 .previewBox{
-position:absolute;
-top:60px;
-left:0;
-right:0;
-background:#0f172a;
-max-height:300px;
-overflow:auto;
 display:none;
-padding:10px;
-border-radius:10px;
-z-index:999;
+max-height:280px;
+overflow:auto;
+margin-top:15px;
+padding:12px;
+border:1px solid #a78bfa40;
+border-radius:15px;
+background:#0d0b1c;
 }
 
 .previewItem{
-padding:6px;
-margin:5px 0;
-background:#111827;
-cursor:pointer;
-border-radius:6px;
+padding:12px;
+margin:6px 0;
+border-radius:10px;
+background:#ffffff08;
+border:1px solid #ffffff10;
 font-size:12px;
+cursor:pointer;
+color:#e6e1fa;
+}
+
+.previewItem:hover,.previewItem.active{
+background:#8b5cf625;
+border-color:var(--purple);
 }
 
 .pop{
 position:fixed;
 top:20px;
 right:20px;
-padding:10px;
-border-radius:8px;
-animation:fade 1s;
+z-index:9999;
+padding:13px 18px;
+border-radius:12px;
+font-size:13px;
+font-weight:900;
+color:white;
+animation:popin .25s ease;
 }
-@keyframes fade{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
+
+@keyframes popin{
+from{opacity:0;transform:translateY(-12px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+.result{text-align:center;padding:22px 5px}
+
+.result-icon{
+width:85px;
+height:85px;
+display:grid;
+place-items:center;
+margin:0 auto 18px;
+border-radius:25px;
+background:#8b5cf625;
+border:1px solid #a78bfa60;
+font-size:38px;
+}
+
+.result h1{font-size:30px;margin:0 0 8px}
+
+.result p{color:var(--muted);font-size:13px}
+
+.result-score{
+font-size:48px;
+font-weight:900;
+color:var(--cyan);
+margin:20px 0;
+}
+
+.result-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+margin:22px 0;
+}
+
+.result-box{
+padding:16px 8px;
+border-radius:13px;
+background:#ffffff08;
+border:1px solid #ffffff12;
+}
+
+.result-box small{
+display:block;
+font-size:10px;
+font-weight:800;
+color:var(--muted);
+margin-bottom:8px;
+}
+
+.result-box strong{font-size:20px}
+
+.footer{
+margin-top:15px;
+text-align:center;
+font-size:10px;
+letter-spacing:1px;
+color:#81789c;
+}
+
+@media(max-width:550px){
+body{
+padding:12px 9px;
+align-items:flex-start;
+}
+.app{margin-top:8px}
+.card{padding:19px 14px;border-radius:19px}
+.top{gap:7px}
+.stat{padding:10px 7px}
+.stat small{font-size:9px}
+.stat strong{font-size:14px}
+#q{font-size:19px;line-height:1.45}
+.option{padding:13px;font-size:13px}
+.letter{width:27px;height:27px}
+.btn{padding:12px}
+.result h1{font-size:25px}
+}
 </style>
 </head>
 
 <body>
 
-<div class="box">
+<div class="app">
 
-<div class="top">
-<div id="sec">START</div>
-<div>Score: <span id="score">0</span></div>
-<div id="timer">⏳ 15</div>
+<div class="brand">
+<div class="logo">AI<span>ARENA</span></div>
+<div class="badge">✦ INTELLIGENCE TEST</div>
 </div>
 
-<h2 id="q"></h2>
-<div id="opt"></div>
+<div class="card" id="mainCard">
 
-<div id="ansBox" style="margin-top:10px;color:#22c55e;font-weight:bold;"></div>
+<div class="ai-heading">
+<div class="ai-icon">🤖</div>
+<div>
+<h3>ARTIFICIAL INTELLIGENCE</h3>
+<p>Test your AI knowledge • 25 Questions</p>
+</div>
+</div>
 
-<button onclick="togglePreview()">👁 Preview</button>
+<div class="top">
+<div class="stat">
+<small>SECTION</small>
+<strong id="sec">START</strong>
+</div>
+<div class="stat">
+<small>YOUR SCORE</small>
+<strong id="score">0</strong>
+</div>
+<div class="stat">
+<small>TIME LEFT</small>
+<strong id="timer">15 SEC</strong>
+</div>
+</div>
+
+<div class="progress-area">
+<div class="progress-label">
+<span>TEST PROGRESS</span>
+<span id="progressText">0 / 25</span>
+</div>
+<div class="progress">
+<div class="progress-fill" id="progressFill"></div>
+</div>
+</div>
+
+<div class="question-tag" id="questionTag">QUESTION 01</div>
+<h2 id="q">Loading AI questions...</h2>
+
+<div class="options" id="opt"></div>
+
+<div id="ansBox"></div>
+
+<div class="actions">
+<button class="btn secondary" onclick="togglePreview()">☷ QUESTION LIST</button>
+<button class="btn primary" onclick="skipQuestion()">SKIP →</button>
+</div>
+
 <div class="previewBox" id="preview"></div>
 
+</div>
+
+<div class="footer">AI ARENA • POWERED BY QUIZEMPIRE</div>
 </div>
 
 <audio id="ok" src="https://assets.mixkit.co/active_storage/sfx/2018/2018-preview.mp3"></audio>
 <audio id="no" src="https://assets.mixkit.co/active_storage/sfx/2955/2955-preview.mp3"></audio>
 
 <script>
-
 let quiz=[];
 
 function add(sec,arr){
 arr.forEach(q=>{
-quiz.push({sec,q:q.q,o:q.o,c:q.c});
+quiz.push({sec,q:q.q,o:[...q.o],c:q.c});
 });
 }
 
+/* AI QUESTIONS - 25 */
 
-/* ================= ENGLISH 25 REAL ================= */
-add("ENGLISH",[
-{
-q:"AI stands for?",
-o:["Artificial Intelligence","Automatic Internet","Artificial Internet","Auto Intelligence"],
-c:0
-},
-{
-q:"Which field allows machines to learn?",
-o:["Machine Learning","Typing","Storage","Design"],
-c:0
-},
-{
-q:"AI mainly tries to simulate?",
-o:["Human Intelligence","Battery","Internet","Monitor"],
-c:0
-},
-{
-q:"Which company created ChatGPT?",
-o:["Google","OpenAI","Meta","Amazon"],
-c:1
-},
-{
-q:"Which is an AI assistant?",
-o:["ChatGPT","Chrome","Windows","Excel"],
-c:0
-},
-{
-q:"AI used for?",
-o:["Image Recognition","Gaming only","Storage","Battery"],
-c:0
-},
-{
-q:"Machine Learning is a part of?",
-o:["AI","HTML","CSS","CPU"],
-c:0
-},
-{
-q:"Self-driving cars use?",
-o:["AI","USB","RAM","SSD"],
-c:0
-},
-{
-q:"Which AI area understands language?",
-o:["NLP","CPU","RAM","USB"],
-c:0
-},
-{
-q:"NLP full form?",
-o:["Natural Language Processing","Network Logic Program","New Learning Process","Natural Logic Program"],
-c:0
-},
-{
-q:"AI chatbot example?",
-o:["ChatGPT","Excel","Chrome","PowerPoint"],
-c:0
-},
-{
-q:"Face unlock uses?",
-o:["AI","RAM","SSD","USB"],
-c:0
-},
-{
-q:"AI learns from?",
-o:["Data","Battery","Keyboard","Monitor"],
-c:0
-},
-{
-q:"Which is AI image generation?",
-o:["Image Generator","Calculator","Browser","USB"],
-c:0
-},
-{
-q:"AI recommendation used in?",
-o:["YouTube","Netflix","Both","None"],
-c:2
-},
-{
-q:"Robot + AI can?",
-o:["Make Decisions","Only Store Data","Charge Battery","Print"],
-c:0
-},
-{
-q:"Deep Learning belongs to?",
-o:["Machine Learning","CPU","Internet","Browser"],
-c:0
-},
-{
-q:"AI can recognize?",
-o:["Images","Speech","Text","All"],
-c:3
-},
-{
-q:"Example of voice assistant?",
-o:["Siri","Excel","Chrome","Windows"],
-c:0
-},
-{
-q:"AI training requires?",
-o:["Data","Paper","Keyboard","Monitor"],
-c:0
-},
-{
-q:"Which is not AI?",
-o:["Chatbot","Face Unlock","Calculator","Speech Recognition"],
-c:2
-},
-{
-q:"Generative AI creates?",
-o:["Content","Battery","Storage","CPU"],
-c:0
-},
-{
-q:"AI is widely used in?",
-o:["Healthcare","Education","Technology","All"],
-c:3
-},
-{
-q:"Computer vision works with?",
-o:["Images","Battery","Sound only","Storage"],
-c:0
-},
-{
-q:"Main goal of AI?",
-o:["Solve Problems","Increase Weight","Charge Devices","Print Pages"],
-c:0
-}
+add("AI",[
+{q:"AI stands for?",o:["Artificial Intelligence","Automatic Internet","Artificial Internet","Auto Intelligence"],c:0},
+{q:"Which field allows machines to learn?",o:["Machine Learning","Typing","Storage","Design"],c:0},
+{q:"AI mainly tries to simulate?",o:["Human Intelligence","Battery","Internet","Monitor"],c:0},
+{q:"Which company created ChatGPT?",o:["Google","OpenAI","Meta","Amazon"],c:1},
+{q:"Which is an AI assistant?",o:["ChatGPT","Chrome","Windows","Excel"],c:0},
+{q:"AI used for?",o:["Image Recognition","Gaming only","Storage","Battery"],c:0},
+{q:"Machine Learning is a part of?",o:["AI","HTML","CSS","CPU"],c:0},
+{q:"Self-driving cars use?",o:["AI","USB","RAM","SSD"],c:0},
+{q:"Which AI area understands language?",o:["NLP","CPU","RAM","USB"],c:0},
+{q:"NLP full form?",o:["Natural Language Processing","Network Logic Program","New Learning Process","Natural Logic Program"],c:0},
+{q:"AI chatbot example?",o:["ChatGPT","Excel","Chrome","PowerPoint"],c:0},
+{q:"Face unlock uses?",o:["AI","RAM","SSD","USB"],c:0},
+{q:"AI learns from?",o:["Data","Battery","Keyboard","Monitor"],c:0},
+{q:"Which is AI image generation?",o:["Image Generator","Calculator","Browser","USB"],c:0},
+{q:"AI recommendation used in?",o:["YouTube","Netflix","Both","None"],c:2},
+{q:"Robot + AI can?",o:["Make Decisions","Only Store Data","Charge Battery","Print"],c:0},
+{q:"Deep Learning belongs to?",o:["Machine Learning","CPU","Internet","Browser"],c:0},
+{q:"AI can recognize?",o:["Images","Speech","Text","All"],c:3},
+{q:"Example of voice assistant?",o:["Siri","Excel","Chrome","Windows"],c:0},
+{q:"AI training requires?",o:["Data","Paper","Keyboard","Monitor"],c:0},
+{q:"Which is not AI?",o:["Chatbot","Face Unlock","Calculator","Speech Recognition"],c:2},
+{q:"Generative AI creates?",o:["Content","Battery","Storage","CPU"],c:0},
+{q:"AI is widely used in?",o:["Healthcare","Education","Technology","All"],c:3},
+{q:"Computer vision works with?",o:["Images","Battery","Sound only","Storage"],c:0},
+{q:"Main goal of AI?",o:["Solve Problems","Increase Weight","Charge Devices","Print Pages"],c:0}
 ]);
 
-
-/* SHUFFLE */
+/* SHUFFLE OPTIONS */
 quiz.forEach(q=>{
 let correct=q.o[q.c];
-for(let i=q.o.length-1;i>0;i--){
-let j=Math.floor(Math.random()*i);
-[q.o[i],q.o[j]]=[q.o[j],q.o[i]];
+for(let j=q.o.length-1;j>0;j--){
+let k=Math.floor(Math.random()*(j+1));
+[q.o[j],q.o[k]]=[q.o[k],q.o[j]];
 }
 q.c=q.o.indexOf(correct);
 });
 
-let i=0,score=0,timer,time=15;
+let i=0,score=0,timer=null,time=15;
+let answered=false;
+let correctCount=0,wrongCount=0,skippedCount=0;
+
+const $=id=>document.getElementById(id);
 
 function load(){
+clearInterval(timer);
+answered=false;
+
 if(i>=quiz.length){
-document.body.innerHTML=`<h1>Finished</h1><h2>Score: ${score}</h2>`;
+showResult();
 return;
 }
 
 let q=quiz[i];
-document.getElementById("sec").innerText=q.sec;
-document.getElementById("q").innerText=q.q;
-document.getElementById("score").innerText=score;
 
-let box=document.getElementById("opt");
+$("sec").innerText=q.sec;
+$("q").innerText=q.q;
+$("score").innerText=score;
+$("questionTag").innerText="QUESTION "+String(i+1).padStart(2,"0");
+$("progressText").innerText=i+" / "+quiz.length;
+$("progressFill").style.width=(i/quiz.length*100)+"%";
+$("ansBox").innerText="";
+
+let box=$("opt");
 box.innerHTML="";
 
 q.o.forEach((op,idx)=>{
-let d=document.createElement("div");
+let d=document.createElement("button");
 d.className="option";
-d.innerText=op;
+
+let letter=document.createElement("span");
+letter.className="letter";
+letter.innerText=String.fromCharCode(65+idx);
+
+let label=document.createElement("span");
+label.innerText=op;
+
+d.append(letter,label);
 d.onclick=()=>check(idx);
 box.appendChild(d);
 });
@@ -301,10 +609,21 @@ startTimer();
 function startTimer(){
 clearInterval(timer);
 time=15;
+$("timer").innerText="15 SEC";
+$("timer").style.color="var(--cyan)";
+
 timer=setInterval(()=>{
 time--;
-document.getElementById("timer").innerText="⏳ "+time;
-if(time<=0) next();
+$("timer").innerText=time+" SEC";
+
+if(time<=5){
+$("timer").style.color="var(--red)";
+}
+
+if(time<=0){
+clearInterval(timer);
+skipQuestion(true);
+}
 },1000);
 }
 
@@ -314,66 +633,73 @@ d.className="pop";
 d.style.background=color;
 d.innerText=msg;
 document.body.appendChild(d);
-setTimeout(()=>d.remove(),800);
+setTimeout(()=>d.remove(),1000);
+}
+
+function playSound(id){
+let audio=$(id);
+audio.currentTime=0;
+audio.play().catch(()=>{});
 }
 
 function check(ans){
+if(answered)return;
 
+answered=true;
 clearInterval(timer);
 
 let q=quiz[i];
-let correctText=q.o[q.c];
+let options=document.querySelectorAll(".option");
 
-let opt=document.querySelectorAll(".option");
-
-opt.forEach(o=>o.style.pointerEvents="none");
+options.forEach(o=>o.classList.add("locked"));
 
 if(ans===q.c){
-
 score++;
-
-document.getElementById("ok").play();
-
-pop("+1 Correct ✔","green");
-
-opt[ans].classList.add("correct");
-
+correctCount++;
+options[ans].classList.add("correct");
+pop("+1 CORRECT","linear-gradient(90deg,#07966b,#25d99b)");
+playSound("ok");
 }else{
-
 score--;
-
-document.getElementById("no").play();
-
-pop("-1 Wrong ❌","red");
-
-opt[ans].classList.add("wrong");
-
-opt[q.c].classList.add("correct");
-
+wrongCount++;
+options[ans].classList.add("wrong");
+options[q.c].classList.add("correct");
+pop("-1 WRONG","linear-gradient(90deg,#bd244b,#ff5878)");
+playSound("no");
 }
 
-document.getElementById("score").innerText=score;
-
-/* show answer */
-
-document.getElementById("ansBox").innerHTML=
-"✅ Correct Answer: "+correctText;
+$("score").innerText=score;
+$("ansBox").innerText="✓ Correct Answer: "+q.o[q.c];
 
 setTimeout(()=>{
-
-document.getElementById("ansBox").innerHTML="";
-
 i++;
-
 load();
+},1300);
+}
 
-},1500);
+function skipQuestion(timeout=false){
+if(answered)return;
 
+answered=true;
+clearInterval(timer);
+skippedCount++;
+
+let q=quiz[i];
+let options=document.querySelectorAll(".option");
+
+options.forEach(o=>o.classList.add("locked"));
+if(options[q.c])options[q.c].classList.add("correct");
+
+$("ansBox").innerText=(timeout?"⌛ Time's up! ":"⏭ Skipped! ")+"Correct Answer: "+q.o[q.c];
+
+setTimeout(()=>{
+i++;
+load();
+},timeout?900:700);
 }
 
 function togglePreview(){
-
-let p=document.getElementById("preview");
+let p=$("preview");
 
 if(p.style.display==="block"){
 p.style.display="none";
@@ -384,27 +710,56 @@ p.style.display="block";
 p.innerHTML="";
 
 quiz.forEach((q,idx)=>{
-
 let d=document.createElement("div");
-
-d.className="previewItem";
-
+d.className="previewItem"+(idx===i?" active":"");
 d.innerText=(idx+1)+". "+q.q;
 
 d.onclick=()=>{
+clearInterval(timer);
 i=idx;
-load();
 p.style.display="none";
+load();
 };
 
 p.appendChild(d);
-
 });
-
 }
-  
-load();
 
+function showResult(){
+clearInterval(timer);
+
+$("mainCard").innerHTML=`
+<div class="result">
+<div class="result-icon">🧠</div>
+<h1>AI Test Completed!</h1>
+<p>You have completed the Artificial Intelligence quiz.</p>
+
+<div class="result-score">${score}</div>
+<p>YOUR FINAL SCORE</p>
+
+<div class="result-grid">
+<div class="result-box">
+<small>CORRECT</small>
+<strong style="color:var(--green)">${correctCount}</strong>
+</div>
+<div class="result-box">
+<small>WRONG</small>
+<strong style="color:var(--red)">${wrongCount}</strong>
+</div>
+<div class="result-box">
+<small>SKIPPED</small>
+<strong style="color:var(--cyan)">${skippedCount}</strong>
+</div>
+</div>
+
+<p>Accuracy: <strong style="color:var(--cyan)">${correctCount+wrongCount===0?0:Math.round(correctCount/(correctCount+wrongCount)*100)}%</strong></p>
+
+<button class="btn primary" onclick="location.reload()">↻ RETAKE AI TEST</button>
+</div>
+`;
+}
+
+load();
 </script>
 
 </body>
