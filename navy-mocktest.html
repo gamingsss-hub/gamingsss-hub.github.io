@@ -1,857 +1,1148 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>
+<meta name="theme-color" content="#061426">
 
-Indian Navy Mock Test 2026 | SSR • MR • Navy Quiz | QuizEmpire
+<title>Indian Navy Full Mock Test 2026 | SSR MR Practice - QuizEmpire</title>
+<meta name="description" content="Attempt the Indian Navy Full Mock Test 2026 with 25 questions, English, Maths, Science and General Knowledge. Practice free with a timer and instant results.">
+<meta name="keywords" content="Indian Navy Full Mock Test 2026, Navy SSR MR Mock Test, Indian Navy Practice Test, Navy Quiz Online">
+<link rel="canonical" href="https://gamingsss-hub.github.io/navy-mocktest.html">
 
-</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9899839569140080" crossorigin="anonymous"></script>
 
- <meta
-name="description"
-
-content="Play Indian Navy Mock Test 2026 with SSR, MR, GK, reasoning and free practice questions for Navy exam preparation.">
-
-<meta
-name="keywords"
-
-content="Indian Navy Mock Test, Navy Quiz, Navy SSR Mock Test, Navy MR Quiz, Indian Navy Exam 2026">
-
- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9899839569140080"
-     crossorigin="anonymous"></script> 
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
+:root{
+  --bg:#061426;
+  --panel:#0c2035;
+  --panel2:#102a43;
+  --cyan:#42e8f5;
+  --blue:#238bff;
+  --text:#eaf7ff;
+  --muted:#8ba9bf;
+  --green:#27d98b;
+  --red:#ff5b70;
+  --gold:#ffc857;
+}
+
+*{box-sizing:border-box}
 
 body{
-margin:0;
-font-family:Poppins,sans-serif;
-
-background:
-radial-gradient(circle at top,#1e3a8a,#050816 55%),
-linear-gradient(135deg,#020617,#0f172a);
-
-display:flex;
-justify-content:center;
-align-items:center;
-
-min-height:100vh;
-
-color:white;
-
-overflow:hidden;
+  margin:0;
+  min-height:100vh;
+  padding:24px 14px;
+  font-family:Inter,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(ellipse at 15% 0%,#123c65 0%,transparent 38%),
+    radial-gradient(ellipse at 90% 80%,#082c4a 0%,transparent 35%),
+    linear-gradient(145deg,#030b17,#061426 55%,#071c30);
 }
 
-body::before{
-content:"";
-position:fixed;
-inset:0;
-
-background:
-radial-gradient(#38bdf822 1px,transparent 1px);
-
-background-size:35px 35px;
-
-opacity:.3;
-
-pointer-events:none;
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.16;
+  background-image:
+    linear-gradient(rgba(66,232,245,.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(66,232,245,.08) 1px,transparent 1px);
+  background-size:42px 42px;
 }
 
-.box{
+button{font-family:inherit}
 
-width:95%;
-max-width:820px;
-
-background:
-rgba(17,24,39,.82);
-
-backdrop-filter:
-blur(20px);
-
-border:
-1px solid rgba(255,255,255,.08);
-
-padding:30px;
-
-border-radius:32px;
-
-box-shadow:
-0 0 60px #0ea5e922,
-0 0 120px #1d4ed822;
-
-position:relative;
-
-overflow:hidden;
+.shell{
+  width:100%;
+  max-width:920px;
+  margin:auto;
+  position:relative;
+  z-index:1;
 }
 
-.box::before{
-
-content:"";
-
-position:absolute;
-
-width:250px;
-height:250px;
-
-background:
-radial-gradient(
-#06b6d4,
-transparent
-);
-
-top:-120px;
-right:-120px;
-
-opacity:.25;
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:20px;
 }
 
-.top{
-
-display:flex;
-
-justify-content:space-between;
-
-align-items:center;
-
-gap:10px;
-
-margin-bottom:25px;
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
 }
 
-.top div{
-
-background:
-rgba(255,255,255,.05);
-
-padding:12px 18px;
-
-border-radius:16px;
-
-border:
-1px solid rgba(255,255,255,.08);
-
-font-weight:700;
-
-color:#67e8f9;
-
-min-width:100px;
+.brand-icon{
+  width:48px;
+  height:48px;
+  display:grid;
+  place-items:center;
+  border-radius:15px;
+  background:linear-gradient(145deg,#1c8bc0,#123b69);
+  border:1px solid #42e8f566;
+  box-shadow:0 0 25px #168bc555;
+  font-size:23px;
 }
 
-#q{
-
-font-size:30px;
-
-line-height:1.5;
-
-margin-bottom:25px;
-
-color:#fff;
-
-text-shadow:
-0 0 20px #38bdf855;
+.brand-name{
+  font-family:Orbitron,sans-serif;
+  font-size:15px;
+  font-weight:800;
+  letter-spacing:1.4px;
 }
 
-.option{
-
-background:
-linear-gradient(
-135deg,
-#0f172a,
-#1e293b
-);
-
-padding:18px;
-
-margin-top:14px;
-
-border-radius:18px;
-
-cursor:pointer;
-
-font-size:18px;
-
-border:
-1px solid transparent;
-
-transition:.25s;
+.brand-sub{
+  font-size:10px;
+  color:var(--muted);
+  letter-spacing:2px;
+  margin-top:5px;
 }
 
-.option:hover{
-
-transform:
-translateX(8px);
-
-border-color:#22d3ee;
-
-background:
-linear-gradient(
-135deg,
-#0ea5e922,
-#1e293b
-);
-
-box-shadow:
-0 0 30px #06b6d433;
+.status{
+  padding:9px 13px;
+  border:1px solid #42e8f544;
+  background:#0d2941;
+  border-radius:30px;
+  color:var(--cyan);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1px;
 }
 
-.correct{
-
-background:
-linear-gradient(
-135deg,
-#16a34a,
-#22c55e
-)!important;
-
-color:white;
+.hero{
+  padding:24px 26px;
+  border:1px solid #42e8f52b;
+  border-radius:22px;
+  background:linear-gradient(115deg,#0d2943,#0b1c31);
+  margin-bottom:18px;
+  position:relative;
+  overflow:hidden;
 }
 
-.wrong{
-
-background:
-linear-gradient(
-135deg,
-#dc2626,
-#ef4444
-)!important;
-
-color:white;
+.hero:after{
+  content:"⚓";
+  position:absolute;
+  right:25px;
+  top:10px;
+  font-size:85px;
+  opacity:.07;
+  transform:rotate(-15deg);
 }
 
-button{
-
-margin-top:20px;
-
-padding:14px 24px;
-
-border:none;
-
-border-radius:16px;
-
-background:
-linear-gradient(
-90deg,
-#06b6d4,
-#2563eb
-);
-
-color:white;
-
-font-weight:900;
-
-cursor:pointer;
-
-transition:.3s;
+.eyebrow{
+  color:var(--cyan);
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:3px;
+  margin-bottom:10px;
 }
 
-button:hover{
-
-transform:
-scale(1.05);
-
-box-shadow:
-0 0 35px #38bdf8;
+.hero h1{
+  font-family:Orbitron,sans-serif;
+  font-size:clamp(20px,4vw,29px);
+  margin:0;
+  letter-spacing:1px;
 }
 
-.previewBox{
-
-position:absolute;
-
-top:90px;
-
-left:0;
-right:0;
-
-background:
-rgba(2,6,23,.95);
-
-backdrop-filter:
-blur(20px);
-
-border:
-1px solid #38bdf855;
-
-max-height:350px;
-
-overflow:auto;
-
-padding:16px;
-
-border-radius:22px;
-
-display:none;
-
-z-index:999;
+.hero p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+  margin:10px 0 0;
+  max-width:600px;
 }
 
-.previewItem{
-
-padding:12px;
-
-margin:10px 0;
-
-background:
-linear-gradient(
-90deg,
-#111827,
-#172554
-);
-
-border-radius:14px;
-
-cursor:pointer;
-
-font-size:14px;
-
-transition:.25s;
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-bottom:17px;
 }
 
-.previewItem:hover{
-
-transform:translateX(6px);
-
-background:
-linear-gradient(
-90deg,
-#0ea5e922,
-#1e293b
-);
+.stat{
+  padding:15px;
+  background:#0b2035;
+  border:1px solid #8ac9e51c;
+  border-radius:16px;
 }
 
-#ansBox{
-
-margin-top:18px;
-
-font-size:18px;
-
-color:#22c55e;
-
-text-shadow:
-0 0 15px #22c55e;
+.stat-label{
+  font-size:10px;
+  color:var(--muted);
+  letter-spacing:1.5px;
+  font-weight:800;
+  text-transform:uppercase;
 }
 
-.pop{
-
-position:fixed;
-
-top:30px;
-
-right:30px;
-
-padding:14px 20px;
-
-border-radius:14px;
-
-font-weight:900;
-
-box-shadow:
-0 0 30px rgba(0,0,0,.5);
-
-animation:fade .9s;
+.stat-value{
+  font-family:Orbitron,sans-serif;
+  font-size:21px;
+  font-weight:800;
+  margin-top:8px;
+  color:var(--cyan);
 }
 
-@keyframes fade{
-
-0%{
-opacity:0;
-transform:translateY(-20px);
+.progress-wrap{
+  background:#0a1c2e;
+  padding:13px 16px;
+  border:1px solid #8ac9e51c;
+  border-radius:15px;
+  margin-bottom:17px;
 }
 
-50%{
-opacity:1;
+.progress-info{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  font-size:11px;
+  color:var(--muted);
+  margin-bottom:9px;
+  font-weight:700;
 }
 
-100%{
-opacity:0;
-transform:translateY(-40px);
+.progress-track{
+  height:7px;
+  background:#1a354b;
+  border-radius:20px;
+  overflow:hidden;
 }
 
+.progress-fill{
+  width:0%;
+  height:100%;
+  background:linear-gradient(90deg,#168bff,#42e8f5);
+  border-radius:20px;
+  transition:width .3s;
+  box-shadow:0 0 12px #42e8f5;
 }
 
-::-webkit-scrollbar{
-width:8px;
+.exam{
+  padding:24px;
+  border:1px solid #42e8f52b;
+  border-radius:22px;
+  background:linear-gradient(145deg,#0c2035,#091a2c);
+  box-shadow:0 20px 70px #0005;
 }
 
-::-webkit-scrollbar-thumb{
-background:#06b6d4;
-border-radius:20px;
+.question-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:22px;
 }
 
-/* PHONE OPTIMIZED SIZE */
-
-.box{
-
-width:94%;
-
-max-width:520px;
-
-padding:18px;
-
-border-radius:22px;
-
+.q-number{
+  color:var(--cyan);
+  font-family:Orbitron,sans-serif;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1px;
 }
 
-.top{
-
-gap:6px;
-
-margin-bottom:16px;
-
+.timer{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:#102c44;
+  border:1px solid #42e8f544;
+  color:var(--cyan);
+  border-radius:12px;
+  padding:10px 14px;
+  font-family:Orbitron,sans-serif;
+  font-size:14px;
+  font-weight:800;
 }
 
-.top div{
-
-padding:8px 12px;
-
-font-size:13px;
-
-min-width:auto;
-
-border-radius:12px;
-
+.timer.warning{
+  color:var(--red);
+  border-color:#ff5b7066;
+  animation:pulse .7s infinite alternate;
 }
 
-#q{
+@keyframes pulse{
+  to{box-shadow:0 0 18px #ff5b7044}
+}
 
-font-size:21px;
+#question{
+  font-size:clamp(18px,3vw,24px);
+  line-height:1.5;
+  font-weight:800;
+  margin:0 0 22px;
+  min-height:55px;
+}
 
-line-height:1.45;
-
-margin-bottom:18px;
-
+.options{
+  display:grid;
+  gap:12px;
 }
 
 .option{
-
-padding:14px;
-
-font-size:15px;
-
-border-radius:14px;
-
-margin-top:10px;
-
+  width:100%;
+  text-align:left;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:16px;
+  border-radius:14px;
+  border:1px solid #8ac9e526;
+  background:linear-gradient(110deg,#102940,#0d2238);
+  color:var(--text);
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+  transition:.2s;
 }
 
-button{
-
-padding:11px 18px;
-
-font-size:14px;
-
-border-radius:12px;
-
+.option:hover:not(:disabled){
+  border-color:var(--cyan);
+  background:#123753;
+  transform:translateX(4px);
 }
 
-.previewBox{
+.option:disabled{cursor:default}
 
-top:72px;
-
-max-height:240px;
-
-padding:10px;
-
-border-radius:16px;
-
+.option-letter{
+  flex-shrink:0;
+  width:30px;
+  height:30px;
+  border-radius:9px;
+  display:grid;
+  place-items:center;
+  background:#1a3b55;
+  color:var(--cyan);
+  font-size:12px;
+  font-weight:900;
 }
 
-.previewItem{
-
-padding:10px;
-
-font-size:12px;
-
-margin:6px 0;
-
+.option.correct{
+  border-color:var(--green);
+  background:#0c4739;
 }
 
-#ansBox{
-
-font-size:15px;
-
-margin-top:12px;
-
+.option.correct .option-letter{
+  background:var(--green);
+  color:#052519;
 }
 
-.pop{
-
-top:14px;
-
-right:14px;
-
-padding:10px 14px;
-
-font-size:13px;
-
+.option.wrong{
+  border-color:var(--red);
+  background:#4a1c2a;
 }
 
-@media(max-width:480px){
-
-body{
-
-padding:10px;
-
-align-items:flex-start;
-
+.option.wrong .option-letter{
+  background:var(--red);
+  color:white;
 }
 
-.box{
-
-margin-top:12px;
-
+.answer-box{
+  min-height:24px;
+  margin-top:17px;
+  color:var(--green);
+  font-size:13px;
+  font-weight:700;
+  line-height:1.6;
 }
 
-#q{
-
-font-size:18px;
-
+.controls{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:18px;
 }
 
-.option{
-
-font-size:14px;
-
-padding:12px;
-
+.btn{
+  padding:12px 17px;
+  border-radius:11px;
+  border:1px solid #42e8f544;
+  background:#102c44;
+  color:var(--text);
+  font-size:12px;
+  font-weight:800;
+  cursor:pointer;
+  transition:.2s;
 }
 
+.btn:hover{
+  transform:translateY(-2px);
+  border-color:var(--cyan);
+}
+
+.btn.primary{
+  background:linear-gradient(100deg,#087cc5,#1768d5);
+  border:0;
+  color:white;
+}
+
+.btn.finish{
+  background:linear-gradient(100deg,#078d69,#16b982);
+  border:0;
+  color:white;
+}
+
+.preview{
+  display:none;
+  margin-top:17px;
+  padding:17px;
+  border-radius:16px;
+  background:#07182a;
+  border:1px solid #42e8f544;
+}
+
+.preview-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:13px;
+  font-size:12px;
+  font-weight:900;
+  color:var(--cyan);
+}
+
+.preview-grid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:9px;
+}
+
+.preview-item{
+  padding:11px 5px;
+  text-align:center;
+  border-radius:10px;
+  border:1px solid #8ac9e52a;
+  background:#102940;
+  color:var(--text);
+  cursor:pointer;
+  font-weight:800;
+  font-size:12px;
+}
+
+.preview-item.current{
+  background:#087cc5;
+  border-color:var(--cyan);
+}
+
+.preview-item.correct-state{
+  background:#0d513e;
+  border-color:var(--green);
+}
+
+.preview-item.wrong-state{
+  background:#542333;
+  border-color:var(--red);
+}
+
+.preview-item.skipped-state{
+  background:#4b3b1c;
+  border-color:var(--gold);
+}
+
+.legend{
+  display:flex;
+  flex-wrap:wrap;
+  gap:13px;
+  margin-top:14px;
+  color:var(--muted);
+  font-size:10px;
+}
+
+.legend span{display:flex;align-items:center;gap:5px}
+
+.dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#60778a;
+}
+
+.dot.green{background:var(--green)}
+.dot.red{background:var(--red)}
+.dot.gold{background:var(--gold)}
+
+.footer{
+  text-align:center;
+  color:#66849a;
+  font-size:10px;
+  margin:18px 0 5px;
+  letter-spacing:1px;
+}
+
+.result{
+  text-align:center;
+  padding:35px 20px;
+}
+
+.result-icon{
+  font-size:55px;
+  margin-bottom:15px;
+}
+
+.result h2{
+  font-family:Orbitron,sans-serif;
+  font-size:25px;
+  margin:0 0 10px;
+}
+
+.result-sub{
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:25px;
+}
+
+.result-score{
+  font-family:Orbitron,sans-serif;
+  font-size:48px;
+  color:var(--cyan);
+  font-weight:900;
+  margin:15px 0;
+}
+
+.result-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  max-width:460px;
+  margin:25px auto;
+}
+
+.result-stat{
+  padding:17px;
+  background:#102940;
+  border:1px solid #8ac9e522;
+  border-radius:14px;
+}
+
+.result-stat strong{
+  display:block;
+  font-family:Orbitron,sans-serif;
+  font-size:23px;
+  margin-bottom:6px;
+}
+
+.result-stat small{
+  color:var(--muted);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+@media(max-width:600px){
+  body{padding:14px 10px}
+  .header{margin-bottom:14px}
+  .brand-icon{width:40px;height:40px}
+  .brand-name{font-size:12px}
+  .status{font-size:9px;padding:8px}
+  .hero{padding:20px 17px}
+  .hero:after{font-size:65px;right:10px}
+  .stats{gap:7px}
+  .stat{padding:11px}
+  .stat-label{font-size:9px}
+  .stat-value{font-size:17px}
+  .exam{padding:17px 13px}
+  .option{padding:13px;font-size:13px}
+  .question-top{margin-bottom:17px}
+  .preview-grid{grid-template-columns:repeat(5,1fr);gap:6px}
+  .preview-item{padding:10px 3px}
+  .controls .btn{flex:1}
+}
+
+@media(max-width:360px){
+  .brand-sub{font-size:8px}
+  .status{font-size:8px}
+  .result-score{font-size:38px}
 }
 </style>
 </head>
 
 <body>
 
-<div class="box">
+<div class="shell" id="app">
 
-<div class="top">
-<div id="sec">START</div>
-<div>Score: <span id="score">0</span></div>
-<div id="timer">⏳ 15</div>
+  <header class="header">
+    <div class="brand">
+      <div class="brand-icon">⚓</div>
+      <div>
+        <div class="brand-name">NAVY COMMAND</div>
+        <div class="brand-sub">QUIZEMPIRE • EXAM ZONE</div>
+      </div>
+    </div>
+    <div class="status">● EXAM LIVE</div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">INDIAN NAVY • 2026</div>
+    <h1>FULL MOCK TEST</h1>
+    <p>Test your preparation with a mixed practice set covering English, Mathematics, General Science and General Knowledge.</p>
+  </section>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-label">Questions</div>
+      <div class="stat-value">25</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Time / Q</div>
+      <div class="stat-value">15 SEC</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Total Marks</div>
+      <div class="stat-value">25</div>
+    </div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-info">
+      <span>EXAM PROGRESS</span>
+      <span id="progressText">0 / 25 COMPLETED</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <main class="exam" id="exam">
+    <div class="question-top">
+      <div class="q-number" id="qNumber">QUESTION 01 / 25</div>
+      <div class="timer" id="timer">⏳ 15s</div>
+    </div>
+
+    <h2 id="question">Loading question...</h2>
+
+    <div class="options" id="options"></div>
+
+    <div class="answer-box" id="answerBox"></div>
+
+    <div class="controls">
+      <button class="btn" onclick="togglePreview()">☷ QUESTION MAP</button>
+      <button class="btn" onclick="previousQuestion()">← PREVIOUS</button>
+      <button class="btn primary" id="nextBtn" onclick="nextQuestion()">SKIP / NEXT →</button>
+      <button class="btn finish" onclick="finishExam()">FINISH EXAM</button>
+    </div>
+
+    <div class="preview" id="preview">
+      <div class="preview-head">
+        <span>QUESTION NAVIGATION</span>
+        <span onclick="togglePreview()" style="cursor:pointer">✕ CLOSE</span>
+      </div>
+      <div class="preview-grid" id="previewGrid"></div>
+      <div class="legend">
+        <span><i class="dot"></i> Pending</span>
+        <span><i class="dot green"></i> Correct</span>
+        <span><i class="dot red"></i> Wrong</span>
+        <span><i class="dot gold"></i> Skipped</span>
+      </div>
+    </div>
+  </main>
+
+  <div class="footer">QUIZEMPIRE • PRACTICE • IMPROVE • SUCCEED</div>
 </div>
-
-<h2 id="q"></h2>
-<div id="opt"></div>
-
-<div id="ansBox" style="margin-top:10px;color:#22c55e;font-weight:bold;"></div>
-
-<button onclick="togglePreview()">👁 Preview</button>
-<div class="previewBox" id="preview"></div>
-
-</div>
-
-<audio id="ok" src="https://assets.mixkit.co/active_storage/sfx/2018/2018-preview.mp3"></audio>
-<audio id="no" src="https://assets.mixkit.co/active_storage/sfx/2955/2955-preview.mp3"></audio>
 
 <script>
-
-let quiz=[];
-
-function add(sec,arr){
-arr.forEach(q=>{
-quiz.push({sec,q:q.q,o:q.o,c:q.c});
-});
-}
-
-
-/* ================= ENGKISH 25 REAL ================= */
-add("ENGLISH",[
+const quiz = [
 {
 q:"Capital of Portugal?",
 o:["Lisbon","Madrid","Paris","Rome"],
 c:0
 },
-
 {
 q:"√784 = ?",
 o:["28","26","24","32"],
 c:0
 },
-
 {
 q:"SI unit of Work?",
 o:["Joule","Newton","Watt","Volt"],
 c:0
 },
-
 {
 q:"Choose synonym of Huge",
 o:["Large","Small","Thin","Short"],
 c:0
 },
-
 {
-q:"Largest gland of body?",
+q:"Largest gland of human body?",
 o:["Liver","Heart","Brain","Skin"],
 c:0
 },
-
 {
-q:"25% of 480=?",
+q:"25% of 480 = ?",
 o:["120","140","100","150"],
 c:0
 },
-
 {
-q:"National anthem written by?",
+q:"Who wrote the Indian National Anthem?",
 o:["Rabindranath Tagore","Premchand","Gandhi","Nehru"],
 c:0
 },
-
 {
-q:"Correct spelling?",
+q:"Choose the correct spelling",
 o:["Necessary","Necesary","Necassary","Nesessary"],
 c:0
 },
-
 {
 q:"Cube root of 2744?",
 o:["14","12","16","18"],
 c:0
 },
-
 {
-q:"Unit of current?",
+q:"SI unit of electric current?",
 o:["Ampere","Watt","Volt","Pascal"],
 c:0
 },
-
 {
 q:"Who discovered penicillin?",
 o:["Alexander Fleming","Newton","Darwin","Pasteur"],
 c:0
 },
-
 {
 q:"Opposite of Expand?",
 o:["Contract","Increase","Grow","Rise"],
 c:0
 },
-
 {
-q:"Area of circle?",
+q:"What is the area of a circle?",
 o:["πr²","2πr","r²","πd"],
 c:0
 },
-
 {
-q:"Blood purification occurs in?",
-o:["Kidney","Heart","Liver","Brain"],
+q:"Blood filtration and purification mainly occur in?",
+o:["Kidneys","Heart","Liver","Brain"],
 c:0
 },
-
 {
-q:"Choose article: ___ orange",
-o:["An","A","The","No"],
+q:"Choose the correct article: ___ orange",
+o:["An","A","The","No article"],
 c:0
 },
-
 {
-q:"Probability value lies between?",
-o:["0–1","1–100","0–100","10–20"],
+q:"Probability of an event lies between?",
+o:["0 and 1","1 and 100","0 and 100","10 and 20"],
 c:0
 },
-
 {
-q:"Fastest planet?",
+q:"Which is the fastest planet in its orbit around the Sun?",
 o:["Mercury","Earth","Mars","Saturn"],
 c:0
 },
-
 {
-q:"One who cannot hear?",
+q:"A person who cannot hear is called?",
 o:["Deaf","Blind","Mute","Writer"],
 c:0
 },
-
 {
-q:"Value of tan45°?",
+q:"Value of tan 45°?",
 o:["1","0","∞","√3"],
 c:0
 },
-
 {
 q:"Chemical symbol of Silver?",
 o:["Ag","Au","Si","S"],
 c:0
 },
-
 {
-q:"First President of India?",
+q:"Who was the first President of India?",
 o:["Rajendra Prasad","Nehru","Patel","Gandhi"],
 c:0
 },
-
 {
 q:"Choose synonym of Rapid",
 o:["Fast","Slow","Weak","Cold"],
 c:0
 },
-
 {
-q:"Average of 20,30,40?",
+q:"Average of 20, 30 and 40?",
 o:["30","25","35","40"],
 c:0
 },
-
 {
-q:"Photosynthesis occurs in?",
+q:"Photosynthesis mainly occurs in which part of a plant?",
 o:["Leaves","Root","Flower","Stem"],
 c:0
 },
-
 {
-q:"Who gave Jai Hind slogan?",
+q:"Who popularised the slogan 'Jai Hind'?",
 o:["Subhas Chandra Bose","Gandhi","Nehru","Patel"],
 c:0
 }
-]);
+];
 
+// Shuffle options while keeping the correct answer accurate.
+function shuffleOptions(question){
+  const correctAnswer = question.o[question.c];
 
-/* SHUFFLE */
-quiz.forEach(q=>{
-let correct=q.o[q.c];
-for(let i=q.o.length-1;i>0;i--){
-let j=Math.floor(Math.random()*i);
-[q.o[i],q.o[j]]=[q.o[j],q.o[i]];
-}
-q.c=q.o.indexOf(correct);
-});
+  for(let i=question.o.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [question.o[i],question.o[j]]=[question.o[j],question.o[i]];
+  }
 
-let i=0,score=0,timer,time=15;
-
-function load(){
-if(i>=quiz.length){
-document.body.innerHTML=`<h1>Finished</h1><h2>Score: ${score}</h2>`;
-return;
+  question.c=question.o.indexOf(correctAnswer);
 }
 
-let q=quiz[i];
-document.getElementById("sec").innerText=q.sec;
-document.getElementById("q").innerText=q.q;
-document.getElementById("score").innerText=score;
+quiz.forEach(shuffleOptions);
 
-let box=document.getElementById("opt");
-box.innerHTML="";
+// Each question can receive marks only once.
+const answers = quiz.map(()=>({
+  status:"pending",
+  selected:null
+}));
 
-q.o.forEach((op,idx)=>{
-let d=document.createElement("div");
-d.className="option";
-d.innerText=op;
-d.onclick=()=>check(idx);
-box.appendChild(d);
-});
+let current=0;
+let time=15;
+let timerId=null;
+let locked=false;
+let previewOpen=false;
 
-startTimer();
+const $ = id => document.getElementById(id);
+
+function getScore(){
+  return answers.reduce((total,a)=>{
+    if(a.status==="correct") return total+1;
+    if(a.status==="wrong") return total-1;
+    return total;
+  },0);
+}
+
+function getCompleted(){
+  return answers.filter(a=>a.status!=="pending").length;
+}
+
+function updateProgress(){
+  const completed=getCompleted();
+  $("progressText").innerText=completed+" / "+quiz.length+" COMPLETED";
+  $("progressFill").style.width=(completed/quiz.length*100)+"%";
+}
+
+function stopTimer(){
+  clearInterval(timerId);
+  timerId=null;
 }
 
 function startTimer(){
-clearInterval(timer);
-time=15;
-timer=setInterval(()=>{
-time--;
-document.getElementById("timer").innerText="⏳ "+time;
-if(time<=0) next();
-},1000);
+  stopTimer();
+  time=15;
+  updateTimer();
+
+  timerId=setInterval(()=>{
+    time--;
+    updateTimer();
+
+    if(time<=0){
+      stopTimer();
+
+      if(answers[current].status==="pending"){
+        answers[current].status="skipped";
+        answers[current].selected=null;
+        $("answerBox").innerText="⏰ Time up! This question was skipped.";
+        updateProgress();
+        updatePreview();
+
+        setTimeout(()=>{
+          if(current<quiz.length-1){
+            current++;
+            loadQuestion();
+          }else{
+            finishExam();
+          }
+        },650);
+      }
+    }
+  },1000);
 }
 
-function pop(msg,color){
-let d=document.createElement("div");
-d.className="pop";
-d.style.background=color;
-d.innerText=msg;
-document.body.appendChild(d);
-setTimeout(()=>d.remove(),800);
+function updateTimer(){
+  $("timer").innerText="⏳ "+time+"s";
+  $("timer").classList.toggle("warning",time<=5);
 }
 
-function check(ans){
+function loadQuestion(){
+  stopTimer();
 
-clearInterval(timer);
+  if(current<0) current=0;
+  if(current>=quiz.length) current=quiz.length-1;
 
-let q=quiz[i];
-let correctText=q.o[q.c];
+  const q=quiz[current];
+  const state=answers[current];
 
-let opt=document.querySelectorAll(".option");
+  locked=state.status!=="pending";
 
-opt.forEach(o=>o.style.pointerEvents="none");
+  $("qNumber").innerText=
+    "QUESTION "+String(current+1).padStart(2,"0")+" / "+quiz.length;
 
-if(ans===q.c){
+  $("question").innerText=q.q;
+  $("answerBox").innerText="";
 
-score++;
+  const optionBox=$("options");
+  optionBox.innerHTML="";
 
-document.getElementById("ok").play();
+  q.o.forEach((option,index)=>{
+    const button=document.createElement("button");
+    button.className="option";
 
-pop("+1 Correct ✔","green");
+    const letter=document.createElement("span");
+    letter.className="option-letter";
+    letter.innerText=String.fromCharCode(65+index);
 
-opt[ans].classList.add("correct");
+    const text=document.createElement("span");
+    text.innerText=option;
 
-}else{
+    button.appendChild(letter);
+    button.appendChild(text);
 
-score--;
+    if(state.status!=="pending"){
+      button.disabled=true;
 
-document.getElementById("no").play();
+      if(index===q.c){
+        button.classList.add("correct");
+      }
 
-pop("-1 Wrong ❌","red");
+      if(state.status==="wrong" && index===state.selected){
+        button.classList.add("wrong");
+      }
+    }else{
+      button.onclick=()=>selectAnswer(index);
+    }
 
-opt[ans].classList.add("wrong");
+    optionBox.appendChild(button);
+  });
 
-opt[q.c].classList.add("correct");
+  if(state.status==="correct"){
+    $("answerBox").innerText="✓ Correct answer. You earned +1 mark.";
+  }else if(state.status==="wrong"){
+    $("answerBox").innerText="✕ Incorrect. Correct answer: "+q.o[q.c]+" (−1 mark)";
+  }else if(state.status==="skipped"){
+    $("answerBox").innerText="⏭ Skipped. Correct answer: "+q.o[q.c]+" (0 marks)";
+  }
 
+  $("nextBtn").innerText=
+    current===quiz.length-1 ? "NEXT / FINISH →" : "SKIP / NEXT →";
+
+  if(state.status==="pending"){
+    startTimer();
+  }else{
+    time=0;
+    $("timer").innerText="✓ ANSWERED";
+    $("timer").classList.remove("warning");
+  }
+
+  updateScoreDisplay();
+  updateProgress();
+  updatePreview();
 }
 
-document.getElementById("score").innerText=score;
+function selectAnswer(index){
+  if(locked || answers[current].status!=="pending") return;
 
-/* show answer */
+  locked=true;
+  stopTimer();
 
-document.getElementById("ansBox").innerHTML=
-"✅ Correct Answer: "+correctText;
+  const q=quiz[current];
+  const state=answers[current];
 
-setTimeout(()=>{
+  state.selected=index;
 
-document.getElementById("ansBox").innerHTML="";
+  if(index===q.c){
+    state.status="correct";
+  }else{
+    state.status="wrong";
+  }
 
-i++;
+  const optionButtons=document.querySelectorAll(".option");
 
-load();
+  optionButtons.forEach((button,i)=>{
+    button.disabled=true;
 
-},1500);
+    if(i===q.c){
+      button.classList.add("correct");
+    }
 
+    if(index!==q.c && i===index){
+      button.classList.add("wrong");
+    }
+  });
+
+  if(state.status==="correct"){
+    $("answerBox").innerText="✓ Correct! +1 mark";
+  }else{
+    $("answerBox").innerText="✕ Wrong answer! Correct answer: "+q.o[q.c]+" (−1 mark)";
+  }
+
+  updateScoreDisplay();
+  updateProgress();
+  updatePreview();
+
+  setTimeout(()=>{
+    if(current<quiz.length-1){
+      current++;
+      loadQuestion();
+    }else{
+      finishExam();
+    }
+  },1100);
+}
+
+function updateScoreDisplay(){
+  // Score is calculated in the final result.
+}
+
+function nextQuestion(){
+  stopTimer();
+
+  if(answers[current].status==="pending"){
+    answers[current].status="skipped";
+    answers[current].selected=null;
+  }
+
+  updateProgress();
+  updatePreview();
+
+  if(current<quiz.length-1){
+    current++;
+    loadQuestion();
+  }else{
+    finishExam();
+  }
+}
+
+function previousQuestion(){
+  stopTimer();
+
+  if(current>0){
+    current--;
+    loadQuestion();
+  }
 }
 
 function togglePreview(){
-
-let p=document.getElementById("preview");
-
-if(p.style.display==="block"){
-p.style.display="none";
-return;
+  previewOpen=!previewOpen;
+  $("preview").style.display=previewOpen?"block":"none";
+  updatePreview();
 }
 
-p.style.display="block";
-p.innerHTML="";
+function updatePreview(){
+  const grid=$("previewGrid");
+  if(!grid) return;
 
-quiz.forEach((q,idx)=>{
+  grid.innerHTML="";
 
-let d=document.createElement("div");
+  answers.forEach((answer,index)=>{
+    const button=document.createElement("button");
+    button.className="preview-item";
+    button.innerText=index+1;
 
-d.className="previewItem";
+    if(index===current) button.classList.add("current");
 
-d.innerText=(idx+1)+". "+q.q;
+    if(answer.status==="correct") button.classList.add("correct-state");
+    if(answer.status==="wrong") button.classList.add("wrong-state");
+    if(answer.status==="skipped") button.classList.add("skipped-state");
 
-d.onclick=()=>{
-i=idx;
-load();
-p.style.display="none";
-};
+    button.onclick=()=>{
+      current=index;
+      loadQuestion();
+      previewOpen=false;
+      $("preview").style.display="none";
+    };
 
-p.appendChild(d);
-
-});
-
+    grid.appendChild(button);
+  });
 }
-  
-load();
 
+function finishExam(){
+  stopTimer();
+
+  // Any unanswered questions are counted as skipped.
+  answers.forEach(answer=>{
+    if(answer.status==="pending"){
+      answer.status="skipped";
+    }
+  });
+
+  const correct=answers.filter(a=>a.status==="correct").length;
+  const wrong=answers.filter(a=>a.status==="wrong").length;
+  const skipped=answers.filter(a=>a.status==="skipped").length;
+
+  const score=correct-wrong;
+  const accuracy=correct+wrong===0
+    ? 0
+    : Math.round(correct/(correct+wrong)*100);
+
+  const percentage=Math.round((score/quiz.length)*100);
+
+  let message="Keep practising!";
+  let emoji="⚓";
+
+  if(percentage>=80){
+    message="Excellent performance!";
+    emoji="🏆";
+  }else if(percentage>=60){
+    message="Good effort! Keep improving.";
+    emoji="🎖️";
+  }else if(percentage>=40){
+    message="You are making progress.";
+    emoji="🚢";
+  }
+
+  $("app").innerHTML=`
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon">⚓</div>
+        <div>
+          <div class="brand-name">NAVY COMMAND</div>
+          <div class="brand-sub">QUIZEMPIRE • EXAM REPORT</div>
+        </div>
+      </div>
+      <div class="status">● COMPLETED</div>
+    </header>
+
+    <section class="exam result">
+      <div class="result-icon">${emoji}</div>
+      <div class="eyebrow">MISSION COMPLETED</div>
+      <h2>YOUR EXAM RESULT</h2>
+      <div class="result-sub">${message}</div>
+
+      <div class="result-score">${score} / ${quiz.length}</div>
+      <div class="result-sub">Final Score • ${percentage}% marks</div>
+
+      <div class="result-grid">
+        <div class="result-stat">
+          <strong style="color:var(--green)">${correct}</strong>
+          <small>CORRECT</small>
+        </div>
+        <div class="result-stat">
+          <strong style="color:var(--red)">${wrong}</strong>
+          <small>WRONG</small>
+        </div>
+        <div class="result-stat">
+          <strong style="color:var(--gold)">${skipped}</strong>
+          <small>SKIPPED</small>
+        </div>
+        <div class="result-stat">
+          <strong style="color:var(--cyan)">${accuracy}%</strong>
+          <small>ACCURACY</small>
+        </div>
+      </div>
+
+      <p style="color:var(--muted);font-size:12px;line-height:1.7">
+        Marking scheme: +1 for correct answers, −1 for wrong answers and 0 for skipped questions.
+      </p>
+
+      <button class="btn primary" onclick="location.reload()" style="margin-top:18px;padding:15px 25px">
+        ↻ RETAKE MOCK TEST
+      </button>
+    </section>
+
+    <div class="footer">QUIZEMPIRE • KEEP PRACTISING</div>
+  `;
+}
+
+loadQuestion();
 </script>
 
 </body>
