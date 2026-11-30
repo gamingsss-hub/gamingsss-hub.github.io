@@ -3,539 +3,512 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>
+<meta name="theme-color" content="#080d19">
 
-Mock Test 2026 | Free Quiz • Practice Test • Exam Prep | QuizEmpire
+<title>Mock Test 2026 | Free Quiz • Practice Test | QuizEmpire</title>
+<meta name="description" content="Play Mock Test 2026 with free quizzes, practice tests, GK, reasoning and exam preparation questions on QuizEmpire.">
+<meta name="keywords" content="Mock Test, Free Mock Test, Practice Test, Online Quiz, Exam Preparation 2026">
 
-</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9899839569140080" crossorigin="anonymous"></script>
 
- <meta
-name="description"
-
-content="Play Mock Test 2026 with free quizzes, practice tests, GK, reasoning and exam preparation questions on QuizEmpire.">
-
-<meta
-name="keywords"
-
-content="Mock Test, Free Mock Test, Practice Test, Online Quiz, Exam Preparation 2026">
- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9899839569140080"
-     crossorigin="anonymous"></script> 
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
+:root{
+--bg:#080d19;
+--panel:#101a2b;
+--panel2:#142238;
+--cyan:#32e6ff;
+--blue:#527bff;
+--text:#f3f7ff;
+--muted:#8fa2bd;
+--green:#20d99a;
+--red:#ff5575;
+}
+
+*{box-sizing:border-box}
 
 body{
 margin:0;
-font-family:Poppins,sans-serif;
-
+min-height:100vh;
+font-family:Inter,Arial,sans-serif;
+color:var(--text);
 background:
-radial-gradient(circle at top,#1e3a8a,#050816 55%),
-linear-gradient(135deg,#020617,#0f172a);
-
+radial-gradient(ellipse at 10% 0%,#183b6680,transparent 38%),
+radial-gradient(ellipse at 90% 100%,#30266a55,transparent 38%),
+var(--bg);
+padding:25px 14px;
 display:flex;
 justify-content:center;
 align-items:center;
-
-min-height:100vh;
-
-color:white;
-
-overflow:hidden;
 }
 
-body::before{
+body:before{
 content:"";
 position:fixed;
 inset:0;
-
-background:
-radial-gradient(#38bdf822 1px,transparent 1px);
-
-background-size:35px 35px;
-
-opacity:.3;
-
 pointer-events:none;
+opacity:.15;
+background-image:
+linear-gradient(#ffffff09 1px,transparent 1px),
+linear-gradient(90deg,#ffffff09 1px,transparent 1px);
+background-size:35px 35px;
 }
 
-.box{
-
-width:95%;
-max-width:820px;
-
-background:
-rgba(17,24,39,.82);
-
-backdrop-filter:
-blur(20px);
-
-border:
-1px solid rgba(255,255,255,.08);
-
-padding:30px;
-
-border-radius:32px;
-
-box-shadow:
-0 0 60px #0ea5e922,
-0 0 120px #1d4ed822;
-
+.app{
+width:100%;
+max-width:780px;
 position:relative;
+z-index:1;
+}
 
+.brand{
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin-bottom:18px;
+}
+
+.logo{
+font-size:19px;
+font-weight:900;
+letter-spacing:1px;
+}
+
+.logo span{color:var(--cyan)}
+
+.live{
+font-size:11px;
+font-weight:800;
+letter-spacing:1px;
+color:var(--green);
+background:#20d99a15;
+border:1px solid #20d99a40;
+padding:8px 13px;
+border-radius:30px;
+}
+
+.card{
+position:relative;
+background:linear-gradient(145deg,#142238f5,#0d1728f5);
+border:1px solid #ffffff12;
+border-radius:25px;
+padding:28px;
+box-shadow:0 25px 80px #0008;
 overflow:hidden;
 }
 
-.box::before{
-
+.card:before{
 content:"";
-
 position:absolute;
-
-width:250px;
-height:250px;
-
-background:
-radial-gradient(
-#06b6d4,
-transparent
-);
-
-top:-120px;
-right:-120px;
-
-opacity:.25;
+width:240px;
+height:240px;
+right:-130px;
+top:-140px;
+background:var(--cyan);
+filter:blur(120px);
+opacity:.12;
+pointer-events:none;
 }
 
 .top{
-
-display:flex;
-
-justify-content:space-between;
-
-align-items:center;
-
-gap:10px;
-
-margin-bottom:25px;
+display:grid;
+grid-template-columns:1fr 1fr 1fr;
+gap:12px;
+margin-bottom:24px;
 }
 
-.top div{
+.stat{
+background:#ffffff07;
+border:1px solid #ffffff10;
+border-radius:15px;
+padding:13px;
+}
 
-background:
-rgba(255,255,255,.05);
+.stat small{
+display:block;
+font-size:10px;
+font-weight:800;
+letter-spacing:1.2px;
+color:var(--muted);
+margin-bottom:7px;
+}
 
-padding:12px 18px;
+.stat strong{
+font-size:17px;
+color:var(--cyan);
+}
 
-border-radius:16px;
+.progress-area{
+margin-bottom:24px;
+}
 
-border:
-1px solid rgba(255,255,255,.08);
-
+.progress-label{
+display:flex;
+justify-content:space-between;
+font-size:11px;
 font-weight:700;
+color:var(--muted);
+margin-bottom:9px;
+}
 
-color:#67e8f9;
+.progress{
+height:7px;
+background:#ffffff12;
+border-radius:20px;
+overflow:hidden;
+}
 
-min-width:100px;
+.progress-fill{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,var(--blue),var(--cyan));
+border-radius:20px;
+transition:width .35s;
+box-shadow:0 0 15px #32e6ff70;
+}
+
+.question-tag{
+display:inline-block;
+padding:7px 12px;
+background:#32e6ff12;
+border:1px solid #32e6ff30;
+color:var(--cyan);
+font-size:10px;
+font-weight:900;
+letter-spacing:1.3px;
+border-radius:8px;
+margin-bottom:15px;
 }
 
 #q{
-
-font-size:30px;
-
+font-size:25px;
 line-height:1.5;
+font-weight:800;
+margin:0 0 22px;
+}
 
-margin-bottom:25px;
-
-color:#fff;
-
-text-shadow:
-0 0 20px #38bdf855;
+.options{
+display:grid;
+gap:12px;
 }
 
 .option{
-
-background:
-linear-gradient(
-135deg,
-#0f172a,
-#1e293b
-);
-
-padding:18px;
-
-margin-top:14px;
-
-border-radius:18px;
-
+width:100%;
+display:flex;
+align-items:center;
+gap:13px;
+padding:16px;
+border-radius:14px;
+border:1px solid #ffffff12;
+background:linear-gradient(110deg,#ffffff09,#ffffff04);
+color:#eaf2ff;
+font-size:15px;
+font-weight:600;
+text-align:left;
 cursor:pointer;
-
-font-size:18px;
-
-border:
-1px solid transparent;
-
-transition:.25s;
+transition:.2s;
 }
 
-.option:hover{
-
-transform:
-translateX(8px);
-
-border-color:#22d3ee;
-
-background:
-linear-gradient(
-135deg,
-#0ea5e922,
-#1e293b
-);
-
-box-shadow:
-0 0 30px #06b6d433;
+.option:hover:not(.locked){
+border-color:#32e6ff80;
+background:#32e6ff10;
+transform:translateX(4px);
 }
 
-.correct{
-
-background:
-linear-gradient(
-135deg,
-#16a34a,
-#22c55e
-)!important;
-
-color:white;
-}
-
-.wrong{
-
-background:
-linear-gradient(
-135deg,
-#dc2626,
-#ef4444
-)!important;
-
-color:white;
-}
-
-button{
-
-margin-top:20px;
-
-padding:14px 24px;
-
-border:none;
-
-border-radius:16px;
-
-background:
-linear-gradient(
-90deg,
-#06b6d4,
-#2563eb
-);
-
-color:white;
-
+.option .letter{
+width:30px;
+height:30px;
+flex-shrink:0;
+display:grid;
+place-items:center;
+border-radius:9px;
+background:#ffffff10;
+color:var(--cyan);
+font-size:12px;
 font-weight:900;
-
-cursor:pointer;
-
-transition:.3s;
 }
 
-button:hover{
+.option.correct{
+background:#20d99a18;
+border-color:var(--green);
+color:#b9ffe5;
+}
 
-transform:
-scale(1.05);
+.option.correct .letter{
+background:var(--green);
+color:#061b15;
+}
 
-box-shadow:
-0 0 35px #38bdf8;
+.option.wrong{
+background:#ff557518;
+border-color:var(--red);
+color:#ffd4dc;
+}
+
+.option.wrong .letter{
+background:var(--red);
+color:white;
+}
+
+.option.locked{cursor:default}
+
+#ansBox{
+min-height:25px;
+margin-top:18px;
+font-size:14px;
+font-weight:700;
+color:var(--green);
+}
+
+.actions{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+margin-top:20px;
+flex-wrap:wrap;
+}
+
+.btn{
+border:0;
+border-radius:12px;
+padding:13px 18px;
+font-size:12px;
+font-weight:900;
+cursor:pointer;
+transition:.2s;
+}
+
+.btn:hover{transform:translateY(-2px)}
+
+.primary{
+color:#06121e;
+background:linear-gradient(100deg,var(--cyan),#7ca4ff);
+box-shadow:0 7px 25px #32e6ff25;
+}
+
+.secondary{
+color:#dbeaff;
+background:#ffffff0b;
+border:1px solid #ffffff18;
 }
 
 .previewBox{
-
-position:absolute;
-
-top:90px;
-
-left:0;
-right:0;
-
-background:
-rgba(2,6,23,.95);
-
-backdrop-filter:
-blur(20px);
-
-border:
-1px solid #38bdf855;
-
-max-height:350px;
-
-overflow:auto;
-
-padding:16px;
-
-border-radius:22px;
-
 display:none;
-
-z-index:999;
+margin-top:16px;
+padding:14px;
+border:1px solid #32e6ff35;
+border-radius:16px;
+background:#091321;
+max-height:280px;
+overflow:auto;
 }
 
 .previewItem{
-
 padding:12px;
-
-margin:10px 0;
-
-background:
-linear-gradient(
-90deg,
-#111827,
-#172554
-);
-
-border-radius:14px;
-
+margin:7px 0;
+border-radius:10px;
+background:#ffffff08;
+border:1px solid #ffffff0b;
+font-size:12px;
+color:#dce8fa;
 cursor:pointer;
-
-font-size:14px;
-
-transition:.25s;
 }
 
 .previewItem:hover{
-
-transform:translateX(6px);
-
-background:
-linear-gradient(
-90deg,
-#0ea5e922,
-#1e293b
-);
+background:#32e6ff13;
+border-color:#32e6ff65;
 }
 
-#ansBox{
-
-margin-top:18px;
-
-font-size:18px;
-
-color:#22c55e;
-
-text-shadow:
-0 0 15px #22c55e;
+.previewItem.active{
+border-color:var(--cyan);
+background:#32e6ff18;
 }
 
 .pop{
-
 position:fixed;
-
-top:30px;
-
-right:30px;
-
-padding:14px 20px;
-
-border-radius:14px;
-
+top:20px;
+right:20px;
+z-index:9999;
+padding:13px 19px;
+border-radius:12px;
 font-weight:900;
-
-box-shadow:
-0 0 30px rgba(0,0,0,.5);
-
-animation:fade .9s;
-}
-
-@keyframes fade{
-
-0%{
-opacity:0;
-transform:translateY(-20px);
-}
-
-50%{
-opacity:1;
-}
-
-100%{
-opacity:0;
-transform:translateY(-40px);
-}
-
-}
-
-::-webkit-scrollbar{
-width:8px;
-}
-
-::-webkit-scrollbar-thumb{
-background:#06b6d4;
-border-radius:20px;
-}
-
-/* PHONE OPTIMIZED SIZE */
-
-.box{
-
-width:94%;
-
-max-width:520px;
-
-padding:18px;
-
-border-radius:22px;
-
-}
-
-.top{
-
-gap:6px;
-
-margin-bottom:16px;
-
-}
-
-.top div{
-
-padding:8px 12px;
-
 font-size:13px;
-
-min-width:auto;
-
-border-radius:12px;
-
+box-shadow:0 10px 30px #0008;
+animation:popin .25s ease;
 }
 
-#q{
-
-font-size:21px;
-
-line-height:1.45;
-
-margin-bottom:18px;
-
+@keyframes popin{
+from{opacity:0;transform:translateY(-12px)}
+to{opacity:1;transform:translateY(0)}
 }
 
-.option{
+.result{
+text-align:center;
+padding:25px 5px;
+}
 
-padding:14px;
+.result-icon{
+width:85px;
+height:85px;
+margin:0 auto 18px;
+display:grid;
+place-items:center;
+border-radius:25px;
+background:#32e6ff13;
+border:1px solid #32e6ff50;
+font-size:38px;
+}
 
-font-size:15px;
+.result h1{
+font-size:32px;
+margin:0 0 8px;
+}
 
+.result p{
+color:var(--muted);
+font-size:13px;
+}
+
+.result-score{
+font-size:48px;
+font-weight:900;
+color:var(--cyan);
+margin:22px 0;
+}
+
+.result-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+margin:22px 0;
+}
+
+.result-box{
+padding:17px 8px;
 border-radius:14px;
-
-margin-top:10px;
-
+background:#ffffff08;
+border:1px solid #ffffff10;
 }
 
-button{
-
-padding:11px 18px;
-
-font-size:14px;
-
-border-radius:12px;
-
+.result-box small{
+display:block;
+font-size:10px;
+color:var(--muted);
+font-weight:800;
+margin-bottom:8px;
 }
 
-.previewBox{
-
-top:72px;
-
-max-height:240px;
-
-padding:10px;
-
-border-radius:16px;
-
+.result-box strong{
+font-size:20px;
 }
 
-.previewItem{
+.result .btn{margin:6px}
 
-padding:10px;
-
-font-size:12px;
-
-margin:6px 0;
-
+.footer{
+text-align:center;
+color:#63748e;
+font-size:10px;
+margin-top:16px;
+letter-spacing:.5px;
 }
 
-#ansBox{
-
-font-size:15px;
-
-margin-top:12px;
-
-}
-
-.pop{
-
-top:14px;
-
-right:14px;
-
-padding:10px 14px;
-
-font-size:13px;
-
-}
-
-@media(max-width:480px){
-
+@media(max-width:550px){
 body{
-
-padding:10px;
-
+padding:12px 9px;
 align-items:flex-start;
-
 }
 
-.box{
+.app{margin-top:8px}
 
-margin-top:12px;
-
+.card{
+padding:18px 14px;
+border-radius:19px;
 }
 
-#q{
+.top{gap:7px}
 
-font-size:18px;
+.stat{padding:10px 7px}
 
+.stat small{font-size:9px}
+
+.stat strong{font-size:14px}
+
+#q{font-size:19px;line-height:1.45}
+
+.option{padding:13px;font-size:13px}
+
+.option .letter{
+width:27px;
+height:27px;
 }
 
-.option{
+.btn{padding:12px 13px}
 
-font-size:14px;
+.result h1{font-size:26px}
 
-padding:12px;
-
-}
-
+.result-score{font-size:40px}
 }
 </style>
 </head>
 
 <body>
 
-<div class="box">
+<div class="app">
 
-<div class="top">
-<div id="sec">START</div>
-<div>Score: <span id="score">0</span></div>
-<div id="timer">⏳ 15</div>
+<div class="brand">
+<div class="logo">QUIZ<span>EMPIRE</span></div>
+<div class="live">● MOCK TEST 2026</div>
 </div>
 
-<h2 id="q"></h2>
-<div id="opt"></div>
+<div class="card" id="mainCard">
 
-<div id="ansBox" style="margin-top:10px;color:#22c55e;font-weight:bold;"></div>
+<div class="top">
+<div class="stat">
+<small>SECTION</small>
+<strong id="sec">START</strong>
+</div>
 
-<button onclick="togglePreview()">👁 Preview</button>
+<div class="stat">
+<small>YOUR SCORE</small>
+<strong id="score">0</strong>
+</div>
+
+<div class="stat">
+<small>TIME LEFT</small>
+<strong id="timer">15 SEC</strong>
+</div>
+</div>
+
+<div class="progress-area">
+<div class="progress-label">
+<span>TEST PROGRESS</span>
+<span id="progressText">0 / 135</span>
+</div>
+<div class="progress">
+<div class="progress-fill" id="progressFill"></div>
+</div>
+</div>
+
+<div class="question-tag" id="questionTag">QUESTION 01</div>
+
+<h2 id="q">Loading your mock test...</h2>
+
+<div class="options" id="opt"></div>
+
+<div id="ansBox"></div>
+
+<div class="actions">
+<button class="btn secondary" onclick="togglePreview()">☷ QUESTION LIST</button>
+<button class="btn primary" id="skipBtn" onclick="skipQuestion()">SKIP QUESTION →</button>
+</div>
+
 <div class="previewBox" id="preview"></div>
+
+</div>
+
+<div class="footer">QUIZEMPIRE • MOCK TEST SERIES 2026</div>
 
 </div>
 
@@ -543,16 +516,15 @@ padding:12px;
 <audio id="no" src="https://assets.mixkit.co/active_storage/sfx/2955/2955-preview.mp3"></audio>
 
 <script>
-
 let quiz=[];
 
 function add(sec,arr){
 arr.forEach(q=>{
-quiz.push({sec,q:q.q,o:q.o,c:q.c});
+quiz.push({sec,q:q.q,o:[...q.o],c:q.c});
 });
 }
 
-/* ================= COMPUTER 25 REAL ================= */
+/* COMPUTER */
 add("COMPUTER",[
 {q:"Which memory is known as volatile memory?",o:["RAM","ROM","Hard Disk","CD"],c:0},
 {q:"Full form of CPU?",o:["Central Processing Unit","Control Processing Unit","Computer Processing Unit","Central Program Unit"],c:0},
@@ -580,7 +552,8 @@ add("COMPUTER",[
 {q:"Which stores data permanently?",o:["Hard Disk","RAM","Register","Cache"],c:0},
 {q:"Full form of HTML?",o:["HyperText Markup Language","HighText Machine Language","Hyper Tool Markup Language","Hyper Transfer Markup Language"],c:0}
 ]);
-/* ================= MATH 25 REAL ================= */
+
+/* MATHS */
 add("MATHS",[
 {q:"√2025 = ?",o:["45","40","50","55"],c:0},
 {q:"15% of 2400 = ?",o:["360","320","340","380"],c:0},
@@ -608,7 +581,8 @@ add("MATHS",[
 {q:"If CP=₹800 and SP=₹1000, Profit %=?",o:["25%","20%","30%","15%"],c:0},
 {q:"Compound Interest on ₹1000 at 10% for 2 years?",o:["₹210","₹200","₹220","₹190"],c:0}
 ]);
-/* ================= GK 25 REAL ================= */
+
+/* GK */
 add("GK",[
 {q:"Who is known as Iron Man of India?",o:["Sardar Patel","Nehru","Gandhi","Bose"],c:0},
 {q:"Constitution adopted on?",o:["26 Nov 1949","26 Jan 1950","15 Aug 1947","24 Jan 1950"],c:0},
@@ -636,7 +610,8 @@ add("GK",[
 {q:"Buland Darwaza built by?",o:["Akbar","Babur","Humayun","Shah Jahan"],c:0},
 {q:"National animal of India?",o:["Tiger","Lion","Elephant","Leopard"],c:0}
 ]);
-/* ================= ENGLISH 25 REAL ================= */
+
+/* ENGLISH */
 add("ENGLISH",[
 {q:"Synonym of 'Brave'?",o:["Courageous","Weak","Coward","Fearful"],c:0},
 {q:"Antonym of 'Ancient'?",o:["Modern","Old","Historic","Past"],c:0},
@@ -664,7 +639,8 @@ add("ENGLISH",[
 {q:"'Hit the nail on the head' means?",o:["Exactly right","Miss target","Work hard","Careless"],c:0},
 {q:"Antonym of 'Scarcity'?",o:["Abundance","Shortage","Need","Lack"],c:0}
 ]);
-/* ================= REASONING 10 ================= */
+
+/* REASONING */
 add("REASONING",[
 {q:"Odd one out?",o:["2","4","6","9"],c:3},
 {q:"Series 2,4,6?",o:["8","10","12","14"],c:0},
@@ -678,36 +654,62 @@ add("REASONING",[
 {q:"Relation father?",o:["Male parent","Female","Brother","None"],c:0}
 ]);
 
-/* SHUFFLE */
+/* SHUFFLE OPTIONS */
 quiz.forEach(q=>{
 let correct=q.o[q.c];
-for(let i=q.o.length-1;i>0;i--){
-let j=Math.floor(Math.random()*i);
-[q.o[i],q.o[j]]=[q.o[j],q.o[i]];
+for(let j=q.o.length-1;j>0;j--){
+let k=Math.floor(Math.random()*(j+1));
+[q.o[j],q.o[k]]=[q.o[k],q.o[j]];
 }
 q.c=q.o.indexOf(correct);
 });
 
-let i=0,score=0,timer,time=15;
+let i=0;
+let score=0;
+let timer=null;
+let time=15;
+let answered=false;
+let correctCount=0;
+let wrongCount=0;
+let skippedCount=0;
+
+const $=id=>document.getElementById(id);
 
 function load(){
+clearInterval(timer);
+answered=false;
+
 if(i>=quiz.length){
-document.body.innerHTML=`<h1>Finished</h1><h2>Score: ${score}</h2>`;
+showResult();
 return;
 }
 
 let q=quiz[i];
-document.getElementById("sec").innerText=q.sec;
-document.getElementById("q").innerText=q.q;
-document.getElementById("score").innerText=score;
 
-let box=document.getElementById("opt");
+$("sec").innerText=q.sec;
+$("q").innerText=q.q;
+$("score").innerText=score;
+$("questionTag").innerText="QUESTION "+String(i+1).padStart(2,"0");
+$("progressText").innerText=i+" / "+quiz.length;
+$("progressFill").style.width=(i/quiz.length*100)+"%";
+$("ansBox").innerText="";
+$("skipBtn").style.display="inline-block";
+
+let box=$("opt");
 box.innerHTML="";
 
 q.o.forEach((op,idx)=>{
-let d=document.createElement("div");
+let d=document.createElement("button");
 d.className="option";
-d.innerText=op;
+
+let letter=document.createElement("span");
+letter.className="letter";
+letter.innerText=String.fromCharCode(65+idx);
+
+let text=document.createElement("span");
+text.innerText=op;
+
+d.append(letter,text);
 d.onclick=()=>check(idx);
 box.appendChild(d);
 });
@@ -718,10 +720,22 @@ startTimer();
 function startTimer(){
 clearInterval(timer);
 time=15;
+$("timer").innerText=time+" SEC";
+
 timer=setInterval(()=>{
 time--;
-document.getElementById("timer").innerText="⏳ "+time;
-if(time<=0) next();
+$("timer").innerText=time+" SEC";
+
+if(time<=5){
+$("timer").style.color="var(--red)";
+}else{
+$("timer").style.color="var(--cyan)";
+}
+
+if(time<=0){
+clearInterval(timer);
+skipQuestion(true);
+}
 },1000);
 }
 
@@ -729,68 +743,77 @@ function pop(msg,color){
 let d=document.createElement("div");
 d.className="pop";
 d.style.background=color;
+d.style.color="white";
 d.innerText=msg;
 document.body.appendChild(d);
-setTimeout(()=>d.remove(),800);
+setTimeout(()=>d.remove(),1100);
+}
+
+function playSound(id){
+let audio=$(id);
+audio.currentTime=0;
+audio.play().catch(()=>{});
 }
 
 function check(ans){
+if(answered)return;
 
+answered=true;
 clearInterval(timer);
 
 let q=quiz[i];
 let correctText=q.o[q.c];
+let options=document.querySelectorAll(".option");
 
-let opt=document.querySelectorAll(".option");
-
-opt.forEach(o=>o.style.pointerEvents="none");
+options.forEach(o=>o.classList.add("locked"));
 
 if(ans===q.c){
-
 score++;
-
-document.getElementById("ok").play();
-
-pop("+1 Correct ✔","green");
-
-opt[ans].classList.add("correct");
-
+correctCount++;
+options[ans].classList.add("correct");
+pop("+1 CORRECT","linear-gradient(90deg,#07966b,#20d99a)");
+playSound("ok");
 }else{
-
 score--;
-
-document.getElementById("no").play();
-
-pop("-1 Wrong ❌","red");
-
-opt[ans].classList.add("wrong");
-
-opt[q.c].classList.add("correct");
-
+wrongCount++;
+options[ans].classList.add("wrong");
+options[q.c].classList.add("correct");
+pop("-1 WRONG","linear-gradient(90deg,#bd244b,#ff5575)");
+playSound("no");
 }
 
-document.getElementById("score").innerText=score;
-
-/* show answer */
-
-document.getElementById("ansBox").innerHTML=
-"✅ Correct Answer: "+correctText;
+$("score").innerText=score;
+$("ansBox").innerText="✓ Correct Answer: "+correctText;
 
 setTimeout(()=>{
-
-document.getElementById("ansBox").innerHTML="";
-
 i++;
-
 load();
+},1300);
+}
 
-},1500);
+function skipQuestion(timeout=false){
+if(answered)return;
 
+clearInterval(timer);
+answered=true;
+skippedCount++;
+
+let q=quiz[i];
+let options=document.querySelectorAll(".option");
+
+options.forEach(o=>o.classList.add("locked"));
+options[q.c].classList.add("correct");
+
+$("ansBox").innerText=(timeout?"⌛ Time's up! ":"⏭ Skipped! ")+"Correct Answer: "+q.o[q.c];
+
+setTimeout(()=>{
+i++;
+load();
+},timeout?900:700);
 }
 
 function togglePreview(){
-
-let p=document.getElementById("preview");
+let p=$("preview");
 
 if(p.style.display==="block"){
 p.style.display="none";
@@ -801,27 +824,57 @@ p.style.display="block";
 p.innerHTML="";
 
 quiz.forEach((q,idx)=>{
-
 let d=document.createElement("div");
-
-d.className="previewItem";
-
-d.innerText=(idx+1)+". "+q.q;
+d.className="previewItem"+(idx===i?" active":"");
+d.innerText=(idx+1)+". "+q.sec+" — "+q.q;
 
 d.onclick=()=>{
+clearInterval(timer);
 i=idx;
-load();
 p.style.display="none";
+load();
 };
 
 p.appendChild(d);
-
 });
+}
+
+function showResult(){
+clearInterval(timer);
+
+$("mainCard").innerHTML=`
+<div class="result">
+<div class="result-icon">🏆</div>
+<h1>Test Completed!</h1>
+<p>You have completed your Mock Test 2026.</p>
+
+<div class="result-score">${score}</div>
+<p>Final Score</p>
+
+<div class="result-grid">
+<div class="result-box">
+<small>CORRECT</small>
+<strong style="color:var(--green)">${correctCount}</strong>
+</div>
+<div class="result-box">
+<small>WRONG</small>
+<strong style="color:var(--red)">${wrongCount}</strong>
+</div>
+<div class="result-box">
+<small>SKIPPED</small>
+<strong style="color:var(--cyan)">${skippedCount}</strong>
+</div>
+</div>
+
+<p>Accuracy: <strong style="color:var(--cyan)">${correctCount+wrongCount===0?0:Math.round(correctCount/(correctCount+wrongCount)*100)}%</strong></p>
+
+<button class="btn primary" onclick="location.reload()">↻ RETAKE TEST</button>
+</div>
+`;
 
 }
-  
-load();
 
+load();
 </script>
 
 </body>
