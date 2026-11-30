@@ -1,508 +1,1476 @@
+
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b18">
 
-<meta
-name="viewport"
-content="width=device-width,initial-scale=1">
+<title>Neon Memory – Brain Challenge | Toolora AI</title>
 
-<title>
+<meta name="description" content="Play Neon Memory, a fun brain training card matching game. Beat levels, build combos, earn stars and challenge your memory.">
 
-Memory Game – Train Your Brain Online
+<meta name="keywords" content="memory game, brain game, card matching game, concentration game, online memory challenge">
 
-</title>
-
-<meta
-name="description"
-
-content=
-
-"Play Memory Game online and improve concentration by matching cards and beating your best score.">
-
-<meta
-name="keywords"
-
-content=
-
-"memory game, brain game, card match game, concentration game, online memory game">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
+:root{
+ --bg:#080b18;
+ --panel:#11182c;
+ --panel2:#151f38;
+ --cyan:#00e5ff;
+ --purple:#a855f7;
+ --pink:#ec4899;
+ --green:#22c55e;
+ --text:#f5f7ff;
+ --muted:#8994b5;
+}
 
 *{
-
-margin:0;
-
-padding:0;
-
-box-sizing:border-box;
-
-font-family:Arial;
-
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ font-family:'Outfit',sans-serif;
 }
 
 body{
-
-background:
-
-linear-gradient(
-135deg,
-#050c18,
-#0d1f45,
-#07162f
-);
-
-color:white;
-
-padding:20px;
-
-text-align:center;
-
+ min-height:100vh;
+ background:
+ radial-gradient(ellipse at 10% 5%,#172b50 0%,transparent 40%),
+ radial-gradient(ellipse at 90% 90%,#281341 0%,transparent 40%),
+ var(--bg);
+ color:var(--text);
+ padding:20px;
+ overflow-x:hidden;
 }
 
-h1{
-
-margin-bottom:15px;
-
+button,select{
+ font:inherit;
 }
 
-.top{
-
-display:flex;
-
-justify-content:center;
-
-gap:30px;
-
-margin-bottom:20px;
-
+button{
+ cursor:pointer;
 }
 
-.grid{
+.container{
+ max-width:1100px;
+ margin:auto;
+}
 
-max-width:520px;
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ margin-bottom:35px;
+}
 
-margin:auto;
+.logo{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ font-size:21px;
+ font-weight:900;
+ letter-spacing:1px;
+}
 
-display:grid;
+.logo-icon{
+ width:42px;
+ height:42px;
+ display:grid;
+ place-items:center;
+ border-radius:13px;
+ background:linear-gradient(135deg,#00c6ff,#8b5cf6);
+ box-shadow:0 0 25px #00c6ff44;
+ font-size:22px;
+}
 
-grid-template-columns:
+.logo span{
+ color:var(--cyan);
+}
 
-repeat(4,1fr);
+.header-right{
+ display:flex;
+ gap:10px;
+}
 
-gap:12px;
+.icon-btn{
+ border:1px solid #293653;
+ background:#121a30;
+ color:white;
+ padding:10px 14px;
+ border-radius:12px;
+}
 
+.hero{
+ text-align:center;
+ margin-bottom:28px;
+}
+
+.eyebrow{
+ display:inline-block;
+ color:var(--cyan);
+ background:#00e5ff12;
+ border:1px solid #00e5ff33;
+ padding:7px 14px;
+ border-radius:30px;
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:2px;
+ margin-bottom:15px;
+}
+
+.hero h1{
+ font-size:clamp(35px,7vw,65px);
+ font-weight:900;
+ line-height:1;
+ letter-spacing:-2px;
+}
+
+.hero h1 span{
+ background:linear-gradient(90deg,#00e5ff,#a855f7,#ec4899);
+ -webkit-background-clip:text;
+ color:transparent;
+}
+
+.hero p{
+ color:var(--muted);
+ margin-top:13px;
+ font-size:14px;
+}
+
+.game-panel{
+ background:linear-gradient(145deg,#121b32ee,#0c1225ee);
+ border:1px solid #293653;
+ border-radius:24px;
+ padding:22px;
+ box-shadow:0 25px 70px #0006;
+}
+
+.toolbar{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:14px;
+ margin-bottom:20px;
+}
+
+.level-info{
+ display:flex;
+ flex-direction:column;
+ gap:4px;
+}
+
+.level-info small{
+ color:var(--muted);
+ font-size:11px;
+ letter-spacing:1px;
+}
+
+.level-info strong{
+ font-size:21px;
+}
+
+.controls{
+ display:flex;
+ gap:9px;
+ flex-wrap:wrap;
+}
+
+select{
+ background:#1b2944;
+ color:white;
+ border:1px solid #344466;
+ padding:10px 13px;
+ border-radius:10px;
+ outline:none;
+}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(5,1fr);
+ gap:10px;
+ margin-bottom:20px;
+}
+
+.stat{
+ background:#19243c;
+ border:1px solid #293956;
+ border-radius:14px;
+ padding:13px 8px;
+ text-align:center;
+}
+
+.stat-icon{
+ font-size:19px;
+}
+
+.stat small{
+ display:block;
+ color:var(--muted);
+ font-size:10px;
+ letter-spacing:1px;
+ margin:5px 0;
+}
+
+.stat strong{
+ font-size:21px;
+ font-weight:800;
+}
+
+.progress-wrap{
+ margin-bottom:22px;
+}
+
+.progress-top{
+ display:flex;
+ justify-content:space-between;
+ color:var(--muted);
+ font-size:12px;
+ margin-bottom:8px;
+}
+
+.progress{
+ height:7px;
+ background:#26334d;
+ border-radius:20px;
+ overflow:hidden;
+}
+
+.progress-fill{
+ height:100%;
+ width:0%;
+ background:linear-gradient(90deg,var(--cyan),var(--purple));
+ border-radius:20px;
+ transition:.4s;
+}
+
+.game-grid{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:12px;
+ max-width:650px;
+ margin:0 auto;
 }
 
 .card{
-
-height:95px;
-
-background:
-
-rgba(
-255,
-255,
-255,
-.08
-);
-
-backdrop-filter:
-
-blur(15px);
-
-border-radius:20px;
-
-display:flex;
-
-justify-content:center;
-
-align-items:center;
-
-font-size:40px;
-
-cursor:pointer;
-
+ position:relative;
+ aspect-ratio:1/1;
+ border:0;
+ background:transparent;
+ perspective:800px;
 }
 
-.open{
-
-background:
-
-#00c853;
-
+.card-inner{
+ position:absolute;
+ inset:0;
+ transform-style:preserve-3d;
+ transition:transform .45s cubic-bezier(.2,.8,.2,1);
 }
 
-.hide{
-
-color:
-
-transparent;
-
+.card.flipped .card-inner,
+.card.matched .card-inner{
+ transform:rotateY(180deg);
 }
 
-.win{
-
-font-size:34px;
-
-margin-top:40px;
-
+.card-face{
+ position:absolute;
+ inset:0;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ border-radius:16px;
+ backface-visibility:hidden;
+ -webkit-backface-visibility:hidden;
 }
 
+.card-front{
+ background:
+ linear-gradient(145deg,#192a48,#10172b);
+ border:1px solid #34496e;
+ color:#00e5ff;
+ font-size:clamp(20px,4vw,34px);
+ box-shadow:inset 0 0 18px #00e5ff0a;
+}
+
+.card-front::after{
+ content:"✦";
+ opacity:.45;
+}
+
+.card-back{
+ transform:rotateY(180deg);
+ background:linear-gradient(145deg,#24395d,#18233d);
+ border:1px solid #00e5ff77;
+ font-size:clamp(27px,5vw,43px);
+ box-shadow:inset 0 0 22px #00e5ff18;
+}
+
+.card:not(.flipped):not(.matched):hover .card-front{
+ border-color:var(--cyan);
+ box-shadow:0 0 20px #00e5ff33;
+ transform:translateY(-2px);
+}
+
+.card.matched .card-back{
+ background:linear-gradient(145deg,#075b50,#123b46);
+ border-color:#22c55e;
+ box-shadow:0 0 20px #22c55e33;
+}
+
+.card.matched{
+ pointer-events:none;
+ animation:matchPop .35s ease;
+}
+
+.card:disabled{
+ cursor:default;
+}
+
+@keyframes matchPop{
+ 50%{transform:scale(1.08)}
+}
+
+.action-row{
+ display:flex;
+ justify-content:center;
+ gap:10px;
+ flex-wrap:wrap;
+ margin-top:23px;
+}
+
+.action-btn{
+ padding:12px 19px;
+ border-radius:12px;
+ border:1px solid #354665;
+ color:white;
+ background:#1b2943;
+ font-weight:700;
+ transition:.2s;
+}
+
+.action-btn:hover{
+ transform:translateY(-2px);
+ border-color:var(--cyan);
+}
+
+.primary-btn{
+ background:linear-gradient(100deg,#00a8d4,#7752e8);
+ border:0;
+ box-shadow:0 7px 25px #00b9ff33;
+}
+
+.powerups{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:10px;
+ margin-top:19px;
+}
+
+.power-btn{
+ background:#151f38;
+ border:1px solid #36476a;
+ border-radius:12px;
+ color:white;
+ padding:10px 13px;
+ font-size:12px;
+ font-weight:700;
+}
+
+.power-btn span{
+ color:var(--cyan);
+}
+
+.power-btn:disabled{
+ opacity:.35;
+ cursor:not-allowed;
+}
+
+.tip{
+ text-align:center;
+ margin-top:22px;
+ font-size:12px;
+ color:var(--muted);
+}
+
+.tip b{
+ color:var(--cyan);
+}
+
+footer{
+ text-align:center;
+ padding:30px 10px 15px;
+ color:#64708e;
+ font-size:12px;
+}
+
+footer span{
+ color:var(--cyan);
+ font-weight:800;
+}
+
+/* OVERLAYS */
+
+.overlay{
+ position:fixed;
+ inset:0;
+ background:#030611eF;
+ backdrop-filter:blur(12px);
+ display:none;
+ justify-content:center;
+ align-items:center;
+ padding:20px;
+ z-index:100;
+}
+
+.overlay.show{
+ display:flex;
+}
+
+.modal{
+ width:100%;
+ max-width:420px;
+ background:linear-gradient(145deg,#192541,#101629);
+ border:1px solid #405475;
+ border-radius:25px;
+ padding:30px 23px;
+ text-align:center;
+ box-shadow:0 25px 100px #0009;
+ animation:modalIn .3s ease;
+}
+
+@keyframes modalIn{
+ from{opacity:0;transform:scale(.85)}
+ to{opacity:1;transform:scale(1)}
+}
+
+.modal-icon{
+ font-size:55px;
+ margin-bottom:12px;
+}
+
+.modal h2{
+ font-size:30px;
+ margin-bottom:8px;
+}
+
+.modal p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.6;
+}
+
+.result-stats{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:10px;
+ margin:20px 0;
+}
+
+.result-box{
+ background:#0e1830;
+ padding:15px;
+ border-radius:12px;
+ border:1px solid #2d3d5d;
+}
+
+.result-box small{
+ display:block;
+ color:var(--muted);
+ font-size:11px;
+}
+
+.result-box strong{
+ display:block;
+ font-size:22px;
+ margin-top:5px;
+}
+
+.modal-actions{
+ display:flex;
+ gap:10px;
+ justify-content:center;
+ flex-wrap:wrap;
+}
+
+.modal-actions button{
+ flex:1;
+ min-width:115px;
+}
+
+.stars{
+ font-size:27px;
+ color:#facc15;
+ letter-spacing:5px;
+ margin:12px 0;
+}
+
+#toast{
+ position:fixed;
+ top:20px;
+ left:50%;
+ transform:translateX(-50%) translateY(-100px);
+ background:#162b43;
+ border:1px solid #00e5ff77;
+ padding:12px 20px;
+ border-radius:12px;
+ z-index:200;
+ transition:.35s;
+ font-size:13px;
+ font-weight:700;
+ box-shadow:0 5px 30px #0008;
+}
+
+#toast.show{
+ transform:translateX(-50%) translateY(0);
+}
+
+@media(max-width:600px){
+ body{padding:12px}
+ header{margin-bottom:27px}
+ .game-panel{padding:14px;border-radius:19px}
+ .stats{gap:6px}
+ .stat{padding:10px 3px}
+ .stat strong{font-size:17px}
+ .stat small{font-size:9px}
+ .stat-icon{font-size:16px}
+ .game-grid{gap:8px}
+ .card-face{border-radius:12px}
+ .toolbar{align-items:flex-start}
+ .controls{width:100%}
+ select{flex:1;min-width:0}
+ .action-btn{padding:11px 14px;font-size:12px}
+ .logo{font-size:17px}
+}
+
+@media(max-width:360px){
+ .game-grid{gap:6px}
+ .card-face{border-radius:9px}
+ .stats{grid-template-columns:repeat(3,1fr)}
+}
 </style>
-
 </head>
 
 <body>
 
-<h1>
+<div id="toast"></div>
 
-🧠 Memory Game
+<div class="container">
 
-</h1>
+<header>
+ <div class="logo">
+  <div class="logo-icon">🧠</div>
+  TOOLORA <span>AI</span>
+ </div>
 
-<div class="top">
+ <div class="header-right">
+  <button class="icon-btn" id="soundBtn" onclick="toggleSound()">🔊</button>
+  <button class="icon-btn" onclick="toggleFullscreen()">⛶</button>
+ </div>
+</header>
 
-<div>
+<section class="hero">
+ <div class="eyebrow">BRAIN TRAINING EXPERIENCE</div>
 
-⏱
-<span id="time">
+ <h1>NEON <span>MEMORY</span></h1>
 
-0
+ <p>Test your brain. Build combos. Beat your best score.</p>
+</section>
 
-</span>
+<main class="game-panel">
 
-s
+ <div class="toolbar">
+
+  <div class="level-info">
+   <small>YOUR CHALLENGE</small>
+   <strong id="levelText">LEVEL 01</strong>
+  </div>
+
+  <div class="controls">
+   <select id="difficulty" onchange="changeDifficulty()">
+    <option value="easy">Easy · 4×4</option>
+    <option value="medium">Medium · 4×5</option>
+    <option value="hard">Hard · 5×6</option>
+   </select>
+
+   <button class="action-btn" onclick="restartGame()">↻ Restart</button>
+  </div>
+
+ </div>
+
+ <div class="stats">
+
+  <div class="stat">
+   <div class="stat-icon">⭐</div>
+   <small>SCORE</small>
+   <strong id="score">0</strong>
+  </div>
+
+  <div class="stat">
+   <div class="stat-icon">⏱️</div>
+   <small>TIME</small>
+   <strong id="time">00:00</strong>
+  </div>
+
+  <div class="stat">
+   <div class="stat-icon">🎯</div>
+   <small>MOVES</small>
+   <strong id="moves">0</strong>
+  </div>
+
+  <div class="stat">
+   <div class="stat-icon">🔥</div>
+   <small>COMBO</small>
+   <strong id="combo">0x</strong>
+  </div>
+
+  <div class="stat">
+   <div class="stat-icon">🏆</div>
+   <small>BEST</small>
+   <strong id="best">0</strong>
+  </div>
+
+ </div>
+
+ <div class="progress-wrap">
+  <div class="progress-top">
+   <span>MISSION PROGRESS</span>
+   <span id="progressText">0 / 8 pairs</span>
+  </div>
+
+  <div class="progress">
+   <div class="progress-fill" id="progressFill"></div>
+  </div>
+ </div>
+
+ <div class="game-grid" id="gameGrid"></div>
+
+ <div class="action-row">
+  <button class="action-btn primary-btn" onclick="togglePause()" id="pauseBtn">
+   ⏸ Pause
+  </button>
+
+  <button class="action-btn" onclick="useHint()">
+   💡 Hint
+  </button>
+
+  <button class="action-btn" onclick="shuffleCards()">
+   🔀 Shuffle
+  </button>
+ </div>
+
+ <div class="powerups">
+  <button class="power-btn" id="timePower" onclick="useTimePower()">
+   ⚡ <span>+15 sec</span>
+  </button>
+
+  <button class="power-btn" id="peekPower" onclick="usePeekPower()">
+   👁 <span>Peek all</span>
+  </button>
+ </div>
+
+ <div class="tip">
+  💡 Tip: Find matching pairs to increase your <b>combo multiplier</b>.
+ </div>
+
+</main>
+
+<footer>
+ Made for curious minds · <span>Toolora AI</span>
+</footer>
 
 </div>
 
-<div>
+<!-- START SCREEN -->
 
-🎯
-<span id="moves">
+<div class="overlay show" id="startOverlay">
+ <div class="modal">
+  <div class="modal-icon">🧠</div>
+  <h2>Ready to Play?</h2>
+  <p>Match all the hidden cards, build your combo and beat your personal record.</p>
 
-0
+  <div class="result-stats">
+   <div class="result-box">
+    <small>GAME MODE</small>
+    <strong>Classic</strong>
+   </div>
+   <div class="result-box">
+    <small>STARTING GRID</small>
+    <strong>4 × 4</strong>
+   </div>
+  </div>
 
-</span>
-
+  <button class="action-btn primary-btn" style="width:100%" onclick="startGame()">
+   🚀 Start Challenge
+  </button>
+ </div>
 </div>
 
+<!-- PAUSE SCREEN -->
+
+<div class="overlay" id="pauseOverlay">
+ <div class="modal">
+  <div class="modal-icon">⏸️</div>
+  <h2>Game Paused</h2>
+  <p>Take a breath. Your progress is safe.</p>
+  <br>
+  <button class="action-btn primary-btn" style="width:100%" onclick="resumeGame()">
+   ▶ Resume Game
+  </button>
+ </div>
 </div>
 
-<div
+<!-- WIN SCREEN -->
 
-class="grid"
+<div class="overlay" id="winOverlay">
+ <div class="modal">
+  <div class="modal-icon">🏆</div>
+  <h2>MISSION COMPLETE!</h2>
+  <p>You successfully matched every card.</p>
 
-id="game">
+  <div class="stars" id="stars">⭐⭐⭐</div>
 
-</div>
+  <div class="result-stats">
+   <div class="result-box">
+    <small>FINAL SCORE</small>
+    <strong id="finalScore">0</strong>
+   </div>
+   <div class="result-box">
+    <small>TIME TAKEN</small>
+    <strong id="finalTime">00:00</strong>
+   </div>
+   <div class="result-box">
+    <small>TOTAL MOVES</small>
+    <strong id="finalMoves">0</strong>
+   </div>
+   <div class="result-box">
+    <small>MAX COMBO</small>
+    <strong id="finalCombo">0x</strong>
+   </div>
+  </div>
 
-<div
-
-id="win">
-
+  <div class="modal-actions">
+   <button class="action-btn" onclick="goHome()">Home</button>
+   <button class="action-btn primary-btn" onclick="playAgain()">Play Again ↗</button>
+  </div>
+ </div>
 </div>
 
 <script>
+/* =================================
+   NEON MEMORY GAME ENGINE
+================================= */
 
-const emojis=[
+const icons = [
+ "🔥","⚡","🎮","🌍","🚀","🎡",
+ "🏆","🧠","💎","🎯","🌙","👾",
+ "🎧","🪐","🦄"
+];
 
-"🔥",
-"🔥",
+const grid = document.getElementById("gameGrid");
 
-"⚡",
-"⚡",
+let cards = [];
+let firstCard = null;
+let secondCard = null;
 
-"🎮",
-"🎮",
+let lock = true;
+let running = false;
+let paused = false;
+let started = false;
 
-"🌍",
-"🌍",
+let score = 0;
+let moves = 0;
+let matched = 0;
+let combo = 0;
+let maxCombo = 0;
+let seconds = 0;
+let pairs = 8;
 
-"🚀",
-"🚀",
+let timer = null;
+let mismatchTimer = null;
+let toastTimer = null;
 
-"🎡",
-"🎡",
+let timePowerUsed = false;
+let peekPowerUsed = false;
+let hintUsed = false;
 
-"🏆",
-"🏆",
+let soundOn = true;
+let audioContext = null;
 
-"🧠",
-"🧠"
+let currentDifficulty = "easy";
 
-]
+const bestKey = "toolora_neon_memory_best_v1";
 
-.sort(
+/* AUDIO */
 
-()=>Math.random()
+function playSound(freq=500,duration=.08,type="sine"){
 
--.5
+ if(!soundOn) return;
 
-);
+ try{
 
-let first=null;
+  audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
 
-let second=null;
+  if(audioContext.state === "suspended"){
+   audioContext.resume();
+  }
 
-let lock=false;
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
 
-let moves=0;
+  oscillator.type = type;
+  oscillator.frequency.value = freq;
 
-let matched=0;
+  gain.gain.setValueAtTime(.07,audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
 
-let time=0;
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
 
-setInterval(
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime+duration);
 
-()=>{
+ }catch(e){}
+}
 
-time++;
+function toggleSound(){
 
-document
+ soundOn = !soundOn;
 
-.getElementById(
+ document.getElementById("soundBtn").textContent =
+ soundOn ? "🔊" : "🔇";
 
-"time"
-
-)
-
-.innerHTML=
-
-time;
-
-},
-
-1000
-
-);
-
-const game=
-
-document
-
-.getElementById(
-
-"game"
-
-);
-
-emojis
-
-.forEach(
-
-e=>{
-
-let c=
-
-document
-
-.createElement(
-
-"div"
-
-);
-
-c.className=
-
-"card hide";
-
-c.innerHTML=
-
-e;
-
-c.onclick=
-
-()=>flip(c);
-
-game
-
-.appendChild(c);
+ if(soundOn) playSound(700);
 
 }
 
-);
+/* UTILITIES */
 
-function flip(c){
+function shuffle(array){
 
-if(
+ const a = [...array];
 
-lock||
+ for(let i=a.length-1;i>0;i--){
 
-!c
+  const j = Math.floor(Math.random()*(i+1));
 
-.classList
+  [a[i],a[j]] = [a[j],a[i]];
 
-.contains(
+ }
 
-"hide"
+ return a;
+}
 
-)
+function formatTime(value){
 
-)
+ const m = Math.floor(value/60);
+ const s = value%60;
 
-return;
-
-c
-
-.classList
-
-.remove(
-
-"hide"
-
-);
-
-if(
-
-!first
-
-){
-
-first=c;
-
-return;
+ return String(m).padStart(2,"0")+":"+
+ String(s).padStart(2,"0");
 
 }
 
-second=c;
+function toast(message){
 
-moves++;
+ const el = document.getElementById("toast");
 
-document
+ el.textContent = message;
+ el.classList.add("show");
 
-.getElementById(
+ clearTimeout(toastTimer);
 
-"moves"
-
-)
-
-.innerHTML=
-
-moves;
-
-if(
-
-first
-
-.innerHTML===
-
-second
-
-.innerHTML
-
-){
-
-matched++;
-
-first
-
-.classList
-
-.add(
-
-"open"
-
-);
-
-second
-
-.classList
-
-.add(
-
-"open"
-
-);
-
-first=null;
-
-second=null;
-
-if(
-
-matched===8
-
-){
-
-document
-
-.getElementById(
-
-"win"
-
-)
-
-.innerHTML=
-
-`
-
-<div class="win">
-
-🏆 YOU WIN
-
-<br>
-
-${moves}
-
-Moves
-
-</div>
-
-`;
+ toastTimer = setTimeout(()=>{
+  el.classList.remove("show");
+ },1800);
 
 }
 
-}
+function getBest(){
 
-else{
-
-lock=true;
-
-setTimeout(
-
-()=>{
-
-first
-
-.classList
-
-.add(
-
-"hide"
-
-);
-
-second
-
-.classList
-
-.add(
-
-"hide"
-
-);
-
-first=null;
-
-second=null;
-
-lock=false;
-
-},
-
-700
-
-);
+ return Number(localStorage.getItem(bestKey+"_"+currentDifficulty) || 0);
 
 }
 
+function updateBest(){
+
+ const best = getBest();
+
+ document.getElementById("best").textContent = best;
+
 }
+
+/* GAME SETUP */
+
+function getSettings(){
+
+ if(currentDifficulty==="easy"){
+  return {cols:4,rows:4,pairs:8};
+ }
+
+ if(currentDifficulty==="medium"){
+  return {cols:5,rows:4,pairs:10};
+ }
+
+ return {cols:6,rows:5,pairs:15};
+
+}
+
+function createGame(){
+
+ clearInterval(timer);
+ clearTimeout(mismatchTimer);
+
+ const settings = getSettings();
+
+ pairs = settings.pairs;
+
+ grid.innerHTML = "";
+
+ grid.style.gridTemplateColumns =
+ `repeat(${settings.cols},minmax(0,1fr))`;
+
+ score = 0;
+ moves = 0;
+ matched = 0;
+ combo = 0;
+ maxCombo = 0;
+ seconds = 0;
+
+ firstCard = null;
+ secondCard = null;
+
+ lock = true;
+ running = false;
+ paused = false;
+ started = false;
+
+ timePowerUsed = false;
+ peekPowerUsed = false;
+ hintUsed = false;
+
+ document.getElementById("score").textContent = "0";
+ document.getElementById("moves").textContent = "0";
+ document.getElementById("combo").textContent = "0x";
+ document.getElementById("time").textContent = "00:00";
+
+ document.getElementById("levelText").textContent =
+ "LEVEL 01";
+
+ document.getElementById("progressText").textContent =
+ `0 / ${pairs} pairs`;
+
+ document.getElementById("progressFill").style.width = "0%";
+
+ document.getElementById("pauseBtn").textContent = "⏸ Pause";
+
+ document.getElementById("timePower").disabled = false;
+ document.getElementById("peekPower").disabled = false;
+
+ updateBest();
+
+ const selected = shuffle(icons).slice(0,pairs);
+
+ const deck = shuffle([...selected,...selected]);
+
+ cards = [];
+
+ deck.forEach((emoji,index)=>{
+
+  const card = document.createElement("button");
+
+  card.type = "button";
+  card.className = "card";
+  card.dataset.emoji = emoji;
+  card.dataset.index = index;
+  card.setAttribute("aria-label","Hidden memory card");
+
+  card.innerHTML = `
+   <div class="card-inner">
+    <div class="card-face card-front"></div>
+    <div class="card-face card-back">${emoji}</div>
+   </div>
+  `;
+
+  card.addEventListener("click",()=>flipCard(card));
+
+  grid.appendChild(card);
+
+  cards.push(card);
+
+ });
+
+}
+
+/* START */
+
+function startGame(){
+
+ createGame();
+
+ document.getElementById("startOverlay").classList.remove("show");
+ document.getElementById("winOverlay").classList.remove("show");
+ document.getElementById("pauseOverlay").classList.remove("show");
+
+ running = true;
+ started = true;
+ lock = false;
+
+ startTimer();
+
+ playSound(700,.15);
+
+}
+
+/* TIMER */
+
+function startTimer(){
+
+ clearInterval(timer);
+
+ timer = setInterval(()=>{
+
+  if(!running || paused) return;
+
+  seconds++;
+
+  document.getElementById("time").textContent =
+  formatTime(seconds);
+
+ },1000);
+
+}
+
+/* FLIP CARD */
+
+function flipCard(card){
+
+ if(!running || paused || lock) return;
+
+ if(card.classList.contains("flipped") ||
+    card.classList.contains("matched")) return;
+
+ card.classList.add("flipped");
+
+ playSound(450,.07);
+
+ if(!firstCard){
+
+  firstCard = card;
+  return;
+
+ }
+
+ secondCard = card;
+
+ moves++;
+
+ document.getElementById("moves").textContent = moves;
+
+ lock = true;
+
+ if(firstCard.dataset.emoji === secondCard.dataset.emoji){
+
+  handleMatch();
+
+ }else{
+
+  handleMismatch();
+
+ }
+
+}
+
+/* MATCH */
+
+function handleMatch(){
+
+ matched++;
+
+ combo++;
+
+ maxCombo = Math.max(maxCombo,combo);
+
+ const multiplier = Math.min(combo,5);
+
+ const earned = 100 * multiplier;
+
+ score += earned;
+
+ firstCard.classList.add("matched");
+ secondCard.classList.add("matched");
+
+ firstCard.disabled = true;
+ secondCard.disabled = true;
+
+ document.getElementById("score").textContent = score;
+
+ document.getElementById("combo").textContent =
+ combo+"x";
+
+ document.getElementById("progressText").textContent =
+ `${matched} / ${pairs} pairs`;
+
+ document.getElementById("progressFill").style.width =
+ (matched/pairs*100)+"%";
+
+ toast(combo>1 ?
+ `🔥 ${multiplier}x COMBO! +${earned} POINTS` :
+ `✨ MATCH FOUND! +${earned}`);
+
+ playSound(700+combo*100,.15);
+
+ firstCard = null;
+ secondCard = null;
+
+ lock = false;
+
+ if(matched===pairs){
+
+  setTimeout(finishGame,450);
+
+ }
+
+}
+
+/* MISMATCH */
+
+function handleMismatch(){
+
+ combo = 0;
+
+ document.getElementById("combo").textContent = "0x";
+
+ mismatchTimer = setTimeout(()=>{
+
+  if(!secondCard || !firstCard) return;
+
+  firstCard.classList.remove("flipped");
+  secondCard.classList.remove("flipped");
+
+  firstCard = null;
+  secondCard = null;
+
+  lock = false;
+
+  playSound(180,.12,"triangle");
+
+ },750);
+
+}
+
+/* POWER UP: HINT */
+
+function useHint(){
+
+ if(!running || paused || hintUsed) return;
+
+ const hidden = cards.filter(card=>
+  !card.classList.contains("matched") &&
+  !card.classList.contains("flipped")
+ );
+
+ if(hidden.length<2) return;
+
+ const map = {};
+
+ hidden.forEach(card=>{
+
+  const e = card.dataset.emoji;
+
+  if(!map[e]) map[e]=[];
+
+  map[e].push(card);
+
+ });
+
+ const pair = Object.values(map).find(list=>list.length>=2);
+
+ if(!pair) return;
+
+ hintUsed = true;
+
+ pair[0].classList.add("flipped");
+ pair[1].classList.add("flipped");
+
+ playSound(900,.2);
+
+ toast("💡 Pair revealed! Remember their positions.");
+
+ setTimeout(()=>{
+
+  pair[0].classList.remove("flipped");
+  pair[1].classList.remove("flipped");
+
+ },1100);
+
+}
+
+/* POWER UP: TIME */
+
+function useTimePower(){
+
+ if(!running || paused || timePowerUsed) return;
+
+ timePowerUsed = true;
+
+ seconds = Math.max(0,seconds-15);
+
+ document.getElementById("timePower").disabled = true;
+
+ document.getElementById("time").textContent =
+ formatTime(seconds);
+
+ toast("⚡ Time bonus activated!");
+
+ playSound(850,.2);
+
+}
+
+/* POWER UP: PEEK */
+
+function usePeekPower(){
+
+ if(!running || paused || peekPowerUsed || firstCard) return;
+
+ peekPowerUsed = true;
+
+ document.getElementById("peekPower").disabled = true;
+
+ lock = true;
+
+ cards.forEach(card=>{
+
+  if(!card.classList.contains("matched")){
+   card.classList.add("flipped");
+  }
+
+ });
+
+ toast("👁 Memorize the board!");
+
+ playSound(950,.2);
+
+ setTimeout(()=>{
+
+  cards.forEach(card=>{
+
+   if(!card.classList.contains("matched")){
+    card.classList.remove("flipped");
+   }
+
+  });
+
+  lock = false;
+
+ },1800);
+
+}
+
+/* SHUFFLE */
+
+function shuffleCards(){
+
+ if(!running || paused || firstCard || secondCard) return;
+
+ const remaining = cards.filter(card=>
+  !card.classList.contains("matched")
+ );
+
+ if(remaining.length<2) return;
+
+ const values = shuffle(remaining.map(card=>card.dataset.emoji));
+
+ remaining.forEach((card,i)=>{
+
+  card.dataset.emoji = values[i];
+
+  card.querySelector(".card-back").textContent =
+  values[i];
+
+ });
+
+ combo = 0;
+
+ document.getElementById("combo").textContent = "0x";
+
+ toast("🔀 Cards shuffled!");
+
+ playSound(300,.1);
+
+}
+
+/* PAUSE */
+
+function togglePause(){
+
+ if(!running) return;
+
+ if(paused){
+  resumeGame();
+ }else{
+  pauseGame();
+ }
+
+}
+
+function pauseGame(){
+
+ if(!running) return;
+
+ paused = true;
+
+ document.getElementById("pauseOverlay").classList.add("show");
+
+ document.getElementById("pauseBtn").textContent = "▶ Resume";
+
+}
+
+function resumeGame(){
+
+ paused = false;
+
+ document.getElementById("pauseOverlay").classList.remove("show");
+
+ document.getElementById("pauseBtn").textContent = "⏸ Pause";
+
+}
+
+function restartGame(){
+
+ if(!confirm("Restart this game? Your current progress will be lost.")){
+  return;
+ }
+
+ startGame();
+
+}
+
+/* WIN */
+
+function finishGame(){
+
+ running = false;
+ paused = false;
+ lock = true;
+
+ clearInterval(timer);
+
+ const previousBest = getBest();
+
+ if(score>previousBest){
+
+  localStorage.setItem(
+   bestKey+"_"+currentDifficulty,
+   score
+  );
+
+  updateBest();
+
+ }
+
+ let stars = 1;
+
+ const accuracy = moves ? matched*2/moves : 0;
+
+ if(accuracy>=1 && moves<=pairs+2 && seconds<100){
+  stars=3;
+ }else if(accuracy>=.8){
+  stars=2;
+ }
+
+ document.getElementById("finalScore").textContent = score;
+ document.getElementById("finalTime").textContent = formatTime(seconds);
+ document.getElementById("finalMoves").textContent = moves;
+ document.getElementById("finalCombo").textContent = maxCombo+"x";
+
+ document.getElementById("stars").textContent =
+ "⭐".repeat(stars)+"☆".repeat(3-stars);
+
+ document.getElementById("winOverlay").classList.add("show");
+
+ playSound(950,.35);
+
+}
+
+/* REPLAY */
+
+function playAgain(){
+
+ startGame();
+
+}
+
+function goHome(){
+
+ document.getElementById("winOverlay").classList.remove("show");
+
+ createGame();
+
+ running = false;
+
+ document.getElementById("startOverlay").classList.add("show");
+
+}
+
+/* DIFFICULTY */
+
+function changeDifficulty(){
+
+ currentDifficulty = document.getElementById("difficulty").value;
+
+ const settings = getSettings();
+
+ document.getElementById("startOverlay").classList.remove("show");
+
+ createGame();
+
+ document.getElementById("startOverlay").classList.add("show");
+
+ toast("Difficulty changed!");
+
+}
+
+/* FULLSCREEN */
+
+function toggleFullscreen(){
+
+ if(!document.fullscreenElement){
+
+  document.documentElement.requestFullscreen?.();
+
+ }else{
+
+  document.exitFullscreen?.();
+
+ }
+
+}
+
+/* TAB VISIBILITY */
+
+document.addEventListener("visibilitychange",()=>{
+
+ if(document.hidden && running && !paused){
+  pauseGame();
+ }
+
+});
+
+/* INIT */
+
+createGame();
+
+document.getElementById("difficulty").value = "easy";
+
+updateBest();
 
 </script>
 
 </body>
-
 </html>
