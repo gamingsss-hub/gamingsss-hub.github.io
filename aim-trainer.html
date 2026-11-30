@@ -4,1063 +4,748 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08070d">
-
-<title>Aim Trainer Online | Reaction Speed & Accuracy Game - Toolora AI</title>
-<meta name="description" content="Play Toolora AI Aim Trainer online. Improve your reaction speed, target accuracy and focus with interactive aim challenges on mobile and desktop.">
-<meta name="keywords" content="aim trainer, reaction time game, target practice game, aim speed test, accuracy test, online aim game">
+<meta name="theme-color" content="#07121d">
+<title>Neon Arena 3D – Aim Trainer Game | Toolora AI</title>
+<meta name="description" content="Play Neon Arena 3D, a futuristic arcade aim trainer. Test your speed, accuracy, reflexes and target tracking skills on desktop and mobile.">
+<meta name="keywords" content="3D aim trainer, aim training game, reflex game, target practice game, reaction time test">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://gamingsss-hub.github.io/aim-trainer.html">
-
-<meta property="og:title" content="Aim Trainer Online - Toolora AI">
-<meta property="og:description" content="Test your reaction speed and accuracy with the free online Aim Trainer.">
+<meta property="og:title" content="Neon Arena 3D – Aim Trainer">
+<meta property="og:description" content="Enter the futuristic arena and test your reflexes in this free arcade aim game.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gamingsss-hub.github.io/aim-trainer.html">
-<meta name="twitter:card" content="summary">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<script type="application/ld+json">
-{
- "@context":"https://schema.org",
- "@type":"WebApplication",
- "name":"Toolora AI Aim Trainer",
- "url":"https://gamingsss-hub.github.io/aim-trainer.html",
- "applicationCategory":"GameApplication",
- "operatingSystem":"Any",
- "description":"A free browser-based target practice and reaction speed game.",
- "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
-}
-</script>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root{
- --bg:#08070d;
- --panel:#13111c;
- --panel2:#1b1727;
- --red:#ff3155;
- --purple:#995cff;
- --cyan:#54dcff;
- --green:#38e2a0;
- --text:#f8f6ff;
- --muted:#a59db5;
- --border:rgba(255,255,255,.09);
+ --bg:#06111b;--panel:#0b1b29;--cyan:#43f5ff;--blue:#258bff;
+ --orange:#ff9d43;--text:#eafaff;--muted:#8ca8b8;
+ --line:rgba(105,218,255,.17);
 }
-*{margin:0;padding:0;box-sizing:border-box}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
- min-height:100vh;
- background:
- radial-gradient(ellipse at 10% 0%,rgba(255,49,85,.12),transparent 34%),
- radial-gradient(ellipse at 90% 10%,rgba(153,92,255,.14),transparent 35%),
- var(--bg);
- color:var(--text);
- font-family:'Poppins',sans-serif;
- padding:18px;
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:'Rajdhani',sans-serif;min-height:100vh;overflow-x:hidden;
+ background-image:
+ radial-gradient(ellipse at 50% -15%,rgba(20,142,196,.2),transparent 55%),
+ linear-gradient(180deg,#071622,#030910 80%);
 }
-button{font-family:inherit}
-button:focus-visible,a:focus-visible{
- outline:2px solid var(--cyan);
- outline-offset:3px;
-}
+button{font:inherit;cursor:pointer}
 .topbar{
- max-width:1150px;
- margin:0 auto 24px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:15px;
+ height:68px;padding:0 5%;display:flex;align-items:center;
+ justify-content:space-between;border-bottom:1px solid var(--line);
+ background:rgba(3,12,20,.82);backdrop-filter:blur(14px);
 }
-.brand{
- font-family:'Outfit',sans-serif;
- font-size:24px;
- font-weight:900;
- letter-spacing:-1px;
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:white}
+.brand-mark{
+ width:36px;height:36px;border:1px solid var(--cyan);border-radius:10px;
+ display:grid;place-items:center;color:var(--cyan);font-size:20px;
+ box-shadow:0 0 18px rgba(67,245,255,.16);
 }
-.brand span{color:var(--red)}
-.back{
- text-decoration:none;
- color:white;
- border:1px solid var(--border);
- background:rgba(255,255,255,.04);
- padding:10px 15px;
- border-radius:12px;
- font-size:13px;
-}
-.back:hover{border-color:var(--purple)}
-.wrapper{max-width:1150px;margin:auto}
-.hero{text-align:center;margin:10px 0 25px}
+.brand-name{font:800 15px 'Orbitron';letter-spacing:1.5px}
+.brand-name span{color:var(--cyan)}
+.top-links{display:flex;gap:20px}
+.top-links a{color:#a8bfcc;text-decoration:none;font-weight:600;font-size:15px}
+.top-links a:hover{color:var(--cyan)}
+.page{width:min(1180px,94%);margin:0 auto;padding:32px 0 55px}
+.heading{text-align:center;margin-bottom:25px}
 .eyebrow{
- display:inline-block;
- padding:7px 13px;
- border:1px solid rgba(255,49,85,.25);
- background:rgba(255,49,85,.09);
- border-radius:30px;
- color:#ff8da1;
- font-size:10px;
- font-weight:800;
- letter-spacing:1.7px;
+ color:var(--cyan);font:700 10px 'Orbitron';letter-spacing:4px;
+ text-transform:uppercase;margin-bottom:12px
 }
-h1{
- font-family:'Outfit',sans-serif;
- font-size:clamp(34px,6vw,53px);
- font-weight:900;
- line-height:1.12;
- margin:13px 0 9px;
-}
-h1 span{
- background:linear-gradient(90deg,var(--red),var(--purple),var(--cyan));
- -webkit-background-clip:text;
- background-clip:text;
- color:transparent;
-}
-.hero p{color:var(--muted);font-size:13px;line-height:1.7}
-.layout{
- display:grid;
- grid-template-columns:minmax(0,1fr) 285px;
- gap:18px;
- align-items:start;
-}
-.panel{
- background:linear-gradient(145deg,rgba(27,23,40,.97),rgba(15,13,22,.98));
- border:1px solid var(--border);
- border-radius:22px;
- padding:20px;
- box-shadow:0 18px 55px rgba(0,0,0,.25);
-}
-.arena-panel{min-width:0}
-.arena-top{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:12px;
- margin-bottom:15px;
- flex-wrap:wrap;
-}
-.arena-heading{
- font-family:'Outfit',sans-serif;
- font-size:19px;
- font-weight:800;
-}
-.live-label{
- font-size:10px;
- color:var(--green);
- font-weight:800;
- letter-spacing:1px;
-}
-.live-label::before{
- content:"";
- display:inline-block;
- width:7px;height:7px;
- background:var(--green);
- border-radius:50%;
- margin-right:7px;
- box-shadow:0 0 10px var(--green);
+h1{font:800 clamp(27px,5vw,46px) 'Orbitron';margin:0;letter-spacing:1px}
+h1 span{color:var(--cyan);text-shadow:0 0 25px rgba(67,245,255,.35)}
+.subtitle{color:var(--muted);font-size:17px;margin:12px 0 0}
+.game-shell{
+ background:linear-gradient(145deg,rgba(14,36,52,.96),rgba(5,15,25,.98));
+ border:1px solid rgba(80,208,242,.25);border-radius:20px;
+ padding:17px;box-shadow:0 20px 70px rgba(0,0,0,.35),inset 0 1px rgba(255,255,255,.04);
 }
 .hud{
- display:grid;
- grid-template-columns:repeat(4,minmax(0,1fr));
- gap:9px;
- margin-bottom:15px;
+ display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px
 }
-.hud-card{
- padding:11px 8px;
- text-align:center;
- border:1px solid var(--border);
- border-radius:13px;
- background:rgba(255,255,255,.035);
- min-width:0;
+.stat{
+ border:1px solid var(--line);background:rgba(3,15,25,.75);
+ border-radius:12px;padding:11px 13px;text-align:center;min-width:0
 }
-.hud-card small{
- display:block;
- color:var(--muted);
- font-size:9px;
- font-weight:700;
- letter-spacing:.7px;
+.stat-label{font:600 9px 'Orbitron';color:var(--muted);letter-spacing:1.4px}
+.stat-value{font:800 25px 'Orbitron';margin-top:5px;color:white}
+.stat-value.cyan{color:var(--cyan)}
+.stat-value.orange{color:var(--orange)}
+.arena-wrap{
+ position:relative;overflow:hidden;border-radius:14px;
+ border:1px solid rgba(67,245,255,.28);
+ background:#06131e;isolation:isolate;
 }
-.hud-card strong{
- display:block;
- font-family:'Outfit',sans-serif;
- font-size:23px;
- margin-top:2px;
- font-weight:800;
+#arena{
+ width:100%;height:clamp(340px,53vw,560px);display:block;
+ touch-action:manipulation;cursor:crosshair;
 }
-.hud-card.time strong{color:#ff8297}
-.hud-card.score strong{color:#c5a1ff}
-.arena{
- position:relative;
- height:440px;
- min-height:300px;
- overflow:hidden;
- border:1px solid rgba(153,92,255,.25);
- border-radius:17px;
- background-color:#0b0a12;
- background-image:
- linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
- linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px),
- radial-gradient(ellipse at center,rgba(153,92,255,.10),transparent 65%);
- background-size:35px 35px,35px 35px,100% 100%;
- touch-action:pan-y;
- user-select:none;
- -webkit-user-select:none;
+.arena-overlay{
+ position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(180deg,rgba(3,13,23,.1),transparent 30%,rgba(2,10,18,.1));
 }
-.arena::after{
- content:"";
- position:absolute;
- inset:0;
- pointer-events:none;
- background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.28));
+.arena-top{
+ position:absolute;top:13px;left:15px;right:15px;
+ display:flex;justify-content:space-between;align-items:center;
+ pointer-events:none
 }
+.live-tag{
+ font:700 10px 'Orbitron';letter-spacing:1px;color:var(--cyan);
+ background:rgba(2,15,24,.75);border:1px solid var(--line);
+ padding:7px 10px;border-radius:7px
+}
+#arenaMode{color:#d2eaf2}
+.crosshair{
+ position:absolute;width:26px;height:26px;border:1px solid rgba(67,245,255,.6);
+ border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);
+ pointer-events:none;opacity:.45
+}
+.crosshair:before,.crosshair:after{
+ content:"";position:absolute;background:var(--cyan);opacity:.7
+}
+.crosshair:before{width:1px;height:38px;left:12px;top:-7px}
+.crosshair:after{height:1px;width:38px;top:12px;left:-7px}
 .arena-message{
- position:absolute;
- inset:0;
- z-index:3;
- display:flex;
- align-items:center;
- justify-content:center;
- flex-direction:column;
- text-align:center;
- padding:20px;
- pointer-events:none;
+ position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+ flex-direction:column;text-align:center;padding:20px;
+ background:radial-gradient(ellipse,rgba(4,19,31,.62),rgba(3,12,20,.82));
 }
-.arena-message .big{font-size:43px;margin-bottom:10px}
-.arena-message strong{
- font-family:'Outfit',sans-serif;
- font-size:22px;
-}
-.arena-message p{
- color:var(--muted);
- font-size:12px;
- margin-top:7px;
- line-height:1.6;
-}
-.target{
- position:absolute;
- z-index:2;
- border:0;
- padding:0;
- border-radius:50%;
- cursor:crosshair;
- display:flex;
- justify-content:center;
- align-items:center;
- background:radial-gradient(circle,
- #fff 0 9%,
- #ff5475 10% 26%,
- #a81743 27% 46%,
- #ff7895 47% 59%,
- #651330 60% 100%);
- box-shadow:
- 0 0 0 4px rgba(255,49,85,.15),
- 0 0 22px rgba(255,49,85,.6),
- inset 0 0 9px rgba(255,255,255,.5);
- animation:targetPop .16s ease-out;
- -webkit-tap-highlight-color:transparent;
- touch-action:manipulation;
-}
-.target::after{
- content:"";
- position:absolute;
- width:13%;
- height:13%;
- border-radius:50%;
- background:white;
- box-shadow:0 0 12px white;
-}
-.target:active{transform:scale(.9)}
-@keyframes targetPop{
- from{transform:scale(.55);opacity:.3}
- to{transform:scale(1);opacity:1}
-}
-.target.moving{transition:left .65s ease,top .65s ease}
-.target.hit{animation:hitEffect .16s ease forwards}
-@keyframes hitEffect{
- to{transform:scale(1.55);opacity:0}
-}
-.arena-footer{
- display:flex;
- justify-content:space-between;
- gap:10px;
- flex-wrap:wrap;
- margin-top:11px;
- color:var(--muted);
- font-size:10px;
-}
+.arena-message.hidden{display:none}
+.message-title{font:800 clamp(22px,4vw,34px) 'Orbitron';color:white}
+.message-title span{color:var(--cyan)}
+.message-text{font-size:17px;color:#aac2cf;margin-top:9px}
 .controls{
- display:flex;
- gap:9px;
- margin-top:15px;
- flex-wrap:wrap;
+ display:flex;align-items:center;justify-content:space-between;
+ flex-wrap:wrap;gap:12px;margin-top:14px
 }
-.primary{
- flex:1;
- min-width:130px;
- border:0;
- border-radius:12px;
- padding:13px 17px;
- background:linear-gradient(100deg,var(--red),#a33cff);
- color:white;
- font-size:13px;
- font-weight:800;
- cursor:pointer;
- transition:.2s;
+.control-left,.control-right{display:flex;gap:9px;flex-wrap:wrap}
+.btn{
+ border:1px solid var(--line);border-radius:9px;padding:11px 17px;
+ background:#102638;color:#e8faff;font-weight:700;font-size:15px;
+ transition:.2s;min-height:42px
 }
-.primary:hover{transform:translateY(-2px);filter:brightness(1.1)}
-.secondary{
- border:1px solid var(--border);
- border-radius:12px;
- padding:12px 15px;
- background:rgba(255,255,255,.045);
- color:white;
- font-size:12px;
- font-weight:700;
- cursor:pointer;
+.btn:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.btn.primary{
+ color:#03131a;background:linear-gradient(120deg,#43f5ff,#4ba6ff);
+ border:0;box-shadow:0 5px 20px rgba(67,245,255,.17)
 }
-.secondary:hover{border-color:var(--purple)}
-.secondary:disabled{opacity:.35;cursor:not-allowed}
-.side{display:grid;gap:15px}
-.side-title{
- font-family:'Outfit',sans-serif;
- font-size:17px;
- font-weight:800;
- margin-bottom:13px;
+.btn.primary:hover{box-shadow:0 5px 25px rgba(67,245,255,.34)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.settings{
+ display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:17px
 }
-.setting-label{
- display:block;
- color:var(--muted);
- font-size:10px;
- font-weight:700;
- letter-spacing:.7px;
- margin:14px 0 8px;
+.setting-card{
+ background:rgba(4,16,26,.8);border:1px solid var(--line);
+ border-radius:12px;padding:15px
 }
-.choice-grid{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:7px;
+.setting-title{font:700 10px 'Orbitron';letter-spacing:1.4px;color:var(--muted);margin-bottom:11px}
+.segment{display:flex;gap:7px;flex-wrap:wrap}
+.segment button{
+ background:#102334;border:1px solid var(--line);border-radius:7px;
+ padding:8px 13px;color:#b6cbd5;font-weight:700
 }
-.choice{
- border:1px solid var(--border);
- border-radius:10px;
- background:rgba(255,255,255,.04);
- color:#c6bed2;
- padding:10px 4px;
- font-size:11px;
- font-weight:700;
- cursor:pointer;
+.segment button.active{color:#06131c;background:var(--cyan);border-color:var(--cyan)}
+.help-row{
+ display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;
+ color:var(--muted);font-size:14px;margin:14px 2px 0
 }
-.choice.selected{
- border-color:var(--purple);
- color:white;
- background:rgba(153,92,255,.16);
- box-shadow:inset 0 0 15px rgba(153,92,255,.07);
+kbd{background:#183044;border:1px solid #315269;border-radius:4px;padding:2px 6px;color:#d9f8ff}
+.result-panel{
+ display:none;margin-top:18px;padding:22px;
+ border:1px solid rgba(67,245,255,.3);border-radius:14px;
+ background:linear-gradient(135deg,rgba(9,37,52,.95),rgba(8,18,31,.98));
 }
-.best-box{
- padding:15px;
- border-radius:14px;
- border:1px solid rgba(255,49,85,.2);
- background:linear-gradient(120deg,rgba(255,49,85,.10),rgba(153,92,255,.10));
+.result-panel.show{display:block;animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.result-heading{text-align:center;font:800 22px 'Orbitron';margin-bottom:18px}
+.result-heading span{color:var(--cyan)}
+.result-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.result-item{text-align:center;background:rgba(2,13,22,.65);padding:13px 7px;border-radius:9px}
+.result-item strong{display:block;font:800 22px 'Orbitron';color:var(--cyan)}
+.result-item small{color:var(--muted);font-size:12px}
+.result-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.content-section{
+ margin-top:35px;display:grid;grid-template-columns:1fr 1fr;gap:16px
 }
-.best-box small{color:var(--muted);font-size:10px}
-.best-box strong{
- display:block;
- font-family:'Outfit',sans-serif;
- font-size:30px;
- margin-top:3px;
+.info-card{
+ background:rgba(9,25,38,.7);border:1px solid var(--line);
+ border-radius:14px;padding:20px
 }
-.best-box p{color:var(--muted);font-size:10px;margin-top:2px}
-.stat-list{display:grid;gap:12px}
-.stat-line{
- display:flex;
- justify-content:space-between;
- gap:10px;
- font-size:12px;
+.info-card h2{font:700 15px 'Orbitron';margin:0 0 10px;color:var(--cyan)}
+.info-card p,.info-card li{color:#a9bfca;font-size:16px;line-height:1.55}
+.info-card ul{padding-left:19px;margin-bottom:0}
+footer{
+ border-top:1px solid var(--line);padding:22px 5%;text-align:center;
+ color:#7894a3;font-size:14px
 }
-.stat-line span{color:var(--muted)}
-.stat-line strong{font-weight:700}
-.tip{
- font-size:11px;
- color:var(--muted);
- line-height:1.8;
+footer a{color:var(--cyan);text-decoration:none}
+@media(max-width:650px){
+ .topbar{height:60px;padding:0 4%}
+ .top-links{gap:11px}.top-links a{font-size:13px}
+ .brand-name{font-size:12px}
+ .page{padding-top:25px}
+ .game-shell{padding:10px;border-radius:14px}
+ .hud{grid-template-columns:repeat(2,1fr);gap:7px}
+ .stat{padding:9px}.stat-value{font-size:21px}
+ #arena{height:420px}
+ .settings{grid-template-columns:1fr}
+ .controls{align-items:stretch}
+ .control-left,.control-right{width:100%}
+ .control-left .btn,.control-right .btn{flex:1}
+ .result-grid{grid-template-columns:repeat(2,1fr)}
+ .content-section{grid-template-columns:1fr}
 }
-.hidden{display:none!important}
-.result-overlay{
- position:absolute;
- inset:0;
- z-index:5;
- display:flex;
- justify-content:center;
- align-items:center;
- background:rgba(8,7,13,.88);
- backdrop-filter:blur(8px);
- padding:15px;
-}
-.result-card{
- width:min(360px,100%);
- text-align:center;
- padding:22px;
- border:1px solid var(--border);
- border-radius:18px;
- background:#171321;
- box-shadow:0 20px 60px rgba(0,0,0,.4);
-}
-.result-card .trophy{font-size:45px}
-.result-card h2{
- font-family:'Outfit',sans-serif;
- font-size:27px;
- margin:5px 0;
-}
-.result-card p{color:var(--muted);font-size:11px}
-.result-score{
- font-family:'Outfit',sans-serif;
- font-size:48px;
- font-weight:900;
- color:#d0aaff;
- margin:10px 0;
-}
-.result-details{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:8px;
- margin:15px 0;
-}
-.result-detail{
- background:rgba(255,255,255,.045);
- padding:10px;
- border-radius:10px;
-}
-.result-detail small{display:block;color:var(--muted);font-size:9px}
-.result-detail strong{font-size:17px}
-.info{
- margin-top:25px;
- padding:22px;
- border:1px solid var(--border);
- border-radius:18px;
- background:rgba(255,255,255,.025);
-}
-.info h2{
- font-family:'Outfit',sans-serif;
- font-size:21px;
- margin-bottom:9px;
-}
-.info h3{font-size:14px;margin:16px 0 6px}
-.info p,.info li{
- color:var(--muted);
- font-size:12px;
- line-height:1.9;
-}
-.info ul{padding-left:19px}
-.footer{
- text-align:center;
- color:#766e82;
- font-size:11px;
- padding:25px 5px;
-}
-.footer a{color:#c5a0ff;text-decoration:none}
-@media(max-width:850px){
- .layout{grid-template-columns:1fr}
- .side{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:540px){
- body{padding:12px}
- .topbar{margin-bottom:18px}
- .brand{font-size:21px}
- .hero{margin:7px 0 19px}
- .panel{padding:14px;border-radius:17px}
- .layout{gap:12px}
- .hud{gap:6px}
- .hud-card{padding:9px 3px}
- .hud-card small{font-size:8px}
- .hud-card strong{font-size:19px}
- .arena{height:390px;min-height:290px}
- .arena-heading{font-size:17px}
- .side{grid-template-columns:1fr}
- .controls{gap:7px}
- .primary,.secondary{padding:12px 10px;font-size:11px}
- .info{padding:17px}
-}
-@media(max-height:650px) and (min-width:700px){
- .arena{height:350px}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 </style>
 </head>
 
 <body>
-
 <header class="topbar">
- <div class="brand">TOOLORA<span> AI</span></div>
- <a class="back" href="index.html">← Home</a>
+ <a class="brand" href="index.html">
+  <div class="brand-mark">✦</div>
+  <div class="brand-name">TOOLORA <span>AI</span></div>
+ </a>
+ <nav class="top-links">
+  <a href="index.html">Home</a>
+  <a href="aim-trainer.html">Aim Trainer</a>
+  <a href="faq.html">Help</a>
+ </nav>
 </header>
 
-<main class="wrapper">
-
-<section class="hero">
- <div class="eyebrow">⚡ REFLEX & PRECISION CHALLENGE</div>
- <h1>AIM <span>TRAINER</span></h1>
- <p>Test your focus, reaction speed and accuracy. Hit the targets before time runs out.</p>
-</section>
-
-<div class="layout">
-
-<!-- MAIN GAME -->
-<section class="panel arena-panel">
-
- <div class="arena-top">
-  <div class="arena-heading">🎯 Practice Arena</div>
-  <div class="live-label" id="statusLabel">READY TO PLAY</div>
+<main class="page">
+ <div class="heading">
+  <div class="eyebrow">Arcade Simulation // Training Module 01</div>
+  <h1>NEON <span>ARENA 3D</span></h1>
+  <p class="subtitle">Enter the holographic arena. Test your reflexes. Beat your best.</p>
  </div>
 
- <div class="hud">
-  <div class="hud-card time">
-   <small>TIME LEFT</small>
-   <strong id="time">30</strong>
+ <section class="game-shell">
+  <div class="hud">
+   <div class="stat"><div class="stat-label">SCORE</div><div class="stat-value cyan" id="score">0000</div></div>
+   <div class="stat"><div class="stat-label">TIME LEFT</div><div class="stat-value orange" id="time">30.0</div></div>
+   <div class="stat"><div class="stat-label">ACCURACY</div><div class="stat-value" id="accuracy">100%</div></div>
+   <div class="stat"><div class="stat-label">COMBO</div><div class="stat-value cyan" id="combo">x0</div></div>
   </div>
-  <div class="hud-card score">
-   <small>SCORE</small>
-   <strong id="score">0</strong>
-  </div>
-  <div class="hud-card">
-   <small>HITS</small>
-   <strong id="hits">0</strong>
-  </div>
-  <div class="hud-card">
-   <small>ACCURACY</small>
-   <strong id="accuracy">0%</strong>
-  </div>
- </div>
 
- <div class="arena" id="arena">
-  <div class="arena-message" id="arenaMessage">
-   <div class="big">🎯</div>
-   <strong>Ready to test your aim?</strong>
-   <p>Choose your settings and press Start Game.<br>Hit as many targets as you can!</p>
-  </div>
-  <div class="result-overlay hidden" id="resultOverlay">
-   <div class="result-card">
-    <div class="trophy" id="resultIcon">🏆</div>
-    <h2 id="resultTitle">Challenge Complete!</h2>
-    <p>Your practice session has ended.</p>
-    <div class="result-score" id="resultScore">0</div>
-    <div class="result-details">
-     <div class="result-detail"><small>HITS</small><strong id="resultHits">0</strong></div>
-     <div class="result-detail"><small>MISSES</small><strong id="resultMisses">0</strong></div>
-     <div class="result-detail"><small>ACCURACY</small><strong id="resultAccuracy">0%</strong></div>
-     <div class="result-detail"><small>AVG. REACTION</small><strong id="resultReaction">--</strong></div>
-    </div>
-    <button class="primary" id="againBtn">PLAY AGAIN ↻</button>
+  <div class="arena-wrap">
+   <canvas id="arena" aria-label="Interactive 3D-style arcade target arena"></canvas>
+   <div class="arena-overlay"></div>
+   <div class="arena-top">
+    <div class="live-tag">✦ NEON ARENA</div>
+    <div class="live-tag" id="arenaMode">NORMAL // 30 SEC</div>
+   </div>
+   <div class="crosshair" id="crosshair"></div>
+   <div class="arena-message" id="overlay">
+    <div class="message-title">READY TO <span>ENTER?</span></div>
+    <div class="message-text">Hit the glowing energy targets. Avoid empty clicks.</div>
    </div>
   </div>
- </div>
 
- <div class="arena-footer">
-  <span>🖱 Desktop: Click targets</span>
-  <span>📱 Mobile: Tap targets</span>
- </div>
-
- <div class="controls">
-  <button class="primary" id="startBtn">▶ START GAME</button>
-  <button class="secondary" id="pauseBtn" disabled>Ⅱ PAUSE</button>
-  <button class="secondary" id="resetBtn">↻ RESET</button>
- </div>
-
-</section>
-
-<!-- SETTINGS AND STATS -->
-<aside class="side">
-
- <section class="panel">
-  <h2 class="side-title">⚙️ Game Settings</h2>
-
-  <span class="setting-label">DURATION</span>
-  <div class="choice-grid" id="durationChoices">
-   <button class="choice" data-value="15">15 SEC</button>
-   <button class="choice selected" data-value="30">30 SEC</button>
-   <button class="choice" data-value="60">60 SEC</button>
+  <div class="controls">
+   <div class="control-left">
+    <button class="btn primary" id="startBtn">▶ START GAME</button>
+    <button class="btn" id="pauseBtn" disabled>Ⅱ PAUSE</button>
+    <button class="btn" id="resetBtn">↻ RESET</button>
+   </div>
+   <div class="control-right">
+    <button class="btn" id="soundBtn" aria-pressed="false">♫ SOUND OFF</button>
+    <button class="btn" id="fullBtn">⛶ FULLSCREEN</button>
+   </div>
   </div>
 
-  <span class="setting-label">DIFFICULTY</span>
-  <div class="choice-grid" id="difficultyChoices">
-   <button class="choice selected" data-value="easy">EASY</button>
-   <button class="choice" data-value="medium">MEDIUM</button>
-   <button class="choice" data-value="hard">HARD</button>
+  <div class="settings">
+   <div class="setting-card">
+    <div class="setting-title">GAME DURATION</div>
+    <div class="segment" id="durationOptions">
+     <button data-value="15">15 SEC</button>
+     <button data-value="30" class="active">30 SEC</button>
+     <button data-value="60">60 SEC</button>
+    </div>
+   </div>
+   <div class="setting-card">
+    <div class="setting-title">ARENA DIFFICULTY</div>
+    <div class="segment" id="difficultyOptions">
+     <button data-value="easy">EASY</button>
+     <button data-value="normal" class="active">NORMAL</button>
+     <button data-value="hard">HARD</button>
+    </div>
+   </div>
   </div>
 
-  <span class="setting-label">GAME OPTIONS</span>
-  <button class="secondary" id="soundBtn" style="width:100%">🔊 Sound: ON</button>
-
-  <p class="tip" style="margin-top:14px">
-   Easy: Larger targets<br>
-   Medium: Smaller targets<br>
-   Hard: Small moving targets
-  </p>
- </section>
-
- <section class="panel">
-  <h2 class="side-title">🏆 Personal Best</h2>
-  <div class="best-box">
-   <small>YOUR HIGHEST SCORE</small>
-   <strong id="best">0</strong>
-   <p>Saved on this browser</p>
+  <div class="help-row">
+   <span>◉ Click / tap the glowing targets to score points.</span>
+   <span><kbd>P</kbd> Pause &nbsp; <kbd>R</kbd> Restart</span>
   </div>
- </section>
 
- <section class="panel">
-  <h2 class="side-title">📊 Session Statistics</h2>
-  <div class="stat-list">
-   <div class="stat-line"><span>Total Attempts</span><strong id="attempts">0</strong></div>
-   <div class="stat-line"><span>Successful Hits</span><strong id="sideHits">0</strong></div>
-   <div class="stat-line"><span>Misses</span><strong id="sideMisses">0</strong></div>
-   <div class="stat-line"><span>Avg. Reaction</span><strong id="avgReaction">--</strong></div>
-   <div class="stat-line"><span>Best Reaction</span><strong id="bestReaction">--</strong></div>
+  <div class="result-panel" id="resultPanel">
+   <div class="result-heading">ARENA <span>REPORT</span></div>
+   <div class="result-grid">
+    <div class="result-item"><strong id="finalScore">0</strong><small>FINAL SCORE</small></div>
+    <div class="result-item"><strong id="finalAccuracy">0%</strong><small>ACCURACY</small></div>
+    <div class="result-item"><strong id="finalHits">0</strong><small>TARGET HITS</small></div>
+    <div class="result-item"><strong id="finalReaction">0 ms</strong><small>AVG REACTION</small></div>
+    <div class="result-item"><strong id="finalMisses">0</strong><small>MISSES</small></div>
+    <div class="result-item"><strong id="finalCombo">0</strong><small>BEST COMBO</small></div>
+    <div class="result-item"><strong id="finalRate">0</strong><small>HITS / MIN</small></div>
+    <div class="result-item"><strong id="finalBest">0</strong><small>PERSONAL BEST</small></div>
+   </div>
+   <div class="result-actions">
+    <button class="btn primary" id="playAgain">↻ PLAY AGAIN</button>
+    <button class="btn" id="copyResult">▣ COPY RESULT</button>
+   </div>
   </div>
  </section>
 
- <section class="panel">
-  <h2 class="side-title">💡 Pro Tip</h2>
-  <p class="tip">
-   Focus on the center of the target. Try to stay accurate instead of clicking randomly. Your score improves with successful hits and accuracy.
-  </p>
+ <section class="content-section">
+  <article class="info-card">
+   <h2>HOW TO PLAY</h2>
+   <ul>
+    <li>Choose a game duration and difficulty.</li>
+    <li>Press Start Game to enter the arena.</li>
+    <li>Click or tap the glowing targets as quickly as you can.</li>
+    <li>Build combos by hitting targets consecutively.</li>
+    <li>Try to improve your score and accuracy every round.</li>
+   </ul>
+  </article>
+  <article class="info-card">
+   <h2>ABOUT NEON ARENA</h2>
+   <p>Neon Arena 3D is a browser-based arcade reflex game. It uses a perspective-styled arena, animated energy targets and visual hit effects to create a futuristic training experience.</p>
+   <p>Your best score is saved locally in this browser. No account is needed.</p>
+  </article>
  </section>
+</main>
 
-</aside>
-</div>
-
-<section class="info">
- <h2>About Aim Trainer</h2>
- <p>Toolora AI Aim Trainer is a free browser-based reaction and precision game. Targets appear at different positions inside the practice arena. Hit them as quickly and accurately as possible before the timer ends.</p>
-
- <h3>How to Play</h3>
- <ul>
-  <li>Select a game duration: 15, 30 or 60 seconds.</li>
-  <li>Choose Easy, Medium or Hard difficulty.</li>
-  <li>Press Start Game to begin.</li>
-  <li>Click or tap the targets as they appear.</li>
-  <li>Try to achieve a high score while maintaining accuracy.</li>
-  <li>Check your results and personal best after the session.</li>
- </ul>
-
- <h3>Mobile and Desktop Support</h3>
- <p>The game supports mouse clicks on desktop and touch input on mobile devices. The practice arena automatically adjusts to the available screen size.</p>
-
- <h3>Frequently Asked Questions</h3>
- <h3>Is Aim Trainer free?</h3>
- <p>Yes. This browser game is free to play and does not require registration.</p>
-
- <h3>Does it work on mobile?</h3>
- <p>Yes. You can play using your phone's touchscreen or a desktop mouse.</p>
-
- <h3>Is my best score saved?</h3>
- <p>Your personal best is stored locally in your browser using local storage. It may not transfer to another device or browser.</p>
-</section>
-
-<footer class="footer">
- © 2026 Toolora AI · Free Online Games
-<br><br>
-<a href="index.html">Home</a> ·
-<a href="speed-click-test.html">Speed Click Test</a> ·
-<a href="color-reflex.html">Color Reflex</a> ·
-<a href="privacy.html">Privacy</a>
+<footer>
+ <p>© 2026 Toolora AI · <a href="privacy.html">Privacy Policy</a> · <a href="contact.html">Contact</a></p>
 </footer>
 
 <script>
+(() => {
 "use strict";
 
+const canvas = document.getElementById("arena");
+const ctx = canvas.getContext("2d");
 const $ = id => document.getElementById(id);
 
-const arena = $("arena");
-
-const settings = {
- duration:30,
- difficulty:"easy",
- sound:true
+const state = {
+ running:false,paused:false,finished:false,
+ duration:30,timeLeft:30,difficulty:"normal",
+ score:0,hits:0,misses:0,combo:0,bestCombo:0,
+ reactions:[],targets:[],particles:[],
+ startAt:0,lastFrame:0,lastSpawn:0,
+ sound:false,audio:null,raf:0,
+ width:0,height:0,scale:1,
+ best:Number(localStorage.getItem("toolora_aim_best") || 0)
 };
 
 const difficultySettings = {
- easy:{size:76,moving:false,points:10},
- medium:{size:57,moving:false,points:15},
- hard:{size:43,moving:true,points:20}
+ easy:{radius:31,speed:.75,interval:1050,points:100},
+ normal:{radius:25,speed:1,interval:850,points:120},
+ hard:{radius:19,speed:1.35,interval:650,points:150}
 };
 
-let state = "ready";
-let score = 0;
-let hits = 0;
-let misses = 0;
-let timeLeft = 30;
-let deadline = 0;
-let timerInterval = null;
-let moveInterval = null;
-let targetElement = null;
-let targetBorn = 0;
-let reactionTimes = [];
-let bestScore = 0;
-let bestReaction = null;
-let audioContext = null;
-let sessionStarted = false;
+function resizeCanvas(){
+ const rect=canvas.getBoundingClientRect();
+ const dpr=Math.min(window.devicePixelRatio||1,2);
+ state.width=rect.width;
+ state.height=rect.height;
+ canvas.width=Math.round(rect.width*dpr);
+ canvas.height=Math.round(rect.height*dpr);
+ state.scale=dpr;
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ drawArena(performance.now());
+}
+window.addEventListener("resize",resizeCanvas);
 
-try{
- bestScore = Number(localStorage.getItem("toolora_aim_best") || 0);
-}catch(e){}
-$("best").textContent = bestScore;
+function rand(min,max){return Math.random()*(max-min)+min}
 
-try{
- const storedReaction = localStorage.getItem("toolora_aim_reaction");
- if(storedReaction !== null) bestReaction = Number(storedReaction);
-}catch(e){}
-renderStats();
+function arenaBackground(now){
+ const w=state.width,h=state.height;
+ const sky=ctx.createLinearGradient(0,0,0,h);
+ sky.addColorStop(0,"#102d40");
+ sky.addColorStop(.48,"#0a1c2b");
+ sky.addColorStop(1,"#030a12");
+ ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
 
-function playTone(frequency=650){
- if(!settings.sound) return;
+ // Distant atmospheric glow
+ const glow=ctx.createRadialGradient(w*.5,h*.48,2,w*.5,h*.48,w*.55);
+ glow.addColorStop(0,"rgba(38,174,205,.17)");
+ glow.addColorStop(1,"rgba(2,12,20,0)");
+ ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+
+ // Perspective floor
+ const horizon=h*.49;
+ ctx.fillStyle="#071722";
+ ctx.beginPath();ctx.moveTo(0,horizon);ctx.lineTo(w,horizon);ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.closePath();ctx.fill();
+
+ // Floor grid converging to vanishing point
+ ctx.save();
+ ctx.beginPath();ctx.rect(0,horizon,w,h-horizon);ctx.clip();
+ ctx.strokeStyle="rgba(48,202,231,.22)";
+ ctx.lineWidth=1;
+ const vanX=w/2;
+ for(let i=-12;i<=12;i++){
+  ctx.beginPath();ctx.moveTo(vanX+i*2,horizon);ctx.lineTo(vanX+i*w*.105,h);ctx.stroke();
+ }
+ for(let j=0;j<15;j++){
+  const p=(j/14);
+  const y=horizon+(h-horizon)*p*p;
+  ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();
+ }
+ // Moving floor scan line
+ const scan=(now*.00009)%1;
+ const sy=horizon+(h-horizon)*scan*scan;
+ ctx.strokeStyle="rgba(67,245,255,.42)";
+ ctx.shadowColor="#43f5ff";ctx.shadowBlur=10;
+ ctx.beginPath();ctx.moveTo(0,sy);ctx.lineTo(w,sy);ctx.stroke();
+ ctx.restore();
+
+ // Arena side pillars
+ for(let side=0;side<2;side++){
+  const x=side===0?w*.07:w*.93;
+  ctx.fillStyle="rgba(10,45,63,.8)";
+  ctx.beginPath();
+  if(side===0){ctx.moveTo(0,h*.18);ctx.lineTo(x,h*.28);ctx.lineTo(x,h*.82);ctx.lineTo(0,h*.92)}
+  else{ctx.moveTo(w,h*.18);ctx.lineTo(x,h*.28);ctx.lineTo(x,h*.82);ctx.lineTo(w,h*.92)}
+  ctx.closePath();ctx.fill();
+  ctx.strokeStyle="rgba(67,245,255,.35)";
+  ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(x,h*.28);ctx.lineTo(x,h*.82);ctx.stroke();
+ }
+ // Distant portal
+ const pulse=1+Math.sin(now*.0018)*.025;
+ ctx.save();ctx.translate(w/2,h*.43);ctx.scale(pulse,1);
+ for(let i=0;i<3;i++){
+  ctx.beginPath();ctx.ellipse(0,0,Math.min(w*.19,180)-i*13,Math.min(h*.21,110)-i*9,0,0,Math.PI*2);
+  ctx.strokeStyle=`rgba(67,245,255,${.28-i*.06})`;
+  ctx.lineWidth=2;ctx.shadowColor="#43f5ff";ctx.shadowBlur=12;ctx.stroke();
+ }
+ ctx.restore();
+}
+
+function drawTarget(t,now){
+ const age=(now-t.born)/1000;
+ const pulse=1+Math.sin(now*.008+t.phase)*.08;
+ const r=t.radius*pulse;
+ const depth=t.depth;
+ const x=t.x,y=t.y;
+ ctx.save();
+ ctx.translate(x,y);
+ ctx.scale(depth,depth);
+
+ // Outer halo
+ const halo=ctx.createRadialGradient(0,0,r*.15,0,0,r*2.2);
+ halo.addColorStop(0,"rgba(67,245,255,.25)");
+ halo.addColorStop(.55,"rgba(67,245,255,.08)");
+ halo.addColorStop(1,"rgba(67,245,255,0)");
+ ctx.fillStyle=halo;ctx.beginPath();ctx.arc(0,0,r*2.2,0,Math.PI*2);ctx.fill();
+
+ // Soft shadow / depth ring
+ ctx.beginPath();ctx.arc(0,0,r*1.35,0,Math.PI*2);
+ ctx.strokeStyle="rgba(0,0,0,.45)";ctx.lineWidth=7;ctx.stroke();
+
+ // Target rings
+ const colors=["#43f5ff","#a3ffff","#238dff"];
+ for(let i=0;i<3;i++){
+  const rr=r*(1-i*.27);
+  ctx.beginPath();ctx.arc(0,0,rr,0,Math.PI*2);
+  ctx.strokeStyle=colors[i];ctx.lineWidth=i===0?3:2;
+  ctx.shadowColor=colors[i];ctx.shadowBlur=13;ctx.stroke();
+ }
+ // Glass core
+ const core=ctx.createRadialGradient(-r*.25,-r*.3,1,0,0,r*.72);
+ core.addColorStop(0,"#e9ffff");
+ core.addColorStop(.22,"#8effff");
+ core.addColorStop(.62,"#1b9fb9");
+ core.addColorStop(1,"#073d59");
+ ctx.fillStyle=core;ctx.beginPath();ctx.arc(0,0,r*.68,0,Math.PI*2);ctx.fill();
+ ctx.strokeStyle="rgba(255,255,255,.8)";ctx.lineWidth=1.3;ctx.stroke();
+
+ // Highlight
+ ctx.fillStyle="rgba(255,255,255,.7)";
+ ctx.beginPath();ctx.ellipse(-r*.2,-r*.27,r*.17,r*.09,-.6,0,Math.PI*2);ctx.fill();
+
+ // Orbiting marker
+ const a=now*.0015+t.phase;
+ ctx.strokeStyle="rgba(161,255,255,.85)";ctx.lineWidth=2;
+ ctx.beginPath();ctx.arc(0,0,r*1.5,a,a+Math.PI*.65);ctx.stroke();
+ ctx.restore();
+}
+
+function drawParticles(now){
+ state.particles=state.particles.filter(p=>now-p.born<550);
+ for(const p of state.particles){
+  const progress=(now-p.born)/550;
+  const alpha=1-progress;
+  ctx.globalAlpha=alpha;
+  ctx.fillStyle=p.color;
+  ctx.shadowColor=p.color;ctx.shadowBlur=9;
+  ctx.beginPath();ctx.arc(p.x+ p.vx*progress*35,p.y+p.vy*progress*35,Math.max(1,p.size*(1-progress)),0,Math.PI*2);ctx.fill();
+ }
+ ctx.globalAlpha=1;ctx.shadowBlur=0;
+}
+
+function drawArena(now){
+ if(!state.width||!state.height)return;
+ arenaBackground(now);
+ // Targets behind closer targets
+ [...state.targets].sort((a,b)=>a.depth-b.depth).forEach(t=>drawTarget(t,now));
+ drawParticles(now);
+}
+
+function spawnTarget(now){
+ const cfg=difficultySettings[state.difficulty];
+ const w=state.width,h=state.height;
+ const depth=rand(.75,1.25);
+ const radius=cfg.radius*depth;
+ const margin=radius*2+15;
+ const minY=h*.25,maxY=h*.78;
+ state.targets.push({
+  x:rand(margin,w-margin),
+  y:rand(minY,maxY),
+  radius,depth,
+  born:now,phase:rand(0,Math.PI*2)
+ });
+ if(state.targets.length>3)state.targets.shift();
+}
+
+function playTone(freq=600,duration=.07){
+ if(!state.sound)return;
  try{
-  audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
-  if(audioContext.state==="suspended") audioContext.resume();
-  const oscillator = audioContext.createOscillator();
-  const gain = audioContext.createGain();
-  oscillator.connect(gain);
-  gain.connect(audioContext.destination);
-  oscillator.frequency.value=frequency;
-  gain.gain.setValueAtTime(.06,audioContext.currentTime);
-  gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+.12);
-  oscillator.start();
-  oscillator.stop(audioContext.currentTime+.13);
+  const AudioContext=window.AudioContext||window.webkitAudioContext;
+  if(!state.audio)state.audio=new AudioContext();
+  if(state.audio.state==="suspended")state.audio.resume();
+  const osc=state.audio.createOscillator();
+  const gain=state.audio.createGain();
+  osc.type="sine";osc.frequency.value=freq;
+  gain.gain.setValueAtTime(.07,state.audio.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,state.audio.currentTime+duration);
+  osc.connect(gain);gain.connect(state.audio.destination);
+  osc.start();osc.stop(state.audio.currentTime+duration);
  }catch(e){}
 }
 
-function accuracy(){
- const total=hits+misses;
- return total ? Math.round((hits/total)*100) : 0;
-}
-
-function averageReaction(){
- if(!reactionTimes.length) return null;
- return reactionTimes.reduce((a,b)=>a+b,0)/reactionTimes.length;
-}
-
-function renderStats(){
- $("score").textContent=score;
- $("hits").textContent=hits;
- $("accuracy").textContent=accuracy()+"%";
- $("sideHits").textContent=hits;
- $("sideMisses").textContent=misses;
- $("attempts").textContent=hits+misses;
-
- const avg=averageReaction();
- $("avgReaction").textContent=avg===null?"--":Math.round(avg)+" ms";
- $("bestReaction").textContent=bestReaction===null?"--":bestReaction+" ms";
-}
-
-function clearGameTimers(){
- clearInterval(timerInterval);
- clearInterval(moveInterval);
- timerInterval=null;
- moveInterval=null;
-}
-
-function removeTarget(){
- if(targetElement){
-  targetElement.remove();
-  targetElement=null;
+function addBurst(x,y){
+ for(let i=0;i<15;i++){
+  const a=rand(0,Math.PI*2),speed=rand(.4,2.4);
+  state.particles.push({
+   x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,
+   size:rand(2,5),born:performance.now(),
+   color:Math.random()>.25?"#43f5ff":"#ffb45e"
+  });
  }
 }
 
-function clearArena(){
- removeTarget();
- $("arenaMessage").classList.add("hidden");
+function updateHUD(){
+ $("score").textContent=String(state.score).padStart(4,"0");
+ $("time").textContent=Math.max(0,state.timeLeft).toFixed(1);
+ $("accuracy").textContent=(state.hits+state.misses?
+  Math.round(state.hits/(state.hits+state.misses)*100):100)+"%";
+ $("combo").textContent="x"+state.combo;
+ $("arenaMode").textContent=state.difficulty.toUpperCase()+" // "+state.duration+" SEC";
 }
 
-function setStatus(message){
- $("statusLabel").textContent=message;
-}
+function gameLoop(now){
+ if(!state.running||state.paused)return;
+ const dt=Math.min((now-state.lastFrame)/1000,.05);
+ state.lastFrame=now;
+ state.timeLeft=Math.max(0,state.duration-(now-state.startAt)/1000);
 
-function setTimeDisplay(){
- $("time").textContent=Math.max(0,Math.ceil(timeLeft));
-}
+ const cfg=difficultySettings[state.difficulty];
+ if(now-state.lastSpawn>cfg.interval && state.targets.length<3){
+  spawnTarget(now);state.lastSpawn=now;
+ }
+ // Targets drift gently, creating a moving 3D arcade challenge
+ for(const t of state.targets){
+  t.x+=Math.sin(now*.0008+t.phase)*cfg.speed*.18;
+  t.y+=Math.cos(now*.0007+t.phase)*cfg.speed*.12;
+ }
+ drawArena(now);updateHUD();
 
-function setChoice(group,value){
- document.querySelectorAll("#"+group+" .choice").forEach(button=>{
-  button.classList.toggle("selected",button.dataset.value===String(value));
- });
-}
-
-$("durationChoices").addEventListener("click",event=>{
- const button=event.target.closest(".choice");
- if(!button || state==="running" || state==="paused") return;
- settings.duration=Number(button.dataset.value);
- timeLeft=settings.duration;
- setTimeDisplay();
- setChoice("durationChoices",settings.duration);
-});
-
-$("difficultyChoices").addEventListener("click",event=>{
- const button=event.target.closest(".choice");
- if(!button || state==="running" || state==="paused") return;
- settings.difficulty=button.dataset.value;
- setChoice("difficultyChoices",settings.difficulty);
-});
-
-$("soundBtn").addEventListener("click",()=>{
- settings.sound=!settings.sound;
- $("soundBtn").textContent=settings.sound?"🔊 Sound: ON":"🔇 Sound: OFF";
-});
-
-function resetSession(){
- clearGameTimers();
- removeTarget();
-
- score=0;
- hits=0;
- misses=0;
- reactionTimes=[];
- timeLeft=settings.duration;
- state="ready";
- sessionStarted=false;
-
- setTimeDisplay();
- renderStats();
-
- $("pauseBtn").disabled=true;
- $("pauseBtn").textContent="Ⅱ PAUSE";
- $("resultOverlay").classList.add("hidden");
- $("arenaMessage").classList.remove("hidden");
- $("arenaMessage").innerHTML=`
-  <div class="big">🎯</div>
-  <strong>Ready to test your aim?</strong>
-  <p>Choose your settings and press Start Game.<br>Hit as many targets as you can!</p>
- `;
- $("startBtn").textContent="▶ START GAME";
- setStatus("READY TO PLAY");
+ if(state.timeLeft<=0){finishGame();return}
+ state.raf=requestAnimationFrame(gameLoop);
 }
 
 function startGame(){
- if(state==="running") return;
-
- if(state==="paused"){
-  resumeGame();
-  return;
- }
-
- resetSession();
- state="running";
- sessionStarted=true;
-
- $("arenaMessage").classList.add("hidden");
- $("resultOverlay").classList.add("hidden");
- $("pauseBtn").disabled=false;
- $("startBtn").textContent="▶ GAME RUNNING";
- setStatus("GAME LIVE");
-
- deadline=Date.now()+settings.duration*1000;
- timeLeft=settings.duration;
- setTimeDisplay();
-
- spawnTarget();
- startTimer();
+ cancelAnimationFrame(state.raf);
+ state.running=true;state.paused=false;state.finished=false;
+ state.score=0;state.hits=0;state.misses=0;
+ state.combo=0;state.bestCombo=0;state.reactions=[];
+ state.targets=[];state.particles=[];
+ state.timeLeft=state.duration;
+ const now=performance.now();
+ state.startAt=now;state.lastFrame=now;state.lastSpawn=now-1000;
+ $("overlay").classList.add("hidden");
+ $("resultPanel").classList.remove("show");
+ $("startBtn").textContent="↻ RESTART";
+ $("pauseBtn").disabled=false;$("pauseBtn").textContent="Ⅱ PAUSE";
+ spawnTarget(now);
+ updateHUD();
+ state.raf=requestAnimationFrame(gameLoop);
 }
-
-function startTimer(){
- clearInterval(timerInterval);
- timerInterval=setInterval(()=>{
-  if(state!=="running") return;
-
-  timeLeft=Math.max(0,(deadline-Date.now())/1000);
-  setTimeDisplay();
-
-  if(timeLeft<=0){
-   finishGame();
-  }
- },80);
-}
-
-function randomPosition(size){
- const rect=arena.getBoundingClientRect();
- const padding=12;
- const maxX=Math.max(padding,rect.width-size-padding);
- const maxY=Math.max(padding,rect.height-size-padding);
-
- return {
-  x:padding+Math.random()*(maxX-padding),
-  y:padding+Math.random()*(maxY-padding)
- };
-}
-
-function spawnTarget(){
- if(state!=="running") return;
-
- removeTarget();
-
- const config=difficultySettings[settings.difficulty];
- const size=Math.min(config.size,arena.clientWidth*.25);
- const position=randomPosition(size);
-
- const target=document.createElement("button");
- target.type="button";
- target.className="target";
- target.setAttribute("aria-label","Hit target");
- target.style.width=size+"px";
- target.style.height=size+"px";
- target.style.left=position.x+"px";
- target.style.top=position.y+"px";
-
- target.addEventListener("pointerdown",event=>{
-  event.preventDefault();
-  event.stopPropagation();
-  hitTarget(target);
- });
-
- arena.appendChild(target);
- targetElement=target;
- targetBorn=performance.now();
-
- if(config.moving){
-  moveInterval=setInterval(()=>{
-   if(state!=="running" || targetElement!==target) return;
-   const next=randomPosition(size);
-   target.style.left=next.x+"px";
-   target.style.top=next.y+"px";
-  },700);
- }
-}
-
-function hitTarget(target){
- if(state!=="running" || target!==targetElement) return;
-
- const reaction=Math.round(performance.now()-targetBorn);
- reactionTimes.push(reaction);
-
- hits++;
- const points=difficultySettings[settings.difficulty].points;
- const speedBonus=Math.max(0,Math.round((1000-reaction)/100));
- score+=points+speedBonus;
-
- target.classList.add("hit");
- targetElement=null;
- clearInterval(moveInterval);
- moveInterval=null;
-
- playTone(820);
- renderStats();
-
- setTimeout(()=>{
-  if(state==="running") spawnTarget();
- },100);
-}
-
-arena.addEventListener("pointerdown",event=>{
- if(state!=="running") return;
- if(event.target.closest(".target")) return;
-
- misses++;
- renderStats();
- playTone(190);
-});
 
 function pauseGame(){
- if(state!=="running") return;
-
- timeLeft=Math.max(0,(deadline-Date.now())/1000);
- clearGameTimers();
- removeTarget();
-
- state="paused";
- setTimeDisplay();
- $("pauseBtn").textContent="▶ RESUME";
- $("startBtn").textContent="▶ RESUME";
- $("arenaMessage").classList.remove("hidden");
- $("arenaMessage").innerHTML=`
-  <div class="big">⏸️</div>
-  <strong>Game Paused</strong>
-  <p>Take a break. Resume when you're ready.</p>
- `;
- setStatus("PAUSED");
-}
-
-function resumeGame(){
- if(state!=="paused") return;
-
- state="running";
- deadline=Date.now()+timeLeft*1000;
- $("arenaMessage").classList.add("hidden");
- $("pauseBtn").textContent="Ⅱ PAUSE";
- $("startBtn").textContent="▶ GAME RUNNING";
- setStatus("GAME LIVE");
-
- spawnTarget();
- startTimer();
+ if(!state.running)return;
+ state.paused=!state.paused;
+ if(state.paused){
+  cancelAnimationFrame(state.raf);
+  state.pauseAt=performance.now();
+  $("pauseBtn").textContent="▶ RESUME";
+  $("overlay").classList.remove("hidden");
+  $("overlay").innerHTML='<div class="message-title">GAME <span>PAUSED</span></div><div class="message-text">Take a breath. Resume when ready.</div>';
+ }else{
+  const now=performance.now();
+  state.startAt+=now-state.pauseAt;
+  state.lastFrame=now;
+  state.lastSpawn=now;
+  $("pauseBtn").textContent="Ⅱ PAUSE";
+  $("overlay").classList.add("hidden");
+  state.raf=requestAnimationFrame(gameLoop);
+ }
 }
 
 function finishGame(){
- if(state==="finished") return;
-
- clearGameTimers();
- removeTarget();
- state="finished";
- timeLeft=0;
- setTimeDisplay();
-
+ state.running=false;state.paused=false;state.finished=true;
+ cancelAnimationFrame(state.raf);
+ state.timeLeft=0;
+ state.best=Math.max(state.best,state.score);
+ localStorage.setItem("toolora_aim_best",String(state.best));
+ const total=state.hits+state.misses;
+ const accuracy=total?Math.round(state.hits/total*100):0;
+ const avg=state.reactions.length?
+  Math.round(state.reactions.reduce((a,b)=>a+b,0)/state.reactions.length):0;
+ $("finalScore").textContent=state.score;
+ $("finalAccuracy").textContent=accuracy+"%";
+ $("finalHits").textContent=state.hits;
+ $("finalReaction").textContent=avg+" ms";
+ $("finalMisses").textContent=state.misses;
+ $("finalCombo").textContent=state.bestCombo;
+ $("finalRate").textContent=Math.round(state.hits/(state.duration/60));
+ $("finalBest").textContent=state.best;
+ $("resultPanel").classList.add("show");
+ $("overlay").classList.remove("hidden");
+ $("overlay").innerHTML='<div class="message-title">SESSION <span>COMPLETE</span></div><div class="message-text">Your arena report is ready below.</div>';
+ $("startBtn").textContent="▶ PLAY AGAIN";
  $("pauseBtn").disabled=true;
- $("startBtn").textContent="▶ START AGAIN";
- setStatus("SESSION COMPLETE");
-
- const avg=averageReaction();
- const currentBest=bestScore;
-
- if(score>bestScore){
-  bestScore=score;
-  try{localStorage.setItem("toolora_aim_best",String(bestScore));}catch(e){}
- }
- $("best").textContent=bestScore;
-
- if(avg!==null && (bestReaction===null || avg<bestReaction)){
-  bestReaction=Math.round(avg);
-  try{localStorage.setItem("toolora_aim_reaction",String(bestReaction));}catch(e){}
- }
-
- $("resultScore").textContent=score;
- $("resultHits").textContent=hits;
- $("resultMisses").textContent=misses;
- $("resultAccuracy").textContent=accuracy()+"%";
- $("resultReaction").textContent=avg===null?"--":Math.round(avg)+" ms";
-
- $("resultIcon").textContent=score>currentBest && score>0?"🏆":"🎯";
- $("resultTitle").textContent=score>currentBest && score>0?"New Personal Best!":"Challenge Complete!";
-
- $("resultOverlay").classList.remove("hidden");
- $("arenaMessage").classList.add("hidden");
-
- renderStats();
- playTone(700);
+ drawArena(performance.now());updateHUD();
 }
 
-$("startBtn").addEventListener("click",()=>{
- if(state==="paused") resumeGame();
- else if(state!=="running") startGame();
-});
+function resetGame(){
+ cancelAnimationFrame(state.raf);
+ state.running=false;state.paused=false;state.finished=false;
+ state.score=0;state.hits=0;state.misses=0;state.combo=0;
+ state.bestCombo=0;state.reactions=[];state.targets=[];state.particles=[];
+ state.timeLeft=state.duration;
+ $("resultPanel").classList.remove("show");
+ $("overlay").classList.remove("hidden");
+ $("overlay").innerHTML='<div class="message-title">READY TO <span>ENTER?</span></div><div class="message-text">Hit the glowing energy targets. Avoid empty clicks.</div>';
+ $("startBtn").textContent="▶ START GAME";
+ $("pauseBtn").disabled=true;$("pauseBtn").textContent="Ⅱ PAUSE";
+ updateHUD();drawArena(performance.now());
+}
 
-$("pauseBtn").addEventListener("click",()=>{
- if(state==="running") pauseGame();
- else if(state==="paused") resumeGame();
-});
-
-$("resetBtn").addEventListener("click",resetSession);
-$("againBtn").addEventListener("click",startGame);
-
-document.addEventListener("visibilitychange",()=>{
- if(document.hidden && state==="running"){
-  pauseGame();
+function handleHit(event){
+ if(!state.running||state.paused)return;
+ const rect=canvas.getBoundingClientRect();
+ const x=event.clientX-rect.left;
+ const y=event.clientY-rect.top;
+ let hitIndex=-1;
+ // Check front-most targets first
+ for(let i=state.targets.length-1;i>=0;i--){
+  const t=state.targets[i];
+  const distance=Math.hypot(x-t.x,y-t.y);
+  if(distance<t.radius*t.depth*1.25){hitIndex=i;break}
  }
-});
-
-window.addEventListener("resize",()=>{
- if(state==="running" && targetElement){
-  const config=difficultySettings[settings.difficulty];
-  const size=Math.min(config.size,arena.clientWidth*.25);
-  const position=randomPosition(size);
-  targetElement.style.left=position.x+"px";
-  targetElement.style.top=position.y+"px";
+ if(hitIndex>=0){
+  const t=state.targets.splice(hitIndex,1)[0];
+  const reaction=Math.round(performance.now()-t.born);
+  state.reactions.push(reaction);
+  state.hits++;state.combo++;
+  state.bestCombo=Math.max(state.bestCombo,state.combo);
+  const cfg=difficultySettings[state.difficulty];
+  const speedBonus=Math.max(0,Math.round((900-reaction)/20));
+  const comboBonus=Math.min(state.combo*5,100);
+  state.score+=cfg.points+speedBonus+comboBonus;
+  addBurst(t.x,t.y);playTone(650+Math.min(state.combo*18,300),.08);
+  spawnTarget(performance.now());
+ }else{
+  state.misses++;state.combo=0;playTone(180,.06);
+  // Small miss ripple at click location
+  state.particles.push({x,y,vx:0,vy:0,size:8,born:performance.now(),color:"#ff9d43"});
  }
+ updateHUD();
+}
+
+canvas.addEventListener("pointerdown",handleHit);
+
+$("startBtn").addEventListener("click",startGame);
+$("pauseBtn").addEventListener("click",pauseGame);
+$("resetBtn").addEventListener("click",resetGame);
+$("playAgain").addEventListener("click",startGame);
+
+$("durationOptions").addEventListener("click",e=>{
+ const b=e.target.closest("button[data-value]");
+ if(!b||state.running)return;
+ state.duration=Number(b.dataset.value);
+ document.querySelectorAll("#durationOptions button").forEach(x=>x.classList.toggle("active",x===b));
+ resetGame();
+});
+$("difficultyOptions").addEventListener("click",e=>{
+ const b=e.target.closest("button[data-value]");
+ if(!b||state.running)return;
+ state.difficulty=b.dataset.value;
+ document.querySelectorAll("#difficultyOptions button").forEach(x=>x.classList.toggle("active",x===b));
+ resetGame();
 });
 
-setTimeDisplay();
+$("soundBtn").addEventListener("click",()=>{
+ state.sound=!state.sound;
+ $("soundBtn").textContent=state.sound?"♫ SOUND ON":"♫ SOUND OFF";
+ $("soundBtn").setAttribute("aria-pressed",String(state.sound));
+ if(state.sound)playTone(600,.08);
+});
+
+$("fullBtn").addEventListener("click",async()=>{
+ try{
+  if(!document.fullscreenElement)await $("arena").parentElement.requestFullscreen();
+  else await document.exitFullscreen();
+ }catch(e){$("fullBtn").textContent="FULLSCREEN UNAVAILABLE"}
+});
+document.addEventListener("fullscreenchange",()=>{
+ $("fullBtn").textContent=document.fullscreenElement?"✕ EXIT FULLSCREEN":"⛶ FULLSCREEN";
+});
+
+document.addEventListener("keydown",e=>{
+ if(["INPUT","TEXTAREA"].includes(document.activeElement.tagName))return;
+ if(e.key.toLowerCase()==="p"&&state.running)pauseGame();
+ if(e.key.toLowerCase()==="r")startGame();
+});
+
+$("copyResult").addEventListener("click",async()=>{
+ const text=`Neon Arena 3D Results
+Score: ${state.score}
+Accuracy: ${$("finalAccuracy").textContent}
+Hits: ${state.hits}
+Misses: ${state.misses}
+Best Combo: ${state.bestCombo}
+Personal Best: ${state.best}`;
+ try{
+  await navigator.clipboard.writeText(text);
+  $("copyResult").textContent="✓ COPIED";
+  setTimeout(()=>$("copyResult").textContent="▣ COPY RESULT",1500);
+ }catch(e){$("copyResult").textContent="COPY NOT AVAILABLE"}
+});
+
+// Initial screen
+resizeCanvas();
+updateHUD();
+})();
 </script>
-
 </body>
 </html>
