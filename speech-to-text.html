@@ -1,0 +1,526 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>Speech to Text Converter | Toolora AI</title>
+<meta name="description" content="Convert your voice into text instantly with Toolora AI Speech to Text. Supports Hindi and English transcription.">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root{
+ --bg:#080808;--panel:#151515;--red:#e50914;
+ --red2:#ff3440;--text:#fff;--muted:#aaa;
+ --border:#303030;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ background:var(--bg);color:var(--text);
+ font-family:'Poppins',sans-serif;min-height:100vh;
+}
+button,select,textarea{font:inherit}
+button{cursor:pointer}
+.navbar{
+ height:75px;padding:0 7%;display:flex;
+ align-items:center;justify-content:space-between;
+ background:#080808;border-bottom:1px solid #222;
+ position:sticky;top:0;z-index:10;
+}
+.logo{font:800 27px 'Outfit';color:var(--red)}
+.logo span{color:#fff}
+.home{
+ text-decoration:none;color:#fff;border:1px solid #444;
+ padding:9px 17px;border-radius:7px;font-size:13px;
+}
+.home:hover{background:var(--red);border-color:var(--red)}
+.hero{
+ text-align:center;padding:65px 20px 40px;
+ background:radial-gradient(ellipse at top,#451014 0%,#16090a 38%,#080808 75%);
+}
+.tag{
+ display:inline-block;color:#ff6870;background:#391014;
+ border:1px solid #702027;padding:7px 15px;
+ border-radius:30px;font-size:11px;letter-spacing:1px;
+}
+.hero h1{
+ font:800 clamp(32px,5vw,55px) 'Outfit';
+ margin:18px 0 10px;
+}
+.hero h1 span{color:var(--red)}
+.hero p{font-size:13px;color:#bbb;max-width:600px;margin:auto}
+.container{max-width:1000px;margin:35px auto;padding:0 20px}
+.workspace{
+ background:linear-gradient(145deg,#191919,#101010);
+ border:1px solid var(--border);border-radius:16px;
+ padding:25px;
+}
+.heading{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:10px;flex-wrap:wrap;margin-bottom:22px;
+}
+.heading h2{font:700 21px 'Outfit'}
+.heading h2 i{color:var(--red);margin-right:8px}
+.support{
+ color:#aaa;font-size:10px;background:#242424;
+ border:1px solid #383838;padding:7px 10px;border-radius:20px;
+}
+.settings{
+ display:grid;grid-template-columns:1fr 1fr;gap:18px;
+ margin-bottom:22px;
+}
+.field label{
+ display:block;color:#bbb;font-size:12px;margin-bottom:8px;
+}
+select{
+ width:100%;background:#090909;color:white;
+ border:1px solid #383838;border-radius:8px;
+ padding:12px;outline:none;font-size:13px;
+}
+select:focus{border-color:var(--red)}
+.mic-area{
+ border:1px solid #333;background:#0c0c0c;
+ border-radius:14px;padding:28px 15px;
+ text-align:center;
+}
+.mic-circle{
+ width:105px;height:105px;border-radius:50%;
+ display:grid;place-items:center;margin:0 auto 15px;
+ background:linear-gradient(145deg,#e50914,#71050b);
+ box-shadow:0 0 35px #e5091450;
+ font-size:35px;transition:.3s;
+}
+.mic-circle.recording{
+ animation:pulse 1.3s infinite;
+}
+@keyframes pulse{
+ 0%{box-shadow:0 0 0 0 #e5091460}
+ 70%{box-shadow:0 0 0 25px #e5091400}
+ 100%{box-shadow:0 0 0 0 #e5091400}
+}
+.mic-area h3{font:700 19px 'Outfit';margin-bottom:6px}
+.mic-area p{color:#999;font-size:12px}
+.timer{color:#ff5962;font:700 20px 'Outfit';margin-top:12px}
+.controls{
+ display:flex;justify-content:center;gap:10px;
+ flex-wrap:wrap;margin-top:22px;
+}
+.btn{
+ border:0;border-radius:8px;padding:12px 19px;
+ font-size:12px;font-weight:700;transition:.2s;
+}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.15)}
+.primary{background:var(--red);color:white}
+.secondary{background:#292929;color:white;border:1px solid #444}
+.danger{background:#391014;color:#ff6870;border:1px solid #76232b}
+.disabled{opacity:.45;cursor:not-allowed}
+.status{
+ margin-top:18px;background:#0b0b0b;
+ border:1px solid #292929;border-radius:8px;
+ padding:12px;color:#aaa;font-size:12px;
+}
+.status i{color:var(--red);margin-right:8px}
+.output{margin-top:25px}
+.output-head{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:10px;flex-wrap:wrap;margin-bottom:12px;
+}
+.output-head h2{font:700 20px 'Outfit'}
+.output-head h2 i{color:var(--red);margin-right:8px}
+.count{color:#888;font-size:11px}
+textarea{
+ width:100%;height:230px;resize:vertical;
+ background:#090909;border:1px solid #383838;
+ border-radius:10px;padding:16px;color:white;
+ outline:none;font-size:14px;line-height:1.8;
+}
+textarea:focus{border-color:var(--red)}
+textarea::placeholder{color:#777}
+.output-actions{
+ display:flex;gap:10px;flex-wrap:wrap;margin-top:13px;
+}
+.features{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:14px;margin-top:22px;
+}
+.feature{
+ padding:19px;background:#141414;
+ border:1px solid #292929;border-radius:12px;
+}
+.feature i{font-size:22px;color:var(--red);margin-bottom:12px}
+.feature h3{font:700 15px 'Outfit';margin-bottom:6px}
+.feature p{font-size:11px;color:#999;line-height:1.7}
+.note{
+ color:#888;text-align:center;font-size:11px;
+ line-height:1.8;margin:28px 0;
+}
+footer{
+ border-top:1px solid #222;padding:25px;
+ text-align:center;color:#777;font-size:11px;
+}
+footer span{color:var(--red)}
+@media(max-width:650px){
+ .settings{grid-template-columns:1fr}
+ .features{grid-template-columns:1fr}
+ .navbar{padding:0 5%}
+ .workspace{padding:17px}
+ .hero{padding-top:45px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+ <div class="logo">TOOLORA<span> AI</span></div>
+ <a href="index.html" class="home">
+  <i class="fa-solid fa-house"></i> Home
+ </a>
+</header>
+
+<section class="hero">
+ <span class="tag"><i class="fa-solid fa-microphone-lines"></i> AI VOICE STUDIO</span>
+ <h1>Speech to <span>Text</span></h1>
+ <p>Speak naturally and turn your voice into editable text. Transcribe, copy and download your words instantly.</p>
+</section>
+
+<main class="container">
+ <section class="workspace">
+
+  <div class="heading">
+   <h2><i class="fa-solid fa-sliders"></i> Transcription Studio</h2>
+   <span class="support">FREE VOICE TOOL</span>
+  </div>
+
+  <div class="settings">
+   <div class="field">
+    <label for="language">Recognition Language</label>
+    <select id="language">
+     <option value="en-IN">English (India)</option>
+     <option value="hi-IN">Hindi (India)</option>
+     <option value="en-US">English (US)</option>
+     <option value="en-GB">English (UK)</option>
+    </select>
+   </div>
+   <div class="field">
+    <label for="mode">Recognition Mode</label>
+    <select id="mode">
+     <option value="continuous">Continuous – Long Speech</option>
+     <option value="single">Single – Short Speech</option>
+    </select>
+   </div>
+  </div>
+
+  <div class="mic-area">
+   <div class="mic-circle" id="micCircle">
+    <i class="fa-solid fa-microphone"></i>
+   </div>
+   <h3 id="micTitle">Ready to Listen</h3>
+   <p id="micDescription">Press Start Recording and begin speaking.</p>
+   <div class="timer" id="timer">00:00</div>
+
+   <div class="controls">
+    <button class="btn primary" id="startBtn">
+     <i class="fa-solid fa-microphone"></i> Start Recording
+    </button>
+    <button class="btn secondary" id="pauseBtn" disabled>
+     <i class="fa-solid fa-pause"></i> Pause
+    </button>
+    <button class="btn danger" id="stopBtn" disabled>
+     <i class="fa-solid fa-stop"></i> Stop
+    </button>
+   </div>
+  </div>
+
+  <div class="status" id="status">
+   <i class="fa-solid fa-circle-info"></i>
+   <span>Ready. Allow microphone access when your browser asks.</span>
+  </div>
+
+  <div class="output">
+   <div class="output-head">
+    <h2><i class="fa-solid fa-file-lines"></i> Transcribed Text</h2>
+    <span class="count" id="count">0 words · 0 characters</span>
+   </div>
+
+   <textarea id="outputText" placeholder="Your recognized speech will appear here... You can also edit or type text manually."></textarea>
+
+   <div class="output-actions">
+    <button class="btn primary" id="downloadBtn">
+     <i class="fa-solid fa-download"></i> Download TXT
+    </button>
+    <button class="btn secondary" id="copyBtn">
+     <i class="fa-solid fa-copy"></i> Copy Text
+    </button>
+    <button class="btn secondary" id="clearBtn">
+     <i class="fa-solid fa-trash"></i> Clear
+    </button>
+   </div>
+  </div>
+
+ </section>
+
+ <section class="features">
+  <div class="feature">
+   <i class="fa-solid fa-language"></i>
+   <h3>Hindi & English</h3>
+   <p>Choose a supported language for your speech recognition.</p>
+  </div>
+  <div class="feature">
+   <i class="fa-solid fa-bolt"></i>
+   <h3>Live Transcription</h3>
+   <p>Watch recognized words appear while you speak.</p>
+  </div>
+  <div class="feature">
+   <i class="fa-solid fa-file-arrow-down"></i>
+   <h3>Download Text</h3>
+   <p>Save your transcription as an editable TXT file.</p>
+  </div>
+ </section>
+
+ <p class="note">
+  Microphone permission is required. Speech recognition support depends on your browser.
+  Chrome generally provides the best compatibility. Recognition may require an internet connection.
+ </p>
+</main>
+
+<footer>
+ © 2026 <span>Toolora AI</span> — Smart Tools for Everyone
+</footer>
+
+<script>
+const SpeechRecognition =
+ window.SpeechRecognition || window.webkitSpeechRecognition;
+
+const language=document.getElementById("language");
+const mode=document.getElementById("mode");
+const output=document.getElementById("outputText");
+const startBtn=document.getElementById("startBtn");
+const pauseBtn=document.getElementById("pauseBtn");
+const stopBtn=document.getElementById("stopBtn");
+const statusBox=document.getElementById("status");
+const micCircle=document.getElementById("micCircle");
+
+let recognition=null;
+let recording=false;
+let paused=false;
+let finalText="";
+let timerInterval=null;
+let seconds=0;
+
+function status(message){
+ statusBox.querySelector("span").textContent=message;
+}
+
+function updateCount(){
+ const text=output.value.trim();
+ const words=text?text.split(/\s+/).length:0;
+ document.getElementById("count").textContent=
+  words+" words · "+output.value.length+" characters";
+}
+
+function updateTimer(){
+ seconds++;
+ const mins=String(Math.floor(seconds/60)).padStart(2,"0");
+ const secs=String(seconds%60).padStart(2,"0");
+ document.getElementById("timer").textContent=mins+":"+secs;
+}
+
+function stopTimer(){
+ clearInterval(timerInterval);
+ timerInterval=null;
+}
+
+function resetControls(){
+ recording=false;
+ paused=false;
+ micCircle.classList.remove("recording");
+ document.getElementById("micTitle").textContent="Ready to Listen";
+ document.getElementById("micDescription").textContent="Press Start Recording and begin speaking.";
+ startBtn.disabled=false;
+ pauseBtn.disabled=true;
+ stopBtn.disabled=true;
+ pauseBtn.innerHTML='<i class="fa-solid fa-pause"></i> Pause';
+ stopTimer();
+}
+
+function createRecognition(){
+ if(!SpeechRecognition){
+  status("Speech recognition is not supported. Please use a compatible browser such as Chrome.");
+  startBtn.disabled=true;
+  return null;
+ }
+
+ const r=new SpeechRecognition();
+ r.lang=language.value;
+ r.continuous=mode.value==="continuous";
+ r.interimResults=true;
+ r.maxAlternatives=1;
+
+ r.onstart=()=>{
+  recording=true;
+  paused=false;
+  micCircle.classList.add("recording");
+  document.getElementById("micTitle").textContent="Listening...";
+  document.getElementById("micDescription").textContent="Speak clearly into your microphone.";
+  startBtn.disabled=true;
+  pauseBtn.disabled=false;
+  stopBtn.disabled=false;
+  status("Microphone is active. Listening to your voice...");
+  if(!timerInterval) timerInterval=setInterval(updateTimer,1000);
+ };
+
+ r.onresult=(event)=>{
+  let interim="";
+  for(let i=event.resultIndex;i<event.results.length;i++){
+   const transcript=event.results[i][0].transcript;
+   if(event.results[i].isFinal){
+    finalText+=transcript+" ";
+   }else{
+    interim+=transcript;
+   }
+  }
+  output.value=finalText+interim;
+  updateCount();
+ };
+
+ r.onerror=(event)=>{
+  let message="Recognition error: "+event.error;
+  if(event.error==="not-allowed") message="Microphone permission denied. Allow microphone access in browser settings.";
+  if(event.error==="no-speech") message="No speech detected. Try speaking again.";
+  status(message);
+ };
+
+ r.onend=()=>{
+  if(recording && !paused){
+   resetControls();
+   status("Recording ended. Your text is ready.");
+  }
+ };
+
+ return r;
+}
+
+startBtn.addEventListener("click",()=>{
+ if(!SpeechRecognition){
+  status("Your browser does not support Speech Recognition. Try Google Chrome.");
+  return;
+ }
+ try{
+  if(!recognition){
+   recognition=createRecognition();
+  }
+  if(!recognition) return;
+  recognition.lang=language.value;
+  recognition.start();
+ }catch(error){
+  status("Could not start recognition. Please try again.");
+ }
+});
+
+pauseBtn.addEventListener("click",()=>{
+ if(!recognition || !recording) return;
+ if(!paused){
+  paused=true;
+  recognition.stop();
+  recording=false;
+  micCircle.classList.remove("recording");
+  document.getElementById("micTitle").textContent="Paused";
+  document.getElementById("micDescription").textContent="Press Resume to continue.";
+  pauseBtn.innerHTML='<i class="fa-solid fa-play"></i> Resume';
+  status("Recording paused.");
+  stopTimer();
+ }else{
+  paused=false;
+  recognition=createRecognition();
+  if(recognition){
+   recognition.start();
+   pauseBtn.innerHTML='<i class="fa-solid fa-pause"></i> Pause';
+  }
+ }
+});
+
+stopBtn.addEventListener("click",()=>{
+ if(recognition){
+  recording=false;
+  paused=false;
+  recognition.stop();
+ }
+ resetControls();
+ status("Recording stopped. Your transcription is ready.");
+});
+
+language.addEventListener("change",()=>{
+ if(recording){
+  status("Stop recording before changing language.");
+ }
+});
+
+mode.addEventListener("change",()=>{
+ if(recording){
+  status("Stop recording before changing recognition mode.");
+ }
+});
+
+output.addEventListener("input",()=>{
+ finalText=output.value;
+ updateCount();
+});
+
+document.getElementById("copyBtn").addEventListener("click",async()=>{
+ if(!output.value.trim()){
+  status("There is no text to copy.");
+  return;
+ }
+ try{
+  await navigator.clipboard.writeText(output.value);
+  status("Text copied to clipboard!");
+ }catch(error){
+  output.select();
+  document.execCommand("copy");
+  status("Text copied!");
+ }
+});
+
+document.getElementById("downloadBtn").addEventListener("click",()=>{
+ const text=output.value.trim();
+ if(!text){
+  status("Please record or enter some text before downloading.");
+  return;
+ }
+ const blob=new Blob(["\uFEFF"+text],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const link=document.createElement("a");
+ link.href=url;
+ link.download="Toolora-Speech-Transcription.txt";
+ document.body.appendChild(link);
+ link.click();
+ link.remove();
+ URL.revokeObjectURL(url);
+ status("Your TXT file has been downloaded!");
+});
+
+document.getElementById("clearBtn").addEventListener("click",()=>{
+ if(recording && recognition){
+  recording=false;
+  recognition.stop();
+ }
+ resetControls();
+ finalText="";
+ output.value="";
+ seconds=0;
+ document.getElementById("timer").textContent="00:00";
+ updateCount();
+ status("Text cleared. Ready for a new transcription.");
+});
+
+if(!SpeechRecognition){
+ startBtn.disabled=true;
+ status("Speech Recognition is not available in this browser. Try Chrome on a supported device.");
+}
+updateCount();
+</script>
+</body>
+</html>
