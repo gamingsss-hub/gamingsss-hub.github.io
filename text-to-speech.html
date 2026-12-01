@@ -1,0 +1,431 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>Text to Speech Converter | Toolora AI</title>
+<meta name="description" content="Convert text into speech using natural browser voices. Free Text to Speech tool by Toolora AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root{
+ --bg:#080808;--panel:#141414;--panel2:#1d1d1d;
+ --red:#e50914;--red2:#ff2633;--text:#fff;
+ --muted:#aaa;--border:#303030;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ background:var(--bg);color:var(--text);
+ font-family:'Poppins',sans-serif;min-height:100vh;
+}
+button,select,textarea{font:inherit}
+button{cursor:pointer}
+.navbar{
+ height:75px;padding:0 7%;display:flex;align-items:center;
+ justify-content:space-between;background:#080808;
+ border-bottom:1px solid #222;position:sticky;top:0;z-index:10;
+}
+.logo{font:800 27px 'Outfit';color:var(--red)}
+.logo span{color:white}
+.nav-home{
+ color:white;text-decoration:none;border:1px solid #444;
+ padding:9px 17px;border-radius:7px;font-size:13px;
+}
+.nav-home:hover{background:var(--red);border-color:var(--red)}
+.hero{
+ padding:65px 20px 35px;text-align:center;
+ background:radial-gradient(ellipse at top,#451014 0%,#16090a 35%,#080808 75%);
+}
+.tag{
+ display:inline-block;color:#ff5962;background:#391014;
+ border:1px solid #702027;padding:7px 14px;
+ border-radius:30px;font-size:11px;letter-spacing:1px;
+}
+.hero h1{
+ font:800 clamp(32px,5vw,55px) 'Outfit';
+ margin:18px 0 10px;
+}
+.hero h1 span{color:var(--red)}
+.hero p{color:#bbb;font-size:14px;max-width:650px;margin:auto}
+.container{max-width:1100px;margin:35px auto;padding:0 20px}
+.workspace{
+ display:grid;grid-template-columns:1.3fr .7fr;gap:20px;
+}
+.panel{
+ background:linear-gradient(145deg,#191919,#101010);
+ border:1px solid var(--border);border-radius:15px;padding:24px;
+}
+.panel h2{font:700 20px 'Outfit';margin-bottom:17px}
+.panel h2 i{color:var(--red);margin-right:9px}
+textarea{
+ width:100%;height:260px;resize:vertical;
+ background:#090909;border:1px solid #383838;
+ border-radius:10px;padding:17px;color:white;
+ outline:none;font-size:14px;line-height:1.8;
+}
+textarea:focus{border-color:var(--red)}
+textarea::placeholder{color:#777}
+.counter{
+ display:flex;justify-content:space-between;color:#888;
+ font-size:11px;margin-top:9px;
+}
+.field{margin-bottom:19px}
+.field label{
+ display:block;font-size:12px;color:#bbb;
+ margin-bottom:8px;font-weight:500;
+}
+select{
+ width:100%;background:#090909;color:white;
+ border:1px solid #383838;border-radius:8px;
+ padding:12px;outline:none;font-size:13px;
+}
+select:focus{border-color:var(--red)}
+.range-head{display:flex;justify-content:space-between}
+.range-head span{color:var(--red);font-size:12px}
+input[type=range]{width:100%;accent-color:var(--red)}
+.actions{
+ display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;
+}
+.btn{
+ border:0;border-radius:8px;padding:13px 17px;
+ font-size:12px;font-weight:700;transition:.2s;
+}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.15)}
+.primary{background:var(--red);color:white;flex:1}
+.secondary{background:#292929;color:white;border:1px solid #444}
+.stop{background:#391014;color:#ff6870;border:1px solid #76232b}
+.status{
+ margin-top:17px;padding:12px;background:#0a0a0a;
+ border:1px solid #292929;border-radius:8px;
+ color:#aaa;font-size:12px;display:flex;gap:9px;
+ align-items:center;
+}
+.status i{color:var(--red)}
+.preview{
+ margin-top:20px;padding:20px;border:1px solid #333;
+ background:linear-gradient(135deg,#211013,#111);
+ border-radius:12px;
+}
+.preview h3{font:700 16px 'Outfit';margin-bottom:8px}
+.preview p{font-size:12px;color:#aaa;line-height:1.8}
+.wave{
+ display:flex;align-items:center;justify-content:center;
+ gap:5px;height:65px;margin:12px 0;
+}
+.wave span{
+ width:5px;height:15px;background:var(--red);
+ border-radius:5px;opacity:.7;
+}
+.wave.playing span{animation:wave .7s ease-in-out infinite alternate}
+.wave span:nth-child(2n){animation-delay:.15s}
+.wave span:nth-child(3n){animation-delay:.3s}
+@keyframes wave{to{height:45px;opacity:1}}
+.features{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:15px;margin-top:25px;
+}
+.feature{
+ background:#141414;border:1px solid #292929;
+ border-radius:12px;padding:20px;
+}
+.feature i{font-size:22px;color:var(--red);margin-bottom:12px}
+.feature h3{font:700 15px 'Outfit';margin-bottom:6px}
+.feature p{font-size:11px;color:#999;line-height:1.7}
+.note{
+ color:#888;text-align:center;font-size:11px;
+ line-height:1.8;margin:30px 0;
+}
+footer{
+ border-top:1px solid #222;padding:25px;text-align:center;
+ color:#777;font-size:11px;
+}
+footer span{color:var(--red)}
+@media(max-width:800px){
+ .workspace{grid-template-columns:1fr}
+ .features{grid-template-columns:1fr}
+ .navbar{padding:0 5%}
+ .hero{padding-top:45px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+ <div class="logo">TOOLORA<span> AI</span></div>
+ <a href="index.html" class="nav-home">
+  <i class="fa-solid fa-house"></i> Home
+ </a>
+</header>
+
+<section class="hero">
+ <span class="tag"><i class="fa-solid fa-microphone"></i> AI AUDIO STUDIO</span>
+ <h1>Text to <span>Speech</span></h1>
+ <p>Turn your written words into spoken audio. Choose a voice, customize the sound and listen instantly.</p>
+</section>
+
+<main class="container">
+ <div class="workspace">
+
+  <section class="panel">
+   <h2><i class="fa-solid fa-pen-to-square"></i> Your Text</h2>
+   <textarea id="textInput" maxlength="10000" placeholder="Type or paste your text here...&#10;&#10;Example: Welcome to Toolora AI. Convert your words into speech in seconds!"></textarea>
+
+   <div class="counter">
+    <span id="wordCount">0 words</span>
+    <span id="charCount">0 / 10000 characters</span>
+   </div>
+
+   <div class="actions">
+    <button class="btn primary" id="speakBtn">
+     <i class="fa-solid fa-play"></i> Speak Now
+    </button>
+    <button class="btn secondary" id="pauseBtn">
+     <i class="fa-solid fa-pause"></i> Pause
+    </button>
+    <button class="btn secondary" id="resumeBtn">
+     <i class="fa-solid fa-play"></i> Resume
+    </button>
+    <button class="btn stop" id="stopBtn">
+     <i class="fa-solid fa-stop"></i> Stop
+    </button>
+   </div>
+
+   <div class="status" id="status">
+    <i class="fa-solid fa-circle-info"></i>
+    <span>Ready to convert your text into speech.</span>
+   </div>
+  </section>
+
+  <section class="panel">
+   <h2><i class="fa-solid fa-sliders"></i> Voice Settings</h2>
+
+   <div class="field">
+    <label>Language</label>
+    <select id="language">
+     <option value="all">All Available Voices</option>
+     <option value="en">English</option>
+     <option value="hi">Hindi</option>
+     <option value="en-US">English (US)</option>
+     <option value="en-GB">English (UK)</option>
+     <option value="en-IN">English (India)</option>
+    </select>
+   </div>
+
+   <div class="field">
+    <label>Choose Voice</label>
+    <select id="voiceSelect">
+     <option>Loading voices...</option>
+    </select>
+   </div>
+
+   <div class="field">
+    <div class="range-head">
+     <label>Speaking Speed</label>
+     <span id="rateValue">1x</span>
+    </div>
+    <input type="range" id="rate" min="0.5" max="2" step="0.1" value="1">
+   </div>
+
+   <div class="field">
+    <div class="range-head">
+     <label>Voice Pitch</label>
+     <span id="pitchValue">1</span>
+    </div>
+    <input type="range" id="pitch" min="0" max="2" step="0.1" value="1">
+   </div>
+
+   <div class="field">
+    <div class="range-head">
+     <label>Volume</label>
+     <span id="volumeValue">100%</span>
+    </div>
+    <input type="range" id="volume" min="0" max="1" step="0.1" value="1">
+   </div>
+
+   <button class="btn secondary" id="testBtn" style="width:100%">
+    <i class="fa-solid fa-headphones"></i> Test Selected Voice
+   </button>
+
+   <div class="preview">
+    <h3><i class="fa-solid fa-wave-square" style="color:#e50914"></i> Audio Preview</h3>
+    <div class="wave" id="wave">
+     <span></span><span></span><span></span><span></span><span></span>
+     <span></span><span></span><span></span><span></span><span></span>
+     <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <p id="previewText">Your audio preview will appear here when speech starts.</p>
+   </div>
+  </section>
+ </div>
+
+ <section class="features">
+  <div class="feature">
+   <i class="fa-solid fa-language"></i>
+   <h3>Multiple Languages</h3>
+   <p>Choose from the languages and voices available on your device.</p>
+  </div>
+  <div class="feature">
+   <i class="fa-solid fa-sliders"></i>
+   <h3>Custom Voice</h3>
+   <p>Adjust speed, pitch and volume to customize speech playback.</p>
+  </div>
+  <div class="feature">
+   <i class="fa-solid fa-bolt"></i>
+   <h3>Instant Playback</h3>
+   <p>Listen to your text directly in your browser without an account.</p>
+  </div>
+ </section>
+
+ <p class="note">
+  Note: Voice availability depends on your browser and operating system.
+  This tool uses your browser's built-in speech synthesis engine.
+  It does not upload your text to Toolora AI.
+ </p>
+</main>
+
+<footer>
+ © 2026 <span>Toolora AI</span> — Smart Tools for Everyone
+</footer>
+
+<script>
+const textInput=document.getElementById("textInput");
+const voiceSelect=document.getElementById("voiceSelect");
+const language=document.getElementById("language");
+const rate=document.getElementById("rate");
+const pitch=document.getElementById("pitch");
+const volume=document.getElementById("volume");
+const statusBox=document.getElementById("status");
+const wave=document.getElementById("wave");
+const synth=window.speechSynthesis;
+
+let voices=[];
+let currentUtterance=null;
+
+function setStatus(message){
+ statusBox.querySelector("span").textContent=message;
+}
+
+function loadVoices(){
+ voices=synth.getVoices();
+ const selectedLanguage=language.value;
+ const filtered=selectedLanguage==="all"
+  ? voices
+  : voices.filter(v=>v.lang.toLowerCase().startsWith(selectedLanguage.toLowerCase()));
+
+ voiceSelect.innerHTML="";
+
+ if(!filtered.length){
+  voiceSelect.innerHTML='<option value="">No matching voices available</option>';
+  return;
+ }
+
+ filtered.forEach((voice,index)=>{
+  const option=document.createElement("option");
+  option.value=voices.indexOf(voice);
+  option.textContent=voice.name+" ("+voice.lang+")";
+  voiceSelect.appendChild(option);
+ });
+}
+
+if("speechSynthesis" in window){
+ loadVoices();
+ synth.onvoiceschanged=loadVoices;
+}else{
+ setStatus("Sorry, speech synthesis is not supported in this browser.");
+}
+
+language.addEventListener("change",loadVoices);
+
+textInput.addEventListener("input",()=>{
+ const text=textInput.value;
+ const words=text.trim()?text.trim().split(/\s+/).length:0;
+ document.getElementById("wordCount").textContent=words+" words";
+ document.getElementById("charCount").textContent=text.length+" / 10000 characters";
+});
+
+rate.addEventListener("input",()=>{
+ document.getElementById("rateValue").textContent=rate.value+"x";
+});
+pitch.addEventListener("input",()=>{
+ document.getElementById("pitchValue").textContent=pitch.value;
+});
+volume.addEventListener("input",()=>{
+ document.getElementById("volumeValue").textContent=Math.round(volume.value*100)+"%";
+});
+
+function startSpeech(text){
+ if(!("speechSynthesis" in window)){
+  setStatus("Speech is not supported in this browser.");
+  return;
+ }
+
+ if(!text.trim()){
+  setStatus("Please enter some text first.");
+  textInput.focus();
+  return;
+ }
+
+ synth.cancel();
+ currentUtterance=new SpeechSynthesisUtterance(text);
+
+ const voice=voices[Number(voiceSelect.value)];
+ if(voice) currentUtterance.voice=voice;
+
+ currentUtterance.rate=Number(rate.value);
+ currentUtterance.pitch=Number(pitch.value);
+ currentUtterance.volume=Number(volume.value);
+
+ currentUtterance.onstart=()=>{
+  setStatus("Speaking... Your audio is playing.");
+  document.getElementById("previewText").textContent=text.slice(0,180);
+  wave.classList.add("playing");
+ };
+ currentUtterance.onend=()=>{
+  setStatus("Speech completed successfully.");
+  wave.classList.remove("playing");
+ };
+ currentUtterance.onerror=(event)=>{
+  setStatus("Speech error: "+event.error);
+  wave.classList.remove("playing");
+ };
+
+ synth.speak(currentUtterance);
+}
+
+document.getElementById("speakBtn").addEventListener("click",()=>{
+ startSpeech(textInput.value);
+});
+
+document.getElementById("pauseBtn").addEventListener("click",()=>{
+ if(synth.speaking&&!synth.paused){
+  synth.pause();
+  setStatus("Speech paused.");
+  wave.classList.remove("playing");
+ }
+});
+
+document.getElementById("resumeBtn").addEventListener("click",()=>{
+ if(synth.paused){
+  synth.resume();
+  setStatus("Speech resumed.");
+  wave.classList.add("playing");
+ }
+});
+
+document.getElementById("stopBtn").addEventListener("click",()=>{
+ synth.cancel();
+ wave.classList.remove("playing");
+ setStatus("Speech stopped.");
+});
+
+document.getElementById("testBtn").addEventListener("click",()=>{
+ startSpeech("Hello! Welcome to Toolora AI. This is your selected voice preview.");
+});
+</script>
+</body>
+</html>
