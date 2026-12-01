@@ -1809,3 +1809,146 @@ summary:focus-visible {
     }
 }
 
+
+/* =====================================
+   TOOLORA AI — CATEGORY DASHBOARD
+===================================== */
+
+#tool-categories {
+    position: relative;
+}
+
+.category-section {
+    scroll-margin-top: 95px;
+}
+
+.category-section .section-title {
+    margin-bottom: 35px;
+}
+
+.category-section .section-title h2 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 13px;
+}
+
+.category-section .section-title h2 i {
+    color: var(--cyan);
+    font-size: .8em;
+    filter: drop-shadow(0 0 12px rgba(0,229,255,.3));
+}
+
+.category-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.category-grid .tool-card {
+    min-width: 0;
+}
+
+.category-section[hidden],
+.tool-card[hidden] {
+    display: none !important;
+}
+
+/* Category-specific visual accents */
+
+#category-ai {
+    --category-color: #9b72ff;
+}
+
+#category-pdf {
+    --category-color: #ff6868;
+}
+
+#category-image {
+    --category-color: #ff69b4;
+}
+
+#category-developer {
+    --category-color: #55a5ff;
+}
+
+#category-student {
+    --category-color: #38c8e9;
+}
+
+#category-quiz {
+    --category-color: #ffc15c;
+}
+
+#category-games {
+    --category-color: #ff65a5;
+}
+
+#category-calculators {
+    --category-color: #42dbb0;
+}
+
+#category-business {
+    --category-color: #a58aff;
+}
+
+#category-live {
+    --category-color: #42d9c0;
+}
+
+#category-utilities {
+    --category-color: #62baff;
+}
+
+.category-section .tool-card {
+    border-color: color-mix(
+        in srgb,
+        var(--category-color) 16%,
+        transparent
+    );
+}
+
+.category-section .tool-card:hover {
+    border-color: var(--category-color);
+}
+
+/* Desktop */
+@media (min-width: 1200px) {
+    .category-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+/* Tablet */
+@media (max-width: 1000px) {
+    .category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile */
+@media (max-width: 560px) {
+    .category-section {
+        padding: 55px 18px;
+    }
+
+    .category-section .section-title h2 {
+        font-size: 27px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+    }
+
+    .category-grid .tool-card {
+        min-height: 255px;
+        padding: 14px;
+    }
+}
+
+@media (max-width: 380px) {
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
