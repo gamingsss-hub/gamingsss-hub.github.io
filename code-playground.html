@@ -1,0 +1,797 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080810">
+<title>Code Playground | Toolora AI</title>
+<meta name="description" content="Free online HTML, CSS and JavaScript code editor with live preview. Write, test and download web projects.">
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css">
+
+<style>
+:root{
+ --bg:#080810;
+ --panel:#11111d;
+ --panel2:#191927;
+ --line:#ffffff12;
+ --muted:#9292a8;
+ --blue:#587aff;
+ --purple:#985cff;
+ --green:#42d6a4;
+ --red:#ff5878;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:var(--bg);
+ color:#fff;
+ font-family:Outfit,Arial,sans-serif;
+ min-height:100vh;
+}
+button,select{font:inherit}
+button{cursor:pointer}
+.nav{
+ height:65px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 4%;
+ border-bottom:1px solid var(--line);
+ background:#0c0c16;
+}
+.logo{
+ font-size:23px;
+ font-weight:800;
+ text-decoration:none;
+ color:#fff;
+ letter-spacing:-1px;
+}
+.logo span{color:#8094ff}
+.nav-right{display:flex;align-items:center;gap:12px}
+.badge{
+ background:#17352d;
+ color:#78e5ba;
+ border:1px solid #27654d;
+ padding:6px 11px;
+ border-radius:30px;
+ font-size:10px;
+}
+.small-btn{
+ background:#202033;
+ border:1px solid var(--line);
+ color:#eee;
+ border-radius:8px;
+ padding:8px 12px;
+ font-size:11px;
+}
+main{max-width:1450px;margin:auto;padding:27px 22px 60px}
+.hero{margin-bottom:22px}
+.hero h1{
+ font-size:clamp(28px,4vw,40px);
+ margin:0 0 7px;
+ font-weight:800;
+ letter-spacing:-1px;
+}
+.hero h1 span{
+ background:linear-gradient(90deg,#7191ff,#b77bff);
+ background-clip:text;
+ color:transparent;
+}
+.hero p{color:var(--muted);font-size:12px;margin:0}
+.toolbar{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:12px;
+ padding:12px;
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:13px 13px 0 0;
+}
+.tool-group{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{
+ border:1px solid var(--line);
+ border-radius:8px;
+ padding:9px 13px;
+ background:#222235;
+ color:#eee;
+ font-size:11px;
+ font-weight:600;
+}
+.btn:hover{filter:brightness(1.2)}
+.btn-run{
+ background:linear-gradient(100deg,#5379ff,#8d5cff);
+ border:0;
+ color:white;
+}
+.btn-download{background:#173b32;color:#83efbd;border-color:#28654f}
+.btn-danger{color:#ff8da2}
+select{
+ background:#202033;
+ color:#eee;
+ border:1px solid var(--line);
+ padding:9px 10px;
+ border-radius:8px;
+ font-size:11px;
+ outline:none;
+}
+.workspace{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ border:1px solid var(--line);
+ border-top:0;
+ border-radius:0 0 13px 13px;
+ overflow:hidden;
+ min-height:570px;
+}
+.left-side{
+ background:#101019;
+ border-right:1px solid var(--line);
+ min-width:0;
+}
+.right-side{
+ background:#101019;
+ min-width:0;
+ display:flex;
+ flex-direction:column;
+}
+.editor-tabs{
+ display:flex;
+ background:#171724;
+ border-bottom:1px solid var(--line);
+}
+.tab{
+ flex:1;
+ border:0;
+ background:transparent;
+ color:#88889e;
+ padding:14px 8px;
+ font-size:11px;
+ border-bottom:2px solid transparent;
+}
+.tab.active{
+ color:#fff;
+ background:#202033;
+ border-bottom-color:#8296ff;
+}
+.tab i{margin-right:5px}
+.editor{
+ display:none;
+ height:510px;
+}
+.editor.active{display:block}
+.CodeMirror{
+ height:100%;
+ font-family:'Fira Code',monospace;
+ font-size:12px;
+ line-height:1.7;
+}
+.CodeMirror-gutters{background:#11111d!important;border-right:1px solid #ffffff12!important}
+.CodeMirror-linenumber{color:#64647b!important}
+.editor-bottom{
+ display:flex;
+ justify-content:space-between;
+ padding:9px 12px;
+ background:#171724;
+ border-top:1px solid var(--line);
+ font-size:10px;
+ color:#88889e;
+}
+.preview-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:12px;
+ background:#171724;
+ border-bottom:1px solid var(--line);
+}
+.preview-head strong{font-size:12px}
+.preview-head span{font-size:10px;color:var(--muted)}
+.preview-controls{display:flex;gap:6px}
+.preview-controls button{
+ background:#29293d;
+ color:#ddd;
+ border:1px solid var(--line);
+ border-radius:7px;
+ padding:7px 9px;
+ font-size:10px;
+}
+.preview-wrap{
+ flex:1;
+ min-height:450px;
+ background:white;
+ position:relative;
+}
+#preview{
+ width:100%;
+ height:100%;
+ min-height:450px;
+ border:0;
+ background:white;
+ display:block;
+}
+.console{
+ height:115px;
+ background:#0b0b13;
+ border-top:1px solid var(--line);
+ overflow:auto;
+}
+.console-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:9px 12px;
+ border-bottom:1px solid var(--line);
+ color:#aaaac0;
+ font-size:10px;
+}
+.console-body{
+ padding:8px 12px;
+ font:11px 'Fira Code',monospace;
+ color:#83e6b6;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+.console-error{color:#ff8296}
+.status{
+ margin-top:14px;
+ padding:12px 14px;
+ background:#131321;
+ border:1px solid var(--line);
+ border-radius:10px;
+ color:#aaaac0;
+ font-size:11px;
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+}
+.status strong{color:#80e5b8}
+.info-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:13px;
+ margin-top:20px;
+}
+.info{
+ background:#131321;
+ border:1px solid var(--line);
+ padding:17px;
+ border-radius:12px;
+}
+.info i{font-size:19px;color:#91a4ff}
+.info h3{font-size:13px;margin:10px 0 5px}
+.info p{font-size:10px;color:var(--muted);line-height:1.6;margin:0}
+.modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#000b;
+ z-index:20;
+ align-items:center;
+ justify-content:center;
+ padding:15px;
+}
+.modal.show{display:flex}
+.modal-box{
+ width:min(450px,100%);
+ background:#171725;
+ border:1px solid var(--line);
+ border-radius:16px;
+ padding:22px;
+}
+.modal-box h2{font-size:19px;margin:0 0 15px}
+.template-list{display:grid;gap:9px}
+.template{
+ text-align:left;
+ padding:13px;
+ border:1px solid var(--line);
+ background:#222235;
+ color:white;
+ border-radius:9px;
+}
+.template b{display:block;font-size:12px}
+.template small{color:var(--muted);font-size:10px}
+.modal-close{
+ margin-top:15px;
+ width:100%;
+}
+.fullscreen{
+ position:fixed!important;
+ inset:0!important;
+ z-index:50;
+ background:white;
+}
+.fullscreen #preview{height:100vh}
+@media(max-width:850px){
+ .workspace{grid-template-columns:1fr}
+ .left-side{border-right:0;border-bottom:1px solid var(--line)}
+ .editor{height:400px}
+ .preview-wrap,#preview{min-height:380px}
+ .info-grid{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+ main{padding:22px 10px 45px}
+ .nav{padding:0 12px}
+ .badge{display:none}
+ .toolbar{align-items:stretch}
+ .tool-group{width:100%}
+ .tool-group .btn{flex:1}
+ .hero h1{font-size:29px}
+}
+</style>
+</head>
+
+<body>
+<header class="nav">
+<a href="index.html" class="logo">Toolora<span>AI</span></a>
+<div class="nav-right">
+<span class="badge"><i class="fa-solid fa-circle-check"></i> Free Playground</span>
+<a href="index.html" class="small-btn" style="text-decoration:none"> <i class="fa-solid fa-house"></i> Home</a>
+</div>
+</header>
+
+<main>
+<section class="hero">
+<h1>Code <span>Playground.</span></h1>
+<p>Write HTML, CSS and JavaScript. Run your code and see your website come alive instantly.</p>
+</section>
+
+<div class="toolbar">
+<div class="tool-group">
+<button class="btn btn-run" id="runBtn"><i class="fa-solid fa-play"></i> Run Code</button>
+<button class="btn" id="templatesBtn"><i class="fa-solid fa-layer-group"></i> Templates</button>
+<button class="btn" id="formatBtn"><i class="fa-solid fa-align-left"></i> Format</button>
+</div>
+<div class="tool-group">
+<button class="btn" id="copyBtn"><i class="fa-regular fa-copy"></i> Copy</button>
+<button class="btn btn-download" id="downloadBtn"><i class="fa-solid fa-download"></i> Download ZIP</button>
+<button class="btn btn-danger" id="resetBtn"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+</div>
+</div>
+
+<section class="workspace">
+<div class="left-side">
+<div class="editor-tabs">
+<button class="tab active" data-editor="html"><i class="fa-brands fa-html5"></i> HTML</button>
+<button class="tab" data-editor="css"><i class="fa-brands fa-css3-alt"></i> CSS</button>
+<button class="tab" data-editor="js"><i class="fa-brands fa-js"></i> JS</button>
+</div>
+
+<div class="editor active" id="htmlPanel"><textarea id="htmlCode"></textarea></div>
+<div class="editor" id="cssPanel"><textarea id="cssCode"></textarea></div>
+<div class="editor" id="jsPanel"><textarea id="jsCode"></textarea></div>
+
+<div class="editor-bottom">
+<span id="languageLabel">HTML · Code Editor</span>
+<span id="lineCount">Lines: 1</span>
+</div>
+</div>
+
+<div class="right-side">
+<div class="preview-head">
+<div>
+<strong><i class="fa-solid fa-display"></i> Live Preview</strong>
+<br><span id="previewStatus">Ready to run</span>
+</div>
+<div class="preview-controls">
+<button id="desktopBtn" title="Desktop preview"><i class="fa-solid fa-desktop"></i></button>
+<button id="mobileBtn" title="Mobile preview"><i class="fa-solid fa-mobile-screen"></i></button>
+<button id="fullscreenBtn" title="Fullscreen"><i class="fa-solid fa-expand"></i></button>
+</div>
+</div>
+
+<div class="preview-wrap" id="previewWrap">
+<iframe id="preview" title="Code output" sandbox="allow-scripts allow-forms allow-modals allow-popups"></iframe>
+</div>
+
+<div class="console">
+<div class="console-head">
+<span><i class="fa-solid fa-terminal"></i> Console Output</span>
+<button id="clearConsole" class="small-btn">Clear</button>
+</div>
+<div class="console-body" id="consoleBody">Console is ready...</div>
+</div>
+</div>
+</section>
+
+<div class="status">
+<span><i class="fa-solid fa-circle-info"></i> Changes appear when you click Run Code.</span>
+<span><strong><i class="fa-solid fa-bolt"></i> Browser powered</strong></span>
+</div>
+
+<div class="info-grid">
+<div class="info">
+<i class="fa-brands fa-html5"></i>
+<h3>HTML Editor</h3>
+<p>Build page structure, headings, forms, buttons, images and website content.</p>
+</div>
+<div class="info">
+<i class="fa-brands fa-css3-alt"></i>
+<h3>CSS Editor</h3>
+<p>Design your page with colors, layouts, animations, responsive styles and more.</p>
+</div>
+<div class="info">
+<i class="fa-brands fa-js"></i>
+<h3>JavaScript Editor</h3>
+<p>Add interactions, events, functions and dynamic website features.</p>
+</div>
+</div>
+</main>
+
+<div class="modal" id="templatesModal">
+<div class="modal-box">
+<h2><i class="fa-solid fa-wand-magic-sparkles"></i> Choose a Template</h2>
+<div class="template-list">
+<button class="template" data-template="starter"><b>01 · Starter Website</b><small>Simple responsive landing page</small></button>
+<button class="template" data-template="portfolio"><b>02 · Portfolio Website</b><small>Personal portfolio with project cards</small></button>
+<button class="template" data-template="calculator"><b>03 · Calculator</b><small>Interactive calculator project</small></button>
+<button class="template" data-template="login"><b>04 · Login Page</b><small>Modern login form design</small></button>
+<button class="template" data-template="game"><b>05 · Click Game</b><small>Simple interactive click counter</small></button>
+</div>
+<button class="btn modal-close" id="closeModal">Close</button>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/xml/xml.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/css/css.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/htmlmixed/htmlmixed.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<script>
+const starterHTML = `<div class="hero">
+  <h1>Hello, World! 👋</h1>
+  <p>Welcome to my first website.</p>
+  <button id="helloBtn">Click Me</button>
+  <p id="message"></p>
+</div>`;
+
+const starterCSS = `* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #111827, #312e81);
+  font-family: Arial, sans-serif;
+  color: white;
+}
+.hero {
+  text-align: center;
+  padding: 35px;
+}
+h1 {
+  font-size: 42px;
+}
+p {
+  color: #cbd5e1;
+}
+button {
+  background: #6366f1;
+  border: 0;
+  padding: 13px 24px;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+}`;
+
+const starterJS = `document.getElementById("helloBtn").addEventListener("click", () => {
+  document.getElementById("message").textContent =
+    "Your JavaScript is working! 🎉";
+});`;
+
+const editors = {};
+
+function createEditors(){
+ if(typeof CodeMirror==="undefined"){
+  document.querySelectorAll(".CodeMirror").forEach(el=>el.remove());
+  return false;
+ }
+ editors.html=CodeMirror.fromTextArea(document.getElementById("htmlCode"),{
+  mode:"htmlmixed",theme:"material-darker",lineNumbers:true,
+  autoCloseBrackets:true,matchBrackets:true,lineWrapping:true,tabSize:2
+ });
+ editors.css=CodeMirror.fromTextArea(document.getElementById("cssCode"),{
+  mode:"css",theme:"material-darker",lineNumbers:true,
+  autoCloseBrackets:true,matchBrackets:true,lineWrapping:true,tabSize:2
+ });
+ editors.js=CodeMirror.fromTextArea(document.getElementById("jsCode"),{
+  mode:"javascript",theme:"material-darker",lineNumbers:true,
+  autoCloseBrackets:true,matchBrackets:true,lineWrapping:true,tabSize:2
+ });
+ return true;
+}
+
+document.getElementById("htmlCode").value=starterHTML;
+document.getElementById("cssCode").value=starterCSS;
+document.getElementById("jsCode").value=starterJS;
+
+const hasEditors=createEditors();
+
+function getCode(type){
+ if(hasEditors && editors[type])return editors[type].getValue();
+ return document.getElementById(type==="html"?"htmlCode":type==="css"?"cssCode":"jsCode").value;
+}
+function setCode(type,value){
+ if(hasEditors && editors[type])editors[type].setValue(value);
+ else document.getElementById(type==="html"?"htmlCode":type==="css"?"cssCode":"jsCode").value=value;
+}
+
+function getAll(){
+ return {html:getCode("html"),css:getCode("css"),js:getCode("js")};
+}
+
+function updateCounts(){
+ const active=document.querySelector(".tab.active").dataset.editor;
+ const code=getCode(active);
+ document.getElementById("lineCount").textContent="Lines: "+code.split("\n").length;
+ document.getElementById("languageLabel").textContent=active.toUpperCase()+" · Code Editor";
+}
+
+document.querySelectorAll(".tab").forEach(tab=>{
+ tab.addEventListener("click",()=>{
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+  document.querySelectorAll(".editor").forEach(p=>p.classList.remove("active"));
+  tab.classList.add("active");
+  document.getElementById(tab.dataset.editor+"Panel").classList.add("active");
+  if(hasEditors && editors[tab.dataset.editor])editors[tab.dataset.editor].refresh();
+  updateCounts();
+ });
+});
+
+Object.values(editors).forEach(editor=>editor.on("change",updateCounts));
+
+function escapeScript(text){
+ return text.replace(/<\/script/gi,"<\\/script");
+}
+
+function runCode(){
+ const {html,css,js}=getAll();
+ const doc=`<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>${css.replace(/<\/style/gi,"<\\/style")}</style>
+</head>
+<body>
+${html}
+<script>
+(function(){
+ const send=(type,args)=>{
+  parent.postMessage({
+   tooloraConsole:true,
+   type,
+   message:Array.from(args).map(v=>{
+    try{return typeof v==="object"?JSON.stringify(v):String(v)}
+    catch(e){return String(v)}
+   }).join(" ")
+  },"*");
+ };
+ console.log=(...a)=>send("log",a);
+ console.warn=(...a)=>send("warn",a);
+ console.error=(...a)=>send("error",a);
+ window.onerror=(msg,src,line,col,error)=>{
+  send("error",[msg+" (line "+line+")"]);
+ };
+ window.addEventListener("unhandledrejection",e=>{
+  send("error",[e.reason?.message||e.reason||"Unhandled promise rejection"]);
+ });
+})();
+<\/script>
+<script>${escapeScript(js)}<\/script>
+</body>
+</html>`;
+ document.getElementById("preview").srcdoc=doc;
+ document.getElementById("previewStatus").textContent="Preview updated";
+ document.getElementById("consoleBody").textContent="Code executed. Console output will appear here.";
+}
+
+document.getElementById("runBtn").addEventListener("click",runCode);
+
+window.addEventListener("message",event=>{
+ if(event.source!==document.getElementById("preview").contentWindow)return;
+ const data=event.data;
+ if(!data || !data.tooloraConsole)return;
+ const box=document.getElementById("consoleBody");
+ const line=document.createElement("div");
+ line.textContent="["+data.type.toUpperCase()+"] "+data.message;
+ if(data.type==="error")line.className="console-error";
+ box.appendChild(line);
+ box.scrollTop=box.scrollHeight;
+});
+
+document.getElementById("clearConsole").onclick=()=>{
+ document.getElementById("consoleBody").textContent="Console cleared.";
+};
+
+document.getElementById("copyBtn").onclick=async()=>{
+ const active=document.querySelector(".tab.active").dataset.editor;
+ try{
+  await navigator.clipboard.writeText(getCode(active));
+  document.getElementById("copyBtn").innerHTML='<i class="fa-solid fa-check"></i> Copied';
+  setTimeout(()=>document.getElementById("copyBtn").innerHTML='<i class="fa-regular fa-copy"></i> Copy',1300);
+ }catch(e){
+  alert("Copy is unavailable. Select and copy the code manually.");
+ }
+};
+
+document.getElementById("formatBtn").onclick=()=>{
+ if(hasEditors){
+  Object.values(editors).forEach(editor=>editor.execCommand("selectAll"));
+  Object.values(editors).forEach(editor=>editor.execCommand("indentAuto"));
+  Object.values(editors).forEach(editor=>editor.setCursor({line:0,ch:0}));
+ }else{
+  alert("Formatting requires the editor library to load.");
+ }
+};
+
+document.getElementById("resetBtn").onclick=()=>{
+ if(!confirm("Reset all editors to the starter code?"))return;
+ setCode("html",starterHTML);
+ setCode("css",starterCSS);
+ setCode("js",starterJS);
+ runCode();
+ updateCounts();
+};
+
+document.getElementById("templatesBtn").onclick=()=>{
+ document.getElementById("templatesModal").classList.add("show");
+};
+document.getElementById("closeModal").onclick=()=>{
+ document.getElementById("templatesModal").classList.remove("show");
+};
+
+const templates={
+ starter:{
+  html:starterHTML,css:starterCSS,js:starterJS
+ },
+ portfolio:{
+  html:`<header><h1>Alex Morgan</h1><p>Creative Developer & Designer</p></header>
+<main><h2>My Work</h2><div class="cards">
+<div class="card"><h3>Project One</h3><p>Creative website design.</p></div>
+<div class="card"><h3>Project Two</h3><p>Interactive web application.</p></div>
+<div class="card"><h3>Project Three</h3><p>Modern digital experience.</p></div>
+</div></main>`,
+  css:`*{box-sizing:border-box}body{margin:0;background:#101827;color:white;font-family:Arial}header{text-align:center;padding:75px 15px;background:linear-gradient(120deg,#4338ca,#7c3aed)}header h1{font-size:45px;margin:0}main{padding:30px;max-width:900px;margin:auto}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}.card{background:#1e293b;border:1px solid #475569;padding:22px;border-radius:14px}`,
+  js:`console.log("Portfolio loaded!");`
+ },
+ calculator:{
+  html:`<div class="calculator"><h2>Calculator</h2><input id="display" readonly value="0"><div class="keys">
+${["7","8","9","/","4","5","6","*","1","2","3","-","0",".","=","+"].map(x=>`<button class="key" data-key="${x}">${x}</button>`).join("")}
+<button class="key clear" data-key="C">Clear</button></div></div>`,
+  css:`body{background:#111827;color:white;font-family:Arial;display:grid;place-items:center;min-height:100vh}.calculator{background:#202d42;padding:24px;border-radius:18px;width:min(330px,95vw)}h2{text-align:center}input{width:100%;padding:17px;box-sizing:border-box;font-size:25px;text-align:right;margin-bottom:14px;border:0;border-radius:8px}.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.key{padding:15px;border:0;border-radius:8px;background:#384b69;color:white;font-size:17px}.key:hover{background:#526c96}.clear{grid-column:span 4;background:#a13e56}`,
+  js:`let expression="";
+document.querySelectorAll(".key").forEach(btn=>{
+ btn.onclick=()=>{
+  const value=btn.dataset.key;
+  const display=document.getElementById("display");
+  if(value==="C"){expression="";display.value="0";return;}
+  if(value==="="){
+   try{
+    if(!/^[0-9+*/.() -]+$/.test(expression))throw Error();
+    expression=String(Function('"use strict";return ('+expression+')')());
+    display.value=expression;
+   }catch(e){display.value="Error";expression="";}
+   return;
+  }
+  expression+=value;display.value=expression;
+ };
+});`
+ },
+ login:{
+  html:`<div class="login"><h2>Welcome Back</h2><p>Sign in to your account</p><input placeholder="Email address"><input type="password" placeholder="Password"><button id="loginBtn">Sign In</button><p id="message"></p></div>`,
+  css:`body{min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#111827,#312e81);font-family:Arial;color:white}.login{width:min(350px,90vw);padding:30px;background:#ffffff13;border:1px solid #ffffff25;border-radius:17px;text-align:center;backdrop-filter:blur(10px)}input{width:100%;padding:13px;margin:8px 0;box-sizing:border-box;border-radius:8px;border:0}button{width:100%;padding:13px;background:#7164ff;color:white;border:0;border-radius:8px;margin-top:12px;cursor:pointer}`,
+  js:`document.getElementById("loginBtn").onclick=()=>{
+ document.getElementById("message").textContent="Demo form submitted!";
+};`
+ },
+ game:{
+  html:`<div class="game"><h1>Click Challenge</h1><p>Click the button as many times as you can!</p><div id="score">0</div><button id="clickBtn">CLICK ME!</button><button id="resetGame">Reset</button></div>`,
+  css:`body{min-height:100vh;display:grid;place-items:center;background:#101827;color:white;font-family:Arial}.game{text-align:center;padding:25px}.game h1{font-size:35px}.game p{color:#aab6cc}#score{font-size:75px;font-weight:bold;color:#8c9cff;margin:20px}button{padding:14px 24px;border:0;border-radius:10px;background:#5b6cff;color:white;font-weight:bold;cursor:pointer;margin:5px}`,
+  js:`let score=0;
+document.getElementById("clickBtn").onclick=()=>{
+ score++;
+ document.getElementById("score").textContent=score;
+};
+document.getElementById("resetGame").onclick=()=>{
+ score=0;document.getElementById("score").textContent=score;
+};`
+ }
+};
+
+document.querySelectorAll(".template").forEach(btn=>{
+ btn.onclick=()=>{
+  const data=templates[btn.dataset.template];
+  if(!data)return;
+  setCode("html",data.html);
+  setCode("css",data.css);
+  setCode("js",data.js);
+  document.getElementById("templatesModal").classList.remove("show");
+  updateCounts();
+  runCode();
+ };
+});
+
+document.getElementById("downloadBtn").onclick=async()=>{
+ if(typeof JSZip==="undefined"){
+  alert("ZIP library could not load. Please check your internet connection.");
+  return;
+ }
+ const zip=new JSZip();
+ const {html,css,js}=getAll();
+ const page=`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Toolora Project</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+${html}
+<script src="script.js"><\/script>
+</body>
+</html>`;
+ zip.file("index.html",page);
+ zip.file("style.css",css);
+ zip.file("script.js",js);
+ zip.file("README.txt","Toolora AI Code Playground project\n\nOpen index.html in your browser to preview your project.");
+ const btn=document.getElementById("downloadBtn");
+ btn.disabled=true;
+ btn.textContent="Preparing ZIP...";
+ try{
+  const blob=await zip.generateAsync({type:"blob"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;a.download="toolora-code-project.zip";
+  a.click();
+  URL.revokeObjectURL(url);
+ }catch(e){
+  alert("Could not create ZIP file.");
+ }finally{
+  btn.disabled=false;
+  btn.innerHTML='<i class="fa-solid fa-download"></i> Download ZIP';
+ }
+};
+
+function setPreviewWidth(width){
+ const preview=document.getElementById("preview");
+ preview.style.width=width;
+ preview.style.margin="0 auto";
+}
+document.getElementById("desktopBtn").onclick=()=>setPreviewWidth("100%");
+document.getElementById("mobileBtn").onclick=()=>setPreviewWidth("375px");
+document.getElementById("fullscreenBtn").onclick=()=>{
+ const wrap=document.getElementById("previewWrap");
+ wrap.classList.toggle("fullscreen");
+ if(wrap.classList.contains("fullscreen")){
+  wrap.requestFullscreen?.();
+ }else if(document.fullscreenElement){
+  document.exitFullscreen?.();
+ }
+};
+
+document.addEventListener("keydown",e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){
+  e.preventDefault();runCode();
+ }
+});
+
+updateCounts();
+runCode();
+</script>
+</body>
+</html>
