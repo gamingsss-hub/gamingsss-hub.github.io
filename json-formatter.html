@@ -1,0 +1,510 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>Advanced JSON Formatter & Validator | Toolora AI</title>
+<meta name="description" content="Format, beautify, minify and validate JSON online with Toolora AI. Free developer tool with syntax highlighting and error detection.">
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root{
+ --bg:#080808;
+ --panel:#141414;
+ --panel2:#1b1b1b;
+ --red:#e50914;
+ --red2:#ff3440;
+ --text:#fff;
+ --muted:#999;
+ --border:#303030;
+ --green:#32d583;
+ --yellow:#f5c451;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ background:var(--bg);color:var(--text);
+ font-family:'Poppins',sans-serif;min-height:100vh;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.navbar{
+ height:72px;padding:0 7%;
+ display:flex;align-items:center;justify-content:space-between;
+ background:#080808;border-bottom:1px solid #242424;
+ position:sticky;top:0;z-index:20;
+}
+.logo{font:800 27px 'Outfit';color:var(--red)}
+.logo span{color:white}
+.nav-home{
+ text-decoration:none;color:white;font-size:12px;
+ padding:9px 16px;border:1px solid #444;border-radius:7px;
+}
+.nav-home:hover{background:var(--red);border-color:var(--red)}
+.hero{
+ text-align:center;padding:52px 20px 35px;
+ background:radial-gradient(ellipse at top,#401015 0%,#17090b 40%,#080808 78%);
+}
+.tag{
+ display:inline-block;padding:7px 14px;border-radius:30px;
+ background:#351014;color:#ff6870;border:1px solid #702027;
+ font-size:10px;letter-spacing:1px;
+}
+.hero h1{
+ font:800 clamp(30px,5vw,52px) 'Outfit';
+ margin:15px 0 8px;
+}
+.hero h1 span{color:var(--red)}
+.hero p{font-size:13px;color:#aaa;max-width:650px;margin:auto}
+.container{max-width:1250px;margin:30px auto;padding:0 20px}
+.toolbar{
+ display:flex;justify-content:space-between;align-items:center;
+ flex-wrap:wrap;gap:12px;margin-bottom:18px;
+}
+.toolbar-left,.toolbar-right{display:flex;gap:8px;flex-wrap:wrap}
+.btn{
+ border:1px solid #414141;background:#222;color:#eee;
+ border-radius:7px;padding:10px 14px;font-size:11px;
+ font-weight:600;transition:.2s;
+}
+.btn:hover{background:#383838;transform:translateY(-1px)}
+.btn.red{background:var(--red);border-color:var(--red);color:white}
+.btn.red:hover{background:#bd0710}
+.btn.green{color:var(--green)}
+.btn i{margin-right:6px}
+.workspace{
+ display:grid;grid-template-columns:1fr 1fr;gap:15px;
+}
+.editor-panel{
+ background:#111;border:1px solid var(--border);
+ border-radius:12px;overflow:hidden;min-width:0;
+}
+.editor-head{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:14px 16px;background:#191919;
+ border-bottom:1px solid #303030;
+}
+.editor-head h3{font:700 14px 'Outfit'}
+.editor-head h3 i{color:var(--red);margin-right:8px}
+.editor-head span{font-size:10px;color:#888}
+.editor-wrap{position:relative;height:440px;background:#0b0b0b}
+textarea{
+ width:100%;height:100%;resize:none;border:0;outline:none;
+ background:transparent;color:#ddd;
+ padding:18px 18px 18px 55px;
+ font:12px/1.8 'Fira Code',monospace;
+ tab-size:2;white-space:pre;overflow:auto;
+}
+textarea::placeholder{color:#656565}
+.line-numbers{
+ position:absolute;top:0;left:0;width:43px;height:100%;
+ overflow:hidden;text-align:right;padding:18px 9px;
+ background:#101010;border-right:1px solid #252525;
+ color:#666;font:12px/1.8 'Fira Code',monospace;
+ user-select:none;pointer-events:none;white-space:pre;
+}
+.editor-foot{
+ padding:10px 15px;background:#191919;
+ border-top:1px solid #292929;
+ display:flex;justify-content:space-between;
+ gap:10px;flex-wrap:wrap;color:#888;font-size:10px;
+}
+.result-bar{
+ margin-top:15px;padding:13px 16px;border:1px solid #303030;
+ background:#141414;border-radius:9px;
+ display:flex;align-items:center;justify-content:space-between;
+ flex-wrap:wrap;gap:10px;
+}
+.result-text{font-size:12px;color:#aaa}
+.result-text i{margin-right:7px}
+.result-text.success{color:var(--green)}
+.result-text.error{color:#ff626c}
+.error-details{
+ display:none;margin-top:12px;padding:14px;
+ background:#280d10;border:1px solid #72222b;
+ border-radius:8px;color:#ff9ba1;font-size:11px;
+ line-height:1.8;overflow-wrap:anywhere;
+}
+.error-details.show{display:block}
+.stats{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:12px;margin-top:20px;
+}
+.stat{
+ background:#141414;border:1px solid #292929;
+ border-radius:10px;padding:15px;
+}
+.stat span{display:block;color:#888;font-size:10px;margin-bottom:6px}
+.stat strong{font:700 19px 'Outfit'}
+.extra{
+ display:grid;grid-template-columns:1fr 1fr;gap:15px;
+ margin-top:20px;
+}
+.extra-card{
+ background:#141414;border:1px solid #292929;
+ border-radius:10px;padding:17px;
+}
+.extra-card h3{font:700 14px 'Outfit';margin-bottom:12px}
+.extra-card h3 i{color:var(--red);margin-right:7px}
+.extra-card p{font-size:11px;color:#999;line-height:1.8}
+.sample-options{display:flex;gap:8px;flex-wrap:wrap}
+.sample-options button{
+ background:#252525;border:1px solid #444;color:#ddd;
+ padding:8px 11px;border-radius:6px;font-size:10px;
+}
+.sample-options button:hover{border-color:var(--red)}
+footer{
+ text-align:center;padding:25px;margin-top:35px;
+ border-top:1px solid #222;color:#777;font-size:11px;
+}
+footer span{color:var(--red)}
+@media(max-width:800px){
+ .workspace{grid-template-columns:1fr}
+ .editor-wrap{height:350px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .extra{grid-template-columns:1fr}
+ .navbar{padding:0 5%}
+}
+@media(max-width:450px){
+ .toolbar{align-items:flex-start}
+ .toolbar-left,.toolbar-right{width:100%}
+ .btn{flex:1}
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+ <div class="logo">TOOLORA<span> AI</span></div>
+ <a href="index.html" class="nav-home">
+  <i class="fa-solid fa-house"></i> Home
+ </a>
+</header>
+
+<section class="hero">
+ <span class="tag"><i class="fa-solid fa-code"></i> DEVELOPER TOOLKIT</span>
+ <h1>JSON <span>Formatter</span></h1>
+ <p>Beautify, minify, validate and inspect JSON data with a powerful developer workspace.</p>
+</section>
+
+<main class="container">
+
+ <div class="toolbar">
+  <div class="toolbar-left">
+   <button class="btn red" id="formatBtn"><i class="fa-solid fa-wand-magic-sparkles"></i> Beautify</button>
+   <button class="btn" id="minifyBtn"><i class="fa-solid fa-compress"></i> Minify</button>
+   <button class="btn green" id="validateBtn"><i class="fa-solid fa-circle-check"></i> Validate</button>
+  </div>
+  <div class="toolbar-right">
+   <button class="btn" id="sampleBtn"><i class="fa-solid fa-flask"></i> Sample</button>
+   <button class="btn" id="uploadBtn"><i class="fa-solid fa-upload"></i> Upload</button>
+   <input type="file" id="fileInput" accept=".json,application/json" hidden>
+   <button class="btn" id="clearBtn"><i class="fa-solid fa-trash"></i> Clear</button>
+  </div>
+ </div>
+
+ <div class="workspace">
+
+  <section class="editor-panel">
+   <div class="editor-head">
+    <h3><i class="fa-solid fa-code"></i> Input JSON</h3>
+    <span>EDITOR</span>
+   </div>
+   <div class="editor-wrap">
+    <div class="line-numbers" id="inputLines">1</div>
+    <textarea id="input" spellcheck="false" wrap="off" placeholder='Paste your JSON here...&#10;&#10;{&#10;  "name": "Toolora AI",&#10;  "type": "Developer Tool"&#10;}'></textarea>
+   </div>
+   <div class="editor-foot">
+    <span id="inputInfo">0 characters</span>
+    <span>JSON INPUT</span>
+   </div>
+  </section>
+
+  <section class="editor-panel">
+   <div class="editor-head">
+    <h3><i class="fa-solid fa-file-code"></i> Output JSON</h3>
+    <span>RESULT</span>
+   </div>
+   <div class="editor-wrap">
+    <div class="line-numbers" id="outputLines">1</div>
+    <textarea id="output" spellcheck="false" wrap="off" readonly placeholder="Formatted JSON will appear here..."></textarea>
+   </div>
+   <div class="editor-foot">
+    <span id="outputInfo">0 characters</span>
+    <span>JSON OUTPUT</span>
+   </div>
+  </section>
+
+ </div>
+
+ <div class="toolbar" style="margin-top:15px;margin-bottom:0">
+  <div class="toolbar-left">
+   <button class="btn" id="copyBtn"><i class="fa-solid fa-copy"></i> Copy Output</button>
+   <button class="btn" id="downloadBtn"><i class="fa-solid fa-download"></i> Download JSON</button>
+  </div>
+  <div class="toolbar-right">
+   <button class="btn" id="treeBtn"><i class="fa-solid fa-diagram-project"></i> View JSON Tree</button>
+  </div>
+ </div>
+
+ <div class="result-bar">
+  <div class="result-text" id="resultStatus">
+   <i class="fa-solid fa-circle-info"></i> Ready. Enter JSON to get started.
+  </div>
+  <span style="font-size:10px;color:#777" id="resultType">No validation yet</span>
+ </div>
+
+ <div class="error-details" id="errorDetails"></div>
+
+ <section class="stats">
+  <div class="stat"><span>INPUT CHARACTERS</span><strong id="chars">0</strong></div>
+  <div class="stat"><span>OUTPUT LINES</span><strong id="lines">0</strong></div>
+  <div class="stat"><span>JSON SIZE</span><strong id="size">0 B</strong></div>
+  <div class="stat"><span>JSON STATUS</span><strong id="jsonStatus">—</strong></div>
+ </section>
+
+ <section class="extra">
+  <div class="extra-card">
+   <h3><i class="fa-solid fa-layer-group"></i> Sample JSON</h3>
+   <div class="sample-options">
+    <button data-sample="user">User Data</button>
+    <button data-sample="products">Products</button>
+    <button data-sample="api">API Response</button>
+   </div>
+  </div>
+  <div class="extra-card">
+   <h3><i class="fa-solid fa-shield-halved"></i> Privacy & Security</h3>
+   <p>Your JSON is processed locally inside your browser. This page does not send your JSON data to a server.</p>
+  </div>
+ </section>
+
+ <div id="treePanel" class="extra-card" style="display:none;margin-top:15px">
+  <h3><i class="fa-solid fa-diagram-project"></i> JSON Tree Preview</h3>
+  <pre id="treeContent" style="font:12px/1.8 'Fira Code';color:#ddd;white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+ </div>
+
+</main>
+
+<footer>© 2026 <span>Toolora AI</span> — Smart Tools for Everyone</footer>
+
+<script>
+const input=document.getElementById("input");
+const output=document.getElementById("output");
+const resultStatus=document.getElementById("resultStatus");
+const errorDetails=document.getElementById("errorDetails");
+
+function setStatus(message,type="info"){
+ resultStatus.className="result-text "+type;
+ const icon=type==="success"?"fa-circle-check":
+            type==="error"?"fa-circle-exclamation":"fa-circle-info";
+ resultStatus.innerHTML='<i class="fa-solid '+icon+'"></i> '+message;
+}
+
+function updateLines(text,id){
+ const count=Math.max(1,(text.match(/\n/g)||[]).length+1);
+ document.getElementById(id).textContent=
+  Array.from({length:count},(_,i)=>i+1).join("\n");
+}
+
+function updateStats(){
+ const value=input.value;
+ const result=output.value;
+ document.getElementById("inputInfo").textContent=value.length+" characters";
+ document.getElementById("outputInfo").textContent=result.length+" characters";
+ document.getElementById("chars").textContent=value.length.toLocaleString();
+ document.getElementById("lines").textContent=result?result.split("\n").length:0;
+ document.getElementById("size").textContent=formatBytes(new Blob([result]).size);
+ updateLines(value,"inputLines");
+ updateLines(result,"outputLines");
+}
+
+function formatBytes(bytes){
+ if(bytes<1024)return bytes+" B";
+ if(bytes<1048576)return (bytes/1024).toFixed(2)+" KB";
+ return (bytes/1048576).toFixed(2)+" MB";
+}
+
+function parseJSON(){
+ errorDetails.classList.remove("show");
+ if(!input.value.trim()){
+  setStatus("Please enter JSON data first.","error");
+  return null;
+ }
+ try{
+  const parsed=JSON.parse(input.value);
+  document.getElementById("jsonStatus").textContent="VALID";
+  document.getElementById("jsonStatus").style.color="#32d583";
+  document.getElementById("resultType").textContent=
+   Array.isArray(parsed)?"JSON Array":typeof parsed==="object"&&parsed!==null?"JSON Object":"JSON Value";
+  return parsed;
+ }catch(error){
+  document.getElementById("jsonStatus").textContent="INVALID";
+  document.getElementById("jsonStatus").style.color="#ff626c";
+  document.getElementById("resultType").textContent="Syntax Error";
+  setStatus("Invalid JSON. Check the error details.","error");
+  errorDetails.textContent=error.message;
+  errorDetails.classList.add("show");
+  return null;
+ }
+}
+
+function beautify(){
+ const parsed=parseJSON();
+ if(parsed===null)return;
+ output.value=JSON.stringify(parsed,null,2);
+ setStatus("JSON formatted successfully!","success");
+ updateStats();
+}
+
+function minify(){
+ const parsed=parseJSON();
+ if(parsed===null)return;
+ output.value=JSON.stringify(parsed);
+ setStatus("JSON minified successfully!","success");
+ updateStats();
+}
+
+function validate(){
+ const parsed=parseJSON();
+ if(parsed===null)return;
+ setStatus("Your JSON is valid and ready to use.","success");
+ updateStats();
+}
+
+document.getElementById("formatBtn").addEventListener("click",beautify);
+document.getElementById("minifyBtn").addEventListener("click",minify);
+document.getElementById("validateBtn").addEventListener("click",validate);
+
+input.addEventListener("input",()=>{
+ updateStats();
+ document.getElementById("jsonStatus").textContent="—";
+ document.getElementById("resultType").textContent="Not validated";
+ errorDetails.classList.remove("show");
+});
+
+input.addEventListener("scroll",()=>{
+ document.getElementById("inputLines").scrollTop=input.scrollTop;
+});
+output.addEventListener("scroll",()=>{
+ document.getElementById("outputLines").scrollTop=output.scrollTop;
+});
+
+document.getElementById("clearBtn").addEventListener("click",()=>{
+ input.value="";
+ output.value="";
+ errorDetails.classList.remove("show");
+ document.getElementById("jsonStatus").textContent="—";
+ document.getElementById("resultType").textContent="No validation yet";
+ setStatus("Editor cleared.");
+ updateStats();
+});
+
+document.getElementById("copyBtn").addEventListener("click",async()=>{
+ if(!output.value){
+  setStatus("No output available to copy.","error");
+  return;
+ }
+ try{
+  await navigator.clipboard.writeText(output.value);
+  setStatus("Output copied to clipboard!","success");
+ }catch(e){
+  output.select();
+  document.execCommand("copy");
+  setStatus("Output copied!","success");
+ }
+});
+
+document.getElementById("downloadBtn").addEventListener("click",()=>{
+ if(!output.value){
+  setStatus("Format JSON before downloading.","error");
+  return;
+ }
+ const blob=new Blob([output.value],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="toolora-formatted.json";
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+ URL.revokeObjectURL(url);
+ setStatus("JSON file downloaded successfully!","success");
+});
+
+document.getElementById("uploadBtn").addEventListener("click",()=>{
+ document.getElementById("fileInput").click();
+});
+
+document.getElementById("fileInput").addEventListener("change",async e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+ try{
+  if(file.size>5*1024*1024){
+   setStatus("File is too large. Maximum upload size is 5 MB.","error");
+   return;
+  }
+  input.value=await file.text();
+  output.value="";
+  updateStats();
+  setStatus("File uploaded. Click Beautify or Validate.","success");
+ }catch(error){
+  setStatus("Unable to read this file.","error");
+ }
+ e.target.value="";
+});
+
+const samples={
+ user:{
+  "name":"Toolora AI",
+  "role":"Developer",
+  "active":true,
+  "skills":["HTML","CSS","JavaScript","JSON"],
+  "profile":{"country":"India","plan":"Free"}
+ },
+ products:[
+  {"id":101,"name":"Laptop","price":59999,"available":true},
+  {"id":102,"name":"Smartphone","price":24999,"available":false}
+ ],
+ api:{
+  "status":"success",
+  "code":200,
+  "message":"Data fetched successfully",
+  "data":{"users":[{"id":1,"name":"Alex"},{"id":2,"name":"Sam"}]}
+ }
+};
+
+document.getElementById("sampleBtn").addEventListener("click",()=>{
+ input.value=JSON.stringify(samples.user,null,2);
+ output.value="";
+ updateStats();
+ setStatus("Sample JSON loaded.","success");
+});
+
+document.querySelectorAll("[data-sample]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  input.value=JSON.stringify(samples[button.dataset.sample],null,2);
+  output.value="";
+  updateStats();
+  setStatus("Sample loaded: "+button.textContent,"success");
+ });
+});
+
+document.getElementById("treeBtn").addEventListener("click",()=>{
+ const parsed=parseJSON();
+ if(parsed===null)return;
+ const panel=document.getElementById("treePanel");
+ const pre=document.getElementById("treeContent");
+ pre.textContent=JSON.stringify(parsed,null,2);
+ panel.style.display=panel.style.display==="none"?"block":"none";
+ setStatus("JSON tree preview updated.","success");
+});
+
+updateStats();
+</script>
+
+</body>
+</html>
