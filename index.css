@@ -1952,3 +1952,283 @@ summary:focus-visible {
     }
 }
 
+
+/* =========================================
+   TOOLORA AI — NETFLIX INSPIRED REDESIGN
+   Append this at the END of index.css
+========================================= */
+
+:root {
+  --netflix-black: #080808;
+  --netflix-surface: #141414;
+  --netflix-red: #e50914;
+  --netflix-purple: #8b5cf6;
+  --netflix-text: #ffffff;
+  --netflix-muted: #a3a3a3;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--netflix-black);
+}
+
+body {
+  background: var(--netflix-black) !important;
+  color: var(--netflix-text);
+}
+
+/* Navbar */
+.navbar {
+  background: rgba(8, 8, 8, 0.94) !important;
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.logo,
+.nav-logo {
+  color: #fff !important;
+}
+
+.navbar a:hover {
+  color: var(--netflix-red) !important;
+}
+
+/* Hero */
+.hero {
+  background:
+    radial-gradient(ellipse at 80% 40%, rgba(229,9,20,.18), transparent 45%),
+    radial-gradient(ellipse at 15% 80%, rgba(139,92,246,.13), transparent 45%),
+    #080808 !important;
+}
+
+.hero h1 {
+  color: #fff !important;
+  letter-spacing: -2px;
+}
+
+.hero p {
+  color: #bdbdbd !important;
+}
+
+.hero button,
+.hero .btn-primary {
+  background: var(--netflix-red) !important;
+  color: #fff !important;
+  border: none;
+  transition: .25s ease;
+}
+
+.hero button:hover,
+.hero .btn-primary:hover {
+  background: #ff1b26 !important;
+  transform: translateY(-3px);
+}
+
+/* Section headings */
+.section {
+  background: transparent !important;
+  padding-top: 42px;
+  padding-bottom: 25px;
+}
+
+.section-title {
+  color: #fff !important;
+  font-size: clamp(23px, 3vw, 30px);
+  font-weight: 800;
+  letter-spacing: -.7px;
+}
+
+.section-title::after {
+  background: var(--netflix-red) !important;
+}
+
+/* Netflix-style horizontal card shelves */
+.bento-grid {
+  display: grid !important;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(205px, 1fr);
+  grid-template-columns: none !important;
+  gap: 17px !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 14px 3px 24px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: #444 transparent;
+}
+
+.bento-grid::-webkit-scrollbar {
+  height: 6px;
+}
+
+.bento-grid::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 20px;
+}
+
+.bento-grid::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Poster-style cards */
+.tool-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 245px;
+  border: 1px solid rgba(255,255,255,.09) !important;
+  border-radius: 13px !important;
+  background:
+    linear-gradient(145deg, #25202b, #111116 70%) !important;
+  box-shadow: 0 8px 25px rgba(0,0,0,.35);
+  scroll-snap-align: start;
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease,
+    border-color .35s ease;
+}
+
+/* Cinematic glow */
+.tool-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 80% 15%, rgba(229,9,20,.27), transparent 48%),
+    linear-gradient(180deg, transparent 35%, rgba(0,0,0,.8));
+  opacity: .85;
+  transition: opacity .3s ease;
+}
+
+/* Hover spotlight */
+.tool-card:hover {
+  transform: scale(1.045) translateY(-5px);
+  border-color: rgba(229,9,20,.7) !important;
+  box-shadow:
+    0 15px 35px rgba(0,0,0,.55),
+    0 0 18px rgba(229,9,20,.12);
+  z-index: 5;
+}
+
+.tool-card:hover::before {
+  opacity: 1;
+}
+
+/* Card text */
+.tool-card h3,
+.tool-card h2 {
+  color: #fff !important;
+  font-weight: 750;
+}
+
+.tool-card p {
+  color: #c0c0c0 !important;
+}
+
+.tool-card a {
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Card icons */
+.tool-card i,
+.tool-card .icon,
+.tool-card .tool-icon {
+  transition: transform .35s ease;
+}
+
+.tool-card:hover i,
+.tool-card:hover .icon,
+.tool-card:hover .tool-icon {
+  transform: scale(1.13);
+}
+
+/* Buttons inside cards */
+.tool-card button,
+.tool-card .btn {
+  border-radius: 7px;
+  transition: .25s ease;
+}
+
+.tool-card:hover button,
+.tool-card:hover .btn {
+  background: var(--netflix-red);
+  color: #fff;
+}
+
+/* Search */
+#searchInput {
+  background: #181818 !important;
+  color: #fff !important;
+  border: 1px solid #383838 !important;
+  border-radius: 10px;
+}
+
+#searchInput:focus {
+  border-color: var(--netflix-red) !important;
+  box-shadow: 0 0 0 3px rgba(229,9,20,.14);
+  outline: none;
+}
+
+/* Featured and trending */
+.featured,
+.trending {
+  background: transparent !important;
+}
+
+/* FAQ */
+.faq-item,
+.faq-card {
+  background: #151515 !important;
+  border: 1px solid #292929 !important;
+  border-radius: 10px;
+}
+
+/* Footer */
+footer {
+  background: #050505 !important;
+  border-top: 1px solid #242424;
+}
+
+/* Scroll to top */
+#scrollTop,
+.scroll-top {
+  background: var(--netflix-red) !important;
+  color: #fff !important;
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+  .hero h1 {
+    letter-spacing: -1px;
+  }
+
+  .bento-grid {
+    grid-auto-columns: 175px;
+    gap: 12px !important;
+  }
+
+  .tool-card {
+    min-height: 220px;
+  }
+
+  .tool-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .section {
+    padding-top: 28px;
+  }
+}
+
+@media (max-width: 420px) {
+  .bento-grid {
+    grid-auto-columns: 155px;
+  }
+
+  .tool-card {
+    min-height: 205px;
+  }
+}
