@@ -1,116 +1,134 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toolora AI Chat | Free AI Assistant</title>
+  <meta name="description" content="Chat with Toolora AI. Get help with learning, writing, coding, ideas and everyday questions.">
+  <meta name="theme-color" content="#080b16">
+  <meta name="robots" content="index, follow">
 
-<title>Free AI Chat Online | Toolora AI - AI Chat Assistant</title>
+  <meta property="og:title" content="Toolora AI Chat">
+  <meta property="og:description" content="Your AI assistant for learning, writing, coding and more.">
+  <meta property="og:type" content="website">
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<meta name="title" content="Free AI Chat Online | Toolora AI - AI Chat Assistant">
-
-<meta name="description" content="Chat with Toolora AI for free. Get instant AI answers, coding help, essay writing, homework assistance, translations, content creation and smart conversations powered by AI.">
-
-<meta name="keywords" content="AI Chat, Free AI Chat, AI Assistant, Chatbot, Online AI Chat, Toolora AI, AI Writer, AI Coding Assistant, Homework AI, Essay Writer, AI Conversation, ChatGPT Alternative, Free AI Assistant, AI Tools">
-
-<meta name="author" content="Toolora AI">
-
-<meta name="robots" content="index, follow">
-
-<meta name="theme-color" content="#5b6cff">
-
-<meta property="og:type" content="website">
-<meta property="og:title" content="Free AI Chat Online | Toolora AI">
-<meta property="og:description" content="Use Toolora AI Chat for free. Ask questions, generate content, write essays, solve coding problems and chat instantly with AI.">
-<meta property="og:site_name" content="Toolora AI">
-
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Free AI Chat Online | Toolora AI">
-<meta name="twitter:description" content="Free AI Chat Assistant by Toolora AI for writing, coding, learning and daily productivity.">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="ai-chat.css">
-
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="ai-chat.css">
 </head>
 
 <body>
+  <div class="bg"></div>
 
-<div class="bg"></div>
+  <div class="app-shell">
 
-<div class="chat-container">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <a href="index.html" class="brand">
+          <span class="brand-icon">✦</span>
+          <span>Toolora <b>AI</b></span>
+        </a>
 
-<header>
+        <button class="icon-btn sidebar-close" id="closeSidebar" aria-label="Close sidebar">✕</button>
+      </div>
 
-<div class="logo">
-🤖 Toolora AI
-</div>
+      <button class="new-chat-btn" id="newChat">
+        <span>＋</span> New chat
+      </button>
 
-<div class="header-buttons">
+      <div class="sidebar-search">
+        <span>⌕</span>
+        <input type="search" id="searchChats" placeholder="Search chats..." aria-label="Search chats">
+      </div>
 
-<button id="clearChat">
-🗑️
-</button>
+      <div class="history-area">
+        <p class="sidebar-label">YOUR CHATS</p>
+        <div id="chatHistory" class="chat-history"></div>
+        <p id="noChats" class="no-chats">Your conversations will appear here.</p>
+      </div>
 
-</div>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">
+          <span class="status-dot"></span>
+          <div>
+            <strong>Toolora AI</strong>
+            <small>AI assistant</small>
+          </div>
+        </div>
+        <a href="index.html" class="back-home">← Back to Toolora</a>
+      </div>
+    </aside>
 
-</header>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-<div id="chatBox" class="chat-box">
+    <main class="main-panel">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open sidebar">☰</button>
+          <div class="mobile-brand">✦ Toolora <b>AI</b></div>
+          <span class="model-label"><span class="status-dot"></span> AI Assistant</span>
+        </div>
 
-<div class="ai-message">
+        <div class="topbar-actions">
+          <button class="icon-btn" id="clearChat" title="Clear current chat" aria-label="Clear current chat">⌫</button>
+        </div>
+      </header>
 
-<div class="avatar">
-🤖
-</div>
+      <section class="conversation" id="conversation">
+        <div class="welcome-screen" id="welcomeScreen">
+          <div class="welcome-orb">✦</div>
+          <p class="eyebrow">YOUR AI ASSISTANT</p>
+          <h1>What can I help you <span>with?</span></h1>
+          <p class="welcome-subtitle">Ask a question, explore an idea, or get help with your next project.</p>
 
-<div class="message">
+          <div class="suggestion-grid">
+            <button class="suggestion-card" data-prompt="Explain a difficult topic in simple words.">
+              <span class="suggestion-icon">✧</span>
+              <strong>Learn something</strong>
+              <small>Explain a topic simply</small>
+            </button>
 
-Hello 👋<br><br>
+            <button class="suggestion-card" data-prompt="Help me write a clear and professional email.">
+              <span class="suggestion-icon">✎</span>
+              <strong>Write something</strong>
+              <small>Emails, ideas and drafts</small>
+            </button>
 
-I'm Toolora AI.
+            <button class="suggestion-card" data-prompt="Help me understand and fix a coding problem.">
+              <span class="suggestion-icon">{ }</span>
+              <strong>Code assistant</strong>
+              <small>Understand code and errors</small>
+            </button>
 
-Ask me anything.
+            <button class="suggestion-card" data-prompt="Give me a creative project idea and explain how to start.">
+              <span class="suggestion-icon">✦</span>
+              <strong>Get creative</strong>
+              <small>Explore new ideas</small>
+            </button>
+          </div>
+        </div>
 
-</div>
+        <div class="messages" id="chatBox" aria-live="polite"></div>
+        <div id="typing" class="typing-indicator" aria-live="polite">
+          <span class="typing-avatar">✦</span>
+          <span>Toolora AI is thinking</span>
+          <i></i><i></i><i></i>
+        </div>
+      </section>
 
-</div>
+      <footer class="composer-area">
+        <div class="composer" id="composer">
+          <textarea id="prompt" rows="1" placeholder="Message Toolora AI..." aria-label="Message Toolora AI"></textarea>
+          <button id="send" class="send-btn" aria-label="Send message" title="Send message">↑</button>
+        </div>
+        <p class="composer-hint">AI can make mistakes. Check important information.</p>
+      </footer>
+    </main>
+  </div>
 
-</div>
-
-<div class="typing" id="typing">
-
-Toolora AI is typing...
-
-</div>
-
-<div class="input-box">
-
-<input
-
-id="prompt"
-
-type="text"
-
-placeholder="Ask anything...">
-
-<button id="send">
-
-➤
-
-</button>
-
-</div>
-
-</div>
-
-<script src="ai-chat.js"></script>
-
+  <script src="ai-chat.js"></script>
 </body>
 </html>
