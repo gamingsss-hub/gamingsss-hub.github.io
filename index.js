@@ -512,6 +512,243 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
+/* =========================================
+   5.5. TOOLORA FAVORITES SYSTEM
+========================================= */
+
+const FAVORITES_KEY = "toolora_favorite_tools_v1";
+
+function getFavorites() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(FAVORITES_KEY));
+        return Array.isArray(saved) ? saved : [];
+    } catch (error) {
+        return [];
+    }
+}
+
+function saveFavorites(favorites) {
+    localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
+}
+
+let favoriteTools = getFavorites();
+
+/* Add styles without editing index.css */
+const favoriteStyles = document.createElement("style");
+
+favoriteStyles.textContent = `
+    .favorite-toggle {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        z-index: 5;
+        width: 36px;
+        height: 36px;
+        border: 1px solid rgba(255,255,255,.13);
+        border-radius: 50%;
+        background: rgba(10,15,35,.82);
+        color: #cbd5e1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 15px;
+        transition: .25s ease;
+        backdrop-filter: blur(10px);
+    }
+
+    .favorite-toggle:hover {
+        transform: scale(1.1);
+        color: #ff5b8d;
+        border-color: #ff5b8d;
+    }
+
+    .favorite-toggle.is-favorite {
+        color: #ff5b8d;
+        border-color: rgba(255,91,141,.5);
+        background: rgba(255,91,141,.13);
+    }
+
+    .favorites-section {
+        padding-top: 35px;
+    }
+
+    .favorites-empty {
+        text-align: center;
+        padding: 30px 15px;
+        color: #aab3c5;
+        border: 1px dashed rgba(255,255,255,.15);
+        border-radius: 16px;
+        grid-column: 1 / -1;
+    }
+
+    .favorites-empty i {
+        display: block;
+        font-size: 30px;
+        margin-bottom: 12px;
+        color: #ff5b8d;
+    }
+`;
+
+document.head.appendChild(favoriteStyles);
+
+/* Create Favorites section */
+const favoritesSection = document.createElement("section");
+
+favoritesSection.id = "favorites-section";
+favoritesSection.className = "section favorites-section";
+
+favoritesSection.innerHTML = `
+    <div class="section-title">
+        <h2><i class="fa-solid fa-heart" style="color:#ff5b8d"></i> My Favorite Tools</h2>
+        <p>Your saved tools, all in one place.</p>
+    </div>
+
+    <div class="bento-grid favorites-grid"></div>
+`;
+
+const favoritesGrid = favoritesSection.querySelector(".favorites-grid");
+
+if (categoryContainer) {
+    categoryContainer.insertAdjacentElement("afterend", favoritesSection);
+}
+
+/* Get a unique tool ID */
+function getToolId(card) {
+    return card.getAttribute("href") || "";
+}
+
+/* Add or remove favorite */
+function toggleFavorite(toolId) {
+
+    if (!toolId) return;
+
+    if (favoriteTools.includes(toolId)) {
+        favoriteTools = favoriteTools.filter(id => id !== toolId);
+    } else {
+        favoriteTools.push(toolId);
+    }
+
+    saveFavorites(favoriteTools);
+
+    updateFavoriteButtons();
+    renderFavorites();
+}
+
+/* Add favorite button to every original card */
+cards.forEach(card => {
+
+    card.style.position = "relative";
+
+    const toolId = getToolId(card);
+
+    if (!toolId || card.querySelector(".favorite-toggle")) return;
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "favorite-toggle";
+    button.setAttribute("aria-label", "Add to favorites");
+    button.innerHTML = '<i class="fa-regular fa-heart"></i>';
+
+    button.addEventListener("click", event => {
+
+        event.preventDefault();
+        event.stopPropagation();
+
+        toggleFavorite(toolId);
+
+    });
+
+    card.appendChild(button);
+});
+
+/* Update heart icons */
+function updateFavoriteButtons() {
+
+    cards.forEach(card => {
+
+        const button = card.querySelector(".favorite-toggle");
+
+        if (!button) return;
+
+        const isFavorite = favoriteTools.includes(getToolId(card));
+
+        button.classList.toggle("is-favorite", isFavorite);
+
+        button.setAttribute(
+            "aria-label",
+            isFavorite ? "Remove from favorites" : "Add to favorites"
+        );
+
+        button.innerHTML = isFavorite
+            ? '<i class="fa-solid fa-heart"></i>'
+            : '<i class="fa-regular fa-heart"></i>';
+
+    });
+}
+
+/* Render saved favorite cards */
+function renderFavorites() {
+
+    if (!favoritesGrid) return;
+
+    favoritesGrid.innerHTML = "";
+
+    const savedCards = cards.filter(card =>
+        favoriteTools.includes(getToolId(card))
+    );
+
+    if (savedCards.length === 0) {
+
+        favoritesSection.hidden = true;
+
+        return;
+    }
+
+    favoritesSection.hidden = false;
+
+    savedCards.forEach(card => {
+
+        const clone = card.cloneNode(true);
+
+        const favoriteButton = clone.querySelector(".favorite-toggle");
+
+        if (favoriteButton) {
+            favoriteButton.remove();
+        }
+
+        favoritesGrid.appendChild(clone);
+
+        /* Add working favorite button to cloned card */
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "favorite-toggle is-favorite";
+        button.setAttribute("aria-label", "Remove from favorites");
+        button.innerHTML = '<i class="fa-solid fa-heart"></i>';
+
+        button.addEventListener("click", event => {
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            toggleFavorite(getToolId(card));
+
+        });
+
+        clone.style.position = "relative";
+        clone.appendChild(button);
+
+    });
+
+}
+
+/* Initial setup */
+updateFavoriteButtons();
+renderFavorites();
+
+    
     /* =========================================
        6. SEARCH ALL TOOLS
     ========================================= */
