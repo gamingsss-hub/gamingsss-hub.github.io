@@ -1,517 +1,652 @@
+
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050816">
 
-<meta
-name="viewport"
-content="width=device-width,initial-scale=1">
+<title>Pattern Memory 3D | Toolora AI</title>
+<meta name="description" content="Challenge your brain with Pattern Memory 3D. Remember glowing sequences, beat levels and improve your memory.">
+<meta name="keywords" content="pattern memory game, brain game, memory challenge, sequence game">
 
-<title>
-Pattern Memory Game – Test Your Brain
-</title>
-
-<meta
-name="description"
-
-content=
-
-"Play Pattern Memory Game online and remember glowing patterns to beat levels.">
-
-<meta
-name="keywords"
-
-content=
-
-"memory game,pattern game,brain game,sequence game">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
+*{margin:0;padding:0;box-sizing:border-box}
 
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Arial;
+:root{
+--cyan:#00e5ff;
+--purple:#9b5cff;
+--bg:#050816;
+--panel:rgba(255,255,255,.055);
 }
 
 body{
-
+min-height:100vh;
 background:
-
-linear-gradient(
-135deg,
-#020617,
-#09142d,
-#12062d
-);
-
-color:white;
-
+radial-gradient(ellipse at 15% 15%,#102b50 0%,transparent 40%),
+radial-gradient(ellipse at 85% 85%,#28104b 0%,transparent 40%),
+var(--bg);
+color:#fff;
+font-family:Poppins,sans-serif;
 display:flex;
-
 justify-content:center;
-
 align-items:center;
-
-height:100vh;
-
+padding:25px 15px;
+overflow-x:hidden;
 }
 
-.box{
+body:before{
+content:"";
+position:fixed;
+inset:0;
+pointer-events:none;
+background-image:radial-gradient(#ffffff55 1px,transparent 1px);
+background-size:35px 35px;
+opacity:.13;
+}
 
+.game{
+width:100%;
+max-width:560px;
+position:relative;
+z-index:1;
 text-align:center;
+}
 
-width:95%;
+.top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:22px;
+}
 
-max-width:550px;
+.brand{
+font-family:Orbitron,sans-serif;
+font-size:13px;
+letter-spacing:3px;
+color:var(--cyan);
+}
 
+.sound{
+background:var(--panel);
+border:1px solid #ffffff20;
+color:white;
+padding:10px 15px;
+border-radius:12px;
+cursor:pointer;
 }
 
 h1{
+font-family:Orbitron,sans-serif;
+font-size:clamp(25px,6vw,36px);
+margin-bottom:8px;
+letter-spacing:1px;
+}
 
-margin-bottom:15px;
-
+.subtitle{
+color:#9caac5;
+font-size:13px;
+margin-bottom:25px;
 }
 
 .stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+margin-bottom:22px;
+}
 
-display:flex;
+.stat{
+background:var(--panel);
+border:1px solid #ffffff13;
+border-radius:16px;
+padding:14px 5px;
+box-shadow:0 10px 30px #0003;
+}
 
-justify-content:space-around;
+.stat small{
+display:block;
+color:#8796b4;
+font-size:10px;
+letter-spacing:1px;
+margin-bottom:5px;
+}
 
-margin-bottom:20px;
+.stat strong{
+font-family:Orbitron,sans-serif;
+font-size:23px;
+color:var(--cyan);
+}
 
-font-size:22px;
+.arena{
+padding:23px;
+border:1px solid #ffffff18;
+background:linear-gradient(145deg,#ffffff0d,#ffffff03);
+border-radius:28px;
+box-shadow:0 25px 70px #0006,inset 0 1px #ffffff12;
+}
 
+.status{
+font-size:13px;
+color:#b9c7df;
+min-height:25px;
+margin-bottom:18px;
 }
 
 .grid{
-
 display:grid;
-
-grid-template-columns:
-repeat(2,1fr);
-
+grid-template-columns:repeat(2,1fr);
 gap:15px;
-
+max-width:360px;
+margin:auto;
+perspective:900px;
 }
 
-.cell{
-
-height:140px;
-
-border-radius:25px;
-
-background:
-
-rgba(
-255,
-255,
-255,
-.08
-);
-
-backdrop-filter:
-
-blur(12px);
-
+.pad{
+aspect-ratio:1;
+border-radius:24px;
+border:2px solid #ffffff22;
 cursor:pointer;
-
-transition:.2s;
-
+position:relative;
+overflow:hidden;
+transition:transform .15s,filter .15s,box-shadow .15s;
+transform:translateZ(0);
+opacity:.78;
+-webkit-tap-highlight-color:transparent;
 }
 
-.active{
-
-background:
-
-#00d9ff;
-
-box-shadow:
-
-0 0 60px
-
-#00e5ff;
-
+.pad:before{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(135deg,#ffffff30,transparent 55%);
+pointer-events:none;
 }
 
-#msg{
+.pad:after{
+content:"";
+position:absolute;
+width:65%;
+height:65%;
+border-radius:50%;
+background:#ffffff15;
+filter:blur(20px);
+top:15%;
+left:17%;
+}
 
+.pad:active{transform:scale(.95)}
+
+.pad.red{background:linear-gradient(145deg,#8e193c,#420d27)}
+.pad.blue{background:linear-gradient(145deg,#1266a8,#09274c)}
+.pad.green{background:linear-gradient(145deg,#138c69,#064a42)}
+.pad.yellow{background:linear-gradient(145deg,#a77b15,#51400b)}
+
+.pad.lit{
+opacity:1;
+filter:brightness(1.8);
+transform:scale(.96) translateZ(20px);
+}
+
+.pad.red.lit{box-shadow:0 0 45px #ff315e,inset 0 0 30px #ffb0c0}
+.pad.blue.lit{box-shadow:0 0 45px #00bfff,inset 0 0 30px #b4edff}
+.pad.green.lit{box-shadow:0 0 45px #00ffb3,inset 0 0 30px #b0ffe8}
+.pad.yellow.lit{box-shadow:0 0 45px #ffdb45,inset 0 0 30px #fff4b0}
+
+.controls{
+display:flex;
+gap:10px;
+justify-content:center;
 margin-top:20px;
-
-font-size:28px;
-
 }
 
-button{
-
-margin-top:20px;
-
-padding:16px 35px;
-
+.btn{
 border:none;
-
-border-radius:16px;
-
-font-size:20px;
-
-background:
-
-linear-gradient(
-90deg,
-#00bfff,
-#0055ff
-);
-
-color:white;
-
+border-radius:13px;
+padding:13px 22px;
+font-family:Poppins,sans-serif;
+font-size:13px;
+font-weight:700;
+cursor:pointer;
+transition:.2s;
 }
 
-</style>
+.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
 
+.primary{
+background:linear-gradient(100deg,#00c9ff,#6657ff);
+color:white;
+box-shadow:0 8px 25px #006eff35;
+}
+
+.secondary{
+background:#ffffff12;
+border:1px solid #ffffff20;
+color:white;
+}
+
+.difficulty{
+display:flex;
+justify-content:center;
+gap:8px;
+margin-top:19px;
+flex-wrap:wrap;
+}
+
+.diff{
+background:#ffffff0b;
+border:1px solid #ffffff1a;
+color:#aab7d0;
+padding:8px 15px;
+border-radius:30px;
+font-size:11px;
+cursor:pointer;
+}
+
+.diff.selected{
+background:#00d9ff19;
+border-color:var(--cyan);
+color:var(--cyan);
+}
+
+.progress{
+height:5px;
+background:#ffffff12;
+border-radius:10px;
+margin-top:20px;
+overflow:hidden;
+}
+
+.progress-fill{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,var(--cyan),var(--purple));
+transition:width .3s;
+}
+
+.footer{
+color:#687895;
+font-size:11px;
+margin-top:22px;
+}
+
+.overlay{
+position:fixed;
+inset:0;
+background:#030611dd;
+backdrop-filter:blur(12px);
+display:none;
+align-items:center;
+justify-content:center;
+padding:20px;
+z-index:5;
+}
+
+.modal{
+width:100%;
+max-width:370px;
+background:#10182b;
+border:1px solid #ffffff25;
+border-radius:25px;
+padding:30px 22px;
+box-shadow:0 25px 90px #000b;
+}
+
+.modal h2{
+font-family:Orbitron,sans-serif;
+font-size:24px;
+margin-bottom:10px;
+}
+
+.modal p{color:#a9b7ce;font-size:13px;margin-bottom:20px}
+
+.result{
+display:flex;
+justify-content:space-around;
+background:#ffffff09;
+padding:17px 5px;
+border-radius:15px;
+margin-bottom:20px;
+}
+
+.result strong{
+display:block;
+color:var(--cyan);
+font-family:Orbitron;
+font-size:22px;
+}
+
+.result small{color:#91a0bb;font-size:10px}
+
+@media(max-width:420px){
+.arena{padding:17px}
+.grid{gap:11px}
+.pad{border-radius:19px}
+.stat{padding:11px 3px}
+.stat strong{font-size:19px}
+.btn{padding:12px 17px}
+}
+</style>
 </head>
 
 <body>
 
-<div class="box">
+<main class="game">
 
-<h1>
+<div class="top">
+<div class="brand">TOOLORA / ARCADE</div>
+<button class="sound" id="soundBtn">🔊 SOUND</button>
+</div>
 
-🌌 Pattern Memory
-
-</h1>
+<h1>MEMORY MATRIX</h1>
+<p class="subtitle">Watch the pattern. Remember the sequence. Beat your limits.</p>
 
 <div class="stats">
+<div class="stat">
+<small>LEVEL</small>
+<strong id="level">1</strong>
+</div>
+<div class="stat">
+<small>SCORE</small>
+<strong id="score">0</strong>
+</div>
+<div class="stat">
+<small>BEST SCORE</small>
+<strong id="best">0</strong>
+</div>
+</div>
 
+<section class="arena">
+
+<div class="status" id="status">Choose difficulty and press START</div>
+
+<div class="grid" id="grid">
+<button class="pad red" data-id="0" aria-label="Red tile"></button>
+<button class="pad blue" data-id="1" aria-label="Blue tile"></button>
+<button class="pad green" data-id="2" aria-label="Green tile"></button>
+<button class="pad yellow" data-id="3" aria-label="Yellow tile"></button>
+</div>
+
+<div class="progress">
+<div class="progress-fill" id="progress"></div>
+</div>
+
+<div class="controls">
+<button class="btn primary" id="startBtn">▶ START GAME</button>
+<button class="btn secondary" id="pauseBtn">Ⅱ PAUSE</button>
+</div>
+
+<div class="difficulty">
+<button class="diff selected" data-speed="easy">EASY</button>
+<button class="diff" data-speed="normal">NORMAL</button>
+<button class="diff" data-speed="hard">HARD</button>
+</div>
+
+</section>
+
+<div class="footer">TOOLORA AI • TRAIN YOUR BRAIN • PLAY SMART</div>
+
+</main>
+
+<div class="overlay" id="overlay">
+<div class="modal">
+<h2 id="resultTitle">GAME OVER</h2>
+<p id="resultText">Your memory journey has ended.</p>
+
+<div class="result">
 <div>
-
-🏆
-<span id="level">
-
-1
-
-</span>
-
+<strong id="finalScore">0</strong>
+<small>SCORE</small>
 </div>
-
 <div>
-
-🔥
-<span id="best">
-
-0
-
-</span>
-
+<strong id="finalLevel">1</strong>
+<small>LEVEL</small>
+</div>
+<div>
+<strong id="accuracy">0%</strong>
+<small>ACCURACY</small>
+</div>
 </div>
 
+<button class="btn primary" style="width:100%" id="retryBtn">↻ PLAY AGAIN</button>
 </div>
-
-<div class="grid">
-
-<div class="cell"></div>
-
-<div class="cell"></div>
-
-<div class="cell"></div>
-
-<div class="cell"></div>
-
-</div>
-
-<button
-onclick="start()">
-
-START
-
-</button>
-
-<div id="msg">
-
-Watch Carefully
-
-</div>
-
 </div>
 
 <script>
+const pads=[...document.querySelectorAll(".pad")];
+const levelEl=document.getElementById("level");
+const scoreEl=document.getElementById("score");
+const bestEl=document.getElementById("best");
+const statusEl=document.getElementById("status");
+const progressEl=document.getElementById("progress");
 
-const cells=
-
-document
-
-.querySelectorAll(
-
-".cell"
-
-);
-
-let pattern=[];
-
-let user=[];
-
+let sequence=[];
+let userIndex=0;
 let level=1;
-
-let best=
-
-localStorage
-
-.getItem(
-
-"patternBest"
-
-)
-
-||
-
-1;
-
-document
-
-.getElementById(
-
-"best"
-
-)
-
-.innerHTML=
-
-best;
-
-function flash(i){
-
-cells[i]
-
-.classList
-
-.add(
-
-"active"
-
-);
-
-setTimeout(
-
-()=>{
-
-cells[i]
-
-.classList
-
-.remove(
-
-"active"
-
-);
-
-},
-
-500
-
-);
-
-}
-
-function show(){
-
-let i=0;
-
-let x=
-
-setInterval(
-
-()=>{
-
-flash(
-
-pattern[i]
-
-);
-
-i++;
-
-if(
-
-i>=pattern.length
-
-){
-
-clearInterval(
-
-x
-
-);
-
-}
-
-},
-
-700
-
-);
-
-}
-
-function next(){
-
-user=[];
-
-pattern.push(
-
-Math.floor(
-
-Math.random()
-
-*4
-
-)
-
-);
-
-document
-
-.getElementById(
-
-"level"
-
-)
-
-.innerHTML=
-
-level;
-
-show();
-
-}
-
-function start(){
-
-pattern=[];
-
-level=1;
-
-next();
-
-}
-
-cells.forEach(
-
-(c,i)=>{
-
-c.onclick=
-
-()=>{
-
-flash(i);
-
-user.push(i);
-
-let x=
-
-user.length-1;
-
-if(
-
-user[x]
-
-!==
-
-pattern[x]
-
-){
-
-document
-
-.getElementById(
-
-"msg"
-
-)
-
-.innerHTML=
-
-"💀 Game Over";
-
-if(
-
-level>
-
-best
-
-){
-
-best=level;
-
-localStorage
-
-.setItem(
-
-"patternBest",
-
-best
-
-);
-
-document
-
-.getElementById(
-
-"best"
-
-)
-
-.innerHTML=
-
-best;
-
-}
-
-return;
-
-}
-
-if(
-
-user.length===
-
-pattern.length
-
-){
-
-level++;
-
-document
-
-.getElementById(
-
-"msg"
-
-)
-
-.innerHTML=
-
-"✅ Level Up";
-
-setTimeout(
-
-next,
-
-1000
-
-);
-
-}
-
+let score=0;
+let best=Number(localStorage.getItem("matrixBest")||0);
+let mistakes=0;
+let attempts=0;
+let speed="easy";
+let playing=false;
+let paused=false;
+let showing=false;
+let sound=true;
+let audio=null;
+let timers=[];
+let session=0;
+
+bestEl.textContent=best;
+
+const settings={
+easy:{flash:570,gap:320},
+normal:{flash:390,gap:230},
+hard:{flash:260,gap:150}
 };
 
+function clearTimers(){
+timers.forEach(clearTimeout);
+timers=[];
 }
 
-);
+function later(fn,delay){
+const id=setTimeout(fn,delay);
+timers.push(id);
+return id;
+}
+
+function tone(id){
+if(!sound)return;
+try{
+audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+if(audio.state==="suspended")audio.resume();
+const osc=audio.createOscillator();
+const gain=audio.createGain();
+const frequencies=[330,420,520,640];
+osc.frequency.value=frequencies[id];
+osc.type="sine";
+gain.gain.setValueAtTime(.0001,audio.currentTime);
+gain.gain.exponentialRampToValueAtTime(.12,audio.currentTime+.015);
+gain.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.22);
+osc.connect(gain);
+gain.connect(audio.destination);
+osc.start();
+osc.stop(audio.currentTime+.23);
+}catch(e){}
+}
+
+function flash(id,duration=settings[speed].flash){
+const pad=pads[id];
+pad.classList.add("lit");
+tone(id);
+later(()=>pad.classList.remove("lit"),duration);
+}
+
+function updateStats(){
+levelEl.textContent=level;
+scoreEl.textContent=score;
+progressEl.style.width=Math.min(100,(userIndex/sequence.length)*100)+"%";
+}
+
+function startGame(){
+clearTimers();
+session++;
+sequence=[];
+userIndex=0;
+level=1;
+score=0;
+mistakes=0;
+attempts=0;
+playing=true;
+paused=false;
+showing=false;
+document.getElementById("overlay").style.display="none";
+document.getElementById("pauseBtn").textContent="Ⅱ PAUSE";
+document.getElementById("startBtn").textContent="↻ RESTART";
+statusEl.textContent="Get ready... watch the sequence!";
+updateStats();
+nextRound();
+}
+
+function nextRound(){
+if(!playing||paused)return;
+
+userIndex=0;
+showing=true;
+sequence.push(Math.floor(Math.random()*4));
+updateStats();
+statusEl.textContent="👀 WATCH THE PATTERN";
+
+const currentSession=session;
+const cfg=settings[speed];
+
+sequence.forEach((id,index)=>{
+later(()=>{
+if(currentSession!==session||paused||!playing)return;
+flash(id);
+},500+index*(cfg.flash+cfg.gap));
+});
+
+const end=500+sequence.length*(cfg.flash+cfg.gap);
+later(()=>{
+if(currentSession!==session||paused||!playing)return;
+showing=false;
+statusEl.textContent="🎯 YOUR TURN — REPEAT IT!";
+},end);
+}
+
+function gameOver(){
+playing=false;
+showing=false;
+clearTimers();
+mistakes++;
+
+const accuracy=attempts?Math.round(((attempts-mistakes)/attempts)*100):100;
+
+if(score>best){
+best=score;
+localStorage.setItem("matrixBest",best);
+bestEl.textContent=best;
+}
+
+document.getElementById("resultTitle").textContent="GAME OVER";
+document.getElementById("resultText").textContent="Good attempt! Your next run can go even further.";
+document.getElementById("finalScore").textContent=score;
+document.getElementById("finalLevel").textContent=level;
+document.getElementById("accuracy").textContent=accuracy+"%";
+document.getElementById("overlay").style.display="flex";
+statusEl.textContent="Sequence failed — try again!";
+}
+
+function handlePad(id){
+if(!playing||paused||showing)return;
+
+attempts++;
+flash(id,180);
+
+if(id!==sequence[userIndex]){
+gameOver();
+return;
+}
+
+userIndex++;
+score+=10;
+updateStats();
+
+if(userIndex===sequence.length){
+level++;
+score+=20;
+updateStats();
+statusEl.textContent="✨ PERFECT! NEXT LEVEL...";
+showing=true;
+const currentSession=session;
+later(()=>{
+if(currentSession===session&&playing&&!paused){
+nextRound();
+}
+},850);
+}
+}
+
+pads.forEach(pad=>{
+pad.addEventListener("click",()=>{
+handlePad(Number(pad.dataset.id));
+});
+});
+
+document.getElementById("startBtn").addEventListener("click",startGame);
+
+document.getElementById("retryBtn").addEventListener("click",startGame);
+
+document.getElementById("pauseBtn").addEventListener("click",()=>{
+if(!playing)return;
+
+if(!paused){
+paused=true;
+clearTimers();
+pads.forEach(p=>p.classList.remove("lit"));
+statusEl.textContent="⏸ GAME PAUSED";
+document.getElementById("pauseBtn").textContent="▶ RESUME";
+}else{
+paused=false;
+document.getElementById("pauseBtn").textContent="Ⅱ PAUSE";
+statusEl.textContent="👀 WATCH THE PATTERN";
+showing=true;
+const currentSession=session;
+const cfg=settings[speed];
+
+sequence.forEach((id,index)=>{
+later(()=>{
+if(currentSession===session&&playing&&!paused)flash(id);
+},400+index*(cfg.flash+cfg.gap));
+});
+
+later(()=>{
+if(currentSession===session&&playing&&!paused){
+showing=false;
+statusEl.textContent="🎯 YOUR TURN — REPEAT IT!";
+}
+},400+sequence.length*(cfg.flash+cfg.gap));
+}
+});
+
+document.getElementById("soundBtn").addEventListener("click",()=>{
+sound=!sound;
+document.getElementById("soundBtn").textContent=sound?"🔊 SOUND":"🔇 MUTED";
+});
+
+document.querySelectorAll(".diff").forEach(btn=>{
+btn.addEventListener("click",()=>{
+if(playing)return;
+speed=btn.dataset.speed;
+document.querySelectorAll(".diff").forEach(b=>b.classList.remove("selected"));
+btn.classList.add("selected");
+statusEl.textContent=speed.toUpperCase()+" MODE SELECTED";
+});
+});
 
 </script>
-
 </body>
-
 </html>
