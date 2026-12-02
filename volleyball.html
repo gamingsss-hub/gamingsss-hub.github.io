@@ -1,0 +1,515 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b18">
+<title>Volleyball Quiz Challenge | Toolora AI</title>
+<meta name="description" content="Test your volleyball knowledge with this interactive volleyball quiz. Play easy, medium and hard levels on Toolora AI.">
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#080b18;
+  --panel:#11172b;
+  --cyan:#00f5d4;
+  --purple:#9b5cff;
+  --text:#f4f7ff;
+  --muted:#9ba7c5;
+  --green:#36e69a;
+  --red:#ff5577;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  min-height:100vh;
+  font-family:'Outfit',sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(ellipse at 10% 5%,#123c4b55,transparent 35%),
+    radial-gradient(ellipse at 90% 20%,#612d9b33,transparent 35%),
+    var(--bg);
+}
+button{font-family:inherit;cursor:pointer}
+.topbar{
+  padding:20px 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid #ffffff12;
+}
+.logo{
+  font-family:Orbitron,sans-serif;
+  font-size:19px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+.logo span{color:var(--cyan)}
+.back{
+  text-decoration:none;
+  color:var(--muted);
+  border:1px solid #ffffff20;
+  padding:9px 17px;
+  border-radius:30px;
+  font-size:13px;
+  transition:.2s;
+}
+.back:hover{color:var(--cyan);border-color:var(--cyan)}
+.container{max-width:1000px;margin:auto;padding:45px 20px 70px}
+.hero{text-align:center;margin-bottom:35px}
+.tag{
+  display:inline-block;
+  color:var(--cyan);
+  background:#00f5d411;
+  border:1px solid #00f5d444;
+  padding:7px 16px;
+  border-radius:30px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+.hero h1{
+  font-family:Orbitron,sans-serif;
+  font-size:clamp(27px,5vw,48px);
+  margin:18px 0 12px;
+  line-height:1.25;
+}
+.hero h1 span{
+  background:linear-gradient(90deg,var(--cyan),#a78bfa);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+.hero p{color:var(--muted);font-size:15px}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+  margin:30px 0;
+}
+.stat{
+  background:#11172bcc;
+  border:1px solid #ffffff12;
+  border-radius:16px;
+  padding:17px;
+  text-align:center;
+}
+.stat strong{display:block;font-size:23px;color:var(--cyan)}
+.stat small{color:var(--muted);font-size:12px}
+.panel{
+  background:linear-gradient(145deg,#151c33ee,#101528ee);
+  border:1px solid #ffffff15;
+  border-radius:23px;
+  padding:27px;
+  box-shadow:0 20px 70px #0005;
+}
+.section-title{font-size:19px;font-weight:800;margin-bottom:17px}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.level{
+  border:1px solid #ffffff20;
+  background:#ffffff06;
+  color:white;
+  padding:17px 8px;
+  border-radius:14px;
+  transition:.2s;
+}
+.level strong{display:block;font-size:16px}
+.level small{color:var(--muted);font-size:11px}
+.level.active{
+  border-color:var(--cyan);
+  background:#00f5d415;
+  box-shadow:0 0 20px #00f5d41a;
+}
+.start{
+  width:100%;
+  margin-top:22px;
+  padding:16px;
+  border:0;
+  border-radius:13px;
+  color:#06121b;
+  font-size:16px;
+  font-weight:900;
+  background:linear-gradient(90deg,var(--cyan),#8bdbff);
+  transition:.2s;
+}
+.start:hover{transform:translateY(-2px);box-shadow:0 8px 25px #00f5d433}
+#game,#result{display:none}
+.game-top{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:center;
+  margin-bottom:20px;
+}
+.pill{
+  padding:9px 14px;
+  border:1px solid #ffffff20;
+  border-radius:30px;
+  color:var(--cyan);
+  font-size:13px;
+  font-weight:700;
+}
+.timer{color:#ffd166}
+.progress{
+  height:7px;
+  background:#ffffff12;
+  border-radius:20px;
+  overflow:hidden;
+  margin-bottom:25px;
+}
+.progress-fill{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,var(--cyan),var(--purple));
+  transition:.3s;
+}
+.question-count{color:var(--muted);font-size:13px;margin-bottom:12px}
+.question{
+  font-size:clamp(19px,3vw,25px);
+  line-height:1.4;
+  font-weight:800;
+  margin-bottom:23px;
+}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.option{
+  background:#ffffff07;
+  border:1px solid #ffffff20;
+  border-radius:13px;
+  color:white;
+  text-align:left;
+  padding:17px;
+  font-size:14px;
+  transition:.2s;
+}
+.option:hover:not(:disabled){
+  border-color:var(--cyan);
+  background:#00f5d410;
+  transform:translateY(-2px);
+}
+.option.correct{border-color:var(--green);background:#36e69a18;color:var(--green)}
+.option.wrong{border-color:var(--red);background:#ff557718;color:var(--red)}
+.option:disabled{cursor:default}
+.feedback{
+  display:none;
+  padding:14px;
+  margin-top:18px;
+  border-radius:12px;
+  font-size:14px;
+  line-height:1.5;
+}
+.feedback.good{display:block;background:#36e69a15;color:#8af5c3;border:1px solid #36e69a44}
+.feedback.bad{display:block;background:#ff557715;color:#ff9aad;border:1px solid #ff557744}
+.next{
+  display:none;
+  width:100%;
+  padding:15px;
+  margin-top:18px;
+  border:0;
+  border-radius:12px;
+  background:linear-gradient(90deg,var(--purple),#bd8cff);
+  color:white;
+  font-weight:800;
+  font-size:15px;
+}
+.result{text-align:center}
+.result-icon{font-size:55px;margin-bottom:12px}
+.result h2{font-family:Orbitron,sans-serif;font-size:28px;margin-bottom:10px}
+.score{
+  font-size:54px;
+  font-weight:900;
+  color:var(--cyan);
+  margin:18px 0 5px;
+}
+.result p{color:var(--muted)}
+.result-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:25px}
+.result-actions button{
+  border:0;border-radius:12px;padding:14px;font-weight:800;
+}
+.play-again{background:var(--cyan);color:#06121b}
+.home-btn{background:#ffffff12;color:white;border:1px solid #ffffff20!important}
+.review{margin-top:28px;text-align:left}
+.review h3{margin-bottom:15px}
+.review-item{
+  padding:14px;
+  border:1px solid #ffffff15;
+  border-radius:12px;
+  margin-bottom:10px;
+  font-size:13px;
+  line-height:1.6;
+}
+.review-item .right{color:var(--green)}
+.review-item .wrong-text{color:var(--red)}
+footer{text-align:center;color:#77839e;font-size:12px;padding:25px}
+@media(max-width:600px){
+  .container{padding:30px 14px 50px}
+  .panel{padding:19px}
+  .options{grid-template-columns:1fr}
+  .stats{gap:8px}
+  .stat{padding:13px 5px}
+  .stat strong{font-size:19px}
+  .game-top{flex-wrap:wrap}
+  .result-actions{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<header class="topbar">
+  <div class="logo">TOOLORA<span> AI</span></div>
+  <a class="back" href="sports.html">← Sports Arena</a>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <span class="tag">SPORTS KNOWLEDGE SERIES</span>
+    <h1>VOLLEYBALL <span>ARENA</span></h1>
+    <p>Serve your knowledge. Set your strategy. Win the challenge.</p>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><strong>20</strong><small>Questions</small></div>
+    <div class="stat"><strong>15:00</strong><small>Time Limit</small></div>
+    <div class="stat"><strong>3</strong><small>Difficulty Levels</small></div>
+  </div>
+
+  <section class="panel" id="setup">
+    <h2 class="section-title">Choose Your Difficulty</h2>
+    <div class="levels">
+      <button class="level active" data-level="easy">
+        <strong>🟢 Easy</strong><small>Beginner</small>
+      </button>
+      <button class="level" data-level="medium">
+        <strong>🟡 Medium</strong><small>Intermediate</small>
+      </button>
+      <button class="level" data-level="hard">
+        <strong>🔴 Hard</strong><small>Expert</small>
+      </button>
+    </div>
+    <button class="start" id="startBtn">START CHALLENGE →</button>
+  </section>
+
+  <section class="panel" id="game">
+    <div class="game-top">
+      <span class="pill" id="levelLabel">EASY</span>
+      <span class="pill">⭐ Score: <span id="liveScore">0</span></span>
+      <span class="pill timer">⏱ <span id="timer">15:00</span></span>
+    </div>
+    <div class="progress"><div class="progress-fill" id="progress"></div></div>
+    <div class="question-count" id="questionCount"></div>
+    <h2 class="question" id="question"></h2>
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback"></div>
+    <button class="next" id="nextBtn">NEXT QUESTION →</button>
+  </section>
+
+  <section class="panel result" id="result">
+    <div class="result-icon" id="resultIcon">🏆</div>
+    <h2 id="resultTitle">CHALLENGE COMPLETE</h2>
+    <div class="score" id="finalScore">0/20</div>
+    <p id="percentage">0% Accuracy</p>
+    <p id="resultMessage" style="margin-top:12px"></p>
+    <div class="result-actions">
+      <button class="play-again" onclick="restartQuiz()">↻ PLAY AGAIN</button>
+      <button class="home-btn" onclick="goHome()">⌂ SPORTS ARENA</button>
+    </div>
+    <div class="review" id="review"></div>
+  </section>
+</main>
+
+<footer>© 2026 Toolora AI · Volleyball Arena</footer>
+
+<script>
+const questionBank = {
+easy:[
+["How many players from one team are on the court in indoor volleyball?",["5","6","7","8"],1,"Indoor volleyball has six players per team on court."],
+["What is the main objective in volleyball?",["Kick the ball into a goal","Hit the ball over the net so it lands in the opponent's court","Carry the ball across the court","Throw the ball into a basket"],1,"Teams try to ground the ball in the opponent's court."],
+["How many times may a team normally touch the ball before returning it?",["2","3","4","5"],1,"A team normally has up to three hits to return the ball."],
+["What is the name of the player who wears a different coloured jersey and specializes in defence?",["Setter","Libero","Captain","Middle blocker"],1,"The libero is a specialist defensive player."],
+["What separates the two teams on a volleyball court?",["A wall","A net","A rope","A line of cones"],1,"A net divides the two sides of the court."],
+["Which action usually starts a rally?",["Serve","Block","Dig","Set"],0,"A serve puts the ball into play."],
+["What is the standard indoor volleyball court shape?",["Circular","Rectangular","Triangular","Square"],1,"The indoor court is rectangular."],
+["Which body part is most commonly used for a forearm pass?",["Feet","Forearms","Head","Knees"],1,"Players commonly use their forearms for a bump pass."],
+["What is a point called when a serve lands untouched in the opponent's court?",["Ace","Set","Block","Dig"],0,"An ace is a serve that directly scores a point."],
+["What is the usual maximum number of sets in a standard indoor match?",["3","4","5","6"],2,"Most standard indoor matches are best of five sets."]
+],
+medium:[
+["How many points are normally needed to win the first four sets of a standard indoor match?",["15","21","25","30"],2,"The first four sets are normally played to 25, with a two-point lead required."],
+["How many points are normally needed to win the deciding fifth set?",["10","15","20","25"],1,"The deciding set is normally played to 15, with a two-point lead."],
+["What is the usual rotation direction when a team wins the right to serve from the opponents?",["Clockwise","Anticlockwise","Forward only","No rotation"],0,"Players rotate clockwise when their team gains the right to serve."],
+["Which player usually specializes in delivering the second contact to an attacker?",["Libero","Setter","Opposite","Defensive specialist"],1,"The setter commonly organizes the attack with the second contact."],
+["What is a block in volleyball?",["A serve from behind the line","An attempt to stop an opponent's attack at the net","A type of underhand pass","A substitution"],1,"A block is an action near the net to stop or deflect an attack."],
+["What is the standard indoor court length?",["16 metres","18 metres","20 metres","22 metres"],1,"The official indoor court measures 18 metres long."],
+["What is the standard indoor court width?",["8 metres","9 metres","10 metres","12 metres"],1,"The official indoor court measures 9 metres wide."],
+["What is the line 3 metres from the centre line commonly called?",["Service line","Attack line","End line","Side line"],1,"The attack line separates front and back zones."],
+["Which international body governs world volleyball?",["FIFA","FIVB","ICC","BWF"],1,"FIVB is the international governing body for volleyball."],
+["What is a dig?",["A defensive save of an attacked ball","A jump serve","A type of rotation","A net fault"],0,"A dig is a defensive action used to keep an attacked ball from hitting the floor."]
+],
+hard:[
+["In what year did indoor volleyball become an Olympic sport?",["1956","1964","1972","1980"],1,"Indoor volleyball made its Olympic debut at Tokyo 1964."],
+["Who invented volleyball?",["James Naismith","William G. Morgan","Pierre de Coubertin","Walter Camp"],1,"William G. Morgan invented the game in 1895."],
+["What was volleyball originally called?",["Mintonette","Netball","Courtball","Airball"],0,"The game was originally named Mintonette."],
+["In which year was the FIVB founded?",["1936","1947","1952","1960"],1,"The FIVB was founded in 1947."],
+["What is the official height of the men's indoor volleyball net?",["2.24 m","2.35 m","2.43 m","2.50 m"],2,"The men's net height is 2.43 metres."],
+["What is the official height of the women's indoor volleyball net?",["2.10 m","2.24 m","2.35 m","2.43 m"],1,"The women's net height is 2.24 metres."],
+["How many players are on court for each team in beach volleyball?",["2","3","4","6"],0,"Beach volleyball is played two against two."],
+["Which country hosted the first men's FIVB Volleyball World Championship in 1949?",["Brazil","Poland","Czechoslovakia","Japan"],2,"The inaugural men's World Championship was held in Czechoslovakia."],
+["What is the usual maximum number of team contacts when a block touch is excluded?",["2","3","4","5"],1,"A team normally has three contacts; a block touch does not count as one of them."],
+["Which skill is used to send the ball high and accurately to an attacker?",["Dig","Set","Serve","Block"],1,"Setting positions the ball for an attacking hit."]
+]
+};
+
+let selectedLevel="easy";
+let questions=[];
+let current=0;
+let score=0;
+let answers=[];
+let timeLeft=900;
+let timerInterval=null;
+let audioContext=null;
+
+document.querySelectorAll(".level").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll(".level").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    selectedLevel=btn.dataset.level;
+  });
+});
+
+function playSound(correct){
+  try{
+    const AudioCtx=window.AudioContext||window.webkitAudioContext;
+    if(!AudioCtx)return;
+    if(!audioContext)audioContext=new AudioCtx();
+    if(audioContext.state==="suspended")audioContext.resume();
+
+    const now=audioContext.currentTime;
+    const frequencies=correct?[523.25,659.25,783.99]:[300,180];
+
+    frequencies.forEach((freq,i)=>{
+      const oscillator=audioContext.createOscillator();
+      const gain=audioContext.createGain();
+      oscillator.type=correct?"sine":"triangle";
+      oscillator.frequency.setValueAtTime(freq,now+i*.12);
+      gain.gain.setValueAtTime(.0001,now+i*.12);
+      gain.gain.exponentialRampToValueAtTime(.12,now+i*.12+.02);
+      gain.gain.exponentialRampToValueAtTime(.0001,now+i*.12+.16);
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+      oscillator.start(now+i*.12);
+      oscillator.stop(now+i*.12+.17);
+    });
+  }catch(e){}
+}
+
+function startQuiz(){
+  questions=questionBank[selectedLevel].map((q,i)=>({...q,id:i}));
+  current=0;score=0;answers=[];timeLeft=900;
+  $("setup").style.display="none";
+  $("result").style.display="none";
+  $("game").style.display="block";
+  $("levelLabel").textContent=selectedLevel.toUpperCase();
+  $("liveScore").textContent=score;
+  renderQuestion();
+  clearInterval(timerInterval);
+  timerInterval=setInterval(()=>{
+    timeLeft--;
+    $("timer").textContent=formatTime(timeLeft);
+    if(timeLeft<=0)finishQuiz();
+  },1000);
+}
+
+function $(id){return document.getElementById(id)}
+function formatTime(seconds){
+  return Math.floor(seconds/60).toString().padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");
+}
+
+function renderQuestion(){
+  const q=questions[current];
+  $("questionCount").textContent=`QUESTION ${current+1} / ${questions.length}`;
+  $("question").textContent=q[0];
+  $("progress").style.width=(current/questions.length*100)+"%";
+  $("feedback").className="feedback";
+  $("feedback").textContent="";
+  $("nextBtn").style.display="none";
+  $("options").innerHTML="";
+
+  q[1].forEach((option,index)=>{
+    const btn=document.createElement("button");
+    btn.className="option";
+    btn.textContent=String.fromCharCode(65+index)+". "+option;
+    btn.addEventListener("click",()=>selectAnswer(index));
+    $("options").appendChild(btn);
+  });
+}
+
+function selectAnswer(index){
+  const q=questions[current];
+  const correct=index===q[2];
+  if(correct)score++;
+  playSound(correct);
+  answers.push({question:q[0],chosen:q[1][index],correctAnswer:q[1][q[2]],correct});
+  $("liveScore").textContent=score;
+
+  document.querySelectorAll(".option").forEach((btn,i)=>{
+    btn.disabled=true;
+    if(i===q[2])btn.classList.add("correct");
+    else if(i===index)btn.classList.add("wrong");
+  });
+
+  $("feedback").className="feedback "+(correct?"good":"bad");
+  $("feedback").textContent=(correct?"✓ Correct! ":"✗ Not quite. ")+q[3];
+  $("nextBtn").style.display="block";
+  $("nextBtn").textContent=current===questions.length-1?"VIEW RESULTS →":"NEXT QUESTION →";
+}
+
+$("nextBtn").addEventListener("click",()=>{
+  current++;
+  if(current>=questions.length)finishQuiz();
+  else renderQuestion();
+});
+
+function finishQuiz(){
+  clearInterval(timerInterval);
+  $("game").style.display="none";
+  $("result").style.display="block";
+  $("progress").style.width="100%";
+
+  const total=questions.length;
+  const percentage=Math.round(score/total*100);
+  $("finalScore").textContent=score+"/"+total;
+  $("percentage").textContent=percentage+"% Accuracy";
+  $("resultIcon").textContent=percentage>=80?"🏆":percentage>=50?"🥈":"🏐";
+  $("resultTitle").textContent=percentage>=80?"VOLLEYBALL CHAMPION":percentage>=50?"GREAT PERFORMANCE":"KEEP PRACTISING";
+  $("resultMessage").textContent=percentage>=80?"Excellent! You have strong volleyball knowledge.":percentage>=50?"Good effort! Keep learning and improving.":"Every champion starts somewhere. Try again!";
+
+  $("review").innerHTML="<h3>📋 ANSWER REVIEW</h3>";
+  answers.forEach((a,i)=>{
+    const item=document.createElement("div");
+    item.className="review-item";
+    const q=document.createElement("strong");
+    q.textContent=(i+1)+". "+a.question;
+    const chosen=document.createElement("div");
+    chosen.className=a.correct?"right":"wrong-text";
+    chosen.textContent=(a.correct?"✓ Your answer: ":"✗ Your answer: ")+a.chosen;
+    item.append(q,chosen);
+    if(!a.correct){
+      const right=document.createElement("div");
+      right.className="right";
+      right.textContent="Correct answer: "+a.correctAnswer;
+      item.appendChild(right);
+    }
+    $("review").appendChild(item);
+  });
+}
+
+function restartQuiz(){
+  $("result").style.display="none";
+  $("setup").style.display="block";
+  $("timer").textContent="15:00";
+}
+function goHome(){window.location.href="sports.html"}
+
+$("startBtn").addEventListener("click",startQuiz);
+</script>
+</body>
+</html>
