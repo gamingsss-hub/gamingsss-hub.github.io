@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>Formula 1 Quiz Challenge | Toolora AI</title>
+<meta name="description" content="Test your Formula 1 knowledge with this interactive F1 quiz featuring three difficulty levels on Toolora AI.">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090909;--panel:#171717;--red:#ff3030;--yellow:#ffd43b;--text:#fff;--muted:#aaa}
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;font-family:Outfit,sans-serif;color:var(--text);background:radial-gradient(ellipse at 10% 5%,#7e161644,transparent 35%),radial-gradient(ellipse at 90% 30%,#795d1633,transparent 35%),var(--bg)}
+button{font-family:inherit;cursor:pointer}
+.topbar{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff15}
+.logo{font-family:Orbitron,sans-serif;font-size:19px;font-weight:800}.logo span{color:var(--red)}
+.back{color:var(--muted);text-decoration:none;border:1px solid #ffffff25;padding:9px 16px;border-radius:30px;font-size:13px}
+.back:hover{color:var(--yellow);border-color:var(--yellow)}
+.container{max-width:950px;margin:auto;padding:45px 20px 70px}
+.hero{text-align:center;margin-bottom:32px}
+.tag{display:inline-block;color:var(--yellow);background:#ffd43b12;border:1px solid #ffd43b44;padding:7px 16px;border-radius:30px;font-size:11px;font-weight:800;letter-spacing:2px}
+.hero h1{font-family:Orbitron,sans-serif;font-size:clamp(28px,5vw,49px);margin:18px 0 12px}
+.hero h1 span{color:var(--red)}
+.hero p{color:var(--muted);font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:28px 0}
+.stat{background:#1b1b1bcc;border:1px solid #ffffff15;border-radius:15px;padding:16px;text-align:center}
+.stat strong{display:block;color:var(--yellow);font-size:23px}.stat small{color:var(--muted);font-size:12px}
+.panel{background:linear-gradient(145deg,#222,#141414);border:1px solid #ffffff18;border-radius:22px;padding:27px;box-shadow:0 20px 70px #0008}
+.section-title{font-size:19px;font-weight:800;margin-bottom:17px}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.level{background:#ffffff07;border:1px solid #ffffff20;color:white;padding:17px 8px;border-radius:13px;transition:.2s}
+.level strong{display:block;font-size:16px}.level small{color:var(--muted);font-size:11px}
+.level.active{border-color:var(--red);background:#ff303018;box-shadow:0 0 20px #ff303018}
+.start{width:100%;margin-top:22px;padding:16px;border:0;border-radius:12px;background:linear-gradient(90deg,#ff3030,#ff6b35);color:white;font-size:16px;font-weight:900}
+.start:hover{transform:translateY(-2px);box-shadow:0 8px 25px #ff303033}
+#game,#result{display:none}
+.game-top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:20px;flex-wrap:wrap}
+.pill{padding:9px 14px;border:1px solid #ffffff20;border-radius:30px;color:var(--yellow);font-size:13px;font-weight:700}
+.timer{color:#ff7474}
+.progress{height:7px;background:#ffffff12;border-radius:20px;overflow:hidden;margin-bottom:25px}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--red),var(--yellow));transition:.3s}
+.question-count{color:var(--muted);font-size:13px;margin-bottom:12px}
+.question{font-size:clamp(19px,3vw,25px);line-height:1.4;font-weight:800;margin-bottom:23px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.option{background:#ffffff07;border:1px solid #ffffff20;border-radius:13px;color:white;text-align:left;padding:17px;font-size:14px;transition:.2s}
+.option:hover:not(:disabled){border-color:var(--red);background:#ff303010;transform:translateY(-2px)}
+.option.correct{border-color:#39e69a;background:#39e69a18;color:#39e69a}
+.option.wrong{border-color:#ff5555;background:#ff555518;color:#ff8585}
+.option:disabled{cursor:default}
+.feedback{display:none;padding:14px;margin-top:18px;border-radius:12px;font-size:14px;line-height:1.5}
+.feedback.good{display:block;background:#39e69a15;color:#8af5c3;border:1px solid #39e69a44}
+.feedback.bad{display:block;background:#ff555515;color:#ff9999;border:1px solid #ff555544}
+.next{display:none;width:100%;padding:15px;margin-top:18px;border:0;border-radius:12px;background:linear-gradient(90deg,#ff3030,#ff6b35);color:white;font-weight:900;font-size:15px}
+.result{text-align:center}.result-icon{font-size:55px;margin-bottom:12px}
+.result h2{font-family:Orbitron,sans-serif;font-size:clamp(22px,4vw,29px);margin-bottom:10px}
+.score{font-size:54px;font-weight:900;color:var(--yellow);margin:18px 0 5px}
+.result p{color:var(--muted)}
+.result-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:25px}
+.result-actions button{border:0;border-radius:12px;padding:14px;font-weight:800}
+.play-again{background:var(--red);color:white}
+.home-btn{background:#ffffff12;color:white;border:1px solid #ffffff20!important}
+.review{margin-top:28px;text-align:left}.review h3{margin-bottom:15px}
+.review-item{padding:14px;border:1px solid #ffffff15;border-radius:12px;margin-bottom:10px;font-size:13px;line-height:1.6}
+.right{color:#39e69a}.wrong-text{color:#ff8585}
+footer{text-align:center;color:#777;font-size:12px;padding:25px}
+@media(max-width:600px){.container{padding:30px 14px 50px}.panel{padding:19px}.options{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:13px 5px}.stat strong{font-size:19px}.result-actions{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="logo">TOOLORA<span> AI</span></div>
+ <a class="back" href="sports.html">← Sports Arena</a>
+</header>
+
+<main class="container">
+ <section class="hero">
+  <span class="tag">MOTORSPORT KNOWLEDGE SERIES</span>
+  <h1>FORMULA <span>1</span></h1>
+  <p>Feel the speed. Master the strategy. Become an F1 expert.</p>
+ </section>
+
+ <div class="stats">
+  <div class="stat"><strong>20</strong><small>Questions</small></div>
+  <div class="stat"><strong>15:00</strong><small>Time Limit</small></div>
+  <div class="stat"><strong>3</strong><small>Difficulty Levels</small></div>
+ </div>
+
+ <section class="panel" id="setup">
+  <h2 class="section-title">Choose Your Difficulty</h2>
+  <div class="levels">
+   <button class="level active" data-level="easy"><strong>🟢 Easy</strong><small>Beginner</small></button>
+   <button class="level" data-level="medium"><strong>🟡 Medium</strong><small>Intermediate</small></button>
+   <button class="level" data-level="hard"><strong>🔴 Hard</strong><small>Expert</small></button>
+  </div>
+  <button class="start" id="startBtn">START RACE →</button>
+ </section>
+
+ <section class="panel" id="game">
+  <div class="game-top">
+   <span class="pill" id="levelLabel">EASY</span>
+   <span class="pill">🏁 Score: <span id="liveScore">0</span></span>
+   <span class="pill timer">⏱ <span id="timer">15:00</span></span>
+  </div>
+  <div class="progress"><div class="progress-fill" id="progress"></div></div>
+  <div class="question-count" id="questionCount"></div>
+  <h2 class="question" id="question"></h2>
+  <div class="options" id="options"></div>
+  <div class="feedback" id="feedback"></div>
+  <button class="next" id="nextBtn">NEXT QUESTION →</button>
+ </section>
+
+ <section class="panel result" id="result">
+  <div class="result-icon" id="resultIcon">🏆</div>
+  <h2 id="resultTitle">RACE COMPLETE</h2>
+  <div class="score" id="finalScore">0/20</div>
+  <p id="percentage">0% Accuracy</p>
+  <p id="resultMessage" style="margin-top:12px"></p>
+  <div class="result-actions">
+   <button class="play-again" onclick="restartQuiz()">↻ RACE AGAIN</button>
+   <button class="home-btn" onclick="goHome()">⌂ SPORTS ARENA</button>
+  </div>
+  <div class="review" id="review"></div>
+ </section>
+</main>
+<footer>© 2026 Toolora AI · Formula 1 Arena</footer>
+
+<script>
+const questionBank={
+easy:[
+["What does F1 stand for?",["Formula One","Fast One","Final One","First Racing"],0,"F1 is short for Formula One."],
+["What colour flag signals the end of a race?",["Yellow","Red","Chequered","Blue"],2,"The chequered flag signals the end of a race."],
+["How many wheels does a Formula 1 car have?",["2","3","4","6"],2,"An F1 car has four wheels."],
+["What is the area where teams service cars during a race called?",["Pit lane","Grid lane","Finish zone","Garage track"],0,"Teams service cars in the pit lane."],
+["What does a driver wear for protection?",["Helmet","Baseball cap","Sunglasses only","Headphones"],0,"A racing helmet is essential protective equipment."],
+["What is the starting order of cars called?",["Race list","Starting grid","Pit order","Lap chart"],1,"The starting grid sets the cars' starting positions."],
+["What does a lap mean?",["Half a track","One complete circuit","A pit stop","A qualifying session"],1,"A lap is one complete circuit of the track."],
+["Which country is home to the famous Monza circuit?",["France","Italy","Germany","Spain"],1,"Monza is located in Italy."],
+["What is the person driving the F1 car called?",["Pilot","Rider","Driver","Navigator"],2,"The person competing in the car is the driver."],
+["What does DRS stand for?",["Drag Reduction System","Driver Racing Speed","Direct Race Signal","Dynamic Road Setup"],0,"DRS stands for Drag Reduction System."]
+],
+medium:[
+["How many points does a race winner normally receive under the current standard F1 points system?",["15","18","25","30"],2,"The race winner normally receives 25 points."],
+["How many points are awarded for second place?",["12","18","20","25"],1,"Second place receives 18 points."],
+["What is the purpose of qualifying?",["Choose the starting grid","Award the championship","Refuel the cars","Select the circuit"],0,"Qualifying determines the starting positions for the Grand Prix."],
+["What does a yellow flag usually indicate?",["Track danger or caution","Race finished","Pit lane closed forever","Fastest lap"],0,"Yellow flags warn drivers of danger and require caution."],
+["What is a safety car used for?",["To control the field during dangerous conditions","To replace a damaged car","To award points","To set the fastest lap"],0,"The safety car controls the field while the track is unsafe."],
+["What is a Grand Prix?",["An F1 race event","A type of tyre","A pit stop","A racing helmet"],0,"A Grand Prix is a Formula One race event."],
+["What does a blue flag usually tell a driver?",["A faster car is approaching to lap them","The race has ended","Rain is coming","A pit stop is mandatory"],0,"Blue flags warn a driver that a faster car is approaching to lap them."],
+["What is pole position?",["First starting position","Last starting position","Fastest pit stop","Championship lead"],0,"Pole position is the first position on the starting grid."],
+["Which tyre compound is generally designed for the highest grip and shortest life?",["Hard","Medium","Soft","Intermediate"],2,"Soft tyres generally offer more grip but wear faster."],
+["What is the Constructors' Championship awarded to?",["Teams","Race circuits","Tyre suppliers","Fans"],0,"The Constructors' Championship is awarded to the teams."]
+],
+hard:[
+["Who became Formula One's first World Drivers' Champion in 1950?",["Juan Manuel Fangio","Alberto Ascari","Giuseppe Farina","Stirling Moss"],2,"Giuseppe Farina won the inaugural 1950 Drivers' Championship."],
+["Which circuit hosted the first Formula One World Championship Grand Prix in 1950?",["Monza","Silverstone","Monaco","Spa"],1,"The first championship race was held at Silverstone in 1950."],
+["Which team has the most Constructors' Championship titles in F1 history?",["McLaren","Mercedes","Ferrari","Williams"],2,"Ferrari holds the record for the most Constructors' Championships."],
+["What is the minimum weight of an F1 car including the driver under the 2025 regulations?",["700 kg","768 kg","800 kg","850 kg"],1,"The 2025 minimum mass was 800 kg, including the driver. This question uses the 2025 regulation figure."],
+["Which flag indicates that a driver has been disqualified?",["Black flag","Green flag","White flag","Yellow flag"],0,"A black flag with the driver's number indicates disqualification."],
+["What does parc fermé mean in F1?",["A restricted area where cars are subject to technical controls","A type of wet tyre","A driver training session","The race finish line"],0,"Parc fermé is a restricted area where cars are subject to technical checks and limits on changes."],
+["Which Grand Prix is traditionally known as the jewel of the F1 calendar?",["British Grand Prix","Monaco Grand Prix","Italian Grand Prix","Japanese Grand Prix"],1,"The Monaco Grand Prix is often described as a jewel of the calendar."],
+["What is an undercut strategy?",["Pitting earlier to gain track position on fresher tyres","Skipping qualifying","Starting from the pit lane","Using only hard tyres"],0,"An undercut involves pitting earlier to use fresher tyres and potentially gain position."],
+["What is the maximum number of points a driver can normally score from a race weekend with a sprint under the current format?",["25","30","33","34"],2,"A Grand Prix win gives 25 points and a sprint win gives 8, for a total of 33."],
+["Which safety feature is the protective structure surrounding the driver's head in modern F1 cars?",["Halo","Diffuser","Rear wing","Sidepod"],0,"The Halo is a cockpit protection structure designed to improve driver safety."]
+]
+};
+
+let selectedLevel="easy",questions=[],current=0,score=0,answers=[],timeLeft=900,timerInterval=null,audioContext=null;
+
+document.querySelectorAll(".level").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll(".level").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");selectedLevel=btn.dataset.level;
+ });
+});
+
+function $(id){return document.getElementById(id)}
+function formatTime(s){return Math.floor(s/60).toString().padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+
+function playSound(correct){
+ try{
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)return;
+  if(!audioContext)audioContext=new AudioCtx();
+  if(audioContext.state==="suspended")audioContext.resume();
+  const now=audioContext.currentTime,notes=correct?[523.25,659.25,783.99]:[300,180];
+  notes.forEach((freq,i)=>{
+   const osc=audioContext.createOscillator(),gain=audioContext.createGain();
+   osc.type=correct?"sine":"triangle";
+   osc.frequency.setValueAtTime(freq,now+i*.12);
+   gain.gain.setValueAtTime(.0001,now+i*.12);
+   gain.gain.exponentialRampToValueAtTime(.12,now+i*.12+.02);
+   gain.gain.exponentialRampToValueAtTime(.0001,now+i*.12+.16);
+   osc.connect(gain);gain.connect(audioContext.destination);
+   osc.start(now+i*.12);osc.stop(now+i*.12+.17);
+  });
+ }catch(e){}
+}
+
+function startQuiz(){
+ questions=questionBank[selectedLevel].map(q=>q);
+ current=0;score=0;answers=[];timeLeft=900;
+ $("setup").style.display="none";$("result").style.display="none";$("game").style.display="block";
+ $("levelLabel").textContent=selectedLevel.toUpperCase();
+ $("liveScore").textContent=score;$("timer").textContent="15:00";
+ renderQuestion();clearInterval(timerInterval);
+ timerInterval=setInterval(()=>{
+  timeLeft--;$("timer").textContent=formatTime(timeLeft);
+  if(timeLeft<=0)finishQuiz();
+ },1000);
+}
+
+function renderQuestion(){
+ const q=questions[current];
+ $("questionCount").textContent=`QUESTION ${current+1} / ${questions.length}`;
+ $("question").textContent=q[0];$("progress").style.width=(current/questions.length*100)+"%";
+ $("feedback").className="feedback";$("feedback").textContent="";
+ $("nextBtn").style.display="none";$("options").innerHTML="";
+ q[1].forEach((option,index)=>{
+  const btn=document.createElement("button");btn.className="option";
+  btn.textContent=String.fromCharCode(65+index)+". "+option;
+  btn.addEventListener("click",()=>selectAnswer(index));
+  $("options").appendChild(btn);
+ });
+}
+
+function selectAnswer(index){
+ const q=questions[current],correct=index===q[2];
+ if(correct)score++;playSound(correct);
+ answers.push({question:q[0],chosen:q[1][index],correctAnswer:q[1][q[2]],correct});
+ $("liveScore").textContent=score;
+ document.querySelectorAll(".option").forEach((btn,i)=>{
+  btn.disabled=true;
+  if(i===q[2])btn.classList.add("correct");
+  else if(i===index)btn.classList.add("wrong");
+ });
+ $("feedback").className="feedback "+(correct?"good":"bad");
+ $("feedback").textContent=(correct?"✓ Correct! ":"✗ Not quite. ")+q[3];
+ $("nextBtn").style.display="block";
+ $("nextBtn").textContent=current===questions.length-1?"VIEW RESULTS →":"NEXT QUESTION →";
+}
+
+$("nextBtn").addEventListener("click",()=>{
+ current++;if(current>=questions.length)finishQuiz();else renderQuestion();
+});
+
+function finishQuiz(){
+ clearInterval(timerInterval);$("game").style.display="none";$("result").style.display="block";
+ const total=questions.length,percentage=Math.round(score/total*100);
+ $("finalScore").textContent=score+"/"+total;$("percentage").textContent=percentage+"% Accuracy";
+ $("resultIcon").textContent=percentage>=80?"🏆":percentage>=50?"🥈":"🏎️";
+ $("resultTitle").textContent=percentage>=80?"F1 CHAMPION":percentage>=50?"GREAT PERFORMANCE":"KEEP PRACTISING";
+ $("resultMessage").textContent=percentage>=80?"Incredible! You have racing-level F1 knowledge.":percentage>=50?"Good drive! Keep improving your F1 knowledge.":"Every champion starts somewhere. Take another lap!";
+ $("review").innerHTML="<h3>📋 ANSWER REVIEW</h3>";
+ answers.forEach((a,i)=>{
+  const item=document.createElement("div");item.className="review-item";
+  const q=document.createElement("strong");q.textContent=(i+1)+". "+a.question;
+  const chosen=document.createElement("div");chosen.className=a.correct?"right":"wrong-text";
+  chosen.textContent=(a.correct?"✓ Your answer: ":"✗ Your answer: ")+a.chosen;
+  item.append(q,chosen);
+  if(!a.correct){const right=document.createElement("div");right.className="right";right.textContent="Correct answer: "+a.correctAnswer;item.appendChild(right)}
+  $("review").appendChild(item);
+ });
+}
+
+function restartQuiz(){$("result").style.display="none";$("setup").style.display="block";$("timer").textContent="15:00"}
+function goHome(){window.location.href="sports.html"}
+$("startBtn").addEventListener("click",startQuiz);
+</script>
+</body>
+</html>
