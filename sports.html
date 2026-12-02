@@ -1,241 +1,549 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport"
-content="width=device-width,initial-scale=1.0">
 
-  <title>Sports Quiz 2026 | Cricket • Football • Olympics • Sports GK | Quiz Empire</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta
-name="description"
-content="Welcome to Quiz Empire Sports Quiz 2026. Practice free sports GK questions on cricket, football, Olympics and other games. Improve your general knowledge with online sports quizzes and mock tests.">
+<title>Sports Quiz Arena | Cricket, Football, Olympics & Sports GK</title>
 
-<meta
-name="keywords"
-content="Sports Quiz 2026, Sports GK Quiz, Cricket Football Quiz, Olympics Sports Questions, General Knowledge Sports, Sports Mock Test, Quiz Empire Sports"><link rel="icon" href="favicon.png"><style>
+<meta name="description" content="Play free sports quizzes online. Challenge yourself with football, cricket, basketball, Olympics, tennis, badminton, hockey and sports GK questions.">
+
+<meta name="keywords" content="Sports Quiz, Cricket Quiz, Football Quiz, Olympics Quiz, Sports GK, Basketball Quiz, Tennis Quiz, Badminton Quiz">
+
+<meta name="theme-color" content="#080d19">
+<link rel="icon" href="favicon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#080d19;
+  --panel:#111a2b;
+  --blue:#3685ff;
+  --cyan:#00d9ff;
+  --orange:#ff8b38;
+  --muted:#9baac1;
+  --white:#f5f8ff;
+}
 
 *{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Poppins,sans-serif;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Outfit',sans-serif;
 }
 
 body{
-
-background:
-linear-gradient(
-135deg,
-#04130a,
-#052e16,
-#07111f,
-#022c22
-);
-
-color:white;
-
-padding:20px;
-
-min-height:100vh;
-
+  min-height:100vh;
+  color:var(--white);
+  background:
+    radial-gradient(ellipse at 10% 5%,rgba(54,133,255,.19),transparent 35%),
+    radial-gradient(ellipse at 90% 40%,rgba(255,139,56,.09),transparent 30%),
+    var(--bg);
+  padding:24px;
 }
 
 .container{
-
-max-width:1350px;
-
-margin:auto;
-
+  max-width:1250px;
+  margin:auto;
 }
 
-.logo{
+/* NAVBAR */
 
-text-align:center;
-
-font-size:65px;
-
-font-weight:900;
-
-background:
-linear-gradient(
-90deg,
-#22c55e,
-#86efac,
-#4ade80
-);
-
--webkit-background-clip:text;
-
--webkit-text-fill-color:transparent;
-
-margin-top:20px;
-
+.navbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  padding:15px 22px;
+  background:rgba(255,255,255,.045);
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:18px;
+  backdrop-filter:blur(15px);
 }
 
-.sub{
-
-text-align:center;
-
-font-size:20px;
-
-color:#d1fae5;
-
-margin-top:10px;
-
+.brand{
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:.5px;
 }
+
+.brand span{
+  color:var(--cyan);
+}
+
+.home{
+  text-decoration:none;
+  color:white;
+  padding:11px 18px;
+  border-radius:12px;
+  background:rgba(54,133,255,.15);
+  border:1px solid rgba(54,133,255,.35);
+  font-weight:600;
+}
+
+/* HERO */
+
+.hero{
+  position:relative;
+  overflow:hidden;
+  margin-top:30px;
+  padding:65px 35px;
+  border-radius:28px;
+  border:1px solid rgba(54,133,255,.25);
+  background:
+    linear-gradient(110deg,rgba(17,36,68,.96),rgba(11,20,39,.93));
+}
+
+.hero:after{
+  content:"⚽";
+  position:absolute;
+  right:7%;
+  top:50%;
+  transform:translateY(-50%) rotate(-18deg);
+  font-size:clamp(100px,18vw,210px);
+  opacity:.12;
+  pointer-events:none;
+}
+
+.tag{
+  display:inline-block;
+  padding:8px 13px;
+  background:rgba(0,217,255,.1);
+  border:1px solid rgba(0,217,255,.3);
+  color:var(--cyan);
+  border-radius:30px;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1.5px;
+}
+
+.hero h1{
+  font-size:clamp(40px,7vw,76px);
+  line-height:1.05;
+  font-weight:900;
+  margin:22px 0 15px;
+  max-width:700px;
+}
+
+.hero h1 span{
+  background:linear-gradient(90deg,#39a0ff,#00e5ff,#ff9b55);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.hero p{
+  color:#bdcbe0;
+  font-size:17px;
+  line-height:1.8;
+  max-width:570px;
+}
+
+/* SEARCH */
+
+.search-area{
+  display:flex;
+  gap:12px;
+  margin:28px 0 20px;
+  flex-wrap:wrap;
+}
+
+.search{
+  flex:1;
+  min-width:220px;
+  padding:16px 20px;
+  border-radius:14px;
+  outline:none;
+  color:white;
+  background:#111a2b;
+  border:1px solid rgba(255,255,255,.12);
+  font-size:15px;
+}
+
+.search:focus{
+  border-color:var(--blue);
+  box-shadow:0 0 18px rgba(54,133,255,.2);
+}
+
+/* FILTERS */
+
+.filters{
+  display:flex;
+  gap:10px;
+  overflow-x:auto;
+  padding:5px 0 15px;
+  scrollbar-width:none;
+}
+
+.filters::-webkit-scrollbar{
+  display:none;
+}
+
+.filter{
+  flex-shrink:0;
+  padding:10px 17px;
+  border-radius:30px;
+  background:#111a2b;
+  border:1px solid rgba(255,255,255,.1);
+  color:#b9c8dc;
+  cursor:pointer;
+  font-weight:600;
+  transition:.25s;
+}
+
+.filter.active,
+.filter:hover{
+  background:var(--blue);
+  color:white;
+  border-color:var(--blue);
+}
+
+/* SECTION */
+
+.section-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin:25px 0 20px;
+}
+
+.section-head h2{
+  font-size:27px;
+  font-weight:800;
+}
+
+.section-head span{
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* QUIZ GRID */
 
 .cards{
-
-display:grid;
-
-grid-template-columns:
-repeat(
-auto-fit,
-minmax(280px,1fr)
-);
-
-gap:28px;
-
-margin-top:45px;
-
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(245px,1fr));
+  gap:18px;
 }
 
 .card{
-
-background:
-rgba(
-255,
-255,
-255,
-0.06
-);
-
-backdrop-filter:
-blur(14px);
-
-padding:35px;
-
-border-radius:30px;
-
-text-decoration:none;
-
-color:white;
-
-border:
-1px solid
-rgba(
-34,
-197,
-94,
-0.35
-);
-
-transition:.35s;
-
+  position:relative;
+  min-height:205px;
+  padding:24px;
+  overflow:hidden;
+  text-decoration:none;
+  color:white;
+  background:linear-gradient(145deg,#17243b,#101827);
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:21px;
+  transition:.3s;
 }
 
 .card:hover{
-
-transform:
-translateY(-10px);
-
-box-shadow:
-0 0 35px
-rgba(
-34,
-197,
-94,
-0.45
-);
-
+  transform:translateY(-7px);
+  border-color:rgba(54,133,255,.65);
+  box-shadow:0 15px 35px rgba(0,0,0,.3);
 }
 
-.title{
-
-font-size:34px;
-
-margin-bottom:12px;
-
+.card-icon{
+  width:57px;
+  height:57px;
+  display:grid;
+  place-items:center;
+  font-size:31px;
+  border-radius:17px;
+  background:rgba(54,133,255,.13);
+  margin-bottom:19px;
 }
 
-.desc{
-
-color:#dcfce7;
-
-line-height:1.8;
-
+.card h3{
+  font-size:22px;
+  font-weight:800;
+  margin-bottom:7px;
 }
+
+.card p{
+  color:var(--muted);
+  line-height:1.6;
+  font-size:14px;
+}
+
+.play{
+  display:inline-block;
+  margin-top:17px;
+  color:var(--cyan);
+  font-weight:700;
+  font-size:13px;
+}
+
+.card::after{
+  content:"";
+  position:absolute;
+  width:100px;
+  height:100px;
+  right:-45px;
+  bottom:-45px;
+  border-radius:50%;
+  background:rgba(54,133,255,.1);
+  transition:.3s;
+}
+
+.card:hover::after{
+  transform:scale(1.8);
+}
+
+.no-results{
+  display:none;
+  text-align:center;
+  color:var(--muted);
+  padding:35px;
+  grid-column:1/-1;
+}
+
+/* BOTTOM */
 
 .about{
-
-margin-top:45px;
-
-padding:35px;
-
-border-radius:30px;
-
-background:
-rgba(
-255,
-255,
-255,
-0.06
-);
-
+  margin-top:35px;
+  padding:30px;
+  background:linear-gradient(120deg,#121e33,#101827);
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:22px;
 }
 
-.back{
-
-display:inline-block;
-
-margin-top:35px;
-
-padding:16px 34px;
-
-background:
-linear-gradient(
-90deg,
-#22c55e,
-#4ade80
-);
-
-color:black;
-
-font-weight:bold;
-
-border-radius:18px;
-
-text-decoration:none;
-
+.about h2{
+  font-size:24px;
+  margin-bottom:12px;
 }
 
-</style></head><body><div class="container"><div class="logo">⚽ SPORTS QUIZ
+.about p{
+  color:#aebdd2;
+  line-height:1.9;
+}
 
-</div><div class="sub">Football • Cricket • Basketball • Olympics
+.footer{
+  text-align:center;
+  color:#71819a;
+  padding:30px 10px 10px;
+  font-size:13px;
+}
 
-</div><div class="cards"><a href="football.html" class="card"><div class="title">⚽ Football
+@media(max-width:600px){
+  body{padding:13px;}
+  .navbar{padding:13px;}
+  .brand{font-size:19px;}
+  .hero{padding:42px 23px;}
+  .hero:after{right:-15px;opacity:.08;}
+  .hero p{font-size:15px;}
+  .section-head h2{font-size:22px;}
+  .cards{grid-template-columns:1fr 1fr;gap:12px;}
+  .card{padding:17px;min-height:190px;}
+  .card h3{font-size:18px;}
+  .card-icon{width:48px;height:48px;font-size:26px;}
+  .card p{font-size:12px;}
+}
 
-</div><div class="desc">World Football Quiz
+@media(max-width:370px){
+  .cards{grid-template-columns:1fr;}
+}
+</style>
+</head>
 
-</div></a><a href="cricket.html" class="card"><div class="title">🏏 Cricket
+<body>
 
-</div><div class="desc">Cricket Challenge
+<div class="container">
 
-</div></a><a href="basketball.html" class="card"><div class="title">🏀 Basketball
+<nav class="navbar">
+  <div class="brand">QUIZ <span>ARENA</span></div>
+  <a href="index.html" class="home">⌂ Home</a>
+</nav>
 
-</div><div class="desc">Basketball Quiz
+<header class="hero">
+  <div class="tag">THE ULTIMATE SPORTS CHALLENGE</div>
 
-</div></a><a href="olympics.html" class="card"><div class="title">🏅 Olympics
+  <h1>PLAY SMART.<br><span>THINK FAST.</span></h1>
 
-</div><div class="desc">Olympics Quiz
+  <p>
+    Test your sports knowledge, challenge your brain
+    and explore the world of sports through exciting quizzes.
+  </p>
+</header>
 
-</div></a></div><div class="about"><h2>🏆 About Sports
+<div class="search-area">
+  <input type="text" id="searchInput" class="search"
+  placeholder="🔍 Search sports quiz...">
+</div>
 
-</h2><br><p>Play Football, Cricket, Basketball and Olympics quizzes.
+<div class="filters">
+  <button class="filter active" data-filter="all">All Sports</button>
+  <button class="filter" data-filter="ball">Ball Sports</button>
+  <button class="filter" data-filter="racket">Racket Sports</button>
+  <button class="filter" data-filter="team">Team Sports</button>
+  <button class="filter" data-filter="other">Other Sports</button>
+</div>
 
-Train your sports knowledge every day.
+<div class="section-head">
+  <h2>🏆 Explore Sports</h2>
+  <span id="resultCount">12 Quizzes</span>
+</div>
 
-</p></div><div style="text-align:center;"><a
-href="index.html"
-class="back">
+<div class="cards" id="quizGrid">
 
-🏠 Back To Home
+<a href="football.html" class="card" data-category="ball team">
+  <div class="card-icon">⚽</div>
+  <h3>Football</h3>
+  <p>World football, FIFA and legendary players.</p>
+  <span class="play">PLAY QUIZ →</span>
+</a>
 
-</a></div></div></body></html>
+<a href="cricket.html" class="card" data-category="ball team">
+  <div class="card-icon">🏏</div>
+  <h3>Cricket</h3>
+  <p>Test your knowledge of cricket history and records.</p>
+  <span class="play">PLAY QUIZ →</span>
+</a>
+
+<a href="basketball.html" class="card" data-category="ball team">
+  <div class="card-icon">🏀</div>
+  <h3>Basketball</h3>
+  <p>NBA, international teams and basketball legends.</p>
+  <span class="play">PLAY QUIZ →</span>
+</a>
+
+<a href="olympics.html" class="card" data-category="other">
+  <div class="card-icon">🏅</div>
+  <h3>Olympics</h3>
+  <p>Olympic history, medals and famous champions.</p>
+  <span class="play">PLAY QUIZ →</span>
+</a>
+
+<a href="tennis.html" class="card" data-category="racket">
+  <div class="card-icon">🎾</div>
+  <h3>Tennis</h3>
+  <p>Grand Slams, famous players and tennis facts.</p>
+  <span class="play">PLAY QUIZ →</span>
+</a>
+
+<a href="badminton.html" class="card" data-category="racket">
+  <div class="card-icon">🏸</div>
+  <h3>Badminton</h3>
+  <p>International badminton and championship GK.</p>
+  <span class="play">PLAY QUIZ →</span>
+</a>
+
+<a href="hockey.html" class="card" data-category="team">
+  <div class="card-icon">🏑</div>
+  <h3>Hockey</h3>
+  <p>World hockey, tournaments and legendary players.</p>
+  <span class="play">PLAY QUIZ →</span>
+</a>
+
+<a href="volleyball.html" class="card" data-category="team">
+  <div class="card-icon">🏐</div>
+  <h3>Volleyball</h3>
+  <p>Rules, international teams and volleyball GK.</p>
+  <span class="play">PLAY QUIZ →</span>
+</a>
+
+<a href="kabaddi.html" class="card" data-category="team">
+  <div class="card-icon">🤼</div>
+  <h3>Kabaddi</h3>
+  <p>Pro Kabaddi, Indian players and sports knowledge.</p>
+  <span class="play">PLAY QUIZ →</span>
+</a>
+
+<a href="formula1.html" class="card" data-category="other">
+  <div class="card-icon">🏎️</div>
+  <h3>Formula 1</h3>
+  <p>F1 circuits, racing legends and championships.</p>
+  <span class="play">PLAY QUIZ →</span>
+</a>
+
+<a href="esports.html" class="card" data-category="other">
+  <div class="card-icon">🎮</div>
+  <h3>Esports</h3>
+  <p>Competitive gaming and esports knowledge.</p>
+  <span class="play">PLAY QUIZ →</span>
+</a>
+
+<a href="sportsgk.html" class="card" data-category="other">
+  <div class="card-icon">🧠</div>
+  <h3>Sports GK</h3>
+  <p>Mixed sports questions and general knowledge.</p>
+  <span class="play">PLAY QUIZ →</span>
+</a>
+
+<div class="no-results" id="noResults">
+  No matching sports quiz found.
+</div>
+
+</div>
+
+<section class="about">
+  <h2>🌍 About Sports Quiz Arena</h2>
+  <p>
+    Welcome to Sports Quiz Arena, your destination for sports
+    knowledge and interactive challenges. Explore cricket,
+    football, basketball, Olympics, tennis, badminton and many
+    more sports. Learn interesting facts and improve your
+    general knowledge with every quiz.
+  </p>
+</section>
+
+<footer class="footer">
+  © 2026 Sports Quiz Arena. All Rights Reserved.
+</footer>
+
+</div>
+
+<script>
+const cards = [...document.querySelectorAll(".card")];
+const filters = document.querySelectorAll(".filter");
+const searchInput = document.getElementById("searchInput");
+const noResults = document.getElementById("noResults");
+const resultCount = document.getElementById("resultCount");
+
+let activeFilter = "all";
+
+function updateCards(){
+  const search = searchInput.value.toLowerCase().trim();
+  let visible = 0;
+
+  cards.forEach(card => {
+    const category = card.dataset.category.split(" ");
+    const text = card.innerText.toLowerCase();
+
+    const matchesFilter =
+      activeFilter === "all" || category.includes(activeFilter);
+
+    const matchesSearch = text.includes(search);
+    const show = matchesFilter && matchesSearch;
+
+    card.style.display = show ? "" : "none";
+
+    if(show) visible++;
+  });
+
+  noResults.style.display = visible ? "none" : "block";
+  resultCount.textContent = visible + " Quizzes";
+}
+
+filters.forEach(button => {
+  button.addEventListener("click", () => {
+    filters.forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+
+    activeFilter = button.dataset.filter;
+    updateCards();
+  });
+});
+
+searchInput.addEventListener("input", updateCards);
+
+updateCards();
+</script>
+
+</body>
+</html>
