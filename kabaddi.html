@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b0a">
+<title>Kabaddi Quiz Challenge | Toolora AI</title>
+<meta name="description" content="Test your Kabaddi knowledge with 20 questions, three difficulty levels and an interactive quiz on Toolora AI.">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#100b0a;--panel:#1c1411;--orange:#ff8a24;--red:#ff4141;
+ --text:#fff7ef;--muted:#b5a49a;--green:#39e69a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ min-height:100vh;font-family:Outfit,sans-serif;color:var(--text);
+ background:radial-gradient(ellipse at 10% 5%,#7b321b55,transparent 35%),
+ radial-gradient(ellipse at 90% 30%,#9c171733,transparent 35%),var(--bg);
+}
+button{font-family:inherit;cursor:pointer}
+.topbar{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff14}
+.logo{font-family:Orbitron,sans-serif;font-size:19px;font-weight:800}
+.logo span{color:var(--orange)}
+.back{color:var(--muted);text-decoration:none;border:1px solid #ffffff25;padding:9px 16px;border-radius:30px;font-size:13px}
+.back:hover{color:var(--orange);border-color:var(--orange)}
+.container{max-width:950px;margin:auto;padding:45px 20px 70px}
+.hero{text-align:center;margin-bottom:32px}
+.tag{display:inline-block;color:var(--orange);background:#ff8a2415;border:1px solid #ff8a2444;padding:7px 16px;border-radius:30px;font-size:11px;font-weight:800;letter-spacing:2px}
+.hero h1{font-family:Orbitron,sans-serif;font-size:clamp(28px,5vw,49px);margin:18px 0 12px}
+.hero h1 span{background:linear-gradient(90deg,#ffb14d,#ff4141);-webkit-background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:28px 0}
+.stat{background:#211713cc;border:1px solid #ffffff15;border-radius:15px;padding:16px;text-align:center}
+.stat strong{display:block;color:var(--orange);font-size:23px}
+.stat small{color:var(--muted);font-size:12px}
+.panel{background:linear-gradient(145deg,#281b16ee,#17110fee);border:1px solid #ffffff17;border-radius:22px;padding:27px;box-shadow:0 20px 70px #0007}
+.section-title{font-size:19px;font-weight:800;margin-bottom:17px}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.level{background:#ffffff07;border:1px solid #ffffff20;color:white;padding:17px 8px;border-radius:13px;transition:.2s}
+.level strong{display:block;font-size:16px}
+.level small{color:var(--muted);font-size:11px}
+.level.active{border-color:var(--orange);background:#ff8a2418;box-shadow:0 0 20px #ff8a2415}
+.start{width:100%;margin-top:22px;padding:16px;border:0;border-radius:12px;background:linear-gradient(90deg,#ff9d32,#ff4848);color:#1b0b04;font-size:16px;font-weight:900}
+.start:hover{transform:translateY(-2px);box-shadow:0 8px 25px #ff762e33}
+#game,#result{display:none}
+.game-top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:20px;flex-wrap:wrap}
+.pill{padding:9px 14px;border:1px solid #ffffff20;border-radius:30px;color:var(--orange);font-size:13px;font-weight:700}
+.timer{color:#ffd166}
+.progress{height:7px;background:#ffffff12;border-radius:20px;overflow:hidden;margin-bottom:25px}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--orange),var(--red));transition:.3s}
+.question-count{color:var(--muted);font-size:13px;margin-bottom:12px}
+.question{font-size:clamp(19px,3vw,25px);line-height:1.4;font-weight:800;margin-bottom:23px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.option{background:#ffffff07;border:1px solid #ffffff20;border-radius:13px;color:white;text-align:left;padding:17px;font-size:14px;transition:.2s}
+.option:hover:not(:disabled){border-color:var(--orange);background:#ff8a2410;transform:translateY(-2px)}
+.option.correct{border-color:var(--green);background:#39e69a18;color:var(--green)}
+.option.wrong{border-color:var(--red);background:#ff414118;color:#ff8585}
+.option:disabled{cursor:default}
+.feedback{display:none;padding:14px;margin-top:18px;border-radius:12px;font-size:14px;line-height:1.5}
+.feedback.good{display:block;background:#39e69a15;color:#8af5c3;border:1px solid #39e69a44}
+.feedback.bad{display:block;background:#ff414115;color:#ff9999;border:1px solid #ff414144}
+.next{display:none;width:100%;padding:15px;margin-top:18px;border:0;border-radius:12px;background:linear-gradient(90deg,#ff9d32,#ff4848);color:#1b0b04;font-weight:900;font-size:15px}
+.result{text-align:center}
+.result-icon{font-size:55px;margin-bottom:12px}
+.result h2{font-family:Orbitron,sans-serif;font-size:clamp(22px,4vw,29px);margin-bottom:10px}
+.score{font-size:54px;font-weight:900;color:var(--orange);margin:18px 0 5px}
+.result p{color:var(--muted)}
+.result-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:25px}
+.result-actions button{border:0;border-radius:12px;padding:14px;font-weight:800}
+.play-again{background:var(--orange);color:#1b0b04}
+.home-btn{background:#ffffff12;color:white;border:1px solid #ffffff20!important}
+.review{margin-top:28px;text-align:left}
+.review h3{margin-bottom:15px}
+.review-item{padding:14px;border:1px solid #ffffff15;border-radius:12px;margin-bottom:10px;font-size:13px;line-height:1.6}
+.right{color:var(--green)}.wrong-text{color:#ff8585}
+footer{text-align:center;color:#88776e;font-size:12px;padding:25px}
+@media(max-width:600px){
+ .container{padding:30px 14px 50px}.panel{padding:19px}
+ .options{grid-template-columns:1fr}.stats{gap:8px}
+ .stat{padding:13px 5px}.stat strong{font-size:19px}
+ .result-actions{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="logo">TOOLORA<span> AI</span></div>
+ <a class="back" href="sports.html">← Sports Arena</a>
+</header>
+
+<main class="container">
+ <section class="hero">
+  <span class="tag">INDIAN SPORTS CHALLENGE</span>
+  <h1>KABADDI <span>ARENA</span></h1>
+  <p>Raid smart. Defend strong. Prove your Kabaddi knowledge.</p>
+ </section>
+
+ <div class="stats">
+  <div class="stat"><strong>20</strong><small>Questions</small></div>
+  <div class="stat"><strong>15:00</strong><small>Time Limit</small></div>
+  <div class="stat"><strong>3</strong><small>Difficulty Levels</small></div>
+ </div>
+
+ <section class="panel" id="setup">
+  <h2 class="section-title">Choose Your Difficulty</h2>
+  <div class="levels">
+   <button class="level active" data-level="easy"><strong>🟢 Easy</strong><small>Beginner</small></button>
+   <button class="level" data-level="medium"><strong>🟡 Medium</strong><small>Intermediate</small></button>
+   <button class="level" data-level="hard"><strong>🔴 Hard</strong><small>Expert</small></button>
+  </div>
+  <button class="start" id="startBtn">START CHALLENGE →</button>
+ </section>
+
+ <section class="panel" id="game">
+  <div class="game-top">
+   <span class="pill" id="levelLabel">EASY</span>
+   <span class="pill">⭐ Score: <span id="liveScore">0</span></span>
+   <span class="pill timer">⏱ <span id="timer">15:00</span></span>
+  </div>
+  <div class="progress"><div class="progress-fill" id="progress"></div></div>
+  <div class="question-count" id="questionCount"></div>
+  <h2 class="question" id="question"></h2>
+  <div class="options" id="options"></div>
+  <div class="feedback" id="feedback"></div>
+  <button class="next" id="nextBtn">NEXT QUESTION →</button>
+ </section>
+
+ <section class="panel result" id="result">
+  <div class="result-icon" id="resultIcon">🏆</div>
+  <h2 id="resultTitle">CHALLENGE COMPLETE</h2>
+  <div class="score" id="finalScore">0/20</div>
+  <p id="percentage">0% Accuracy</p>
+  <p id="resultMessage" style="margin-top:12px"></p>
+  <div class="result-actions">
+   <button class="play-again" onclick="restartQuiz()">↻ PLAY AGAIN</button>
+   <button class="home-btn" onclick="goHome()">⌂ SPORTS ARENA</button>
+  </div>
+  <div class="review" id="review"></div>
+ </section>
+</main>
+<footer>© 2026 Toolora AI · Kabaddi Arena</footer>
+
+<script>
+const questionBank={
+easy:[
+["How many players from one team are on the court in standard kabaddi?",["5","6","7","8"],2,"A standard kabaddi team has seven players on court."],
+["What is the attacking player called?",["Raider","Goalkeeper","Striker","Captain"],0,"The attacking player entering the opponent's half is called the raider."],
+["What is the defensive team trying to do?",["Score a goal","Stop the raider and tackle them","Hit a ball","Cross a finish line"],1,"Defenders work together to stop the raider and prevent a successful raid."],
+["What is the central line dividing the court called?",["Bonus line","Baulk line","Midline","Lobby line"],2,"The midline divides the two halves of the kabaddi court."],
+["What is the traditional repeated chant associated with a raid?",["Kabaddi","Goal","Run","Out"],0,"The traditional chant is 'kabaddi'."],
+["How many teams play in a kabaddi match?",["One","Two","Three","Four"],1,"Two teams compete against each other."],
+["Which country is strongly associated with the development of modern kabaddi?",["India","Brazil","Canada","Spain"],0,"Kabaddi has deep roots in the Indian subcontinent."],
+["What is a successful raid generally intended to do?",["Tag opponents and return safely","Score a basket","Kick a ball","Hit a target"],0,"A raider tries to score by touching opponents and returning safely."],
+["Which surface is commonly used in professional indoor kabaddi?",["Ice","Mat","Grass only","Sand only"],1,"Modern indoor kabaddi is commonly played on a mat."],
+["What happens when a player is declared out?",["They leave the court temporarily","They become the referee","The match ends","They change teams"],0,"A player who is out leaves the court until revived under the rules."]
+],
+medium:[
+["How many points is a standard touch point worth for each opponent tagged?",["1","2","3","5"],0,"A raider normally earns one point for each opponent put out."],
+["How many points does an all-out usually award the opposing team?",["1 bonus point","2 additional points","3 additional points","5 additional points"],2,"An all-out awards two additional points, alongside points for the players put out."],
+["What is the bonus line mainly used for?",["Determining bonus points","Starting the match","Ending a half","Substitutions"],0,"The bonus line is used to determine a possible bonus point during a raid."],
+["How many defenders must be on court for a bonus point to be available under standard rules?",["3 or more","4 or more","5 or more","All 7"],2,"A bonus is available when at least six defenders are on court."],
+["What is the usual duration of a standard senior men's kabaddi match under Pro Kabaddi-style rules?",["Two 15-minute halves","Two 20-minute halves","Four 10-minute quarters","One 60-minute half"],1,"Senior men's matches commonly use two 20-minute halves."],
+["What does a super tackle usually mean?",["A tackle by three or fewer defenders","A raid with no chant","A bonus raid","A tackle after time expires"],0,"A super tackle is scored when three or fewer defenders successfully tackle the raider."],
+["What is the purpose of the baulk line?",["It marks the minimum reach requirement for a raid in applicable situations","It marks the seating area","It divides the halves","It marks the substitution zone"],0,"The baulk line is important in determining a valid raid when no touch or bonus is made."],
+["Which organisation governs kabaddi internationally?",["FIVB","International Kabaddi Federation","ICC","BWF"],1,"The International Kabaddi Federation is the international governing body."],
+["What does a raider try to do after tagging an opponent?",["Return to their own half","Stay in the opponent's half","Leave the court","Touch the referee"],0,"The raider must return safely to their half to complete the scoring raid."],
+["What is a do-or-die raid in Pro Kabaddi League?",["A raid after two empty raids by the same team","The final raid of the match","A raid with seven defenders out","A raid worth five points"],0,"After two consecutive empty raids, the next raid is a do-or-die raid."]
+],
+hard:[
+["In which year did kabaddi make its debut at the Asian Games?",["1982","1990","1994","2002"],1,"Kabaddi was introduced at the 1990 Asian Games in Beijing."],
+["Where were the first Asian Games held to include kabaddi?",["Delhi","Beijing","Bangkok","Seoul"],1,"The sport made its Asian Games debut in Beijing in 1990."],
+["Which country won the first men's Kabaddi World Cup organised in 2004?",["Iran","India","Pakistan","Bangladesh"],1,"India won the inaugural men's Kabaddi World Cup in 2004."],
+["In what year was the Pro Kabaddi League launched?",["2012","2013","2014","2016"],2,"The Pro Kabaddi League began in 2014."],
+["What is the standard indoor kabaddi court length for men's competition?",["10 metres","11 metres","13 metres","15 metres"],2,"The men's court is 13 metres long."],
+["What is the standard indoor kabaddi court width for men's competition?",["8 metres","10 metres","11 metres","13 metres"],1,"The men's court is 10 metres wide."],
+["How many points is a successful super tackle worth in Pro Kabaddi-style scoring?",["1","2","3","4"],1,"A successful super tackle earns two points."],
+["What is the usual length of a standard senior women's kabaddi court?",["10 metres","11 metres","12 metres","13 metres"],1,"The standard women's court is 11 metres long."],
+["What is the usual width of a standard senior women's kabaddi court?",["7 metres","8 metres","9 metres","10 metres"],2,"The standard women's court is 9 metres wide."],
+["Which country hosted the 2016 Kabaddi World Cup in Ahmedabad?",["India","Iran","South Korea","Bangladesh"],0,"India hosted the 2016 Kabaddi World Cup in Ahmedabad."]
+]
+};
+
+let selectedLevel="easy",questions=[],current=0,score=0,answers=[],timeLeft=900,timerInterval=null,audioContext=null;
+
+document.querySelectorAll(".level").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll(".level").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  selectedLevel=btn.dataset.level;
+ });
+});
+
+function $(id){return document.getElementById(id)}
+function formatTime(s){return Math.floor(s/60).toString().padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+
+function playSound(correct){
+ try{
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)return;
+  if(!audioContext)audioContext=new AudioCtx();
+  if(audioContext.state==="suspended")audioContext.resume();
+  const now=audioContext.currentTime;
+  const notes=correct?[523.25,659.25,783.99]:[300,180];
+  notes.forEach((freq,i)=>{
+   const osc=audioContext.createOscillator(),gain=audioContext.createGain();
+   osc.type=correct?"sine":"triangle";
+   osc.frequency.setValueAtTime(freq,now+i*.12);
+   gain.gain.setValueAtTime(.0001,now+i*.12);
+   gain.gain.exponentialRampToValueAtTime(.12,now+i*.12+.02);
+   gain.gain.exponentialRampToValueAtTime(.0001,now+i*.12+.16);
+   osc.connect(gain);gain.connect(audioContext.destination);
+   osc.start(now+i*.12);osc.stop(now+i*.12+.17);
+  });
+ }catch(e){}
+}
+
+function startQuiz(){
+ questions=questionBank[selectedLevel].map(q=>q);
+ current=0;score=0;answers=[];timeLeft=900;
+ $("setup").style.display="none";$("result").style.display="none";$("game").style.display="block";
+ $("levelLabel").textContent=selectedLevel.toUpperCase();
+ $("liveScore").textContent=score;$("timer").textContent="15:00";
+ renderQuestion();
+ clearInterval(timerInterval);
+ timerInterval=setInterval(()=>{
+  timeLeft--;$("timer").textContent=formatTime(timeLeft);
+  if(timeLeft<=0)finishQuiz();
+ },1000);
+}
+
+function renderQuestion(){
+ const q=questions[current];
+ $("questionCount").textContent=`QUESTION ${current+1} / ${questions.length}`;
+ $("question").textContent=q[0];
+ $("progress").style.width=(current/questions.length*100)+"%";
+ $("feedback").className="feedback";$("feedback").textContent="";
+ $("nextBtn").style.display="none";$("options").innerHTML="";
+ q[1].forEach((option,index)=>{
+  const btn=document.createElement("button");
+  btn.className="option";
+  btn.textContent=String.fromCharCode(65+index)+". "+option;
+  btn.addEventListener("click",()=>selectAnswer(index));
+  $("options").appendChild(btn);
+ });
+}
+
+function selectAnswer(index){
+ const q=questions[current],correct=index===q[2];
+ if(correct)score++;
+ playSound(correct);
+ answers.push({question:q[0],chosen:q[1][index],correctAnswer:q[1][q[2]],correct});
+ $("liveScore").textContent=score;
+ document.querySelectorAll(".option").forEach((btn,i)=>{
+  btn.disabled=true;
+  if(i===q[2])btn.classList.add("correct");
+  else if(i===index)btn.classList.add("wrong");
+ });
+ $("feedback").className="feedback "+(correct?"good":"bad");
+ $("feedback").textContent=(correct?"✓ Correct! ":"✗ Not quite. ")+q[3];
+ $("nextBtn").style.display="block";
+ $("nextBtn").textContent=current===questions.length-1?"VIEW RESULTS →":"NEXT QUESTION →";
+}
+
+$("nextBtn").addEventListener("click",()=>{
+ current++;
+ if(current>=questions.length)finishQuiz();
+ else renderQuestion();
+});
+
+function finishQuiz(){
+ clearInterval(timerInterval);
+ $("game").style.display="none";$("result").style.display="block";
+ const total=questions.length,percentage=Math.round(score/total*100);
+ $("finalScore").textContent=score+"/"+total;
+ $("percentage").textContent=percentage+"% Accuracy";
+ $("resultIcon").textContent=percentage>=80?"🏆":percentage>=50?"🥈":"🤼";
+ $("resultTitle").textContent=percentage>=80?"KABADDI CHAMPION":percentage>=50?"GREAT PERFORMANCE":"KEEP PRACTISING";
+ $("resultMessage").textContent=percentage>=80?"Outstanding! Your Kabaddi knowledge is impressive.":percentage>=50?"Good effort! Keep learning the game.":"Every champion improves with practice. Try again!";
+ $("review").innerHTML="<h3>📋 ANSWER REVIEW</h3>";
+ answers.forEach((a,i)=>{
+  const item=document.createElement("div");item.className="review-item";
+  const q=document.createElement("strong");q.textContent=(i+1)+". "+a.question;
+  const chosen=document.createElement("div");
+  chosen.className=a.correct?"right":"wrong-text";
+  chosen.textContent=(a.correct?"✓ Your answer: ":"✗ Your answer: ")+a.chosen;
+  item.append(q,chosen);
+  if(!a.correct){
+   const right=document.createElement("div");right.className="right";
+   right.textContent="Correct answer: "+a.correctAnswer;item.appendChild(right);
+  }
+  $("review").appendChild(item);
+ });
+}
+
+function restartQuiz(){
+ $("result").style.display="none";$("setup").style.display="block";
+ $("timer").textContent="15:00";
+}
+function goHome(){window.location.href="sports.html"}
+$("startBtn").addEventListener("click",startQuiz);
+</script>
+</body>
+</html>
