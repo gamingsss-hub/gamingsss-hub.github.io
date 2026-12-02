@@ -1,0 +1,366 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>Sports GK Quiz | Sports General Knowledge Challenge - Toolora AI</title>
+<meta name="description" content="Test your sports knowledge with this free Sports GK quiz. Play 20 questions across easy, medium and hard levels.">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#f5c451;
+  --gold2:#ffdf83;
+  --bg:#090909;
+  --panel:#151515;
+  --muted:#999;
+  --green:#35d39a;
+  --red:#ff6262;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Outfit',sans-serif;
+  background:radial-gradient(ellipse at 50% -20%,#49340c 0%,#17120a 32%,#090909 72%);
+  color:#fff;min-height:100vh;padding:25px 15px 50px;
+}
+.container{max-width:950px;margin:auto}
+header{text-align:center;margin:10px 0 30px}
+.logo{
+  display:inline-flex;align-items:center;gap:9px;
+  color:var(--gold);font-weight:900;letter-spacing:3px;
+  font-size:13px;border:1px solid #70551d;
+  padding:9px 16px;border-radius:30px;background:#211a0c;
+}
+h1{font-size:clamp(32px,6vw,54px);font-weight:900;margin:20px 0 8px}
+h1 span{color:var(--gold)}
+.subtitle{color:#aaa;font-size:15px}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:12px;margin:25px 0;
+}
+.stat{
+  background:#151515;border:1px solid #292929;
+  border-radius:15px;padding:15px;text-align:center;
+}
+.stat strong{display:block;color:var(--gold);font-size:23px}
+.stat small{color:#999;font-size:12px}
+.panel{
+  background:linear-gradient(145deg,#191919,#101010);
+  border:1px solid #34302a;border-radius:22px;
+  padding:clamp(18px,4vw,30px);
+  box-shadow:0 20px 60px #0008;
+}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.level{
+  padding:17px 10px;border:1px solid #383838;
+  border-radius:13px;background:#1b1b1b;color:white;
+  cursor:pointer;font:inherit;transition:.2s;
+}
+.level strong{display:block;font-size:17px}
+.level small{color:#999;font-size:12px}
+.level.active{
+  border-color:var(--gold);background:#30230d;
+  box-shadow:0 0 20px #f5c45120;
+}
+.primary{
+  width:100%;border:0;border-radius:13px;
+  background:linear-gradient(100deg,#d99e24,#ffdf83);
+  color:#171006;font:800 17px 'Outfit';
+  padding:16px;cursor:pointer;transition:.2s;
+}
+.primary:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.hidden{display:none!important}
+.topline{
+  display:flex;justify-content:space-between;gap:10px;
+  align-items:center;margin-bottom:18px;flex-wrap:wrap;
+}
+.pill{
+  padding:8px 13px;border-radius:30px;
+  background:#282115;color:var(--gold);font-size:13px;font-weight:700;
+}
+.timer{color:#fff;background:#292929}
+.progress{height:7px;background:#303030;border-radius:20px;overflow:hidden;margin-bottom:25px}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,#c58a1d,#ffe08a);transition:.3s}
+.question-number{color:var(--gold);font-size:13px;font-weight:800;letter-spacing:1px}
+.question{font-size:clamp(21px,4vw,29px);line-height:1.35;margin:12px 0 22px}
+.options{display:grid;gap:12px}
+.option{
+  display:flex;align-items:center;gap:13px;text-align:left;
+  padding:15px;border-radius:13px;border:1px solid #363636;
+  background:#1c1c1c;color:#eee;font:500 16px 'Outfit';
+  cursor:pointer;transition:.2s;
+}
+.option:hover:not(:disabled){border-color:var(--gold);background:#282115}
+.option .letter{
+  display:grid;place-items:center;flex-shrink:0;
+  width:32px;height:32px;border-radius:9px;
+  background:#303030;color:var(--gold);font-weight:800;
+}
+.option.correct{border-color:var(--green);background:#123326}
+.option.wrong{border-color:var(--red);background:#381c1c}
+.option:disabled{cursor:default}
+.feedback{
+  margin-top:18px;padding:15px;border-radius:12px;
+  background:#242424;color:#ddd;line-height:1.5;
+}
+.feedback.good{border:1px solid #23885e}
+.feedback.bad{border:1px solid #9c3939}
+.next-btn{margin-top:18px}
+.result{text-align:center}
+.result-icon{font-size:55px;margin:10px}
+.score{font-size:clamp(42px,9vw,70px);font-weight:900;color:var(--gold);margin:10px}
+.result h2{font-size:27px}
+.result p{color:#aaa;margin:8px 0 20px}
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+.result-box{padding:15px;background:#202020;border-radius:12px}
+.result-box strong{display:block;font-size:23px;color:var(--gold)}
+.result-box small{color:#999}
+.review{margin-top:25px;text-align:left}
+.review h3{margin-bottom:14px;color:var(--gold)}
+.review-item{padding:14px;border:1px solid #303030;background:#191919;border-radius:12px;margin-bottom:10px}
+.review-item p{margin:7px 0;color:#ddd;line-height:1.4}
+.review-item small{color:#aaa}
+.review-item .right{color:var(--green)}
+.review-item .incorrect{color:var(--red)}
+footer{text-align:center;color:#777;font-size:12px;margin-top:25px}
+@media(max-width:520px){
+  .hero-stats{gap:7px}
+  .stat{padding:12px 5px}
+  .stat strong{font-size:19px}
+  .levels{gap:7px}
+  .level{padding:13px 5px}
+  .option{font-size:14px;padding:13px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <div class="logo">🏆 TOOLORA AI SPORTS ARENA</div>
+  <h1>SPORTS <span>GK</span></h1>
+  <p class="subtitle">One arena. Every sport. How much do you really know?</p>
+</header>
+
+<div class="hero-stats">
+  <div class="stat"><strong>20</strong><small>QUESTIONS</small></div>
+  <div class="stat"><strong>15:00</strong><small>TIME LIMIT</small></div>
+  <div class="stat"><strong>3</strong><small>DIFFICULTY LEVELS</small></div>
+</div>
+
+<section class="panel" id="startScreen">
+  <h2>Choose your challenge</h2>
+  <p style="color:#999;margin-top:7px">Select a difficulty and prove your sports knowledge.</p>
+  <div class="levels">
+    <button class="level active" data-level="easy"><strong>🟢 Easy</strong><small>Warm up</small></button>
+    <button class="level" data-level="medium"><strong>🟡 Medium</strong><small>Game on</small></button>
+    <button class="level" data-level="hard"><strong>🔴 Hard</strong><small>Expert mode</small></button>
+  </div>
+  <button class="primary" id="startBtn">START CHALLENGE →</button>
+</section>
+
+<section class="panel hidden" id="quizScreen">
+  <div class="topline">
+    <span class="pill" id="levelLabel">EASY LEVEL</span>
+    <span class="pill timer" id="timer">⏱ 15:00</span>
+    <span class="pill" id="scoreLabel">Score: 0</span>
+  </div>
+  <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+  <div class="question-number" id="questionNumber">QUESTION 01 / 20</div>
+  <h2 class="question" id="questionText"></h2>
+  <div class="options" id="options"></div>
+  <div class="feedback hidden" id="feedback"></div>
+  <button class="primary next-btn hidden" id="nextBtn">NEXT QUESTION →</button>
+</section>
+
+<section class="panel hidden result" id="resultScreen">
+  <div class="result-icon" id="resultIcon">🏆</div>
+  <h2 id="resultTitle">Challenge Complete!</h2>
+  <div class="score" id="finalScore">0/20</div>
+  <p id="resultMessage"></p>
+  <div class="result-grid">
+    <div class="result-box"><strong id="correctCount">0</strong><small>Correct</small></div>
+    <div class="result-box"><strong id="wrongCount">0</strong><small>Incorrect</small></div>
+    <div class="result-box"><strong id="percentage">0%</strong><small>Accuracy</small></div>
+  </div>
+  <button class="primary" id="restartBtn">PLAY AGAIN ↻</button>
+  <div class="review">
+    <h3>📋 ANSWER REVIEW</h3>
+    <div id="reviewList"></div>
+  </div>
+</section>
+<footer>© 2026 Toolora AI • Sports General Knowledge Challenge</footer>
+</div>
+
+<script>
+const questions={
+easy:[
+["How many players are there in a standard football team on the field?",["9","10","11","12"],2,"A standard football team has 11 players on the field."],
+["Which sport uses a shuttlecock?",["Tennis","Badminton","Squash","Table tennis"],1,"Badminton is played using a shuttlecock."],
+["How many rings are there in the Olympic symbol?",["4","5","6","7"],1,"The Olympic symbol has five interlocking rings."],
+["Which country is famous for the sport of sumo wrestling?",["China","Japan","Thailand","South Korea"],1,"Sumo wrestling originated in Japan."],
+["What is the maximum score with one dart in a standard darts game?",["20","40","50","60"],3,"A triple 20 scores 60 points."],
+["Which sport is played at Wimbledon?",["Cricket","Tennis","Golf","Hockey"],1,"Wimbledon is a famous tennis tournament."],
+["How many players from one team are on court in basketball?",["4","5","6","7"],1,"A basketball team has five players on court."],
+["Which sport uses the terms 'birdie' and 'eagle'?",["Golf","Rugby","Boxing","Swimming"],0,"Birdie and eagle are golf scoring terms."],
+["The Tour de France is associated with which sport?",["Running","Cycling","Car racing","Sailing"],1,"The Tour de France is a major cycling race."],
+["Which equipment is used to hit a cricket ball?",["Bat","Racket","Club","Stick"],0,"A cricket bat is used to hit the ball."]
+],
+medium:[
+["How long is a standard outdoor marathon?",["40 km","41.195 km","42.195 km","43 km"],2,"The official marathon distance is 42.195 kilometres."],
+["Which country won the first men's FIFA World Cup in 1930?",["Brazil","Italy","Argentina","Uruguay"],3,"Uruguay won the inaugural FIFA World Cup in 1930."],
+["In which sport would you perform a slam dunk?",["Volleyball","Basketball","Handball","Netball"],1,"A slam dunk is a basketball scoring move."],
+["How many points is a try worth in rugby union?",["3","4","5","6"],2,"A try is worth five points in rugby union."],
+["Which Grand Slam tennis tournament is played on clay?",["Wimbledon","US Open","French Open","Australian Open"],2,"The French Open is played on clay courts."],
+["What is the official distance of a swimming Olympic pool?",["25 metres","50 metres","75 metres","100 metres"],1,"The Olympic long-course pool is 50 metres long."],
+["Which country hosts the famous Giro d'Italia cycling race?",["France","Spain","Italy","Belgium"],2,"The Giro d'Italia is an Italian Grand Tour."],
+["In cricket, how many balls are there in a standard over?",["5","6","8","10"],1,"A standard over consists of six legal deliveries."],
+["Which sport features a pommel horse?",["Gymnastics","Wrestling","Fencing","Weightlifting"],0,"The pommel horse is an artistic gymnastics apparatus."],
+["What is the maximum break in standard snooker?",["100","147","155","180"],1,"The standard maximum break in snooker is 147."]
+],
+hard:[
+["Which athlete won the men's 100m Olympic gold at the 2008 Beijing Games?",["Asafa Powell","Tyson Gay","Usain Bolt","Justin Gatlin"],2,"Usain Bolt won the 100m gold in Beijing in 2008."],
+["Which country won the first Cricket World Cup in 1975?",["Australia","West Indies","England","India"],1,"West Indies won the inaugural Cricket World Cup."],
+["In fencing, what is the valid target area in foil?",["Whole body","Torso only","Legs only","Head only"],1,"In foil fencing, the valid target area is the torso."],
+["Which city hosted the 2016 Summer Olympics?",["London","Beijing","Rio de Janeiro","Tokyo"],2,"Rio de Janeiro hosted the 2016 Summer Olympics."],
+["How many events make up a decathlon?",["7","8","10","12"],2,"A decathlon consists of ten track and field events."],
+["Which country won the men's FIFA World Cup in 2014?",["Argentina","Germany","Brazil","Spain"],1,"Germany defeated Argentina in the 2014 final."],
+["What is the length of a standard Olympic athletics track's lap?",["200 metres","300 metres","400 metres","500 metres"],2,"A standard outdoor athletics track is 400 metres per lap."],
+["In which year were the first modern Olympic Games held?",["1886","1896","1900","1904"],1,"The first modern Olympics took place in Athens in 1896."],
+["Which nation has won the most men's Hockey World Cup titles as of 2023?",["India","Australia","Germany","Pakistan"],3,"Pakistan has won the men's Hockey World Cup four times."],
+["Which chess piece can move in an L-shape?",["Bishop","Rook","Knight","Queen"],2,"The knight moves in an L-shape."]
+]
+};
+
+let selectedLevel="easy",current=0,score=0,timeLeft=900,timerInterval=null;
+let answers=[],locked=false;
+
+const $=id=>document.getElementById(id);
+document.querySelectorAll(".level").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll(".level").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    selectedLevel=btn.dataset.level;
+  });
+});
+
+function sound(correct){
+  try{
+    const AudioCtx=window.AudioContext||window.webkitAudioContext;
+    if(!AudioCtx)return;
+    const ctx=new AudioCtx();
+    const osc=ctx.createOscillator(),gain=ctx.createGain();
+    osc.connect(gain);gain.connect(ctx.destination);
+    osc.type=correct?"sine":"triangle";
+    osc.frequency.setValueAtTime(correct?523:300,ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(correct?784:180,ctx.currentTime+.18);
+    gain.gain.setValueAtTime(.12,ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.22);
+    osc.start();osc.stop(ctx.currentTime+.23);
+    osc.onended=()=>ctx.close();
+  }catch(e){}
+}
+
+function startGame(){
+  current=0;score=0;timeLeft=900;answers=[];locked=false;
+  $("startScreen").classList.add("hidden");
+  $("resultScreen").classList.add("hidden");
+  $("quizScreen").classList.remove("hidden");
+  $("levelLabel").textContent=selectedLevel.toUpperCase()+" LEVEL";
+  updateTimer();renderQuestion();
+  clearInterval(timerInterval);
+  timerInterval=setInterval(()=>{
+    timeLeft--;updateTimer();
+    if(timeLeft<=0)finishGame();
+  },1000);
+}
+function updateTimer(){
+  const m=Math.floor(timeLeft/60),s=timeLeft%60;
+  $("timer").textContent="⏱ "+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+  $("timer").style.color=timeLeft<=60?"#ff6262":"white";
+}
+function renderQuestion(){
+  locked=false;
+  const q=questions[selectedLevel][current];
+  $("questionNumber").textContent=`QUESTION ${String(current+1).padStart(2,"0")} / 10`;
+  $("questionText").textContent=q[0];
+  $("scoreLabel").textContent="Score: "+score;
+  $("progressBar").style.width=((current)/10*100)+"%";
+  $("feedback").className="feedback hidden";
+  $("nextBtn").classList.add("hidden");
+  $("options").innerHTML="";
+  q[1].forEach((option,index)=>{
+    const btn=document.createElement("button");
+    btn.className="option";
+    const letter=document.createElement("span");
+    letter.className="letter";
+    letter.textContent=String.fromCharCode(65+index);
+    const label=document.createElement("span");
+    label.textContent=option;
+    btn.append(letter,label);
+    btn.addEventListener("click",()=>selectAnswer(index));
+    $("options").appendChild(btn);
+  });
+}
+function selectAnswer(index){
+  if(locked)return;
+  locked=true;
+  const q=questions[selectedLevel][current],correct=index===q[2];
+  if(correct)score++;
+  answers.push({question:q[0],chosen:q[1][index],correctAnswer:q[1][q[2]],correct,explanation:q[3]});
+  sound(correct);
+  [...$("options").children].forEach((btn,i)=>{
+    btn.disabled=true;
+    if(i===q[2])btn.classList.add("correct");
+    else if(i===index)btn.classList.add("wrong");
+  });
+  $("scoreLabel").textContent="Score: "+score;
+  $("feedback").className="feedback "+(correct?"good":"bad");
+  $("feedback").innerHTML=`<strong>${correct?"✓ Correct answer!":"✕ Not quite!"}</strong><br>${q[3]}`;
+  $("nextBtn").classList.remove("hidden");
+  $("nextBtn").textContent=current===9?"VIEW RESULTS →":"NEXT QUESTION →";
+}
+$("nextBtn").addEventListener("click",()=>{
+  if(!locked)return;
+  current++;
+  if(current>=10)finishGame();
+  else renderQuestion();
+});
+function finishGame(){
+  clearInterval(timerInterval);
+  $("quizScreen").classList.add("hidden");
+  $("resultScreen").classList.remove("hidden");
+  const percent=Math.round(score/10*100);
+  $("finalScore").textContent=score+"/10";
+  $("correctCount").textContent=score;
+  $("wrongCount").textContent=10-score;
+  $("percentage").textContent=percent+"%";
+  $("resultIcon").textContent=percent>=80?"🏆":percent>=50?"🥇":"💪";
+  $("resultTitle").textContent=percent>=80?"Sports Champion!":percent>=50?"Great Effort!":"Keep Practising!";
+  $("resultMessage").textContent=`You completed the ${selectedLevel} challenge with ${percent}% accuracy.`;
+  $("reviewList").innerHTML="";
+  answers.forEach((a,i)=>{
+    const div=document.createElement("div");
+    div.className="review-item";
+    const q=document.createElement("p");
+    q.textContent=`${i+1}. ${a.question}`;
+    const chosen=document.createElement("small");
+    chosen.className=a.correct?"right":"incorrect";
+    chosen.textContent=(a.correct?"Your answer: ":"Your answer: ")+a.chosen;
+    const correct=document.createElement("small");
+    correct.className="right";
+    correct.textContent="Correct answer: "+a.correctAnswer;
+    const explanation=document.createElement("p");
+    explanation.textContent=a.explanation;
+    div.append(q,chosen,document.createElement("br"),correct,explanation);
+    $("reviewList").appendChild(div);
+  });
+}
+$("startBtn").addEventListener("click",startGame);
+$("restartBtn").addEventListener("click",()=>{
+  $("resultScreen").classList.add("hidden");
+  $("startScreen").classList.remove("hidden");
+});
+</script>
+</body>
+</html>
