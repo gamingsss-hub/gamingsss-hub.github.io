@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080817">
+<title>Esports Quiz Challenge | Toolora AI</title>
+<meta name="description" content="Test your esports and competitive gaming knowledge with 20 questions across three difficulty levels.">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080817;--panel:#13132a;--purple:#a855f7;--cyan:#00e5ff;--text:#f7f5ff;--muted:#aaa8c7;--green:#39e69a;--red:#ff5577}
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;font-family:Outfit,sans-serif;color:var(--text);background:radial-gradient(ellipse at 10% 5%,#50228a55,transparent 35%),radial-gradient(ellipse at 90% 30%,#005d8c44,transparent 35%),var(--bg)}
+button{font-family:inherit;cursor:pointer}
+.topbar{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff15}
+.logo{font-family:Orbitron,sans-serif;font-size:19px;font-weight:800}.logo span{color:var(--cyan)}
+.back{color:var(--muted);text-decoration:none;border:1px solid #ffffff25;padding:9px 16px;border-radius:30px;font-size:13px}
+.back:hover{color:var(--cyan);border-color:var(--cyan)}
+.container{max-width:950px;margin:auto;padding:45px 20px 70px}
+.hero{text-align:center;margin-bottom:32px}
+.tag{display:inline-block;color:var(--cyan);background:#00e5ff12;border:1px solid #00e5ff44;padding:7px 16px;border-radius:30px;font-size:11px;font-weight:800;letter-spacing:2px}
+.hero h1{font-family:Orbitron,sans-serif;font-size:clamp(28px,5vw,49px);margin:18px 0 12px}
+.hero h1 span{background:linear-gradient(90deg,var(--purple),var(--cyan));-webkit-background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:28px 0}
+.stat{background:#17172dcc;border:1px solid #ffffff15;border-radius:15px;padding:16px;text-align:center}
+.stat strong{display:block;color:var(--cyan);font-size:23px}.stat small{color:var(--muted);font-size:12px}
+.panel{background:linear-gradient(145deg,#1c1c3bee,#111126ee);border:1px solid #ffffff18;border-radius:22px;padding:27px;box-shadow:0 20px 70px #0008}
+.section-title{font-size:19px;font-weight:800;margin-bottom:17px}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.level{background:#ffffff07;border:1px solid #ffffff20;color:white;padding:17px 8px;border-radius:13px;transition:.2s}
+.level strong{display:block;font-size:16px}.level small{color:var(--muted);font-size:11px}
+.level.active{border-color:var(--cyan);background:#00e5ff15;box-shadow:0 0 20px #00e5ff18}
+.start{width:100%;margin-top:22px;padding:16px;border:0;border-radius:12px;background:linear-gradient(90deg,#9b4dff,#00cce8);color:white;font-size:16px;font-weight:900}
+.start:hover{transform:translateY(-2px);box-shadow:0 8px 25px #7c3aed44}
+#game,#result{display:none}
+.game-top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:20px;flex-wrap:wrap}
+.pill{padding:9px 14px;border:1px solid #ffffff20;border-radius:30px;color:var(--cyan);font-size:13px;font-weight:700}
+.timer{color:#ffd166}
+.progress{height:7px;background:#ffffff12;border-radius:20px;overflow:hidden;margin-bottom:25px}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--purple),var(--cyan));transition:.3s}
+.question-count{color:var(--muted);font-size:13px;margin-bottom:12px}
+.question{font-size:clamp(19px,3vw,25px);line-height:1.4;font-weight:800;margin-bottom:23px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.option{background:#ffffff07;border:1px solid #ffffff20;border-radius:13px;color:white;text-align:left;padding:17px;font-size:14px;transition:.2s}
+.option:hover:not(:disabled){border-color:var(--cyan);background:#00e5ff10;transform:translateY(-2px)}
+.option.correct{border-color:var(--green);background:#39e69a18;color:var(--green)}
+.option.wrong{border-color:var(--red);background:#ff557718;color:#ff8585}
+.option:disabled{cursor:default}
+.feedback{display:none;padding:14px;margin-top:18px;border-radius:12px;font-size:14px;line-height:1.5}
+.feedback.good{display:block;background:#39e69a15;color:#8af5c3;border:1px solid #39e69a44}
+.feedback.bad{display:block;background:#ff557715;color:#ff9999;border:1px solid #ff557744}
+.next{display:none;width:100%;padding:15px;margin-top:18px;border:0;border-radius:12px;background:linear-gradient(90deg,#9b4dff,#00cce8);color:white;font-weight:900;font-size:15px}
+.result{text-align:center}.result-icon{font-size:55px;margin-bottom:12px}
+.result h2{font-family:Orbitron,sans-serif;font-size:clamp(22px,4vw,29px);margin-bottom:10px}
+.score{font-size:54px;font-weight:900;color:var(--cyan);margin:18px 0 5px}
+.result p{color:var(--muted)}
+.result-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:25px}
+.result-actions button{border:0;border-radius:12px;padding:14px;font-weight:800}
+.play-again{background:var(--purple);color:white}
+.home-btn{background:#ffffff12;color:white;border:1px solid #ffffff20!important}
+.review{margin-top:28px;text-align:left}.review h3{margin-bottom:15px}
+.review-item{padding:14px;border:1px solid #ffffff15;border-radius:12px;margin-bottom:10px;font-size:13px;line-height:1.6}
+.right{color:var(--green)}.wrong-text{color:#ff8585}
+footer{text-align:center;color:#777;font-size:12px;padding:25px}
+@media(max-width:600px){.container{padding:30px 14px 50px}.panel{padding:19px}.options{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:13px 5px}.stat strong{font-size:19px}.result-actions{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="logo">TOOLORA<span> AI</span></div>
+ <a class="back" href="sports.html">← Sports Arena</a>
+</header>
+
+<main class="container">
+ <section class="hero">
+  <span class="tag">COMPETITIVE GAMING SERIES</span>
+  <h1>ESPORTS <span>ARENA</span></h1>
+  <p>Enter the arena. Test your gaming knowledge. Claim victory.</p>
+ </section>
+
+ <div class="stats">
+  <div class="stat"><strong>20</strong><small>Questions</small></div>
+  <div class="stat"><strong>15:00</strong><small>Time Limit</small></div>
+  <div class="stat"><strong>3</strong><small>Difficulty Levels</small></div>
+ </div>
+
+ <section class="panel" id="setup">
+  <h2 class="section-title">Choose Your Difficulty</h2>
+  <div class="levels">
+   <button class="level active" data-level="easy"><strong>🟢 Easy</strong><small>Beginner</small></button>
+   <button class="level" data-level="medium"><strong>🟡 Medium</strong><small>Intermediate</small></button>
+   <button class="level" data-level="hard"><strong>🔴 Hard</strong><small>Expert</small></button>
+  </div>
+  <button class="start" id="startBtn">ENTER THE ARENA →</button>
+ </section>
+
+ <section class="panel" id="game">
+  <div class="game-top">
+   <span class="pill" id="levelLabel">EASY</span>
+   <span class="pill">🎮 Score: <span id="liveScore">0</span></span>
+   <span class="pill timer">⏱ <span id="timer">15:00</span></span>
+  </div>
+  <div class="progress"><div class="progress-fill" id="progress"></div></div>
+  <div class="question-count" id="questionCount"></div>
+  <h2 class="question" id="question"></h2>
+  <div class="options" id="options"></div>
+  <div class="feedback" id="feedback"></div>
+  <button class="next" id="nextBtn">NEXT QUESTION →</button>
+ </section>
+
+ <section class="panel result" id="result">
+  <div class="result-icon" id="resultIcon">🏆</div>
+  <h2 id="resultTitle">CHALLENGE COMPLETE</h2>
+  <div class="score" id="finalScore">0/20</div>
+  <p id="percentage">0% Accuracy</p>
+  <p id="resultMessage" style="margin-top:12px"></p>
+  <div class="result-actions">
+   <button class="play-again" onclick="restartQuiz()">↻ PLAY AGAIN</button>
+   <button class="home-btn" onclick="goHome()">⌂ SPORTS ARENA</button>
+  </div>
+  <div class="review" id="review"></div>
+ </section>
+</main>
+<footer>© 2026 Toolora AI · Esports Arena</footer>
+
+<script>
+const questionBank={
+easy:[
+["What does esports mean?",["Electronic sports","Extreme sports","Energy sports","European sports"],0,"Esports refers to organised competitive video gaming."],
+["Which game is famous for its Battle Royale mode?",["Minecraft","Fortnite","The Sims","Portal"],1,"Fortnite is widely known for its Battle Royale mode."],
+["What does FPS stand for in gaming?",["Fast Player System","First Person Shooter","Final Play Score","Free Power Shot"],1,"FPS commonly means First Person Shooter."],
+["Which company developed League of Legends?",["Valve","Riot Games","Nintendo","Ubisoft"],1,"League of Legends was developed by Riot Games."],
+["What is a gaming tournament?",["A cooking contest","An organised competition between players or teams","A game update","A computer repair event"],1,"A tournament brings players or teams together to compete."],
+["Which game features the characters Mario and Luigi?",["Minecraft","Super Mario","Valorant","Counter-Strike"],1,"Mario and Luigi are iconic Nintendo characters."],
+["What does a multiplayer game allow?",["Only one player","Multiple players","No internet ever","Only spectators"],1,"Multiplayer games allow more than one player to participate."],
+["Which platform is widely used for live game streaming?",["Twitch","Google Maps","Wikipedia","Paint"],0,"Twitch is a popular live-streaming platform for gaming."],
+["What does GG commonly mean in gaming chat?",["Great Game","Go Goal","Game Gone","Good Graphics"],0,"GG is commonly short for 'Good Game'."],
+["Which game features the map called Summoner's Rift?",["League of Legends","Minecraft","Rocket League","FIFA"],0,"Summoner's Rift is the main traditional map in League of Legends."]
+],
+medium:[
+["Which organisation runs the League of Legends World Championship?",["Valve","Riot Games","Epic Games","EA"],1,"Riot Games organises the League of Legends World Championship."],
+["What is the main objective in Counter-Strike's standard bomb-defusal mode for the Terrorist side?",["Capture a flag","Plant the bomb or eliminate the opposing team","Score a basketball","Build a base"],1,"The Terrorist side aims to plant the bomb or eliminate the Counter-Terrorists."],
+["Which game is known for its five-player teams and Ancient, Mirage and Dust II maps?",["Dota 2","Counter-Strike 2","Overwatch 2","Fortnite"],1,"These are well-known Counter-Strike maps."],
+["What does MOBA stand for?",["Multiplayer Online Battle Arena","Modern Online Battle Action","Multi Object Base Attack","Mobile Online Battle App"],0,"MOBA stands for Multiplayer Online Battle Arena."],
+["Which company developed Dota 2?",["Riot Games","Valve","Epic Games","Blizzard"],1,"Dota 2 was developed and published by Valve."],
+["In Valorant, what are the special character abilities called?",["Spells","Agent abilities","Power cards","Boost modes"],1,"Each Valorant agent has a set of unique abilities."],
+["Which esports title features heroes such as Tracer and Reinhardt?",["Overwatch 2","Rocket League","PUBG","Apex Legends"],0,"Tracer and Reinhardt are heroes in Overwatch."],
+["What is a LAN event?",["A local area network gaming event","A solo training mode","A game soundtrack","A console update"],0,"LAN events connect players locally for organised competition."],
+["Which game combines football with rocket-powered cars?",["Rocket League","FIFA","Trackmania","Fall Guys"],0,"Rocket League combines car-based gameplay with football."],
+["What is a 'meta' in competitive gaming?",["A popular strategy or approach","A computer brand","A tournament venue","A game controller"],0,"The meta describes strategies and choices that are especially effective in the current game."]
+],
+hard:[
+["Which country won the first The International Dota 2 championship in 2011?",["China","Ukraine","Sweden","South Korea"],1,"Natus Vincere, a team based in Ukraine, won The International 2011."],
+["What was the prize pool of The International 2011?",["$1 million","$500,000","$2 million","$5 million"],0,"The inaugural tournament featured a $1 million first-place prize."],
+["Which organisation acquired ESL and FACEIT in 2022?",["Microsoft","Savvy Gaming Group","Sony","Tencent"],1,"Savvy Gaming Group acquired ESL and FACEIT in 2022."],
+["Which game introduced the esports event known as the Overwatch League?",["Overwatch","Valorant","Apex Legends","Fortnite"],0,"The Overwatch League was built around Blizzard's Overwatch."],
+["Which country hosted the 2018 League of Legends World Championship final?",["China","South Korea","France","United States"],0,"The 2018 final was held in Incheon, South Korea. This option set is incorrect."],
+["Which esports title is associated with the tournament series called EVO?",["Fighting games","Racing games","Football games","Puzzle games"],0,"EVO is a major tournament series focused on fighting games."],
+["Which game was formerly known as PlayerUnknown's Battlegrounds?",["PUBG","Apex Legends","Fortnite","Free Fire"],0,"PUBG is short for PlayerUnknown's Battlegrounds."],
+["What does IGL mean in team-based esports?",["In-Game Leader","International Gaming League","Instant Game Level","Internal Graphics Link"],0,"IGL stands for In-Game Leader."],
+["Which company developed StarCraft II?",["Valve","Blizzard Entertainment","Riot Games","Epic Games"],1,"StarCraft II was developed by Blizzard Entertainment."],
+["Which game is the successor to the original Counter-Strike: Global Offensive?",["Counter-Strike 2","Valorant 2","Team Fortress 3","Half-Life 3"],0,"Counter-Strike 2 succeeded Counter-Strike: Global Offensive."]
+]
+};
+
+let selectedLevel="easy",questions=[],current=0,score=0,answers=[],timeLeft=900,timerInterval=null,audioContext=null;
+
+document.querySelectorAll(".level").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll(".level").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");selectedLevel=btn.dataset.level;
+ });
+});
+
+function $(id){return document.getElementById(id)}
+function formatTime(s){return Math.floor(s/60).toString().padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+
+function playSound(correct){
+ try{
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)return;
+  if(!audioContext)audioContext=new AudioCtx();
+  if(audioContext.state==="suspended")audioContext.resume();
+  const now=audioContext.currentTime,notes=correct?[523.25,659.25,783.99]:[300,180];
+  notes.forEach((freq,i)=>{
+   const osc=audioContext.createOscillator(),gain=audioContext.createGain();
+   osc.type=correct?"sine":"triangle";
+   osc.frequency.setValueAtTime(freq,now+i*.12);
+   gain.gain.setValueAtTime(.0001,now+i*.12);
+   gain.gain.exponentialRampToValueAtTime(.12,now+i*.12+.02);
+   gain.gain.exponentialRampToValueAtTime(.0001,now+i*.12+.16);
+   osc.connect(gain);gain.connect(audioContext.destination);
+   osc.start(now+i*.12);osc.stop(now+i*.12+.17);
+  });
+ }catch(e){}
+}
+
+function startQuiz(){
+ questions=questionBank[selectedLevel].map(q=>q);
+ current=0;score=0;answers=[];timeLeft=900;
+ $("setup").style.display="none";$("result").style.display="none";$("game").style.display="block";
+ $("levelLabel").textContent=selectedLevel.toUpperCase();
+ $("liveScore").textContent=score;$("timer").textContent="15:00";
+ renderQuestion();clearInterval(timerInterval);
+ timerInterval=setInterval(()=>{
+  timeLeft--;$("timer").textContent=formatTime(timeLeft);
+  if(timeLeft<=0)finishQuiz();
+ },1000);
+}
+
+function renderQuestion(){
+ const q=questions[current];
+ $("questionCount").textContent=`QUESTION ${current+1} / ${questions.length}`;
+ $("question").textContent=q[0];$("progress").style.width=(current/questions.length*100)+"%";
+ $("feedback").className="feedback";$("feedback").textContent="";
+ $("nextBtn").style.display="none";$("options").innerHTML="";
+ q[1].forEach((option,index)=>{
+  const btn=document.createElement("button");btn.className="option";
+  btn.textContent=String.fromCharCode(65+index)+". "+option;
+  btn.addEventListener("click",()=>selectAnswer(index));
+  $("options").appendChild(btn);
+ });
+}
+
+function selectAnswer(index){
+ const q=questions[current],correct=index===q[2];
+ if(correct)score++;playSound(correct);
+ answers.push({question:q[0],chosen:q[1][index],correctAnswer:q[1][q[2]],correct});
+ $("liveScore").textContent=score;
+ document.querySelectorAll(".option").forEach((btn,i)=>{
+  btn.disabled=true;
+  if(i===q[2])btn.classList.add("correct");
+  else if(i===index)btn.classList.add("wrong");
+ });
+ $("feedback").className="feedback "+(correct?"good":"bad");
+ $("feedback").textContent=(correct?"✓ Correct! ":"✗ Not quite. ")+q[3];
+ $("nextBtn").style.display="block";
+ $("nextBtn").textContent=current===questions.length-1?"VIEW RESULTS →":"NEXT QUESTION →";
+}
+
+$("nextBtn").addEventListener("click",()=>{
+ current++;if(current>=questions.length)finishQuiz();else renderQuestion();
+});
+
+function finishQuiz(){
+ clearInterval(timerInterval);$("game").style.display="none";$("result").style.display="block";
+ const total=questions.length,percentage=Math.round(score/total*100);
+ $("finalScore").textContent=score+"/"+total;$("percentage").textContent=percentage+"% Accuracy";
+ $("resultIcon").textContent=percentage>=80?"🏆":percentage>=50?"🥈":"🎮";
+ $("resultTitle").textContent=percentage>=80?"ESPORTS CHAMPION":percentage>=50?"GREAT PERFORMANCE":"KEEP PRACTISING";
+ $("resultMessage").textContent=percentage>=80?"Amazing! You have elite gaming knowledge.":percentage>=50?"GG! You have a solid gaming foundation.":"Every pro starts as a beginner. Keep playing and learning!";
+ $("review").innerHTML="<h3>📋 ANSWER REVIEW</h3>";
+ answers.forEach((a,i)=>{
+  const item=document.createElement("div");item.className="review-item";
+  const q=document.createElement("strong");q.textContent=(i+1)+". "+a.question;
+  const chosen=document.createElement("div");chosen.className=a.correct?"right":"wrong-text";
+  chosen.textContent=(a.correct?"✓ Your answer: ":"✗ Your answer: ")+a.chosen;
+  item.append(q,chosen);
+  if(!a.correct){const right=document.createElement("div");right.className="right";right.textContent="Correct answer: "+a.correctAnswer;item.appendChild(right)}
+  $("review").appendChild(item);
+ });
+}
+
+function restartQuiz(){$("result").style.display="none";$("setup").style.display="block";$("timer").textContent="15:00"}
+function goHome(){window.location.href="sports.html"}
+$("startBtn").addEventListener("click",startQuiz);
+</script>
+</body>
+</html>
