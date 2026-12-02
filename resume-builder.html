@@ -1,108 +1,354 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Free AI Resume Builder | Toolora AI</title>
-
-<meta name="description" content="Create professional ATS-friendly resumes instantly using Toolora AI Resume Builder.">
-
-<meta name="keywords" content="AI Resume Builder, Resume Generator, CV Builder, ATS Resume, Toolora AI">
-
+<meta name="description" content="Build professional ATS-friendly resumes with Toolora AI. Create, customize and download your resume for free.">
+<meta name="theme-color" content="#080b18">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="resume-builder.css">
-
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#080b18;--panel:#111629;--panel2:#151c32;
+ --text:#eef2ff;--muted:#929bb5;--line:#27314b;
+ --blue:#6685ff;--purple:#a16bff;--cyan:#40d9e8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 10% 5%,#273a7844,transparent 32%),radial-gradient(circle at 90% 40%,#7133a522,transparent 35%)}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.topbar{height:70px;border-bottom:1px solid #ffffff12;display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:#090d1cdd;position:sticky;top:0;z-index:10;backdrop-filter:blur(15px)}
+.brand{font-family:Manrope;font-size:21px;font-weight:800;letter-spacing:-.7px}
+.brand span{color:#8295ff}
+.brand small{font-size:10px;color:#9ca8c7;display:block;letter-spacing:2px;font-weight:600}
+.top-actions{display:flex;gap:10px}
+.btn{border:1px solid var(--line);border-radius:10px;padding:10px 15px;color:var(--text);background:#ffffff08;font-weight:700;font-size:13px}
+.btn.primary{background:linear-gradient(110deg,var(--blue),var(--purple));border:0;color:white}
+.btn:hover{filter:brightness(1.13)}
+.hero{text-align:center;padding:38px 15px 28px}
+.eyebrow{color:#9eafff;font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase}
+.hero h1{font:800 clamp(27px,4vw,42px) Manrope;margin:10px 0}
+.hero h1 span{background:linear-gradient(90deg,#8da8ff,#c28cff);background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:14px}
+.layout{width:min(1500px,96%);margin:0 auto 50px;display:grid;grid-template-columns:minmax(330px,.9fr) minmax(400px,1.1fr);gap:22px;align-items:start}
+.panel{background:linear-gradient(145deg,#12182b,#0e1425);border:1px solid var(--line);border-radius:17px;overflow:hidden}
+.panel-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.panel-head h2{font:700 16px Manrope}
+.panel-head p{color:var(--muted);font-size:11px;margin-top:4px}
+.form-body{padding:20px}
+.section-title{font:700 13px Manrope;color:#aebcff;margin:23px 0 13px;display:flex;align-items:center;gap:9px}
+.section-title:first-child{margin-top:0}
+.section-title:after{content:"";height:1px;background:var(--line);flex:1}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.field{min-width:0}
+.field.full{grid-column:1/-1}
+label{display:block;color:#c4cce0;font-size:11px;font-weight:700;margin-bottom:7px}
+input,textarea,select{width:100%;border:1px solid #303a55;background:#0a1020;color:white;border-radius:9px;padding:11px 12px;outline:none;font-size:12px;transition:.2s}
+input:focus,textarea:focus,select:focus{border-color:#8295ff;box-shadow:0 0 0 3px #8295ff18}
+input::placeholder,textarea::placeholder{color:#68738e}
+textarea{resize:vertical;min-height:80px;line-height:1.6}
+.hint{font-size:10px;color:#7f8ba8;margin-top:5px;line-height:1.5}
+.repeat-card{border:1px solid #2b3550;background:#0c1222;padding:13px;border-radius:11px;margin-bottom:11px;position:relative}
+.repeat-card .field-grid{padding-right:0}
+.remove-btn{border:0;background:#40202e;color:#ff9bad;border-radius:7px;padding:5px 9px;font-size:10px;margin-top:9px}
+.add-btn{background:#192342;border:1px dashed #596b9c;color:#b6c6ff;padding:9px 12px;border-radius:8px;font-size:11px;font-weight:700;width:100%;margin:2px 0 5px}
+.generate{width:100%;padding:15px;border:0;border-radius:11px;color:white;background:linear-gradient(110deg,#547dff,#9b5cf6);font-weight:800;margin-top:24px;box-shadow:0 8px 25px #765bff35}
+.preview-panel{position:sticky;top:85px}
+.preview-tools{display:flex;gap:8px;flex-wrap:wrap}
+.preview-tools button{font-size:11px;padding:8px 10px}
+.template-select{width:100%;margin:15px 0 0}
+.preview-wrap{background:#dfe4ed;padding:22px;min-height:750px;overflow:auto}
+.resume{width:100%;max-width:790px;min-height:950px;margin:auto;background:white;color:#222;padding:48px 52px;font-family:Arial,sans-serif;box-shadow:0 8px 35px #0002;overflow-wrap:anywhere}
+.resume h1{font-size:29px;letter-spacing:.5px;color:#17243a;margin-bottom:7px}
+.resume .contact{font-size:10px;line-height:1.9;color:#596477;margin-bottom:22px}
+.resume h3{font-size:12px;text-transform:uppercase;letter-spacing:1.4px;color:#284c80;border-bottom:1.5px solid #b9c6d8;padding-bottom:6px;margin:19px 0 9px}
+.resume p,.resume li{font-size:11px;line-height:1.65;color:#354052;white-space:pre-line}
+.resume ul{padding-left:17px}
+.resume .entry{margin-bottom:10px}
+.resume .entry strong{font-size:11px;color:#1e2c43}
+.resume .sub{font-size:10px;color:#718096;margin:3px 0}
+.resume.modern{border-top:8px solid #547dff}
+.resume.modern h1{color:#3459a6}
+.resume.classic{font-family:Georgia,serif}
+.resume.classic h1{text-align:center;font-family:Georgia,serif}
+.resume.classic .contact{text-align:center}
+.resume.classic h3{color:#333;border-bottom:1px solid #777}
+.resume.minimal{padding:55px 60px}
+.resume.minimal h1{font-size:32px;font-weight:500}
+.resume.minimal h3{color:#222;border-bottom:1px solid #222}
+.empty-note{text-align:center;color:#75819c;padding:40px 10px;font-size:12px}
+.tip{padding:13px 16px;color:#9da9c4;font-size:11px;line-height:1.6;border-top:1px solid var(--line)}
+footer{text-align:center;color:#65718d;font-size:11px;padding:25px}
+@media(max-width:900px){
+ .layout{grid-template-columns:1fr;width:94%}
+ .preview-panel{position:static}
+ .preview-wrap{padding:12px;min-height:500px}
+ .resume{padding:30px 25px;min-height:750px}
+}
+@media(max-width:520px){
+ .topbar{padding:0 12px;height:62px}
+ .brand{font-size:17px}
+ .top-actions .btn{padding:8px;font-size:11px}
+ .hero{padding:28px 12px 22px}
+ .layout{width:96%;gap:14px}
+ .form-body{padding:14px}
+ .field-grid{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
+ .panel-head{padding:15px}
+ .resume{padding:25px 19px}
+ .resume h1{font-size:24px}
+}
+@media print{
+ @page{size:A4;margin:0}
+ body{background:white!important}
+ body:before,.topbar,.hero,.form-panel,.preview-tools,.panel-head,.tip,footer{display:none!important}
+ .layout{display:block;width:100%;margin:0}
+ .preview-panel{position:static;border:0}
+ .preview-wrap{padding:0;background:white;overflow:visible}
+ .resume{width:210mm;max-width:none;min-height:297mm;margin:0;padding:17mm 18mm;box-shadow:none}
+}
+</style>
 </head>
-
 <body>
 
-<div class="bg"></div>
+<nav class="topbar">
+ <div class="brand">TOOLORA<span> AI</span><small>PRO RESUME STUDIO</small></div>
+ <div class="top-actions">
+  <button class="btn" onclick="resetForm()">↻ Reset</button>
+  <button class="btn primary" onclick="downloadPDF()">↓ Export PDF</button>
+ </div>
+</nav>
 
-<div class="container">
+<section class="hero">
+ <div class="eyebrow">YOUR CAREER. YOUR STORY.</div>
+ <h1>Build a <span>Professional Resume</span></h1>
+ <p>Create a clean, recruiter-friendly resume with a live preview.</p>
+</section>
 
-<header>
+<main class="layout">
 
-<h1>📄 Toolora AI Resume Builder</h1>
+<section class="panel form-panel">
+ <div class="panel-head">
+  <div><h2>✦ Resume Details</h2><p>Fill in your information to build your resume.</p></div>
+  <span style="font-size:11px;color:#9eafff">STEP 01</span>
+ </div>
+ <div class="form-body">
 
-<p>Create Professional ATS Friendly Resume in Seconds</p>
+  <div class="section-title">01 — Personal Information</div>
+  <div class="field-grid">
+   <div class="field full"><label>FULL NAME *</label><input id="name" placeholder="e.g. Alex Johnson"></div>
+   <div class="field"><label>EMAIL *</label><input id="email" type="email" placeholder="alex@email.com"></div>
+   <div class="field"><label>PHONE</label><input id="phone" placeholder="+91 98765 43210"></div>
+   <div class="field full"><label>LOCATION</label><input id="address" placeholder="City, State, Country"></div>
+   <div class="field"><label>LINKEDIN URL</label><input id="linkedin" placeholder="linkedin.com/in/yourname"></div>
+   <div class="field"><label>PORTFOLIO / GITHUB</label><input id="portfolio" placeholder="github.com/yourname"></div>
+   <div class="field full"><label>PROFESSIONAL TITLE</label><input id="jobtitle" placeholder="e.g. Frontend Developer"></div>
+  </div>
 
-</header>
+  <div class="section-title">02 — Professional Summary</div>
+  <div class="field">
+   <label>ABOUT YOU</label>
+   <textarea id="summary" placeholder="Write 2–4 lines about your experience, strengths and career goals..."></textarea>
+   <div class="hint">Tip: Mention your relevant experience, strengths and the value you bring.</div>
+  </div>
 
-<div class="main">
+  <div class="section-title">03 — Work Experience</div>
+  <div id="experienceList"></div>
+  <button class="add-btn" onclick="addExperience()">+ Add Experience</button>
 
-<!-- LEFT PANEL -->
+  <div class="section-title">04 — Education</div>
+  <div id="educationList"></div>
+  <button class="add-btn" onclick="addEducation()">+ Add Education</button>
 
-<div class="left-panel">
+  <div class="section-title">05 — Skills</div>
+  <div class="field-grid">
+   <div class="field full"><label>TECHNICAL SKILLS</label><textarea id="skills" placeholder="JavaScript, HTML, CSS, Python, Excel..."></textarea></div>
+   <div class="field full"><label>SOFT SKILLS</label><input id="softskills" placeholder="Communication, Teamwork, Problem Solving..."></div>
+  </div>
 
-<label>Full Name</label>
-<input type="text" id="name" placeholder="John Doe">
+  <div class="section-title">06 — Projects</div>
+  <div id="projectList"></div>
+  <button class="add-btn" onclick="addProject()">+ Add Project</button>
 
-<label>Email</label>
-<input type="email" id="email" placeholder="john@example.com">
+  <div class="section-title">07 — Certifications</div>
+  <div class="field"><label>CERTIFICATIONS</label><textarea id="certifications" placeholder="Google Digital Marketing Certificate — 2025&#10;Web Development Certificate — 2024"></textarea></div>
 
-<label>Phone</label>
-<input type="text" id="phone" placeholder="+91 XXXXX XXXXX">
+  <div class="section-title">08 — Additional Details</div>
+  <div class="field-grid">
+   <div class="field full"><label>LANGUAGES</label><input id="languages" placeholder="English, Hindi, French"></div>
+   <div class="field full"><label>ACHIEVEMENTS</label><textarea id="achievements" placeholder="Awards, competitions, accomplishments..."></textarea></div>
+   <div class="field full"><label>VOLUNTEERING / ACTIVITIES</label><textarea id="activities" placeholder="Volunteer work, clubs, leadership activities..."></textarea></div>
+  </div>
 
-<label>Address</label>
-<input type="text" id="address" placeholder="Your Address">
+  <button class="generate" onclick="generateResume()">✦ Generate My Professional Resume</button>
+  <p class="hint" style="text-align:center;margin-top:10px">Your information is processed in this browser and is not sent to a server.</p>
+ </div>
+</section>
 
-<label>Education</label>
-<textarea id="education" placeholder="Your Education"></textarea>
+<section class="panel preview-panel">
+ <div class="panel-head">
+  <div><h2>Live Resume Preview</h2><p>Your resume updates as you type.</p></div>
+  <span style="font-size:11px;color:#9eafff">STEP 02</span>
+ </div>
+ <div style="padding:0 18px">
+  <select id="template" class="template-select" aria-label="Choose resume template">
+   <option value="modern">Modern Professional</option>
+   <option value="classic">Classic Professional</option>
+   <option value="minimal">Minimal Clean</option>
+  </select>
+ </div>
+ <div class="preview-wrap">
+  <article id="resumeOutput" class="resume modern">
+   <div class="empty-note">Your professional resume preview will appear here.<br><br>Start filling in your details on the left.</div>
+  </article>
+ </div>
+ <div class="preview-tools" style="padding:14px 18px">
+  <button class="btn" onclick="copyResume()">▣ Copy Text</button>
+  <button class="btn primary" onclick="downloadPDF()">↓ Download PDF</button>
+  <button class="btn" onclick="generateResume()">↻ Refresh Preview</button>
+ </div>
+ <div class="tip">ATS Tip: Use clear headings, relevant skills and truthful achievements. Keep formatting simple and tailor your resume to each job description.</div>
+</section>
+</main>
 
-<label>Experience</label>
-<textarea id="experience" placeholder="Work Experience"></textarea>
+<footer>© 2026 Toolora AI · Pro Resume Studio · Built for your next opportunity.</footer>
 
-<label>Skills</label>
-<textarea id="skills" placeholder="HTML, CSS, JavaScript..."></textarea>
+<script>
+const $ = id => document.getElementById(id);
+let expCount=0,eduCount=0,projectCount=0;
 
-<label>Languages</label>
-<input type="text" id="languages" placeholder="English, Hindi">
+function addExperience(){
+ const id=++expCount;
+ const div=document.createElement('div');
+ div.className='repeat-card';
+ div.innerHTML=`
+ <div class="field-grid">
+  <div class="field full"><label>JOB TITLE</label><input class="exp-role" placeholder="e.g. Web Developer"></div>
+  <div class="field"><label>COMPANY</label><input class="exp-company" placeholder="Company name"></div>
+  <div class="field"><label>LOCATION</label><input class="exp-location" placeholder="City / Remote"></div>
+  <div class="field"><label>START DATE</label><input class="exp-start" placeholder="Jan 2024"></div>
+  <div class="field"><label>END DATE</label><input class="exp-end" placeholder="Present"></div>
+  <div class="field full"><label>RESPONSIBILITIES & ACHIEVEMENTS</label><textarea class="exp-desc" placeholder="Describe your responsibilities and measurable achievements..."></textarea></div>
+ </div>
+ <button class="remove-btn" onclick="this.parentElement.remove();generateResume()">Remove</button>`;
+ $('experienceList').appendChild(div);
+ bindLive();
+}
+function addEducation(){
+ const div=document.createElement('div');
+ div.className='repeat-card';
+ div.innerHTML=`
+ <div class="field-grid">
+  <div class="field full"><label>DEGREE / QUALIFICATION</label><input class="edu-degree" placeholder="e.g. Bachelor of Computer Applications"></div>
+  <div class="field"><label>INSTITUTION</label><input class="edu-school" placeholder="College / School"></div>
+  <div class="field"><label>LOCATION</label><input class="edu-location" placeholder="City"></div>
+  <div class="field"><label>YEAR</label><input class="edu-year" placeholder="2022 – 2025"></div>
+  <div class="field"><label>GRADE (OPTIONAL)</label><input class="edu-grade" placeholder="CGPA / Percentage"></div>
+ </div>
+ <button class="remove-btn" onclick="this.parentElement.remove();generateResume()">Remove</button>`;
+ $('educationList').appendChild(div);
+ bindLive();
+}
+function addProject(){
+ const div=document.createElement('div');
+ div.className='repeat-card';
+ div.innerHTML=`
+ <div class="field-grid">
+  <div class="field full"><label>PROJECT NAME</label><input class="project-name" placeholder="e.g. Personal Portfolio Website"></div>
+  <div class="field full"><label>TECHNOLOGIES / TOOLS</label><input class="project-tools" placeholder="HTML, CSS, JavaScript"></div>
+  <div class="field full"><label>PROJECT DESCRIPTION</label><textarea class="project-desc" placeholder="What did you build? What problem did it solve?"></textarea></div>
+  <div class="field full"><label>PROJECT LINK (OPTIONAL)</label><input class="project-link" placeholder="https://..."></div>
+ </div>
+ <button class="remove-btn" onclick="this.parentElement.remove();generateResume()">Remove</button>`;
+ $('projectList').appendChild(div);
+ bindLive();
+}
+function val(id){return $(id).value.trim()}
+function esc(s){
+ return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function lines(s){
+ return esc(s).split(/\n+/).filter(Boolean).map(x=>`<li>${x}</li>`).join('');
+}
+function section(title,content){
+ return content?`<section><h3>${title}</h3>${content}</section>`:'';
+}
+function generateResume(){
+ const name=val('name')||'Your Name';
+ const title=val('jobtitle');
+ const contact=[val('email'),val('phone'),val('address'),val('linkedin'),val('portfolio')].filter(Boolean).map(esc).join(' &nbsp; | &nbsp; ');
+ let html=`<header><h1>${esc(name)}</h1>${title?`<p style="font-size:13px;font-weight:bold;color:#526b91;margin-bottom:7px">${esc(title)}</p>`:''}<div class="contact">${contact||'Email · Phone · Location'}</div></header>`;
 
-<button id="generate">
-🤖 Generate Resume
-</button>
+ if(val('summary')) html+=section('Professional Summary',`<p>${esc(val('summary'))}</p>`);
 
-</div>
+ const exps=[...document.querySelectorAll('#experienceList .repeat-card')].map(c=>{
+  const role=c.querySelector('.exp-role').value.trim(),company=c.querySelector('.exp-company').value.trim();
+  const loc=c.querySelector('.exp-location').value.trim(),start=c.querySelector('.exp-start').value.trim(),end=c.querySelector('.exp-end').value.trim(),desc=c.querySelector('.exp-desc').value.trim();
+  if(!role&&!company&&!desc)return '';
+  return `<div class="entry"><strong>${esc(role||company)}</strong><div class="sub">${esc(company)} ${loc?'· '+esc(loc):''} ${start||end?'· '+esc(start)+' – '+esc(end):''}</div>${desc?`<ul>${lines(desc)}</ul>`:''}</div>`;
+ }).join('');
+ html+=section('Work Experience',exps);
 
-<!-- RIGHT PANEL -->
+ const edus=[...document.querySelectorAll('#educationList .repeat-card')].map(c=>{
+  const degree=c.querySelector('.edu-degree').value.trim(),school=c.querySelector('.edu-school').value.trim(),loc=c.querySelector('.edu-location').value.trim(),year=c.querySelector('.edu-year').value.trim(),grade=c.querySelector('.edu-grade').value.trim();
+  if(!degree&&!school)return '';
+  return `<div class="entry"><strong>${esc(degree||school)}</strong><div class="sub">${esc(school)} ${loc?'· '+esc(loc):''} ${year?'· '+esc(year):''} ${grade?'· '+esc(grade):''}</div></div>`;
+ }).join('');
+ html+=section('Education',edus);
 
-<div class="right-panel">
+ const skills=[val('skills'),val('softskills')].filter(Boolean).map(esc);
+ html+=section('Skills',skills.map((s,i)=>`<p><strong>${i===0?'Technical Skills':'Soft Skills'}:</strong> ${s.replace(/\n/g,', ')}</p>`).join(''));
 
-<div class="toolbar">
+ const projects=[...document.querySelectorAll('#projectList .repeat-card')].map(c=>{
+  const n=c.querySelector('.project-name').value.trim(),tools=c.querySelector('.project-tools').value.trim(),desc=c.querySelector('.project-desc').value.trim(),link=c.querySelector('.project-link').value.trim();
+  if(!n&&!desc)return '';
+  return `<div class="entry"><strong>${esc(n)}</strong>${tools?`<div class="sub">${esc(tools)}</div>`:''}${desc?`<p>${esc(desc)}</p>`:''}${link?`<p>${esc(link)}</p>`:''}</div>`;
+ }).join('');
+ html+=section('Projects',projects);
+ if(val('certifications'))html+=section('Certifications',`<ul>${lines(val('certifications'))}</ul>`);
+ if(val('achievements'))html+=section('Achievements',`<ul>${lines(val('achievements'))}</ul>`);
+ if(val('languages'))html+=section('Languages',`<p>${esc(val('languages'))}</p>`);
+ if(val('activities'))html+=section('Activities & Volunteering',`<ul>${lines(val('activities'))}</ul>`);
 
-<button id="copy">
-📋 Copy
-</button>
-
-<button id="download">
-📥 Download PDF
-</button>
-
-<button id="regenerate">
-🔄 Regenerate
-</button>
-
-</div>
-
-<div id="resumeOutput">
-
-Your AI Resume will appear here...
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-<script src="resume-builder.js"></script>
-
+ $('resumeOutput').className='resume '+val('template');
+ $('resumeOutput').innerHTML=html;
+}
+function bindLive(){
+ document.querySelectorAll('#experienceList input,#experienceList textarea,#educationList input,#projectList input,#projectList textarea').forEach(el=>{
+  if(!el.dataset.bound){el.addEventListener('input',generateResume);el.dataset.bound='1'}
+ });
+}
+function downloadPDF(){
+ generateResume();
+ if(!val('name')){alert('Please enter your full name first.');$('name').focus();return}
+ window.print();
+}
+function copyResume(){
+ generateResume();
+ const textContent=$('resumeOutput').innerText;
+ if(!textContent.trim()){alert('Please add your resume details first.');return}
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(textContent).then(()=>alert('Resume text copied!')).catch(()=>fallbackCopy(textContent));
+ }else fallbackCopy(textContent);
+}
+function fallbackCopy(text){
+ const area=document.createElement('textarea');area.value=text;document.body.appendChild(area);area.select();
+ try{document.execCommand('copy');alert('Resume text copied!')}catch(e){alert('Copy failed. Please select and copy the preview text.')}
+ area.remove();
+}
+function resetForm(){
+ if(!confirm('Clear all resume details?'))return;
+ document.querySelectorAll('input,textarea').forEach(el=>el.value='');
+ $('experienceList').innerHTML='';$('educationList').innerHTML='';$('projectList').innerHTML='';
+ generateResume();
+}
+document.querySelectorAll('.form-body input,.form-body textarea').forEach(el=>el.addEventListener('input',generateResume));
+$('template').addEventListener('change',generateResume);
+addExperience();addEducation();generateResume();
+</script>
 </body>
 </html>
