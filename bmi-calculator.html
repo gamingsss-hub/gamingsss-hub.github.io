@@ -1,421 +1,245 @@
+
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eef4ff">
 
-<meta
-name="viewport"
-content="width=device-width,initial-scale=1">
+<title>BMI Calculator | Toolora AI</title>
+<meta name="description" content="Calculate Body Mass Index with Toolora AI's simple BMI calculator. Supports metric and imperial units.">
 
-<title>
-
-BMI Calculator | Check Body Mass Index
-
-</title>
-
-<meta
-name="description"
-
-content=
-
-"Calculate your BMI instantly using height and weight.">
-
-<meta
-name="keywords"
-
-content=
-
-"bmi calculator,body mass index,health">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-
-*{
-
-margin:0;
-
-padding:0;
-
-box-sizing:border-box;
-
-font-family:Arial;
-
-}
-
+*{margin:0;padding:0;box-sizing:border-box}
 body{
-
+min-height:100vh;padding:25px 15px;
+font-family:Outfit,sans-serif;color:#17243d;
 background:
-
-linear-gradient(
-
-135deg,
-
-#f8fafc,
-
-#e2e8f0,
-
-#dbeafe
-
-);
-
-min-height:100vh;
-
-display:flex;
-
-justify-content:center;
-
-align-items:center;
-
-padding:20px;
-
+radial-gradient(circle at 10% 10%,#dbeafe,transparent 35%),
+radial-gradient(circle at 90% 90%,#e9d5ff,transparent 35%),
+#f5f7ff;
 }
-
-.box{
-
-max-width:700px;
-
-width:100%;
-
-padding:35px;
-
-border-radius:30px;
-
-background:
-
-rgba(
-255,
-255,
-255,
-.75
-);
-
-backdrop-filter:
-
-blur(20px);
-
-box-shadow:
-
-0 30px 80px
-
-rgba(
-0,
-0,
-0,
-.12
-);
-
+.wrap{max-width:900px;margin:auto}
+.header{text-align:center;margin:15px 0 28px}
+.brand{font-size:12px;font-weight:800;letter-spacing:3px;color:#536baf}
+h1{font-size:clamp(30px,6vw,43px);margin:12px 0;color:#172554}
+.header p{font-size:14px;color:#71809b}
+.card{
+background:#ffffffc9;backdrop-filter:blur(18px);
+border:1px solid #ffffff;border-radius:26px;padding:28px;
+box-shadow:0 25px 70px #29477b15;
 }
-
-h1{
-
-text-align:center;
-
-margin-bottom:25px;
-
+.unit-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.unit-label{font-size:13px;font-weight:700;color:#52627f}
+.switch{display:flex;gap:5px;background:#edf1fa;padding:5px;border-radius:12px}
+.switch button{
+border:0;background:transparent;padding:9px 15px;border-radius:9px;
+font-weight:700;color:#64748b;cursor:pointer
 }
-
-input{
-
-width:100%;
-
-padding:18px;
-
-margin-bottom:18px;
-
-border:none;
-
-border-radius:18px;
-
-font-size:18px;
-
+.switch button.active{background:white;color:#4f46e5;box-shadow:0 2px 9px #1e293b15}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.field label{display:block;font-size:12px;font-weight:700;color:#53627e;margin-bottom:8px}
+.field input{
+width:100%;padding:15px;border:1px solid #dce4f2;
+border-radius:13px;background:#f8faff;font:600 16px Outfit;color:#172554;outline:none;
 }
-
-button{
-
-width:100%;
-
-padding:18px;
-
-border:none;
-
-border-radius:18px;
-
-font-size:20px;
-
-color:white;
-
-background:
-
-linear-gradient(
-
-90deg,
-
-#2563eb,
-
-#7c3aed
-
-);
-
+.field input:focus{border-color:#818cf8;box-shadow:0 0 0 3px #818cf822}
+.field small{display:block;font-size:10px;color:#91a0b8;margin-top:6px}
+.full{grid-column:1/-1}
+.feet-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actions{display:flex;gap:10px;margin-top:22px}
+.btn{
+border:0;border-radius:13px;padding:15px;font:700 14px Outfit;cursor:pointer;transition:.2s
 }
-
-.result{
-
-margin-top:25px;
-
-padding:25px;
-
-border-radius:22px;
-
-background:white;
-
-text-align:center;
-
+.btn:hover{transform:translateY(-2px)}
+.primary{flex:1;color:white;background:linear-gradient(100deg,#4f46e5,#0ea5e9);box-shadow:0 8px 20px #4f46e533}
+.reset{background:#edf1fa;color:#475569;padding:15px 22px}
+.result{display:none;margin-top:22px}
+.result-card{
+background:linear-gradient(145deg,#eef2ff,#f0f9ff);
+border:1px solid #dce7ff;border-radius:21px;padding:23px;text-align:center
 }
-
-.score{
-
-font-size:50px;
-
-font-weight:900;
-
+.result-label{font-size:11px;font-weight:800;letter-spacing:2px;color:#65759a}
+.number{font-size:clamp(46px,10vw,65px);font-weight:800;color:#4338ca;margin:8px 0}
+.explanation{font-size:13px;line-height:1.8;color:#586783;margin-top:8px}
+.info{
+margin-top:15px;background:#f8faff;border:1px solid #e2e8f0;
+border-radius:16px;padding:17px;text-align:left
 }
-
-.tag{
-
-font-size:22px;
-
-margin-top:10px;
-
+.info h3{font-size:14px;margin-bottom:7px;color:#334155}
+.info p{font-size:12px;line-height:1.8;color:#64748b}
+.notice{
+margin-top:16px;padding:15px;border-radius:14px;
+background:#fff7ed;border:1px solid #fed7aa;color:#9a5317;
+font-size:12px;line-height:1.7
 }
-
-.bar{
-
-height:14px;
-
-background:#ddd;
-
-border-radius:20px;
-
-overflow:hidden;
-
-margin-top:18px;
-
+.formula{
+margin-top:17px;padding:15px;border-radius:14px;
+background:#eef2ff;color:#4f46e5;font-size:13px;text-align:center;font-weight:700
 }
-
-.fill{
-
-height:100%;
-
-width:0;
-
-transition:.5s;
-
+.error{color:#dc2626;font-size:12px;margin-top:12px;display:none}
+.footer{text-align:center;color:#8290a8;font-size:11px;margin-top:22px}
+@media(max-width:550px){
+.card{padding:19px}.grid{grid-template-columns:1fr}
+.full{grid-column:auto}.actions{flex-direction:column}
 }
-
 </style>
-
 </head>
 
 <body>
+<div class="wrap">
+<header class="header">
+<div class="brand">TOOLORA AI / WELLNESS</div>
+<h1>⚖️ BMI Calculator</h1>
+<p>A simple tool to understand the Body Mass Index formula.</p>
+</header>
 
-<div class="box">
-
-<h1>
-
-⚖️ BMI Calculator
-
-</h1>
-
-<input
-
-id="height"
-
-type="number"
-
-placeholder="Height (cm)">
-
-<input
-
-id="weight"
-
-type="number"
-
-placeholder="Weight (kg)">
-
-<button
-
-onclick="calc()">
-
-Calculate BMI
-
-</button>
-
-<div id="out">
-
+<main class="card">
+<div class="unit-row">
+<span class="unit-label">MEASUREMENT UNITS</span>
+<div class="switch">
+<button class="active" id="metricBtn" type="button">Metric</button>
+<button id="imperialBtn" type="button">Imperial</button>
+</div>
 </div>
 
+<div class="grid">
+<div class="field">
+<label for="age">AGE (YEARS)</label>
+<input id="age" type="number" min="2" max="120" placeholder="Enter age">
+<small>Used to determine the appropriate guidance.</small>
+</div>
+
+<div class="field">
+<label for="weight">WEIGHT (<span id="weightUnit">kg</span>)</label>
+<input id="weight" type="number" min="1" max="700" step="any" placeholder="Enter weight">
+<small>Your current measurement.</small>
+</div>
+
+<div class="field full">
+<label>HEIGHT (<span id="heightUnit">cm</span>)</label>
+<div id="metricHeight">
+<input id="heightCm" type="number" min="50" max="250" placeholder="Height in centimetres">
+</div>
+<div id="imperialHeight" class="feet-row" style="display:none">
+<input id="heightFt" type="number" min="1" max="8" placeholder="Feet">
+<input id="heightIn" type="number" min="0" max="11.9" step="any" placeholder="Inches">
+</div>
+</div>
+</div>
+
+<div class="error" id="error"></div>
+
+<div class="actions">
+<button class="btn primary" id="calculateBtn" type="button">CALCULATE BMI →</button>
+<button class="btn reset" id="resetBtn" type="button">RESET</button>
+</div>
+
+<div class="result" id="result">
+<div class="result-card">
+<div class="result-label">YOUR BMI VALUE</div>
+<div class="number" id="bmiValue">0.0</div>
+<p class="explanation" id="resultText"></p>
+</div>
+
+<div class="info">
+<h3>Understanding BMI</h3>
+<p>BMI is calculated by dividing weight in kilograms by height in metres squared. It is a screening measurement, not a complete assessment of health.</p>
+</div>
+
+<div class="formula" id="formula">BMI = Weight (kg) ÷ Height (m)²</div>
+
+<div class="notice" id="notice">
+BMI cannot independently determine someone's health. For personal health questions, consult a qualified healthcare professional.
+</div>
+</div>
+</main>
+
+<div class="footer">TOOLORA AI • WELLNESS TOOLS • INFORMATIONAL USE</div>
 </div>
 
 <script>
+const $=id=>document.getElementById(id);
+let unit="metric";
 
-function calc(){
+function setUnit(next){
+unit=next;
+$("metricBtn").classList.toggle("active",unit==="metric");
+$("imperialBtn").classList.toggle("active",unit==="imperial");
+$("metricHeight").style.display=unit==="metric"?"block":"none";
+$("imperialHeight").style.display=unit==="imperial"?"grid":"none";
+$("weightUnit").textContent=unit==="metric"?"kg":"lbs";
+$("heightUnit").textContent=unit==="metric"?"cm":"ft / in";
+$("result").style.display="none";
+$("error").style.display="none";
+}
 
-let h=
+$("metricBtn").onclick=()=>setUnit("metric");
+$("imperialBtn").onclick=()=>setUnit("imperial");
 
-height.value/
+function getHeight(){
+if(unit==="metric"){
+return Number($("heightCm").value)/100;
+}
+const feet=Number($("heightFt").value);
+const inches=Number($("heightIn").value);
+return (feet*12+inches)*0.0254;
+}
 
-100;
+function calculate(){
+const age=Number($("age").value);
+let weight=Number($("weight").value);
+const height=getHeight();
+const error=$("error");
 
-let w=
+error.style.display="none";
 
-weight.value;
-
-if(
-
-!h||
-
-!w
-
-)
-
+if(!age||age<2||age>120||!weight||!height||height<=0){
+error.textContent="Please enter a valid age, height and weight.";
+error.style.display="block";
+$("result").style.display="none";
 return;
-
-let bmi=
-
-(
-
-w/
-
-(
-h*h
-)
-
-)
-
-.toFixed(
-
-1
-
-);
-
-let txt=
-
-"";
-
-let color=
-
-"";
-
-if(
-
-bmi<18.5
-
-){
-
-txt=
-
-"Underweight";
-
-color=
-
-"#3b82f6";
-
 }
 
-else if(
+if(unit==="imperial")weight=weight*0.45359237;
 
-bmi<25
-
-){
-
-txt=
-
-"Normal";
-
-color=
-
-"#22c55e";
-
+if(weight<=0||weight>700||height<0.5||height>2.5){
+error.textContent="Please check your measurements and try again.";
+error.style.display="block";
+$("result").style.display="none";
+return;
 }
 
-else if(
+const bmi=weight/(height*height);
+$("bmiValue").textContent=bmi.toFixed(1);
+$("result").style.display="block";
 
-bmi<30
+if(age<18){
+$("resultText").textContent="For children and teenagers, BMI needs to be interpreted using age- and sex-specific growth charts. This number alone cannot tell whether someone's weight is healthy.";
+$("notice").textContent="Please ask a qualified healthcare professional to interpret BMI using the appropriate growth chart. Adult BMI ranges are not suitable for people under 18.";
+}else{
+let category="";
+if(bmi<18.5)category="Below the standard adult reference range";
+else if(bmi<25)category="Within the standard adult reference range";
+else if(bmi<30)category="Above the standard adult reference range";
+else category="Higher than the standard adult reference range";
 
-){
-
-txt=
-
-"Overweight";
-
-color=
-
-"#f59e0b";
-
+$("resultText").textContent=category+". BMI is only one screening measure and does not account for every factor affecting health.";
+$("notice").textContent="Adult BMI reference ranges are general screening guidance, not a diagnosis. They may not be suitable for everyone. A healthcare professional can help interpret the result in context.";
+}
+$("formula").textContent="BMI = "+weight.toFixed(1)+" kg ÷ ("+height.toFixed(2)+" m × "+height.toFixed(2)+" m)";
+$("result").scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 
-else{
-
-txt=
-
-"Obese";
-
-color=
-
-"#ef4444";
-
+function reset(){
+["age","weight","heightCm","heightFt","heightIn"].forEach(id=>$(id).value="");
+$("result").style.display="none";
+$("error").style.display="none";
 }
-
-out.innerHTML=
-
-`
-
-<div
-class='result'>
-
-<div
-class='score'>
-
-${bmi}
-
-</div>
-
-<div
-class='tag'>
-
-${txt}
-
-</div>
-
-<div
-class='bar'>
-
-<div
-class='fill'
-
-style='
-
-width:
-${bmi*3}%;
-
-background:
-${color};
-
-'>
-
-</div>
-
-</div>
-
-</div>
-
-`;
-
-}
-
+$("calculateBtn").onclick=calculate;
+$("resetBtn").onclick=reset;
 </script>
-
 </body>
-
 </html>
