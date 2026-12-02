@@ -1,474 +1,627 @@
+
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-
 <meta charset="UTF-8">
-
-<meta
-name="viewport"
-content="width=device-width,initial-scale=1">
-
-<title>Reaction Test – Check Your Speed Online</title>
-
-<meta name="description" content="Play Reaction Test online and measure your reaction speed in milliseconds. Challenge yourself and beat your best score.">
-
-<meta name="keywords" content="reaction test, reaction speed test, speed game, click speed test, reflex test, online reaction game, reaction challenge, fast click test, human benchmark">
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070b16">
+<title>Reflex Arena – Reaction Time Test | Toolora AI</title>
+<meta name="description" content="Test your reaction speed with Toolora Reflex Arena. Play reaction time challenges, track your best score and improve your reflexes.">
+<meta name="keywords" content="reaction test, reflex test, reaction speed, human benchmark, reaction time game, online reflex game">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-
-*{
-
-margin:0;
-
-padding:0;
-
-box-sizing:border-box;
-
-font-family:Arial;
-
+:root{
+ --bg:#070b16;--panel:#101827;--panel2:#141f31;
+ --blue:#36a5ff;--cyan:#36e6ff;--green:#35f0a0;
+ --red:#ff526d;--gold:#ffc857;--muted:#8c9bb2;
+ --border:rgba(140,170,210,.15);
 }
-
+*{box-sizing:border-box;margin:0;padding:0}
 body{
-
-background:
-
-linear-gradient(
-135deg,
-#060818,
-#0d1635,
-#081f49
-);
-
-height:100vh;
-
-display:flex;
-
-justify-content:center;
-
-align-items:center;
-
-padding:20px;
-
-color:white;
-
+ min-height:100vh;background:
+ radial-gradient(ellipse at 15% 0%,#102b4d 0,transparent 35%),
+ radial-gradient(ellipse at 90% 30%,#102b37 0,transparent 32%),
+ var(--bg);
+ color:#f4f8ff;font-family:Outfit,Arial,sans-serif;
+ padding:24px 18px 40px;overflow-x:hidden;
 }
-
-.box{
-
-width:100%;
-
-max-width:500px;
-
-background:
-
-rgba(
-255,
-255,
-255,
-.05
-);
-
-backdrop-filter:
-blur(20px);
-
-padding:30px;
-
-border-radius:30px;
-
-text-align:center;
-
-box-shadow:
-
-0 0 60px
-rgba(
-0,
-150,
-255,
-.2
-
-);
-
+button{font:inherit}
+button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.app{max-width:1120px;margin:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:34px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-icon{
+ width:44px;height:44px;border-radius:14px;display:grid;place-items:center;
+ background:linear-gradient(145deg,#1b8cff,#34e5db);color:#06101e;font-size:23px;
+ box-shadow:0 0 28px #26aaff45
 }
-
-h1{
-
-font-size:36px;
-
-margin-bottom:15px;
-
+.brand-name{font-family:Orbitron,sans-serif;font-weight:800;letter-spacing:1px;font-size:16px}
+.brand-name span{color:var(--cyan)}
+.brand-sub{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:4px}
+.status{font-size:11px;color:var(--green);border:1px solid #35f0a044;background:#35f0a00c;padding:8px 12px;border-radius:30px;letter-spacing:1px}
+.hero{text-align:center;margin:20px 0 28px}
+.eyebrow{color:var(--cyan);font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase}
+h1{font-family:Orbitron,sans-serif;font-size:clamp(30px,6vw,54px);font-weight:900;letter-spacing:-1px;margin:12px 0}
+h1 span{color:var(--cyan);text-shadow:0 0 25px #36e6ff55}
+.hero p{color:var(--muted);font-size:15px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:20px;align-items:start}
+.main{min-width:0}
+.card{
+ background:linear-gradient(145deg,rgba(21,34,54,.96),rgba(12,20,34,.96));
+ border:1px solid var(--border);border-radius:22px;padding:22px;
+ box-shadow:0 18px 60px #0003;
 }
-
-#game{
-
-height:260px;
-
-border-radius:25px;
-
-display:flex;
-
-align-items:center;
-
-justify-content:center;
-
-font-size:30px;
-
-background:
-
-#101827;
-
-margin-top:25px;
-
-cursor:pointer;
-
-transition:.3s;
-
+.section-title{font-size:15px;font-weight:700;margin-bottom:15px}
+.mode-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mode{
+ cursor:pointer;text-align:left;border:1px solid var(--border);
+ border-radius:15px;background:#0d1727;color:white;padding:15px 12px;
+ transition:.2s;min-width:0;
 }
-
-button{
-
-padding:16px 35px;
-
-border:none;
-
-border-radius:16px;
-
-font-size:20px;
-
-background:
-
-linear-gradient(
-90deg,
-#00bfff,
-#3b82f6
-);
-
-color:white;
-
-margin-top:20px;
-
+.mode:hover{border-color:#36a5ff88;transform:translateY(-2px)}
+.mode.active{border-color:var(--cyan);background:#10283a;box-shadow:inset 0 0 20px #36e6ff0c}
+.mode-icon{font-size:23px;margin-bottom:9px}
+.mode strong{display:block;font-size:14px}
+.mode small{display:block;color:var(--muted);font-size:11px;margin-top:5px;line-height:1.4}
+.mode.active strong{color:var(--cyan)}
+.game-card{margin-top:18px}
+.game-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.round-label{font-size:12px;color:var(--muted);letter-spacing:1px}
+.round-label strong{color:#fff}
+.best-chip{font-size:12px;background:#1c2b40;border:1px solid var(--border);padding:8px 12px;border-radius:30px}
+.best-chip span{color:var(--gold);font-weight:700}
+.arena{
+ min-height:310px;border:1px solid #2b3d57;border-radius:20px;
+ display:flex;align-items:center;justify-content:center;text-align:center;
+ padding:25px;position:relative;overflow:hidden;cursor:pointer;
+ background:
+ radial-gradient(circle at 50% 50%,#18334f 0,transparent 55%),
+ linear-gradient(135deg,#101d30,#0a1423);
+ transition:background .25s,border-color .25s,box-shadow .25s;
+ user-select:none;-webkit-tap-highlight-color:transparent;
 }
-
-.stats{
-
-display:flex;
-
-justify-content:space-between;
-
-margin-top:25px;
-
+.arena::before,.arena::after{
+ content:"";position:absolute;width:220px;height:220px;border:1px solid #36a5ff15;
+ border-radius:50%;pointer-events:none
 }
-
-.glow{
-
-box-shadow:
-
-0 0 100px
-
-lime;
-
+.arena::after{width:300px;height:300px}
+.arena-content{position:relative;z-index:1;pointer-events:none}
+.arena-icon{font-size:38px;margin-bottom:12px;filter:drop-shadow(0 0 15px #36e6ff66)}
+.arena-title{font-family:Orbitron,sans-serif;font-size:clamp(22px,4vw,34px);font-weight:800;letter-spacing:1px}
+.arena-desc{color:#a6b6ca;font-size:13px;margin-top:10px}
+.arena.waiting{
+ background:radial-gradient(circle at center,#5b1424,#250d1a 65%,#150d19);
+ border-color:#ff526d88;box-shadow:inset 0 0 55px #ff29401c;
 }
-
+.arena.waiting .arena-title{color:#ff7187}
+.arena.go{
+ background:radial-gradient(circle at center,#126d4a,#063c30 65%,#06231f);
+ border-color:#35f0a0;box-shadow:inset 0 0 75px #35f0a033,0 0 28px #35f0a022;
+}
+.arena.go .arena-title{color:#70ffc0;text-shadow:0 0 24px #35f0a0aa}
+.arena.done{background:radial-gradient(circle,#18334c,#101827 70%);border-color:#36a5ff88}
+.arena.early{background:radial-gradient(circle,#4c202b,#1b111d 70%);border-color:#ff526d}
+.arena-number{font-family:Orbitron,sans-serif;font-size:clamp(44px,9vw,70px);font-weight:900;color:var(--cyan);margin-top:8px}
+.controls{display:flex;gap:10px;margin-top:15px}
+.btn{
+ border:0;border-radius:13px;padding:14px 18px;cursor:pointer;
+ font-weight:800;transition:.2s;
+}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.btn-primary{background:linear-gradient(100deg,#168cff,#35d5ed);color:#06101d;flex:1;box-shadow:0 7px 25px #168cff25}
+.btn-secondary{background:#1b2a40;border:1px solid var(--border);color:#dceaff}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.hint{text-align:center;color:var(--muted);font-size:11px;margin-top:13px}
+.live-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.stat{background:#0d1727;border:1px solid var(--border);border-radius:14px;padding:13px;text-align:center}
+.stat strong{font-family:Orbitron,sans-serif;display:block;font-size:21px;color:var(--cyan)}
+.stat small{display:block;color:var(--muted);font-size:10px;margin-top:5px;letter-spacing:1px}
+.side{display:grid;gap:15px}
+.side .card{padding:18px}
+.side-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-weight:700;font-size:14px}
+.side-heading span{color:var(--cyan)}
+.record{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border);font-size:12px;color:#b7c5d8}
+.record:last-child{border:0}
+.record strong{color:#fff;font-family:Orbitron,sans-serif;font-size:14px}
+.record.best strong{color:var(--gold)}
+.rank-box{text-align:center;background:linear-gradient(145deg,#182e45,#101a2b);border:1px solid #36a5ff30;border-radius:16px;padding:18px}
+.rank-icon{font-size:35px}
+.rank-name{font-family:Orbitron,sans-serif;color:var(--gold);font-size:17px;font-weight:800;margin:8px 0}
+.rank-box p{font-size:11px;color:var(--muted);line-height:1.5}
+.history-item{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--border);font-size:12px}
+.history-item:last-child{border:0}
+.history-item span{color:var(--muted)}
+.history-item strong{color:#e7f2ff}
+.empty{font-size:12px;color:var(--muted);line-height:1.6}
+.result-panel{margin-top:18px}
+.result-head{text-align:center;padding:10px 0 18px}
+.result-head .medal{font-size:45px}
+.result-head h2{font-family:Orbitron,sans-serif;font-size:23px;margin:12px 0 6px}
+.result-head p{color:var(--muted);font-size:13px}
+.result-average{text-align:center;font-family:Orbitron,sans-serif;font-size:clamp(42px,8vw,65px);font-weight:900;color:var(--cyan);margin:10px 0}
+.result-average small{font:500 13px Outfit;color:var(--muted)}
+.result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.result-stats .stat strong{font-size:18px}
+.chart{display:flex;align-items:end;gap:9px;height:110px;margin-top:20px;padding:8px 3px 0;border-bottom:1px solid var(--border)}
+.bar-wrap{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:6px;min-width:0}
+.bar{width:min(100%,34px);min-height:4px;border-radius:6px 6px 2px 2px;background:linear-gradient(0deg,#168cff,#36e6ff);box-shadow:0 0 12px #36a5ff33}
+.bar-label{font-size:9px;color:var(--muted)}
+.result-note{color:var(--muted);font-size:12px;line-height:1.6;margin-top:15px;text-align:center}
+.hidden{display:none!important}
+footer{text-align:center;color:#63748c;font-size:11px;margin-top:28px}
+@media(max-width:850px){
+ .layout{grid-template-columns:1fr}
+ .side{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .side .card:last-child{grid-column:1/-1}
+}
+@media(max-width:560px){
+ body{padding:15px 12px 30px}
+ .topbar{margin-bottom:25px}
+ .brand-name{font-size:13px}
+ .status{font-size:9px;padding:7px 9px}
+ .hero{margin:12px 0 22px}
+ .hero p{font-size:13px}
+ .card{padding:16px;border-radius:18px}
+ .mode-grid{gap:7px}
+ .mode{padding:12px 9px}
+ .mode strong{font-size:12px}
+ .mode small{font-size:10px}
+ .arena{min-height:290px;padding:18px}
+ .arena-title{font-size:22px}
+ .arena-desc{font-size:12px}
+ .side{grid-template-columns:1fr 1fr;gap:10px}
+ .side .card{padding:14px}
+ .live-stats{gap:7px}
+ .stat{padding:11px 5px}
+ .stat strong{font-size:17px}
+ .stat small{font-size:9px}
+ .result-stats{gap:6px}
+ .result-stats .stat{padding:10px 4px}
+ .result-stats .stat strong{font-size:15px}
+}
+@media(max-width:370px){
+ .mode-grid{grid-template-columns:1fr}
+ .mode{display:flex;align-items:center;gap:10px}
+ .mode-icon{margin:0}
+ .side{grid-template-columns:1fr}
+}
 </style>
-
 </head>
-
 <body>
+<div class="app">
+<header class="topbar">
+ <div class="brand">
+  <div class="brand-icon">⚡</div>
+  <div>
+   <div class="brand-name">TOOLORA <span>ARENA</span></div>
+   <div class="brand-sub">REFLEX TRAINING SYSTEM</div>
+  </div>
+ </div>
+ <div class="status">● SYSTEM ONLINE</div>
+</header>
 
-<div class="box">
+<section class="hero">
+ <div class="eyebrow">Test your reflexes</div>
+ <h1>REFLEX <span>ARENA</span></h1>
+ <p>Stay focused. Watch the signal. React instantly.</p>
+</section>
 
-<h1>
+<div class="layout">
+<main class="main">
+ <section class="card">
+  <div class="section-title">SELECT YOUR GAME MODE</div>
+  <div class="mode-grid">
+   <button class="mode active" data-mode="classic">
+    <div class="mode-icon">⚡</div>
+    <strong>Classic</strong>
+    <small>One quick reaction</small>
+   </button>
+   <button class="mode" data-mode="challenge">
+    <div class="mode-icon">🎯</div>
+    <strong>5-Round</strong>
+    <small>Find your average</small>
+   </button>
+   <button class="mode" data-mode="endurance">
+    <div class="mode-icon">🏆</div>
+    <strong>Endurance</strong>
+    <small>10-round challenge</small>
+   </button>
+  </div>
+ </section>
 
-⚡ Reaction Test
+ <section class="card game-card">
+  <div class="game-top">
+   <div class="round-label" id="roundLabel">CLASSIC MODE</div>
+   <div class="best-chip">🏆 Best: <span id="bestTop">--</span></div>
+  </div>
 
-</h1>
+  <div class="arena" id="arena" role="button" tabindex="0" aria-label="Reaction game area">
+   <div class="arena-content">
+    <div class="arena-icon" id="arenaIcon">⚡</div>
+    <div class="arena-title" id="arenaTitle">READY?</div>
+    <div class="arena-desc" id="arenaDesc">Press start when you're ready</div>
+    <div class="arena-number hidden" id="arenaNumber"></div>
+   </div>
+  </div>
 
-<p>
+  <div class="controls">
+   <button class="btn btn-primary" id="startBtn">START GAME →</button>
+   <button class="btn btn-secondary" id="soundBtn" aria-label="Toggle sound">🔊</button>
+  </div>
+  <div class="hint" id="hint">Wait for the green signal. Don't click too early.</div>
 
-Tap when screen turns green
+  <div class="live-stats">
+   <div class="stat"><strong id="roundStat">0/1</strong><small>ROUNDS</small></div>
+   <div class="stat"><strong id="averageStat">--</strong><small>AVERAGE MS</small></div>
+   <div class="stat"><strong id="falseStat">0</strong><small>FALSE STARTS</small></div>
+  </div>
+ </section>
 
-</p>
+ <section class="card result-panel hidden" id="resultPanel">
+  <div class="result-head">
+   <div class="medal" id="resultMedal">🏆</div>
+   <h2 id="resultTitle">CHALLENGE COMPLETE</h2>
+   <p id="resultSubtitle">Your reflex report is ready.</p>
+  </div>
+  <div class="result-average"><span id="resultAverage">--</span><small> ms average</small></div>
+  <div class="result-stats">
+   <div class="stat"><strong id="resultBest">--</strong><small>BEST ROUND</small></div>
+   <div class="stat"><strong id="resultSlow">--</strong><small>SLOWEST ROUND</small></div>
+   <div class="stat"><strong id="resultFalse">0</strong><small>FALSE STARTS</small></div>
+  </div>
+  <div class="section-title" style="margin-top:22px">YOUR ROUND PERFORMANCE</div>
+  <div class="chart" id="chart"></div>
+  <p class="result-note" id="resultNote"></p>
+  <button class="btn btn-primary" id="againBtn" style="width:100%;margin-top:18px">PLAY AGAIN ↻</button>
+ </section>
+</main>
 
-<button
+<aside class="side">
+ <section class="card">
+  <div class="side-heading">PERSONAL RECORD <span>✦</span></div>
+  <div class="record best"><span>Best reaction</span><strong id="bestSide">--</strong></div>
+  <div class="record"><span>Last reaction</span><strong id="lastSide">--</strong></div>
+  <div class="record"><span>Completed games</span><strong id="gamesSide">0</strong></div>
+ </section>
 
-onclick=
+ <section class="card">
+  <div class="side-heading">YOUR RANK <span>★</span></div>
+  <div class="rank-box">
+   <div class="rank-icon" id="rankIcon">🎮</div>
+   <div class="rank-name" id="rankName">ROOKIE</div>
+   <p id="rankDescription">Complete a reaction test to discover your rank.</p>
+  </div>
+ </section>
 
-"startGame()">
-
-START
-
-</button>
-
-<div
-
-id="game">
-
-Ready?
-
+ <section class="card">
+  <div class="side-heading">RECENT HISTORY <span>↗</span></div>
+  <div id="historyList"><p class="empty">Your completed challenges will appear here.</p></div>
+ </section>
+</aside>
 </div>
 
-<div
-
-class="stats">
-
-<div>
-
-🏆 Best:
-
-<span id="best">
-
---
-
-</span>
-
-ms
-
-</div>
-
-<div>
-
-⚡ Last:
-
-<span id="last">
-
---
-
-</span>
-
-ms
-
-</div>
-
-</div>
-
+<footer>TOOLORA AI · REFLEX ARENA · TRAIN YOUR FOCUS</footer>
 </div>
 
 <script>
-
-let start;
-
-let active=false;
-
-let timeout;
-
-let best=
-
-localStorage
-
-.getItem(
-
-"bestReaction"
-
-)
-
-||
-
-"--";
-
-document
-
-.getElementById(
-
-"best"
-
-)
-
-.innerHTML=
-
-best;
-
-function startGame(){
-
-active=false;
-
-let g=
-
-document
-
-.getElementById(
-
-"game"
-
-);
-
-g
-
-.classList
-
-.remove(
-
-"glow"
-
-);
-
-g.style.background=
-
-"#8b0000";
-
-g.innerHTML=
-
-"Wait...";
-
-timeout=
-
-setTimeout(
-
-()=>{
-
-g.style.background=
-
-"#00ff66";
-
-g.classList.add(
-
-"glow"
-
-);
-
-g.innerHTML=
-
-"TAP NOW";
-
-start=
-
-Date.now();
-
-active=true;
-
-},
-
-1500+
-
-Math.random()
-
-*3500
-
-);
-
-}
-
-document
-
-.getElementById(
-
-"game"
-
-)
-
-.onclick=
-
-()=>{
-
-let g=
-
-document
-
-.getElementById(
-
-"game"
-
-);
-
-if(!active){
-
-g.innerHTML=
-
-"Too Early 😭";
-
-clearTimeout(
-
-timeout
-
-);
-
-return;
-
-}
-
-let score=
-
-Date.now()
-
--
-
-start;
-
-document
-
-.getElementById(
-
-"last"
-
-)
-
-.innerHTML=
-
-score;
-
-if(
-
-best==="--"
-
-||
-
-score
-
-<
-
-best
-
-){
-
-best=
-
-score;
-
-localStorage
-
-.setItem(
-
-"bestReaction",
-
-score
-
-);
-
-document
-
-.getElementById(
-
-"best"
-
-)
-
-.innerHTML=
-
-score;
-
-}
-
-g.style.background=
-
-"#101827";
-
-g.classList.remove(
-
-"glow"
-
-);
-
-g.innerHTML=
-
-score+
-
-" ms";
-
-active=false;
-
+(() => {
+"use strict";
+
+const $ = id => document.getElementById(id);
+const STORAGE = {
+ best:"bestReaction",
+ last:"tooloraReflexLast",
+ games:"tooloraReflexGames",
+ history:"tooloraReflexHistory"
 };
 
+let mode="classic";
+let state="idle";
+let timeout=null;
+let signalTime=0;
+let soundOn=true;
+let round=0;
+let falseStarts=0;
+let results=[];
+let audioContext=null;
+
+const modeData={
+ classic:{rounds:1,label:"CLASSIC MODE"},
+ challenge:{rounds:5,label:"5-ROUND CHALLENGE"},
+ endurance:{rounds:10,label:"ENDURANCE MODE"}
+};
+
+function readNumber(key){
+ const n=Number(localStorage.getItem(key));
+ return Number.isFinite(n)&&n>0?n:null;
+}
+function getBest(){return readNumber(STORAGE.best)}
+function format(ms){return ms===null||ms===undefined?"--":Math.round(ms)+" ms"}
+
+function updateRecords(){
+ const best=getBest();
+ $("bestTop").textContent=best?format(best):"--";
+ $("bestSide").textContent=best?format(best):"--";
+ $("lastSide").textContent=localStorage.getItem(STORAGE.last)
+  ?format(Number(localStorage.getItem(STORAGE.last))):"--";
+ $("gamesSide").textContent=localStorage.getItem(STORAGE.games)||"0";
+ updateRank();
+ renderHistory();
+}
+function updateRank(){
+ const best=getBest();
+ let rank="ROOKIE",icon="🎮",desc="Complete a reaction test to discover your rank.";
+ if(best){
+  if(best<180){rank="ELITE";icon="👑";desc="Outstanding result! Your recorded best is exceptionally quick."}
+  else if(best<230){rank="PRO";icon="🏆";desc="Excellent result. You're in the fast reaction group."}
+  else if(best<300){rank="ADVANCED";icon="⚡";desc="Great progress. Keep practising your focus."}
+  else if(best<400){rank="RISING";icon="🚀";desc="You're building consistency. Keep going."}
+  else{rank="ROOKIE";icon="🎮";desc="Every attempt is practice. Work on consistency."}
+ }
+ $("rankName").textContent=rank;
+ $("rankIcon").textContent=icon;
+ $("rankDescription").textContent=desc;
+}
+function renderHistory(){
+ let history=[];
+ try{history=JSON.parse(localStorage.getItem(STORAGE.history)||"[]")}catch(e){}
+ const list=$("historyList");
+ list.innerHTML="";
+ if(!history.length){
+  list.innerHTML='<p class="empty">Your completed challenges will appear here.</p>';
+  return;
+ }
+ history.slice(0,5).forEach(item=>{
+  const row=document.createElement("div");
+  row.className="history-item";
+  const left=document.createElement("span");
+  left.textContent=item.mode;
+  const right=document.createElement("strong");
+  right.textContent=item.average+" ms";
+  row.append(left,right);
+  list.append(row);
+ });
+}
+
+function playTone(freq,duration,type="sine",volume=.08){
+ if(!soundOn)return;
+ try{
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)return;
+  audioContext=audioContext||new AudioCtx();
+  if(audioContext.state==="suspended")audioContext.resume();
+  const osc=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+  osc.type=type;
+  osc.frequency.setValueAtTime(freq,audioContext.currentTime);
+  gain.gain.setValueAtTime(volume,audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
+  osc.connect(gain);gain.connect(audioContext.destination);
+  osc.start();osc.stop(audioContext.currentTime+duration);
+ }catch(e){}
+}
+function soundSignal(){
+ playTone(750,.16,"sine",.09);
+ setTimeout(()=>playTone(1050,.18,"sine",.07),110);
+}
+function soundBad(){playTone(180,.3,"triangle",.1)}
+function soundResult(){playTone(520,.12);setTimeout(()=>playTone(680,.16),130)}
+
+function setArena(type,icon,title,desc,number){
+ const arena=$("arena");
+ arena.className="arena"+(type?" "+type:"");
+ $("arenaIcon").textContent=icon;
+ $("arenaTitle").textContent=title;
+ $("arenaDesc").textContent=desc;
+ $("arenaNumber").textContent=number||"";
+ $("arenaNumber").classList.toggle("hidden",!number);
+}
+function updateStats(){
+ const total=modeData[mode].rounds;
+ $("roundStat").textContent=results.length+"/"+total;
+ const avg=results.length?Math.round(results.reduce((a,b)=>a+b,0)/results.length):null;
+ $("averageStat").textContent=avg??"--";
+ $("falseStat").textContent=falseStarts;
+}
+
+function resetSession(){
+ clearTimeout(timeout);
+ results=[];
+ round=0;
+ falseStarts=0;
+ updateStats();
+ $("resultPanel").classList.add("hidden");
+ $("startBtn").textContent="START GAME →";
+ $("startBtn").disabled=false;
+ setArena("","⚡","READY?","Press start when you're ready");
+ state="idle";
+ $("hint").textContent="Wait for the green signal. Don't click too early.";
+}
+
+function launchRound(){
+ clearTimeout(timeout);
+ state="waiting";
+ $("startBtn").disabled=true;
+ $("startBtn").textContent="WAIT FOR GREEN...";
+ $("roundLabel").textContent=modeData[mode].label+" · ROUND "+(round+1)+"/"+modeData[mode].rounds;
+ setArena("waiting","🔴","WAIT...","Stay focused. Do not tap yet.");
+ $("hint").textContent="The signal can appear at any moment.";
+ const delay=1400+Math.random()*3600;
+ timeout=setTimeout(()=>{
+  if(state!=="waiting")return;
+  state="go";
+  signalTime=performance.now();
+  setArena("go","🟢","TAP NOW!","Tap the arena as quickly as you can.");
+  $("hint").textContent="GO! Tap, click or press SPACE.";
+  soundSignal();
+ },delay);
+}
+
+function startSession(){
+ if(state==="waiting"||state==="go")return;
+ $("resultPanel").classList.add("hidden");
+ results=[];
+ round=0;
+ falseStarts=0;
+ updateStats();
+ launchRound();
+}
+
+function falseStart(){
+ if(state!=="waiting")return;
+ clearTimeout(timeout);
+ state="early";
+ falseStarts++;
+ soundBad();
+ setArena("early","✕","TOO EARLY!","Wait until the arena turns green.");
+ $("hint").textContent="False start recorded. Retry this round when ready.";
+ $("startBtn").disabled=false;
+ $("startBtn").textContent="RETRY ROUND ↻";
+ updateStats();
+}
+
+function registerReaction(){
+ if(state==="waiting"){falseStart();return}
+ if(state!=="go")return;
+ const reaction=Math.round(performance.now()-signalTime);
+ state="done";
+ results.push(reaction);
+ round++;
+ const oldBest=getBest();
+ if(!oldBest||reaction<oldBest){
+  localStorage.setItem(STORAGE.best,String(reaction));
+ }
+ localStorage.setItem(STORAGE.last,String(reaction));
+ $("lastSide").textContent=format(reaction);
+ $("bestTop").textContent=format(getBest());
+ $("bestSide").textContent=format(getBest());
+ setArena("done","⚡",""+reaction+" ms",reaction<200?"Lightning fast!":reaction<300?"Great reaction!":"Round recorded.");
+ $("hint").textContent="Your reaction time has been recorded.";
+ $("startBtn").disabled=false;
+ soundResult();
+ updateStats();
+ updateRecords();
+
+ if(round>=modeData[mode].rounds){
+  $("startBtn").textContent="VIEW RESULTS →";
+  $("startBtn").onclick=finishSession;
+ }else{
+  $("startBtn").textContent="NEXT ROUND →";
+  $("startBtn").onclick=launchRound;
+ }
+}
+
+function restoreStartButton(){
+ $("startBtn").onclick=()=>{
+  if(state==="waiting"||state==="go")return;
+  if(state==="done"&&round>=modeData[mode].rounds){finishSession();return}
+  if(state==="done"){launchRound();return}
+  if(state==="early"){launchRound();return}
+  startSession();
+ };
+}
+
+function finishSession(){
+ if(!results.length)return;
+ clearTimeout(timeout);
+ state="finished";
+ const average=Math.round(results.reduce((a,b)=>a+b,0)/results.length);
+ const best=Math.min(...results);
+ const slowest=Math.max(...results);
+ const total=Number(localStorage.getItem(STORAGE.games)||0)+1;
+ localStorage.setItem(STORAGE.games,String(total));
+ let history=[];
+ try{history=JSON.parse(localStorage.getItem(STORAGE.history)||"[]")}catch(e){}
+ history.unshift({mode:modeData[mode].label,average,date:Date.now()});
+ localStorage.setItem(STORAGE.history,JSON.stringify(history.slice(0,10)));
+
+ const title=average<180?"INCREDIBLE REFLEXES":average<230?"ELITE PERFORMANCE":average<300?"GREAT WORK":average<400?"NICE PROGRESS":"CHALLENGE COMPLETE";
+ $("resultMedal").textContent=average<180?"👑":average<230?"🏆":average<300?"🥇":"⚡";
+ $("resultTitle").textContent=title;
+ $("resultSubtitle").textContent=modeData[mode].label+" completed successfully.";
+ $("resultAverage").textContent=average;
+ $("resultBest").textContent=best;
+ $("resultSlow").textContent=slowest;
+ $("resultFalse").textContent=falseStarts;
+ $("resultNote").textContent="Reaction times can vary with attention, device, display and input latency. Use your results as a personal practice record, not a medical or scientific assessment.";
+
+ const chart=$("chart");
+ chart.innerHTML="";
+ const max=Math.max(...results,1);
+ results.forEach((value,index)=>{
+  const wrap=document.createElement("div");
+  wrap.className="bar-wrap";
+  const bar=document.createElement("div");
+  bar.className="bar";
+  bar.style.height=Math.max(8,(value/max)*76)+"%";
+  bar.title=value+" ms";
+  const label=document.createElement("span");
+  label.className="bar-label";
+  label.textContent="R"+(index+1);
+  wrap.append(bar,label);
+  chart.append(wrap);
+ });
+ $("resultPanel").classList.remove("hidden");
+ $("resultPanel").scrollIntoView({behavior:"smooth",block:"start"});
+ $("startBtn").textContent="CHALLENGE COMPLETE ✓";
+ $("startBtn").disabled=true;
+ updateRecords();
+ soundResult();
+}
+
+document.querySelectorAll(".mode").forEach(button=>{
+ button.addEventListener("click",()=>{
+  if(state==="waiting"||state==="go")return;
+  mode=button.dataset.mode;
+  document.querySelectorAll(".mode").forEach(b=>b.classList.toggle("active",b===button));
+  $("roundLabel").textContent=modeData[mode].label;
+  resetSession();
+  restoreStartButton();
+ });
+});
+
+$("startBtn").addEventListener("click",()=>{
+ if(state==="waiting"||state==="go")return;
+ if(state==="done"&&round>=modeData[mode].rounds){finishSession();return}
+ if(state==="done"||state==="early"){launchRound();return}
+ startSession();
+});
+
+$("arena").addEventListener("pointerdown",event=>{
+ event.preventDefault();
+ registerReaction();
+});
+$("arena").addEventListener("keydown",event=>{
+ if(event.code==="Enter"||event.code==="Space"){
+  event.preventDefault();
+  registerReaction();
+ }
+});
+document.addEventListener("keydown",event=>{
+ if(event.code!=="Space"||event.repeat)return;
+ const tag=document.activeElement?.tagName;
+ if(tag==="BUTTON"||tag==="INPUT"||tag==="TEXTAREA")return;
+ event.preventDefault();
+ registerReaction();
+});
+$("againBtn").addEventListener("click",()=>{
+ resetSession();
+ restoreStartButton();
+ $("resultPanel").classList.add("hidden");
+ $("startBtn").scrollIntoView({behavior:"smooth",block:"center"});
+});
+$("soundBtn").addEventListener("click",()=>{
+ soundOn=!soundOn;
+ $("soundBtn").textContent=soundOn?"🔊":"🔇";
+ $("soundBtn").title=soundOn?"Sound on":"Sound off";
+});
+
+updateRecords();
+updateStats();
+restoreStartButton();
+})();
 </script>
-
 </body>
-
 </html>
