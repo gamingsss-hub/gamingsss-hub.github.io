@@ -1,0 +1,605 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#090b1c">
+
+<title>Badminton Quiz | Badminton GK Challenge - Quiz Arena</title>
+<meta name="description" content="Play a free badminton quiz with questions about rules, tournaments, players, championships and badminton history.">
+<meta name="keywords" content="Badminton Quiz, Badminton GK, BWF Quiz, Badminton Questions, Badminton Rules">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Outfit',sans-serif}
+
+body{
+ min-height:100vh;
+ padding:20px;
+ color:#f5f5ff;
+ background:
+ radial-gradient(circle at 10% 5%,rgba(139,92,246,.2),transparent 32%),
+ radial-gradient(circle at 90% 90%,rgba(0,217,255,.12),transparent 30%),
+ #090b1c;
+}
+
+.container{max-width:1000px;margin:auto}
+
+.nav{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ margin-bottom:25px;
+}
+
+.logo{font-size:23px;font-weight:900}
+.logo span{color:#a78bfa}
+
+.nav a{
+ text-decoration:none;
+ color:white;
+ background:#191b35;
+ border:1px solid #45416d;
+ padding:11px 17px;
+ border-radius:12px;
+ font-weight:600;
+}
+
+.hero{
+ text-align:center;
+ padding:38px 20px;
+ border-radius:25px;
+ background:linear-gradient(135deg,#292052,#151c39);
+ border:1px solid rgba(167,139,250,.3);
+}
+
+.hero-icon{font-size:65px;margin-bottom:12px}
+
+.tag{
+ display:inline-block;
+ color:#c4b5fd;
+ background:rgba(167,139,250,.12);
+ border:1px solid rgba(167,139,250,.3);
+ border-radius:30px;
+ padding:7px 15px;
+ font-size:12px;
+ letter-spacing:1.5px;
+ font-weight:800;
+}
+
+.hero h1{
+ font-size:clamp(34px,7vw,57px);
+ margin:15px 0 10px;
+ font-weight:900;
+}
+
+.hero h1 span{color:#a78bfa}
+
+.hero p{color:#c5c5e1;line-height:1.7}
+
+.setup,.quiz-box,.result-box{
+ margin-top:23px;
+ padding:27px;
+ border-radius:22px;
+ background:rgba(255,255,255,.045);
+ border:1px solid rgba(167,139,250,.2);
+}
+
+.setup h2,.result-box h2{font-size:24px;margin-bottom:18px}
+
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+
+.level{
+ padding:17px 10px;
+ border-radius:15px;
+ background:#191b35;
+ border:1px solid #45416d;
+ color:white;
+ cursor:pointer;
+ transition:.25s;
+}
+
+.level strong{display:block;font-size:17px;margin-bottom:5px}
+.level small{color:#b7b6d4}
+
+.level.active{
+ background:#34285d;
+ border-color:#a78bfa;
+ box-shadow:0 0 17px rgba(167,139,250,.15);
+}
+
+.start-btn,.next-btn,.restart-btn{
+ width:100%;
+ padding:16px;
+ border:none;
+ border-radius:14px;
+ background:linear-gradient(90deg,#8b5cf6,#22d3ee);
+ color:#080b1b;
+ font-weight:900;
+ font-size:16px;
+ cursor:pointer;
+ margin-top:20px;
+ transition:.25s;
+}
+
+.start-btn:hover,.next-btn:hover,.restart-btn:hover{
+ transform:translateY(-2px);
+ box-shadow:0 8px 25px rgba(139,92,246,.2);
+}
+
+.quiz-box,.result-box{display:none}
+
+.quiz-top{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ flex-wrap:wrap;
+ color:#c5c5e1;
+ font-weight:600;
+ margin-bottom:20px;
+}
+
+.timer{color:#a78bfa}
+
+.progress-bg{
+ height:8px;
+ background:#292745;
+ border-radius:20px;
+ overflow:hidden;
+ margin-bottom:25px;
+}
+
+.progress{
+ height:100%;
+ width:0%;
+ background:linear-gradient(90deg,#8b5cf6,#22d3ee);
+ transition:.3s;
+}
+
+.question-number{
+ color:#a78bfa;
+ font-size:13px;
+ font-weight:800;
+ letter-spacing:1px;
+ margin-bottom:12px;
+}
+
+.question{
+ font-size:clamp(21px,4vw,28px);
+ line-height:1.4;
+ margin-bottom:22px;
+}
+
+.options{display:grid;gap:12px}
+
+.option{
+ width:100%;
+ padding:16px;
+ text-align:left;
+ color:white;
+ background:#191b35;
+ border:1px solid #45416d;
+ border-radius:13px;
+ font-size:15px;
+ cursor:pointer;
+ transition:.2s;
+}
+
+.option:hover:not(:disabled){
+ border-color:#a78bfa;
+ background:#272344;
+}
+
+.option.correct{background:rgba(34,197,94,.16);border-color:#4ade80}
+.option.wrong{background:rgba(239,68,68,.15);border-color:#ef4444}
+.option:disabled{cursor:default}
+
+.feedback{
+ display:none;
+ margin-top:17px;
+ padding:14px;
+ border-radius:12px;
+ background:#191b35;
+ line-height:1.6;
+}
+
+.result-box{text-align:center}
+
+.score-circle{
+ width:145px;
+ height:145px;
+ border-radius:50%;
+ margin:20px auto;
+ display:grid;
+ place-items:center;
+ background:linear-gradient(135deg,#34285d,#15283d);
+ border:5px solid #a78bfa;
+}
+
+.score-circle strong{font-size:38px;color:#c4b5fd}
+
+.result-message{color:#c5c5e1;line-height:1.7}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
+ margin-top:25px;
+}
+
+.stat{padding:17px 8px;background:#191b35;border-radius:14px}
+.stat strong{display:block;font-size:25px;color:#a78bfa}
+.stat small{color:#b7b6d4}
+
+.review{text-align:left;margin-top:25px}
+.review h3{margin-bottom:15px}
+
+.review-item{
+ padding:14px;
+ margin-bottom:10px;
+ background:#191b35;
+ border-radius:12px;
+ line-height:1.6;
+ font-size:14px;
+}
+
+.good{color:#4ade80}
+.bad{color:#f87171}
+
+.footer{text-align:center;padding:28px 5px 5px;color:#8585a8;font-size:13px}
+
+@media(max-width:600px){
+ body{padding:12px}
+ .hero{padding:30px 15px}
+ .setup,.quiz-box,.result-box{padding:19px}
+ .levels{gap:7px}
+ .level{padding:13px 5px}
+ .level strong{font-size:14px}
+ .level small{font-size:11px}
+ .stats{gap:7px}
+ .stat strong{font-size:21px}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<nav class="nav">
+ <div class="logo">QUIZ <span>ARENA</span></div>
+ <a href="sports.html">← Sports</a>
+</nav>
+
+<header class="hero">
+ <div class="hero-icon">🏸</div>
+ <div class="tag">SPORTS KNOWLEDGE CHALLENGE</div>
+ <h1>BADMINTON <span>ARENA</span></h1>
+ <p>Shuttles • Championships • Rules • Legends</p>
+</header>
+
+<section class="setup" id="setup">
+ <h2>🎯 Choose Difficulty</h2>
+
+ <div class="levels">
+  <button class="level active" data-level="easy">
+   <strong>Easy</strong><small>Basic Badminton GK</small>
+  </button>
+  <button class="level" data-level="medium">
+   <strong>Medium</strong><small>Players & Tournaments</small>
+  </button>
+  <button class="level" data-level="hard">
+   <strong>Hard</strong><small>Advanced Badminton GK</small>
+  </button>
+ </div>
+
+ <button class="start-btn" id="startBtn">START BADMINTON QUIZ →</button>
+</section>
+
+<section class="quiz-box" id="quizBox">
+ <div class="quiz-top">
+  <span id="questionCounter">Question 1/20</span>
+  <span class="timer" id="timer">⏱ 15:00</span>
+ </div>
+
+ <div class="progress-bg">
+  <div class="progress" id="progress"></div>
+ </div>
+
+ <div class="question-number" id="questionNumber">QUESTION 01</div>
+ <h2 class="question" id="question"></h2>
+
+ <div class="options" id="options"></div>
+ <div class="feedback" id="feedback"></div>
+
+ <button class="next-btn" id="nextBtn" style="display:none">
+  NEXT QUESTION →
+ </button>
+</section>
+
+<section class="result-box" id="resultBox">
+ <h2>🏆 QUIZ COMPLETED!</h2>
+
+ <div class="score-circle">
+  <strong id="percentage">0%</strong>
+ </div>
+
+ <h2 id="resultTitle">Great Job!</h2>
+ <p class="result-message" id="resultMessage"></p>
+
+ <div class="stats">
+  <div class="stat"><strong id="correctCount">0</strong><small>Correct</small></div>
+  <div class="stat"><strong id="wrongCount">0</strong><small>Wrong</small></div>
+  <div class="stat"><strong id="finalScore">0/20</strong><small>Score</small></div>
+ </div>
+
+ <div class="review">
+  <h3>📋 Answer Review</h3>
+  <div id="reviewList"></div>
+ </div>
+
+ <button class="restart-btn" onclick="location.reload()">PLAY AGAIN ↻</button>
+
+ <a href="sports.html" style="display:block;text-align:center;color:#c4b5fd;margin-top:20px;text-decoration:none;">
+  ← Back to Sports Arena
+ </a>
+</section>
+
+<footer class="footer">© 2026 Quiz Arena • Badminton Challenge</footer>
+
+</div>
+
+<script>
+const questionBank = {
+easy:[
+["What is hit in badminton?",["Football","Shuttlecock","Tennis ball","Puck"],1,"Players hit a shuttlecock over the net."],
+["How many players are there on court in a singles match?",["1","2","3","4"],1,"Singles is played by two players, one on each side."],
+["What is the name of the international badminton governing body?",["FIFA","BWF","ICC","FIBA"],1,"BWF stands for Badminton World Federation."],
+["How many points are normally needed to win a game?",["15","18","21","25"],2,"A standard badminton game is played to 21 points, with a two-point lead required."],
+["Which country is famous for producing badminton champions?",["Denmark","Indonesia","Brazil","Canada"],1,"Indonesia has a strong history in international badminton."],
+["What is the object used to hit the shuttlecock?",["Bat","Racket","Stick","Club"],1,"Players use badminton rackets."],
+["How many games are usually played in a standard match?",["One","Best of three","Best of five","Best of seven"],1,"Most standard matches are best of three games."],
+["What separates the two sides of a badminton court?",["Wall","Net","Line","Fence"],1,"A net divides the court."],
+["What is a badminton shot hit high and deep called?",["Smash","Clear","Drop","Drive"],1,"A clear sends the shuttle high and deep toward the opponent's backcourt."],
+["Which country hosts the All England Open?",["India","China","England","Japan"],2,"The All England Open is held in England."]
+],
+
+medium:[
+["What is the full form of BWF?",["Badminton World Federation","British World Federation","Board of World Football","Badminton Winners Forum"],0,"BWF means Badminton World Federation."],
+["What is the width of a badminton doubles court?",["5.18 m","6.10 m","7.20 m","8.23 m"],1,"The doubles court is 6.10 metres wide."],
+["What is the length of a standard badminton court?",["11.88 m","12.50 m","13.40 m","14.20 m"],2,"A badminton court is 13.40 metres long."],
+["Which Indian player won an Olympic badminton medal in 2012?",["Saina Nehwal","P. V. Sindhu","Kidambi Srikanth","Lakshya Sen"],0,"Saina Nehwal won bronze at London 2012."],
+["Which Indian player won two Olympic badminton medals?",["Saina Nehwal","P. V. Sindhu","Ashwini Ponnappa","Jwala Gutta"],1,"P. V. Sindhu won medals at Rio 2016 and Tokyo 2020."],
+["What is a smash in badminton?",["A gentle net shot","A powerful downward shot","A high defensive clear","A serve"],1,"A smash is a fast, powerful attacking shot."],
+["Which team competition is the major men's international badminton championship?",["Davis Cup","Thomas Cup","Ryder Cup","Hopman Cup"],1,"The Thomas Cup is the men's world team championship."],
+["Which team competition is the major women's international badminton championship?",["Uber Cup","Thomas Cup","Davis Cup","Sudirman Cup"],0,"The Uber Cup is the women's world team championship."],
+["What is the name of the mixed-team world championship?",["Thomas Cup","Uber Cup","Sudirman Cup","All England Open"],2,"The Sudirman Cup is the mixed-team world championship."],
+["Which country is associated with badminton legend Lin Dan?",["Japan","China","Malaysia","India"],1,"Lin Dan represented China."]
+],
+
+hard:[
+["What is the official height of the badminton net at the centre?",["1.524 m","1.600 m","1.400 m","1.700 m"],0,"The net is 1.524 metres high at the centre."],
+["What is the official height of the badminton net at the posts?",["1.524 m","1.550 m","1.600 m","1.650 m"],1,"At the posts, the net is 1.55 metres high."],
+["What is the maximum score in a standard badminton game?",["21","25","29","30"],3,"The maximum score is 30; at 29-all, the next point wins."],
+["Which country hosted the first official BWF World Championships in 1977?",["Sweden","China","Japan","Malaysia"],0,"The inaugural championships were held in Malmö, Sweden."],
+["What is the minimum number of points a player must win by after reaching 20-all?",["One","Two","Three","Five"],1,"A two-point lead is needed, except that 30 is the maximum."],
+["Which legendary Malaysian player was known as the 'Pocket Rocket'?",["Lee Chong Wei","Lin Dan","Taufik Hidayat","Peter Gade"],0,"Lee Chong Wei was widely known by this nickname."],
+["What is the weight range of a regulation feather shuttlecock?",["3.0–3.5 g","4.74–5.50 g","6.0–6.5 g","7.0–7.5 g"],1,"A feather shuttlecock must weigh between 4.74 and 5.50 grams."],
+["Which country won the first Thomas Cup in 1949?",["China","Indonesia","Malaysia","Denmark"],2,"Malaya, now part of Malaysia, won the first Thomas Cup."],
+["What is the name of the badminton tournament held annually in Birmingham?",["French Open","All England Open","Japan Open","China Open"],1,"The All England Open is held in Birmingham."],
+["Which organization sets the official Laws of Badminton?",["IOC","BWF","FIFA","ITF"],1,"The Badminton World Federation publishes the Laws of Badminton."]
+]
+};
+
+let difficulty="easy";
+let questions=[];
+let current=0;
+let score=0;
+let wrong=0;
+let seconds=900;
+let timerInterval=null;
+let selected=false;
+let answers=[];
+let audioContext;
+
+function playAnswerSound(isCorrect){
+ try{
+  audioContext=audioContext||new(window.AudioContext||window.webkitAudioContext)();
+
+  if(audioContext.state==="suspended") audioContext.resume();
+
+  const oscillator=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  const now=audioContext.currentTime;
+
+  if(isCorrect){
+   oscillator.type="sine";
+   oscillator.frequency.setValueAtTime(523.25,now);
+   oscillator.frequency.setValueAtTime(659.25,now+.12);
+   oscillator.frequency.setValueAtTime(783.99,now+.24);
+   gain.gain.setValueAtTime(.0001,now);
+   gain.gain.linearRampToValueAtTime(.16,now+.03);
+   gain.gain.setValueAtTime(.16,now+.24);
+   gain.gain.exponentialRampToValueAtTime(.0001,now+.48);
+   oscillator.start(now);
+   oscillator.stop(now+.5);
+  }else{
+   oscillator.type="triangle";
+   oscillator.frequency.setValueAtTime(300,now);
+   oscillator.frequency.exponentialRampToValueAtTime(180,now+.22);
+   gain.gain.setValueAtTime(.0001,now);
+   gain.gain.linearRampToValueAtTime(.13,now+.03);
+   gain.gain.exponentialRampToValueAtTime(.0001,now+.25);
+   oscillator.start(now);
+   oscillator.stop(now+.27);
+  }
+ }catch(error){
+  console.log("Sound unavailable:",error);
+ }
+}
+
+const $=id=>document.getElementById(id);
+
+document.querySelectorAll(".level").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll(".level").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  difficulty=btn.dataset.level;
+ });
+});
+
+function startQuiz(){
+ questions=questionBank[difficulty];
+ current=0;
+ score=0;
+ wrong=0;
+ seconds=900;
+ answers=[];
+
+ $("setup").style.display="none";
+ $("quizBox").style.display="block";
+ $("resultBox").style.display="none";
+
+ renderQuestion();
+
+ clearInterval(timerInterval);
+ timerInterval=setInterval(()=>{
+  seconds--;
+  updateTimer();
+  if(seconds<=0){
+   clearInterval(timerInterval);
+   finishQuiz();
+  }
+ },1000);
+}
+
+function updateTimer(){
+ const m=Math.floor(seconds/60);
+ const s=seconds%60;
+ $("timer").textContent=`⏱ ${m}:${String(s).padStart(2,"0")}`;
+ if(seconds<=60) $("timer").style.color="#f87171";
+}
+
+function renderQuestion(){
+ selected=false;
+ const q=questions[current];
+
+ $("questionCounter").textContent=`Question ${current+1}/${questions.length}`;
+ $("questionNumber").textContent=`QUESTION ${String(current+1).padStart(2,"0")}`;
+ $("question").textContent=q[0];
+ $("progress").style.width=`${current/questions.length*100}%`;
+ $("feedback").style.display="none";
+ $("nextBtn").style.display="none";
+ $("options").innerHTML="";
+
+ q[1].forEach((option,index)=>{
+  const btn=document.createElement("button");
+  btn.className="option";
+  btn.textContent=String.fromCharCode(65+index)+". "+option;
+  btn.addEventListener("click",()=>selectAnswer(index));
+  $("options").appendChild(btn);
+ });
+}
+
+function selectAnswer(index){
+ if(selected)return;
+ selected=true;
+
+ const q=questions[current];
+ const correct=q[2];
+ const buttons=$("options").querySelectorAll(".option");
+
+ buttons.forEach((btn,i)=>{
+  btn.disabled=true;
+  if(i===correct)btn.classList.add("correct");
+  if(i===index&&i!==correct)btn.classList.add("wrong");
+ });
+
+ if(index===correct){
+  score++;
+  playAnswerSound(true);
+ }else{
+  wrong++;
+  playAnswerSound(false);
+ }
+
+ answers.push({
+  question:q[0],
+  selected:q[1][index],
+  correct:q[1][correct],
+  isCorrect:index===correct,
+  explanation:q[3]
+ });
+
+ $("feedback").style.display="block";
+ $("feedback").innerHTML=index===correct
+  ?`<strong class="good">✓ Correct Answer!</strong><br>${q[3]}`
+  :`<strong class="bad">✕ Incorrect Answer</strong><br>Correct answer: ${q[1][correct]}<br>${q[3]}`;
+
+ $("nextBtn").style.display="block";
+ $("nextBtn").textContent=current===questions.length-1
+  ?"VIEW RESULTS →":"NEXT QUESTION →";
+}
+
+$("nextBtn").addEventListener("click",()=>{
+ current++;
+ if(current<questions.length)renderQuestion();
+ else finishQuiz();
+});
+
+function finishQuiz(){
+ clearInterval(timerInterval);
+ $("quizBox").style.display="none";
+ $("resultBox").style.display="block";
+
+ const total=questions.length;
+ const percent=Math.round(score/total*100);
+
+ $("percentage").textContent=percent+"%";
+ $("correctCount").textContent=score;
+ $("wrongCount").textContent=wrong;
+ $("finalScore").textContent=score+"/"+total;
+
+ $("resultTitle").textContent=
+  percent>=80?"🏆 Badminton Champion!":
+  percent>=50?"👏 Great Effort!":"💪 Keep Practising!";
+
+ $("resultMessage").textContent=
+  `You completed the ${difficulty} Badminton Quiz. You scored ${percent}%. Keep learning and improve your sports knowledge!`;
+
+ $("reviewList").innerHTML="";
+
+ answers.forEach((a,i)=>{
+  const div=document.createElement("div");
+  div.className="review-item";
+
+  const heading=document.createElement("strong");
+  heading.className=a.isCorrect?"good":"bad";
+  heading.textContent=`${i+1}. ${a.isCorrect?"✓ Correct":"✕ Incorrect"}`;
+
+  const question=document.createElement("p");
+  question.textContent=a.question;
+
+  const answer=document.createElement("p");
+  answer.textContent=`Your answer: ${a.selected} | Correct: ${a.correct}`;
+
+  const explanation=document.createElement("p");
+  explanation.textContent=a.explanation;
+
+  div.append(heading,question,answer,explanation);
+  $("reviewList").appendChild(div);
+ });
+}
+
+$("startBtn").addEventListener("click",startQuiz);
+</script>
+
+</body>
+</html>
