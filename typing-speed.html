@@ -1,549 +1,679 @@
+
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#060816">
 
-<meta name="viewport"
-content="width=device-width,initial-scale=1">
+<title>Typing Arena X | Toolora AI</title>
+<meta name="description" content="Challenge your typing speed with Typing Arena X. Test your WPM, accuracy and typing skills.">
 
-<title>
-Typing Arena X | QuizEmpire
-</title>
-
-<meta
-name="description"
-content="Type long paragraphs and test real typing speed.">
-
-<meta
-name="keywords"
-content="typing speed,wpm test,typing game">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
+*{margin:0;padding:0;box-sizing:border-box}
 
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Poppins,sans-serif;
+:root{
+--cyan:#22d3ee;
+--blue:#3b82f6;
+--purple:#8b5cf6;
+--bg:#060816;
+--panel:#111a30;
 }
 
 body{
-
+min-height:100vh;
+padding:25px 15px;
+font-family:Poppins,sans-serif;
+color:white;
 background:
-linear-gradient(
-135deg,
-#050816,
-#111827
-);
+radial-gradient(ellipse at 15% 10%,#12365a 0%,transparent 40%),
+radial-gradient(ellipse at 85% 90%,#281348 0%,transparent 40%),
+var(--bg);
+}
 
+.wrap{max-width:1050px;margin:auto}
+
+.top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:35px;
+}
+
+.brand{
+font-family:Orbitron,sans-serif;
+font-size:13px;
+letter-spacing:3px;
+color:var(--cyan);
+}
+
+.sound{
+background:#ffffff10;
+border:1px solid #ffffff20;
 color:white;
-
-padding:20px;
-
+padding:10px 14px;
+border-radius:12px;
+cursor:pointer;
 }
 
-.wrap{
+.hero{text-align:center;margin-bottom:28px}
 
-max-width:1000px;
-
-margin:auto;
-
+.hero h1{
+font-family:Orbitron,sans-serif;
+font-size:clamp(27px,6vw,48px);
+color:var(--cyan);
+text-shadow:0 0 30px #22d3ee45;
 }
 
-.title{
+.hero p{color:#91a2bf;font-size:13px;margin-top:10px}
 
-font-size:55px;
-
-text-align:center;
-
-color:#67e8f9;
-
-}
-
-.box{
-
-margin-top:30px;
-
-padding:35px;
-
+.panel{
+background:linear-gradient(145deg,#ffffff0d,#ffffff04);
+border:1px solid #ffffff16;
 border-radius:25px;
-
-background:#111827;
-
-}
-
-.progress{
-
-height:12px;
-
-background:#222;
-
-border-radius:99px;
-
-overflow:hidden;
-
-}
-
-.fill{
-
-width:0;
-
-height:100%;
-
-background:#22d3ee;
-
-}
-
-.text{
-
-margin-top:20px;
-
-font-size:24px;
-
-line-height:2;
-
-color:#d1d5db;
-
-}
-
-.input{
-
-margin-top:25px;
-
-width:100%;
-
-height:220px;
-
 padding:25px;
+box-shadow:0 25px 80px #0006,inset 0 1px #ffffff12;
+}
 
-font-size:22px;
+.settings{
+display:flex;
+justify-content:center;
+gap:10px;
+flex-wrap:wrap;
+margin-bottom:25px;
+}
 
-border:none;
+.group{
+display:flex;
+align-items:center;
+gap:5px;
+background:#ffffff08;
+padding:5px;
+border:1px solid #ffffff12;
+border-radius:13px;
+}
 
-background:#172554;
+.option{
+border:0;
+background:transparent;
+color:#9caac3;
+padding:9px 13px;
+border-radius:9px;
+font-size:11px;
+font-weight:600;
+cursor:pointer;
+}
 
+.option.active{
+background:linear-gradient(100deg,#0891b2,#4f46e5);
 color:white;
-
-border-radius:20px;
-
+box-shadow:0 4px 15px #0891b255;
 }
 
 .stats{
-
-display:flex;
-
-gap:20px;
-
-justify-content:center;
-
-margin-top:25px;
-
-flex-wrap:wrap;
-
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:12px;
+margin-bottom:23px;
 }
 
-.card{
-
-width:200px;
-
-padding:25px;
-
-background:#172554;
-
-border-radius:20px;
-
+.stat{
+background:#101d36;
+border:1px solid #ffffff10;
+border-radius:16px;
+padding:16px 8px;
 text-align:center;
-
 }
 
-.big{
-
-font-size:40px;
-
-color:#22d3ee;
-
+.stat small{
+color:#91a1bb;
+font-size:10px;
+letter-spacing:1px;
 }
 
+.stat strong{
+display:block;
+font-family:Orbitron,sans-serif;
+font-size:27px;
+margin-top:7px;
+color:var(--cyan);
+}
+
+.stat:nth-child(2) strong{color:#a78bfa}
+.stat:nth-child(3) strong{color:#4ade80}
+.stat:nth-child(4) strong{color:#fbbf24}
+
+.progress-info{
+display:flex;
+justify-content:space-between;
+color:#91a1bb;
+font-size:11px;
+margin-bottom:8px;
+}
+
+.progress{
+height:7px;
+background:#ffffff13;
+border-radius:20px;
+overflow:hidden;
+margin-bottom:22px;
+}
+
+.fill{
+height:100%;
+width:0;
+background:linear-gradient(90deg,#22d3ee,#8b5cf6);
+transition:width .15s;
+}
+
+.text-box{
+background:#080f20;
+border:1px solid #ffffff15;
+border-radius:18px;
+padding:24px;
+min-height:175px;
+font-size:clamp(16px,2.4vw,21px);
+line-height:2;
+letter-spacing:.3px;
+color:#8292af;
+word-break:break-word;
+}
+
+.text-box span.correct{color:#4ade80}
+.text-box span.wrong{
+color:#fb7185;
+background:#fb718522;
+border-radius:3px;
+}
+
+.text-box span.current{
+border-left:2px solid var(--cyan);
+background:#22d3ee25;
+}
+
+.input{
+width:100%;
+height:125px;
+margin-top:18px;
+padding:18px;
+border-radius:16px;
+border:1px solid #ffffff1c;
+background:#101d36;
+color:white;
+font-family:Poppins,sans-serif;
+font-size:16px;
+line-height:1.7;
+outline:none;
+resize:vertical;
+transition:.2s;
+}
+
+.input:focus{
+border-color:var(--cyan);
+box-shadow:0 0 20px #22d3ee15;
+}
+
+.input:disabled{opacity:.55;cursor:not-allowed}
+
+.hint{
+font-size:11px;
+color:#788ba9;
+margin-top:10px;
+}
+
+.actions{
+display:flex;
+justify-content:center;
+gap:12px;
+flex-wrap:wrap;
+margin-top:22px;
+}
+
+.btn{
+border:0;
+border-radius:13px;
+padding:13px 24px;
+font-family:Poppins,sans-serif;
+font-weight:700;
+font-size:13px;
+cursor:pointer;
+transition:.2s;
+}
+
+.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+
+.primary{
+background:linear-gradient(100deg,#06b6d4,#4f46e5);
+color:white;
+box-shadow:0 8px 25px #2563eb40;
+}
+
+.secondary{
+background:#ffffff10;
+border:1px solid #ffffff20;
+color:white;
+}
+
+.footer{
+text-align:center;
+color:#64748b;
+font-size:11px;
+margin-top:25px;
+}
+
+.overlay{
+display:none;
+position:fixed;
+inset:0;
+z-index:10;
+background:#02040ddd;
+backdrop-filter:blur(12px);
+align-items:center;
+justify-content:center;
+padding:20px;
+}
+
+.modal{
+width:100%;
+max-width:430px;
+background:#111a30;
+border:1px solid #ffffff25;
+border-radius:25px;
+padding:28px;
+text-align:center;
+box-shadow:0 25px 90px #000b;
+}
+
+.modal h2{
+font-family:Orbitron,sans-serif;
+color:var(--cyan);
+font-size:25px;
+margin-bottom:8px;
+}
+
+.modal p{font-size:13px;color:#9aabc5;margin-bottom:22px}
+
+.result-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:10px;
+margin-bottom:22px;
+}
+
+.result-card{
+background:#ffffff0a;
+border-radius:15px;
+padding:17px 8px;
+}
+
+.result-card strong{
+display:block;
+font-family:Orbitron,sans-serif;
+font-size:25px;
+color:var(--cyan);
+}
+
+.result-card small{color:#8b9bb5;font-size:10px}
+
+.best-line{
+color:#fbbf24;
+font-size:12px;
+margin-bottom:20px;
+}
+
+@media(max-width:600px){
+body{padding:17px 11px}
+.panel{padding:16px}
+.stats{grid-template-columns:repeat(2,1fr);gap:9px}
+.stat{padding:13px 5px}
+.stat strong{font-size:23px}
+.text-box{padding:17px;min-height:155px}
+.group{gap:1px}
+.option{padding:9px 10px;font-size:10px}
+}
 </style>
-
 </head>
 
 <body>
-
 <div class="wrap">
 
-<div class="title">
+<header class="top">
+<div class="brand">TOOLORA / ARCADE</div>
+<button class="sound" id="soundBtn">🔊 SOUND ON</button>
+</header>
 
-⌨️ Typing Arena X
+<section class="hero">
+<h1>⌨️ TYPING ARENA X</h1>
+<p>Enter the arena. Type faster. Beat your personal record.</p>
+</section>
+
+<main class="panel">
+
+<div class="settings">
+
+<div class="group" id="timeOptions">
+<button class="option active" data-time="30">30 SEC</button>
+<button class="option" data-time="60">60 SEC</button>
+<button class="option" data-time="120">120 SEC</button>
+</div>
+
+<div class="group" id="difficultyOptions">
+<button class="option active" data-difficulty="easy">EASY</button>
+<button class="option" data-difficulty="medium">MEDIUM</button>
+<button class="option" data-difficulty="hard">HARD</button>
+</div>
 
 </div>
 
-<div class="box">
+<div class="stats">
+<div class="stat">
+<small>⚡ SPEED</small>
+<strong id="wpm">0</strong>
+</div>
+<div class="stat">
+<small>🎯 ACCURACY</small>
+<strong id="accuracy">100%</strong>
+</div>
+<div class="stat">
+<small>❌ ERRORS</small>
+<strong id="errors">0</strong>
+</div>
+<div class="stat">
+<small>⏱ TIME LEFT</small>
+<strong id="time">30</strong>
+</div>
+</div>
+
+<div class="progress-info">
+<span>Typing Progress</span>
+<span id="progressText">0%</span>
+</div>
 
 <div class="progress">
-
-<div
-class="fill"
-id="fill">
-
+<div class="fill" id="fill"></div>
 </div>
 
-</div>
-
-<div
-class="text"
-id="sample">
-
+<div class="text-box" id="sample">
+Press START to begin your typing challenge.
 </div>
 
 <textarea
-
 class="input"
-
 id="input"
+placeholder="Click START, then type the paragraph here..."
+disabled
+spellcheck="false"
+autocapitalize="off"
+autocomplete="off"
+></textarea>
 
-placeholder="Type...">
-
-</textarea>
-
-<div class="stats">
-
-<div class="card">
-
-⚡
-
-<div
-class="big"
-id="wpm">
-
-0
-
+<div class="hint" id="hint">
+💡 Your timer starts with your first keystroke.
 </div>
 
-WPM
-
+<div class="actions">
+<button class="btn primary" id="startBtn">▶ START CHALLENGE</button>
+<button class="btn secondary" id="resetBtn">↻ RESET</button>
 </div>
 
-<div class="card">
+</main>
 
-🎯
-
-<div
-class="big"
-id="acc">
-
-100
-
-</div>
-
-Accuracy
-
-</div>
-
-<div class="card">
-
-⏱
-
-<div
-class="big"
-id="time">
-
-0
-
-</div>
-
-Sec
-
+<div class="footer">
+TOOLORA AI • TYPING PERFORMANCE SYSTEM
 </div>
 
 </div>
 
+<div class="overlay" id="overlay">
+<div class="modal">
+<h2 id="resultTitle">CHALLENGE COMPLETE</h2>
+<p id="resultMessage">Your typing performance report</p>
+
+<div class="result-grid">
+<div class="result-card">
+<strong id="finalWpm">0</strong>
+<small>WORDS PER MINUTE</small>
+</div>
+<div class="result-card">
+<strong id="finalAccuracy">0%</strong>
+<small>ACCURACY</small>
+</div>
+<div class="result-card">
+<strong id="finalErrors">0</strong>
+<small>TOTAL ERRORS</small>
+</div>
+<div class="result-card">
+<strong id="finalChars">0</strong>
+<small>CHARACTERS TYPED</small>
+</div>
 </div>
 
+<div class="best-line" id="bestMessage">🏆 Personal Best: 0 WPM</div>
+
+<button class="btn primary" style="width:100%" id="againBtn">
+↻ PLAY AGAIN
+</button>
+</div>
 </div>
 
 <script>
+const paragraphs={
+easy:[
+"Discipline is the bridge between goals and achievements. Every day that you practice and improve creates a stronger version of yourself.",
+"Success does not happen overnight. Small steps taken every day can create amazing results when you remain patient and consistent.",
+"Reading books and learning new skills can open doors to opportunities that you never imagined before."
+],
+medium:[
+"Typing at high speed requires controlled movement, precision, rhythm and complete focus. Consistent practice helps develop accuracy and confidence.",
+"The strongest people are not always the most talented, but the ones who continue learning and improving when challenges appear.",
+"Technology connects people across the world and makes it easier to share knowledge, explore ideas and create something meaningful."
+],
+hard:[
+"Exceptional performance comes from consistency, strategic thinking, adaptability and the willingness to refine even the smallest details.",
+"Digital innovation continues to transform communication, education and creativity, creating opportunities for people who embrace continuous learning.",
+"Precision matters when working under pressure. A thoughtful approach, combined with deliberate practice, can produce remarkable improvements."
+]};
 
-let para=[
+const $=id=>document.getElementById(id);
 
-`Discipline is the bridge between goals and achievements. Every day that you practice and improve creates a stronger version of yourself in the future.`,
+let duration=30;
+let difficulty="easy";
+let remaining=30;
+let timer=null;
+let started=false;
+let finished=false;
+let sound=true;
+let target="";
+let best=Number(localStorage.getItem("typingArenaBest")||0);
+let audio=null;
 
-`Typing at high speed requires controlled movement precision rhythm and complete focus under pressure.`,
+function selectParagraph(){
+const list=paragraphs[difficulty];
+return list[Math.floor(Math.random()*list.length)];
+}
 
-`The strongest people are not always the most talented but the ones who continue after everyone else stops.`
+function renderText(value=""){
+let html="";
+for(let i=0;i<target.length;i++){
+let cls="";
+if(i<value.length){
+cls=value[i]===target[i]?"correct":"wrong";
+}else if(i===value.length){
+cls="current";
+}
+html+=`<span class="${cls}">${escapeHTML(target[i])}</span>`;
+}
+$("sample").innerHTML=html;
+}
 
-];
+function escapeHTML(str){
+return str.replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+}[c]));
+}
 
-let current=0;
+function playTone(){
+if(!sound)return;
+try{
+audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+if(audio.state==="suspended")audio.resume();
+const osc=audio.createOscillator();
+const gain=audio.createGain();
+osc.frequency.value=620;
+osc.type="sine";
+gain.gain.setValueAtTime(.04,audio.currentTime);
+gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.09);
+osc.connect(gain);
+gain.connect(audio.destination);
+osc.start();
+osc.stop(audio.currentTime+.1);
+}catch(e){}
+}
 
-let totalWords=0;
+function calculate(){
+const typed=$("input").value;
+let correct=0;
+let errors=0;
 
-let startTime=null;
+for(let i=0;i<typed.length;i++){
+if(typed[i]===target[i])correct++;
+else errors++;
+}
 
-sample.innerHTML=
+const elapsed=Math.max((duration-remaining),1);
+const words=correct/5;
+const wpm=Math.round(words/(elapsed/60));
+const accuracy=typed.length?Math.round(correct/typed.length*100):100;
 
-para[current];
+$("wpm").textContent=wpm;
+$("accuracy").textContent=accuracy+"%";
+$("errors").textContent=errors;
+$("time").textContent=remaining;
 
-input.addEventListener(
+const progress=Math.min(100,typed.length/target.length*100);
+$("fill").style.width=progress+"%";
+$("progressText").textContent=Math.round(progress)+"%";
 
-"input",
+renderText(typed);
 
-()=>{
+return {wpm,accuracy,errors,correct,typed};
+}
 
-if(!startTime)
+function startGame(){
+clearInterval(timer);
+finished=false;
+started=false;
+remaining=duration;
+target=selectParagraph();
 
-startTime=
+$("input").value="";
+$("input").disabled=false;
+$("input").style.display="block";
+$("input").focus();
 
-Date.now();
+$("startBtn").textContent="▶ RESTART CHALLENGE";
+$("hint").textContent="💡 Timer starts when you type your first character.";
 
-run();
+$("overlay").style.display="none";
+$("wpm").textContent="0";
+$("accuracy").textContent="100%";
+$("errors").textContent="0";
+$("time").textContent=duration;
+$("fill").style.width="0%";
+$("progressText").textContent="0%";
 
+renderText();
+}
+
+function beginTimer(){
+if(started||finished)return;
+started=true;
+$("hint").textContent="🔥 Challenge running — keep typing!";
+
+timer=setInterval(()=>{
+remaining--;
+$("time").textContent=remaining;
+if(remaining<=0)finishGame();
+},1000);
+}
+
+function finishGame(){
+if(finished)return;
+finished=true;
+clearInterval(timer);
+$("input").disabled=true;
+
+const result=calculate();
+const typedLength=result.typed.length;
+const chars=result.correct;
+
+if(result.wpm>best){
+best=result.wpm;
+localStorage.setItem("typingArenaBest",best);
+}
+
+let rating="KEEP PRACTICING";
+if(result.wpm>=70&&result.accuracy>=95)rating="⚡ TYPING MASTER";
+else if(result.wpm>=45&&result.accuracy>=90)rating="🔥 PRO TYPER";
+else if(result.wpm>=25)rating="👏 GOOD PROGRESS";
+
+$("resultTitle").textContent=rating;
+$("resultMessage").textContent="Your challenge has ended. Here's your performance report.";
+$("finalWpm").textContent=result.wpm;
+$("finalAccuracy").textContent=result.accuracy+"%";
+$("finalErrors").textContent=result.errors;
+$("finalChars").textContent=typedLength;
+$("bestMessage").textContent="🏆 Personal Best: "+best+" WPM";
+
+$("overlay").style.display="flex";
+playTone();
+}
+
+$("input").addEventListener("input",()=>{
+if(finished)return;
+
+if(!started&&$("input").value.length>0)beginTimer();
+
+const result=calculate();
+playTone();
+
+if($("input").value===target){
+finishGame();
+}
 });
 
-function run(){
-
-let target=
-
-para[current]
-
-.trim();
-
-let typed=
-
-input.value
-
-.trim();
-
-let elapsed=
-
-(
-
-Date.now()
-
--
-
-startTime
-
-)
-
-/
-
-1000;
-
-time.innerHTML=
-
-elapsed.toFixed(1);
-
-let progress=
-
-typed.length/
-
-target.length
-
-*100;
-
-fill.style.width=
-
-Math.min(
-
-progress,
-
-100
-
-)
-
-+"%";
-
-let words=
-
-typed
-
-.split(/\s+/)
-
-.filter(Boolean)
-
-.length;
-
-wpm.innerHTML=
-
-Math.floor(
-
-words/
-
-Math.max(
-
-elapsed,
-
-1
-
-)
-
-*60
-
-);
-
-let correct=0;
-
-for(
-
-let i=0;
-
-i<typed.length;
-
-i++
-
-){
-
-if(
-
-typed[i]
-
-===
-
-target[i]
-
-)
-
-correct++;
-
-}
-
-let accuracy=
-
-Math.floor(
-
-correct/
-
-Math.max(
-
-typed.length,
-
-1
-
-)
-
-*100
-
-);
-
-acc.innerHTML=
-
-accuracy||0;
-
-
-if(
-
-typed===target
-
-){
-
-totalWords+=
-
-target
-
-.split(" ")
-
-.length;
-
-current++;
-
-input.value="";
-
-fill.style.width="0%";
-
-
-if(
-
-current<para.length
-
-){
-
-sample.innerHTML=
-
-para[current];
-
-}
-
-else{
-
-finish();
-
-}
-
-}
-
-}
-
-function finish(){
-
-let sec=
-
-(
-
-Date.now()
-
--
-
-startTime
-
-)
-
-/
-
-1000;
-
-let final=
-
-Math.floor(
-
-totalWords/
-
-sec
-
-*60
-
-);
-
-sample.innerHTML=
-
-"🔥 COMPLETED";
-
-input.style.display=
-
-"none";
-
-alert(
-
-"🏆 RESULT\n\n⚡ WPM: "
-
-+
-
-final+
-
-"\n🎯 Accuracy: "
-
-+
-
-acc.innerHTML+
-
-"%\n⏱ "
-
-+
-
-sec.toFixed(1)
-
-+
-
-" Sec"
-
-);
-
-}
-
+$("startBtn").addEventListener("click",startGame);
+$("resetBtn").addEventListener("click",startGame);
+$("againBtn").addEventListener("click",startGame);
+
+$("timeOptions").querySelectorAll("button").forEach(btn=>{
+btn.addEventListener("click",()=>{
+if(started)return;
+duration=Number(btn.dataset.time);
+remaining=duration;
+$("time").textContent=duration;
+$("timeOptions").querySelectorAll("button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+});
+});
+
+$("difficultyOptions").querySelectorAll("button").forEach(btn=>{
+btn.addEventListener("click",()=>{
+if(started)return;
+difficulty=btn.dataset.difficulty;
+$("difficultyOptions").querySelectorAll("button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+});
+});
+
+$("soundBtn").addEventListener("click",()=>{
+sound=!sound;
+$("soundBtn").textContent=sound?"🔊 SOUND ON":"🔇 SOUND OFF";
+});
+
+startGame();
 </script>
-  
 </body>
-
 </html>
