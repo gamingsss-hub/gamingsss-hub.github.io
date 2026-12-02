@@ -4,127 +4,148 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080817">
 
-  <title>Toolora AI Chat | Free AI Assistant</title>
-  <meta name="description" content="Chat with Toolora AI. Get help with learning, writing, coding, ideas and everyday questions.">
-  <meta name="theme-color" content="#080b16">
-  <meta name="robots" content="index, follow">
-
-  <meta property="og:title" content="Toolora AI Chat">
-  <meta property="og:description" content="Your AI assistant for learning, writing, coding and more.">
-  <meta property="og:type" content="website">
+  <title>Toolora AI — Your Intelligent Assistant</title>
+  <meta name="description" content="Chat with Toolora AI for learning, writing, coding, ideas and everyday questions.">
+  <meta name="robots" content="index,follow">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="ai-chat.css">
 </head>
 
 <body>
-  <div class="bg"></div>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="ambient ambient-three"></div>
 
-  <div class="app-shell">
+  <div class="app">
 
     <aside class="sidebar" id="sidebar">
-      <div class="sidebar-top">
-        <a href="index.html" class="brand">
-          <span class="brand-icon">✦</span>
-          <span>Toolora <b>AI</b></span>
+      <div class="side-header">
+        <a class="brand" href="index.html">
+          <span class="brand-symbol">✦</span>
+          <span>toolora<span class="brand-ai">.ai</span></span>
         </a>
-
-        <button class="icon-btn sidebar-close" id="closeSidebar" aria-label="Close sidebar">✕</button>
+        <button class="square-btn close-sidebar" id="closeSidebar" aria-label="Close menu">×</button>
       </div>
 
-      <button class="new-chat-btn" id="newChat">
-        <span>＋</span> New chat
+      <button class="new-chat" id="newChat">
+        <span class="plus">＋</span>
+        <span>New conversation</span>
+        <span class="shortcut">⌘ K</span>
       </button>
 
-      <div class="sidebar-search">
+      <div class="search-box">
         <span>⌕</span>
-        <input type="search" id="searchChats" placeholder="Search chats..." aria-label="Search chats">
+        <input id="searchChats" type="search" placeholder="Search conversations..." aria-label="Search conversations">
       </div>
 
-      <div class="history-area">
-        <p class="sidebar-label">YOUR CHATS</p>
-        <div id="chatHistory" class="chat-history"></div>
-        <p id="noChats" class="no-chats">Your conversations will appear here.</p>
-      </div>
+      <div class="history-heading">RECENT CONVERSATIONS</div>
+      <div class="history-list" id="chatHistory"></div>
+      <div class="history-empty" id="historyEmpty">Your conversations will appear here.</div>
 
-      <div class="sidebar-bottom">
-        <div class="sidebar-note">
-          <span class="status-dot"></span>
-          <div>
+      <div class="sidebar-footer">
+        <div class="profile-card">
+          <div class="profile-avatar">T</div>
+          <div class="profile-info">
             <strong>Toolora AI</strong>
-            <small>AI assistant</small>
+            <span><i></i> Assistant ready</span>
           </div>
+          <span class="profile-menu">✦</span>
         </div>
-        <a href="index.html" class="back-home">← Back to Toolora</a>
+        <a href="index.html" class="home-link">← Back to Toolora Home</a>
       </div>
     </aside>
 
-    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <div class="overlay" id="overlay"></div>
 
-    <main class="main-panel">
+    <main class="main">
       <header class="topbar">
-        <div class="topbar-left">
-          <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open sidebar">☰</button>
-          <div class="mobile-brand">✦ Toolora <b>AI</b></div>
-          <span class="model-label"><span class="status-dot"></span> AI Assistant</span>
+        <div class="top-left">
+          <button class="square-btn menu-button" id="menuButton" aria-label="Open menu">☰</button>
+          <div class="mobile-brand">toolora<span>.ai</span></div>
+          <div class="model-pill"><span class="live-dot"></span> AI Assistant <span class="pill-arrow">⌄</span></div>
         </div>
 
-        <div class="topbar-actions">
-          <button class="icon-btn" id="clearChat" title="Clear current chat" aria-label="Clear current chat">⌫</button>
+        <div class="top-actions">
+          <button class="top-action" id="clearChat" title="Clear current conversation">⌫ <span>Clear</span></button>
         </div>
       </header>
 
-      <section class="conversation" id="conversation">
-        <div class="welcome-screen" id="welcomeScreen">
-          <div class="welcome-orb">✦</div>
-          <p class="eyebrow">YOUR AI ASSISTANT</p>
-          <h1>What can I help you <span>with?</span></h1>
-          <p class="welcome-subtitle">Ask a question, explore an idea, or get help with your next project.</p>
+      <section class="workspace" id="workspace">
+        <div class="welcome" id="welcome">
+          <div class="welcome-icon">
+            <div class="icon-core">✦</div>
+            <span class="orbit orbit-a"></span>
+            <span class="orbit orbit-b"></span>
+          </div>
 
-          <div class="suggestion-grid">
-            <button class="suggestion-card" data-prompt="Explain a difficult topic in simple words.">
-              <span class="suggestion-icon">✧</span>
-              <strong>Learn something</strong>
-              <small>Explain a topic simply</small>
+          <div class="welcome-tag"><span></span> YOUR AI WORKSPACE</div>
+          <h1>Ideas start with<br><span>a conversation.</span></h1>
+          <p class="welcome-description">
+            Ask anything. Learn something new. Build something amazing.
+            Your AI assistant is ready.
+          </p>
+
+          <div class="prompt-grid">
+            <button class="prompt-card" data-prompt="Explain artificial intelligence in simple words with examples.">
+              <span class="prompt-icon purple">✧</span>
+              <span><strong>Learn something</strong><small>Understand any topic easily</small></span>
+              <b>↗</b>
             </button>
 
-            <button class="suggestion-card" data-prompt="Help me write a clear and professional email.">
-              <span class="suggestion-icon">✎</span>
-              <strong>Write something</strong>
-              <small>Emails, ideas and drafts</small>
+            <button class="prompt-card" data-prompt="Give me five creative website project ideas with features.">
+              <span class="prompt-icon blue">⌘</span>
+              <span><strong>Build an idea</strong><small>Explore creative projects</small></span>
+              <b>↗</b>
             </button>
 
-            <button class="suggestion-card" data-prompt="Help me understand and fix a coding problem.">
-              <span class="suggestion-icon">{ }</span>
-              <strong>Code assistant</strong>
-              <small>Understand code and errors</small>
+            <button class="prompt-card" data-prompt="Help me write a professional and friendly email.">
+              <span class="prompt-icon pink">✎</span>
+              <span><strong>Write something</strong><small>Create clear, polished writing</small></span>
+              <b>↗</b>
             </button>
 
-            <button class="suggestion-card" data-prompt="Give me a creative project idea and explain how to start.">
-              <span class="suggestion-icon">✦</span>
-              <strong>Get creative</strong>
-              <small>Explore new ideas</small>
+            <button class="prompt-card" data-prompt="Help me understand a JavaScript coding problem.">
+              <span class="prompt-icon cyan">{ }</span>
+              <span><strong>Code assistant</strong><small>Learn and debug code</small></span>
+              <b>↗</b>
             </button>
           </div>
         </div>
 
         <div class="messages" id="chatBox" aria-live="polite"></div>
-        <div id="typing" class="typing-indicator" aria-live="polite">
-          <span class="typing-avatar">✦</span>
-          <span>Toolora AI is thinking</span>
-          <i></i><i></i><i></i>
+
+        <div class="thinking" id="typing">
+          <div class="thinking-avatar">✦</div>
+          <div class="thinking-content">
+            <strong>Toolora AI</strong>
+            <span>Thinking<span class="thinking-dots">...</span></span>
+          </div>
+          <div class="thinking-bars"><i></i><i></i><i></i></div>
         </div>
       </section>
 
       <footer class="composer-area">
-        <div class="composer" id="composer">
-          <textarea id="prompt" rows="1" placeholder="Message Toolora AI..." aria-label="Message Toolora AI"></textarea>
-          <button id="send" class="send-btn" aria-label="Send message" title="Send message">↑</button>
+        <div class="composer-wrap">
+          <div class="composer">
+            <textarea id="prompt" rows="1" placeholder="Message Toolora AI..." aria-label="Write your message"></textarea>
+            <div class="composer-bottom">
+              <div class="composer-left">
+                <span class="composer-spark">✦</span>
+                <span>Ask anything</span>
+              </div>
+              <button id="send" class="send-button" aria-label="Send message" title="Send message">
+                <span>↑</span>
+              </button>
+            </div>
+          </div>
+          <p class="disclaimer">Toolora AI can make mistakes. Verify important information.</p>
         </div>
-        <p class="composer-hint">AI can make mistakes. Check important information.</p>
       </footer>
     </main>
   </div>
