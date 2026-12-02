@@ -1,406 +1,457 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070817">
+<title>Daily Quest | Toolora AI</title>
+<meta name="description" content="Play a new daily gaming challenge every day. Beat your score, earn XP and build your daily streak.">
 
-<title>Daily Challenge | QuizEmpire</title>
-
-<meta name="description"
-content="Play Daily Challenge on QuizEmpire. New challenge every day.">
-
-<meta name="keywords"
-content="daily challenge, quiz game, reaction, memory, quiz empire">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Poppins,sans-serif;
-}
-
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--cyan:#22d3ee;--purple:#9b5cff;--bg:#070817}
 body{
-
-background:
-linear-gradient(
-135deg,
-#09090b,
-#111827,
-#172554,
-#0f172a
-);
-
-color:white;
-
-min-height:100vh;
-
-padding:20px;
-
+min-height:100vh;padding:22px 14px;color:white;
+font-family:Poppins,sans-serif;
+background:radial-gradient(ellipse at 10% 10%,#12365a 0,transparent 38%),
+radial-gradient(ellipse at 90% 80%,#35134e 0,transparent 40%),var(--bg);
 }
-
-.container{
-
-max-width:900px;
-
-margin:auto;
-
+body:before{
+content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;
+background-image:radial-gradient(#fff 1px,transparent 1px);
+background-size:32px 32px;
 }
-
-.logo{
-
-font-size:50px;
-
-text-align:center;
-
-font-weight:900;
-
-color:#22d3ee;
-
-margin-top:20px;
-
+button{font-family:inherit}
+.wrap{max-width:1050px;margin:auto;position:relative;z-index:1}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.brand{font:700 13px Orbitron;letter-spacing:3px;color:var(--cyan)}
+.date{font-size:11px;color:#a5b4cf}
+.hero{text-align:center;margin-bottom:28px}
+.eyebrow{font-size:11px;letter-spacing:4px;color:var(--cyan);font-weight:700}
+h1{font:800 clamp(29px,6vw,49px) Orbitron;margin:12px 0}
+.hero p{font-size:13px;color:#9aabc6}
+.main{
+background:linear-gradient(145deg,#ffffff10,#ffffff04);
+border:1px solid #ffffff1c;border-radius:27px;padding:26px;
+box-shadow:0 25px 80px #0007,inset 0 1px #ffffff10;
 }
-
-.card{
-
-margin-top:30px;
-
-padding:35px;
-
-border-radius:25px;
-
-background:
-
-rgba(255,255,255,.05);
-
-backdrop-filter:blur(12px);
-
-text-align:center;
-
+.challenge-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.tag{font-size:10px;letter-spacing:2px;color:var(--cyan);background:#22d3ee15;padding:8px 12px;border-radius:30px}
+.daynum{font-size:11px;color:#8293b1}
+.challenge-title{font:700 clamp(22px,4vw,32px) Orbitron;margin:20px 0 8px}
+.description{font-size:13px;color:#9aaac5;line-height:1.7}
+.game-area{
+margin-top:24px;min-height:290px;background:#080e20;
+border:1px solid #ffffff15;border-radius:20px;padding:23px;
+display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
 }
-
-.day{
-
-font-size:22px;
-
-color:#67e8f9;
-
-}
-
-.challenge{
-
-font-size:34px;
-
-margin:20px 0;
-
-}
-
+.game-label{font-size:11px;color:#8295b5;letter-spacing:2px;margin-bottom:14px}
+.big-number{font:800 clamp(48px,12vw,78px) Orbitron;color:var(--cyan);text-shadow:0 0 30px #22d3ee55}
+.message{font-size:14px;color:#c2cee1;min-height:25px;margin:12px 0}
 .btn{
-
-padding:18px 40px;
-
-border:none;
-
-border-radius:20px;
-
-cursor:pointer;
-
-font-size:18px;
-
-background:
-
-linear-gradient(
-90deg,
-#06b6d4,
-#3b82f6
-);
-
-color:white;
-
+border:0;border-radius:13px;padding:13px 24px;font-size:13px;font-weight:700;
+cursor:pointer;transition:.2s;color:white;
 }
-
-.stats{
-
-display:flex;
-
-gap:20px;
-
-justify-content:center;
-
-margin-top:30px;
-
-flex-wrap:wrap;
-
+.btn:hover{transform:translateY(-2px);filter:brightness(1.13)}
+.primary{background:linear-gradient(100deg,#06b6d4,#635bff);box-shadow:0 8px 25px #2563eb40}
+.secondary{background:#ffffff12;border:1px solid #ffffff20}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.pad-grid{display:grid;grid-template-columns:repeat(2, minmax(95px,130px));gap:12px;margin:15px auto}
+.pad{
+height:95px;border:2px solid #ffffff20;border-radius:18px;cursor:pointer;opacity:.78;transition:.15s;
 }
-
-.box{
-
-width:180px;
-
-padding:20px;
-
-background:#111827;
-
-border-radius:20px;
-
+.pad:active{transform:scale(.94)}
+.pad.on{opacity:1;filter:brightness(1.8);box-shadow:0 0 35px currentColor}
+.p0{background:#9f2449;color:#ff4777}.p1{background:#135a9a;color:#25bfff}
+.p2{background:#087454;color:#00ffb0}.p3{background:#9b7614;color:#ffdc4b}
+.tap-btn{font:800 22px Orbitron;width:150px;height:150px;border-radius:50%;border:5px solid #ffffff30;background:linear-gradient(145deg,#126caa,#4625a5);box-shadow:0 0 40px #286aff55;cursor:pointer;color:white}
+.color-options{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:18px 0}
+.color-btn{width:70px;height:70px;border-radius:17px;border:2px solid #ffffff30;cursor:pointer}
+.number-input{background:#111d35;border:1px solid #ffffff25;border-radius:12px;padding:14px;color:white;font-size:20px;width:220px;text-align:center;outline:none;margin:12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.stat{background:#111c34;border:1px solid #ffffff10;border-radius:16px;padding:17px 8px;text-align:center}
+.stat small{font-size:10px;color:#8da0bd;letter-spacing:1px}
+.stat strong{display:block;font:700 24px Orbitron;color:var(--cyan);margin-top:7px}
+.stat:nth-child(2) strong{color:#fbbf24}
+.stat:nth-child(3) strong{color:#a78bfa}
+.stat:nth-child(4) strong{color:#4ade80}
+.bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:15px}
+.info-card{padding:18px;background:#ffffff08;border:1px solid #ffffff12;border-radius:17px}
+.info-card small{color:#8da0bd;font-size:10px;letter-spacing:1px}
+.info-card strong{display:block;font:700 23px Orbitron;margin-top:8px;color:#fff}
+.info-card p{font-size:11px;color:#899bb8;margin-top:5px}
+.progress{height:6px;background:#ffffff15;border-radius:10px;overflow:hidden;margin-top:12px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple));transition:.3s}
+.footer{text-align:center;font-size:11px;color:#687b9b;margin:22px 0}
+.overlay{display:none;position:fixed;inset:0;z-index:5;background:#02040de8;backdrop-filter:blur(12px);align-items:center;justify-content:center;padding:18px}
+.modal{width:100%;max-width:390px;background:#111a30;border:1px solid #ffffff25;border-radius:25px;padding:28px;text-align:center}
+.modal h2{font:700 24px Orbitron;color:var(--cyan);margin-bottom:10px}
+.modal p{font-size:13px;color:#a4b4ce;margin-bottom:20px}
+.modal-score{font:800 54px Orbitron;color:#fff;margin:12px}
+.modal-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.modal-stats div{background:#ffffff0b;padding:14px;border-radius:13px}
+.modal-stats strong{display:block;color:var(--cyan);font:700 21px Orbitron}
+.modal-stats small{color:#91a3bf;font-size:10px}
+@media(max-width:600px){
+.main{padding:17px}.stats{grid-template-columns:repeat(2,1fr)}
+.bottom-grid{grid-template-columns:1fr 1fr}
+.game-area{padding:16px;min-height:280px}
 }
-
-#play{
-
-margin-top:35px;
-
-display:none;
-
-}
-
-.timer{
-
-font-size:70px;
-
-color:#67e8f9;
-
-}
-
-.score{
-
-font-size:40px;
-
-margin-top:20px;
-
-}
-
 </style>
-
 </head>
 
 <body>
+<div class="wrap">
+<header>
+<div class="brand">TOOLORA / QUEST</div>
+<div class="date" id="date"></div>
+</header>
 
-<div class="container">
+<section class="hero">
+<div class="eyebrow">ONE DAY. ONE CHALLENGE.</div>
+<h1>DAILY QUEST</h1>
+<p>A fresh challenge every day. Play smart. Earn XP. Build your streak.</p>
+</section>
 
-<div class="logo">
-
-🔥 DAILY CHALLENGE
-
+<main class="main">
+<div class="challenge-head">
+<div class="tag">🔥 TODAY'S SPECIAL</div>
+<div class="daynum" id="dayNumber">DAILY CHALLENGE</div>
 </div>
 
-<div class="card">
+<h2 class="challenge-title" id="challengeTitle">Loading...</h2>
+<p class="description" id="challengeDesc"></p>
 
-<div class="day">
+<div class="game-area" id="gameArea">
+<div class="game-label">TODAY'S MISSION</div>
+<div class="big-number">?</div>
+<div class="message">Get ready for today's challenge.</div>
+<button class="btn primary" id="startBtn">▶ START QUEST</button>
+</div>
+</main>
 
-Today's Challenge
+<section class="stats">
+<div class="stat"><small>🏆 BEST SCORE</small><strong id="best">0</strong></div>
+<div class="stat"><small>🔥 STREAK</small><strong id="streak">0</strong></div>
+<div class="stat"><small>⚡ TOTAL XP</small><strong id="xp">0</strong></div>
+<div class="stat"><small>⭐ PLAYER LEVEL</small><strong id="playerLevel">1</strong></div>
+</section>
 
+<section class="bottom-grid">
+<div class="info-card">
+<small>LEVEL PROGRESS</small>
+<strong id="levelProgress">0 / 100 XP</strong>
+<div class="progress"><div class="fill" id="xpFill"></div></div>
+<p>Earn XP to reach the next level.</p>
+</div>
+<div class="info-card">
+<small>NEXT DAILY QUEST</small>
+<strong id="countdown">--:--:--</strong>
+<p>New challenge arrives at midnight.</p>
+</div>
+</section>
+
+<div class="footer">TOOLORA AI • DAILY GAMING CHAMPIONSHIP</div>
 </div>
 
-<div class="challenge" id="challenge">
-
-Loading...
-
+<div class="overlay" id="overlay">
+<div class="modal">
+<h2 id="resultTitle">QUEST COMPLETE</h2>
+<p id="resultMessage">Great work!</p>
+<div class="modal-score" id="resultScore">0</div>
+<div class="modal-stats">
+<div><strong id="earnedXP">0</strong><small>XP EARNED</small></div>
+<div><strong id="resultBest">0</strong><small>BEST SCORE</small></div>
 </div>
-
-<button
-class="btn"
-onclick="start()">
-
-START
-
-</button>
-
-<div id="play">
-
-<div class="timer">
-
-10
-
+<button class="btn primary" style="width:100%" onclick="closeResult()">CONTINUE</button>
 </div>
-
-<div class="score">
-
-Score:
-<span id="score">
-
-0
-
-</span>
-
-</div>
-
-<br>
-
-<button
-class="btn"
-onclick="tap()">
-
-+ TAP
-
-</button>
-
-</div>
-
-</div>
-
-<div class="stats">
-
-<div class="box">
-
-🏆 Best
-<h2 id="best">
-
-0
-
-</h2>
-
-</div>
-
-<div class="box">
-
-🔥 Streak
-<h2 id="streak">
-
-1
-
-</h2>
-
-</div>
-
-<div class="box">
-
-⚡ XP
-<h2 id="xp">
-
-0
-
-</h2>
-
-</div>
-
-</div>
-
 </div>
 
 <script>
+const $=id=>document.getElementById(id);
+const todayKey=()=>new Date().toLocaleDateString("en-CA");
+const dateKey=todayKey();
+const storageKey="tooloraDailyQuest";
 
-let games=[
-
-"Reaction Test",
-
-"Memory Challenge",
-
-"Speed Click",
-
-"Aim Trainer",
-
-"Color Reflex"
-
+const challenges=[
+{title:"REACTION RUSH",desc:"Wait for the signal. Tap as fast as you can when the screen turns green.",type:"reaction"},
+{title:"MEMORY MATRIX",desc:"Watch the glowing sequence carefully, then repeat it in the correct order.",type:"memory"},
+{title:"SPEED TAP",desc:"Tap the target as many times as possible before the 10-second timer ends.",type:"tap"},
+{title:"COLOR REFLEX",desc:"Find and tap the target color. Complete as many rounds as possible.",type:"color"},
+{title:"NUMBER RECALL",desc:"Memorize the number shown on screen and enter it correctly.",type:"number"}
 ];
 
-document.getElementById(
-"challenge"
+function hashDate(str){
+let h=0;
+for(let i=0;i<str.length;i++)h=(h*31+str.charCodeAt(i))>>>0;
+return h;
+}
+const daySeed=hashDate(dateKey);
+const challenge=challenges[daySeed%challenges.length];
 
-).innerHTML=
+let data=JSON.parse(localStorage.getItem(storageKey)||"{}");
+if(!data.stats)data.stats={best:0,streak:0,xp:0,lastPlayed:""};
+if(!data.days)data.days={};
 
-games[
-new Date().getDate()
+let running=false,finished=false,timer=null,gameStart=0;
+let score=0,round=0,sequence=[],inputSequence=[],showing=false;
+let targetNumber="",colorTarget=0,roundsDone=0;
+let sessionSeed=daySeed;
 
-%games.length
+$("date").textContent=new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+$("dayNumber").textContent="DAY "+(Math.floor(daySeed/1000)%999+1);
+$("challengeTitle").textContent=challenge.title;
+$("challengeDesc").textContent=challenge.desc;
 
-];
+function save(){localStorage.setItem(storageKey,JSON.stringify(data))}
+function updateStats(){
+$("best").textContent=data.stats.best;
+$("streak").textContent=data.stats.streak;
+$("xp").textContent=data.stats.xp;
+const level=Math.floor(data.stats.xp/100)+1;
+const progress=data.stats.xp%100;
+$("playerLevel").textContent=level;
+$("levelProgress").textContent=progress+" / 100 XP";
+$("xpFill").style.width=progress+"%";
+}
+updateStats();
 
-let time=10;
-
-let score=0;
-
+function dailyDone(){return !!data.days[dateKey]}
 function start(){
-
-document
-.getElementById(
-"play"
-)
-.style.display=
-
-"block";
-
-let t=
-
-setInterval(()=>{
-
-time--;
-
-document
-.querySelector(
-".timer"
-)
-.innerHTML=
-
-time;
-
-if(time<=0){
-
-clearInterval(t);
-
-localStorage.best=
-
-Math.max(
-
-score,
-
-localStorage.best||0
-
-);
-
-document
-.getElementById(
-"best"
-)
-.innerHTML=
-
-localStorage.best;
-
-alert(
-
-"Game Over Score: "+score
-
-);
-
+if(dailyDone()){
+showAlreadyPlayed();
+return;
+}
+if(running)return;
+running=true;finished=false;score=0;round=0;roundsDone=0;
+clearInterval(timer);
+$("startBtn").disabled=true;
+$("startBtn").style.display="none";
+gameStart=Date.now();
+launchChallenge();
 }
 
+function launchChallenge(){
+const area=$("gameArea");
+if(challenge.type==="reaction")reactionIntro();
+if(challenge.type==="memory")memoryIntro();
+if(challenge.type==="tap")tapIntro();
+if(challenge.type==="color")colorIntro();
+if(challenge.type==="number")numberIntro();
+}
+
+function reactionIntro(){
+$("gameArea").innerHTML=`
+<div class="game-label">REACTION RUSH</div>
+<div class="big-number" id="reactionSignal">READY?</div>
+<div class="message" id="gameMessage">Press the button and wait for green.</div>
+<button class="btn primary" id="reactionBtn">START REACTION</button>`;
+$("reactionBtn").onclick=()=>{
+$("reactionBtn").disabled=true;
+$("reactionSignal").textContent="WAIT...";
+$("gameMessage").textContent="Don't click until it turns green!";
+const delay=1500+(daySeed%3500);
+timer=setTimeout(()=>{
+if(!running)return;
+$("reactionSignal").textContent="TAP!";
+$("reactionSignal").style.color="#4ade80";
+const startTime=performance.now();
+$("reactionBtn").disabled=false;
+$("reactionBtn").textContent="TAP NOW!";
+$("reactionBtn").onclick=()=>{
+const ms=Math.round(performance.now()-startTime);
+score=Math.max(1,Math.round(1000-ms));
+finish(ms+" ms");
+};
+},delay);
+};
+}
+
+function memoryIntro(){
+$("gameArea").innerHTML=`
+<div class="game-label">MEMORY MATRIX</div>
+<div class="message" id="gameMessage">Memorize the sequence and repeat it.</div>
+<div class="pad-grid">
+<button class="pad p0" data-pad="0"></button>
+<button class="pad p1" data-pad="1"></button>
+<button class="pad p2" data-pad="2"></button>
+<button class="pad p3" data-pad="3"></button>
+</div>
+<button class="btn primary" id="memoryStart">SHOW SEQUENCE</button>`;
+const pads=[...document.querySelectorAll("[data-pad]")];
+pads.forEach(p=>p.onclick=()=>memoryInput(+p.dataset.pad));
+$("memoryStart").onclick=memoryRound;
+}
+function memoryFlash(id){
+const p=document.querySelector(`[data-pad="${id}"]`);
+p.classList.add("on");
+setTimeout(()=>p.classList.remove("on"),360);
+}
+function memoryRound(){
+if(!running||showing)return;
+showing=true;inputSequence=[];sequence.push((daySeed+sequence.length*7+Math.floor(Math.random()*4))%4);
+$("gameMessage").textContent="WATCH THE SEQUENCE!";
+$("memoryStart").disabled=true;
+sequence.forEach((id,i)=>setTimeout(()=>{if(running)memoryFlash(id)},500+i*650));
+setTimeout(()=>{
+if(!running)return;
+showing=false;
+$("gameMessage").textContent="YOUR TURN — REPEAT IT!";
+},500+sequence.length*650);
+}
+function memoryInput(id){
+if(!running||showing)return;
+memoryFlash(id);
+inputSequence.push(id);
+const i=inputSequence.length-1;
+if(inputSequence[i]!==sequence[i]){finish("Level "+Math.max(0,sequence.length-1));return}
+if(inputSequence.length===sequence.length){
+score=sequence.length;
+round++;
+if(round>=6){finish("6 levels");return}
+$("memoryStart").disabled=false;
+$("gameMessage").textContent="CORRECT! Ready for next level.";
+}
+}
+
+function tapIntro(){
+$("gameArea").innerHTML=`
+<div class="game-label">SPEED TAP • 10 SECONDS</div>
+<div class="big-number" id="tapScore">0</div>
+<div class="message" id="gameMessage">Tap the button as fast as possible!</div>
+<button class="tap-btn" id="tapButton">TAP!</button>
+<div class="message" id="tapTime">10 seconds</div>`;
+let left=10;
+$("tapButton").onclick=()=>{
+if(!running)return;
+score++;$("tapScore").textContent=score;
+if(!timer){
+timer=setInterval(()=>{
+left--;$("tapTime").textContent=left+" seconds";
+if(left<=0){clearInterval(timer);finish(score+" taps")}
 },1000);
-
+}
+};
 }
 
-function tap(){
+function colorIntro(){
+$("gameArea").innerHTML=`
+<div class="game-label">COLOR REFLEX</div>
+<div class="big-number" id="colorRound">1 / 10</div>
+<div class="message" id="gameMessage">Tap the color shown below.</div>
+<div class="big-number" id="colorTarget" style="font-size:32px">RED</div>
+<div class="color-options" id="colorOptions"></div>`;
+const colors=["RED","BLUE","GREEN","YELLOW"];
+const styles=["#ef476f","#2695ed","#10b981","#eab308"];
+function nextColor(){
+if(round>=10){finish(score+" / 10 correct");return}
+round++;
+colorTarget=(daySeed+round*3)%4;
+$("colorRound").textContent=round+" / 10";
+$("colorTarget").textContent=colors[colorTarget];
+$("colorTarget").style.color=styles[colorTarget];
+const order=[0,1,2,3].sort((a,b)=>((a*7+round*3+daySeed)%11)-((b*7+round*3+daySeed)%11));
+$("colorOptions").innerHTML="";
+order.forEach(c=>{
+const b=document.createElement("button");
+b.className="color-btn";b.style.background=styles[c];b.setAttribute("aria-label",colors[c]);
+b.onclick=()=>{
+if(!running)return;
+if(c===colorTarget)score++;
+else score=Math.max(0,score-1);
+nextColor();
+};
+$("colorOptions").appendChild(b);
+});
+}
+nextColor();
+}
 
-score++;
+function numberIntro(){
+numberTarget=String(1000+(daySeed%9000));
+$("gameArea").innerHTML=`
+<div class="game-label">NUMBER RECALL</div>
+<div class="big-number" id="numberDisplay">${numberTarget}</div>
+<div class="message" id="gameMessage">Memorize this number...</div>
+<div id="numberEntry" style="display:none">
+<input class="number-input" id="numberAnswer" type="number" placeholder="Enter number">
+<br><button class="btn primary" id="numberSubmit">SUBMIT ANSWER</button>
+</div>`;
+setTimeout(()=>{
+if(!running)return;
+$("numberDisplay").textContent="???";
+$("gameMessage").textContent="What was the number?";
+$("numberEntry").style.display="block";
+$("numberSubmit").onclick=()=>{
+const answer=$("numberAnswer").value;
+score=answer===numberTarget?100:0;
+finish(answer===numberTarget?"Correct answer!":"Correct number: "+numberTarget);
+};
+},2200);
+}
 
-document
-.getElementById(
-"score"
-)
-.innerHTML=
-
+function finish(detail){
+if(!running||finished)return;
+running=false;finished=true;
+clearTimeout(timer);clearInterval(timer);
+const points=challenge.type==="tap"?score:
+challenge.type==="memory"?score*10:
+challenge.type==="color"?score*10:
+challenge.type==="reaction"?Math.max(0,score):
 score;
-
-document
-.getElementById(
-"xp"
-)
-.innerHTML=
-
-score*10;
-
+const earned=Math.max(10,Math.min(100,Math.round(points/5)));
+const previous=data.stats.lastPlayed;
+const yesterday=new Date();
+yesterday.setDate(yesterday.getDate()-1);
+const yesterdayKey=yesterday.toLocaleDateString("en-CA");
+data.stats.streak=previous===yesterdayKey?data.stats.streak+1:previous===dateKey?data.stats.streak:1;
+data.stats.lastPlayed=dateKey;
+data.stats.xp+=earned;
+data.stats.best=Math.max(data.stats.best,points);
+data.days[dateKey]={score:points,xp:earned,type:challenge.type};
+save();updateStats();
+$("resultTitle").textContent="QUEST COMPLETE!";
+$("resultMessage").textContent=detail+" • "+challenge.title;
+$("resultScore").textContent=points;
+$("earnedXP").textContent="+"+earned;
+$("resultBest").textContent=data.stats.best;
+$("overlay").style.display="flex";
+$("gameArea").innerHTML=`
+<div class="game-label">MISSION COMPLETED</div>
+<div class="big-number">🏆</div>
+<div class="message">You completed today's daily quest!</div>
+<div class="tag">COME BACK TOMORROW FOR A NEW QUEST</div>`;
 }
 
-document
-.getElementById(
-"best"
-)
-.innerHTML=
+function showAlreadyPlayed(){
+$("gameArea").innerHTML=`
+<div class="game-label">DAILY QUEST COMPLETED</div>
+<div class="big-number">🏆</div>
+<div class="message">You've already completed today's challenge.</div>
+<div class="tag">YOUR SCORE: ${data.days[dateKey].score}</div>
+<p style="font-size:12px;color:#91a3bf;margin-top:15px">Come back tomorrow for a new challenge.</p>`;
+$("startBtn").style.display="none";
+}
 
-localStorage.best||0;
+function closeResult(){$("overlay").style.display="none"}
+$("startBtn").onclick=start;
+if(dailyDone())showAlreadyPlayed();
 
+function updateCountdown(){
+const now=new Date();
+const next=new Date(now);
+next.setHours(24,0,0,0);
+const diff=next-now;
+const h=Math.floor(diff/3600000);
+const m=Math.floor(diff%3600000/60000);
+const s=Math.floor(diff%60000/1000);
+$("countdown").textContent=[h,m,s].map(v=>String(v).padStart(2,"0")).join(":");
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
 </script>
-
 </body>
-
 </html>
