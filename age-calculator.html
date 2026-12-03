@@ -6,20 +6,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#08050c">
 
-<title>Age Calculator – Calculate Exact Age Online | Toolora AI</title>
-<meta name="description" content="Calculate your exact age in years, months and days with Toolora AI's free age calculator. Find your next birthday, zodiac sign and day of birth instantly.">
-<meta name="keywords" content="age calculator, exact age calculator, calculate age online, birthday calculator, date of birth calculator, next birthday countdown">
+<title>Age Calculator – Exact Age Online | Toolora AI</title>
+<meta name="description" content="Use Toolora AI's free age calculator to calculate your exact age in years, months and days. Find your birth day and next birthday countdown instantly.">
 <meta name="robots" content="index, follow">
+<meta name="author" content="Toolora AI">
+<meta name="application-name" content="Toolora AI">
+
 <link rel="canonical" href="https://gamingsss-hub.github.io/age-calculator.html">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Free Online Age Calculator | Toolora AI">
-<meta property="og:description" content="Find your exact age, birthday countdown, zodiac sign and day of birth.">
+<meta property="og:title" content="Free Age Calculator – Calculate Your Exact Age | Toolora AI">
+<meta property="og:description" content="Calculate your exact age in years, months and days. Check your next birthday, birth weekday and more with this free online age calculator.">
 <meta property="og:url" content="https://gamingsss-hub.github.io/age-calculator.html">
 <meta property="og:site_name" content="Toolora AI">
+
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Age Calculator | Toolora AI">
-<meta name="twitter:description" content="Calculate your exact age online for free.">
+<meta name="twitter:title" content="Free Online Age Calculator | Toolora AI">
+<meta name="twitter:description" content="Calculate your exact age from your date of birth in seconds.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,14 +30,30 @@
 
 <script type="application/ld+json">
 {
- "@context":"https://schema.org",
- "@type":"WebApplication",
- "name":"Toolora AI Age Calculator",
- "url":"https://gamingsss-hub.github.io/age-calculator.html",
- "applicationCategory":"UtilitiesApplication",
- "operatingSystem":"Any",
- "description":"Free online age calculator to calculate exact age, birthday countdown, zodiac sign and day of birth.",
- "offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Toolora AI Age Calculator",
+  "url": "https://gamingsss-hub.github.io/age-calculator.html",
+  "description": "A free online age calculator that calculates exact age in years, months and days using date of birth. It also shows total days lived, birth weekday and next birthday countdown.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript and a modern web browser.",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "featureList": [
+    "Exact age calculation",
+    "Age in years, months and days",
+    "Total days lived",
+    "Day of birth calculator",
+    "Next birthday calculator",
+    "Birthday countdown",
+    "Western zodiac sign"
+  ]
 }
 </script>
 
@@ -55,6 +74,10 @@
  box-sizing:border-box;
 }
 
+html{
+ scroll-behavior:smooth;
+}
+
 body{
  min-height:100vh;
  padding:22px;
@@ -66,7 +89,14 @@ body{
  var(--bg);
 }
 
-a{color:inherit;text-decoration:none}
+a{
+ color:inherit;
+ text-decoration:none;
+}
+
+button,input{
+ font:inherit;
+}
 
 .container{
  max-width:1050px;
@@ -89,6 +119,7 @@ nav{
 .logo span{
  background:linear-gradient(90deg,var(--red),var(--purple));
  -webkit-background-clip:text;
+ background-clip:text;
  color:transparent;
 }
 
@@ -99,6 +130,10 @@ nav{
  background:rgba(255,255,255,.04);
  color:#d5bdff;
  font-size:13px;
+}
+
+.back:hover{
+ border-color:var(--purple);
 }
 
 .hero{
@@ -124,20 +159,22 @@ h1{
  font-weight:900;
  letter-spacing:-2px;
  margin:19px 0 12px;
+ line-height:1.12;
 }
 
 h1 span{
  background:linear-gradient(90deg,#ff3155,#ad63ff);
  -webkit-background-clip:text;
+ background-clip:text;
  color:transparent;
 }
 
 .hero p{
- max-width:650px;
+ max-width:680px;
  margin:auto;
  color:var(--muted);
  font-size:14px;
- line-height:1.8;
+ line-height:1.9;
 }
 
 .calculator{
@@ -162,6 +199,7 @@ h1 span{
  color:var(--muted);
  font-size:13px;
  margin-bottom:22px;
+ line-height:1.7;
 }
 
 label{
@@ -206,7 +244,17 @@ input[type="date"]:focus{
  transition:.25s;
 }
 
-.primary:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.primary:hover{
+ transform:translateY(-2px);
+ filter:brightness(1.12);
+}
+
+.primary:focus-visible,
+.secondary:focus-visible,
+a:focus-visible{
+ outline:2px solid #c69aff;
+ outline-offset:4px;
+}
 
 .error{
  display:none;
@@ -219,7 +267,10 @@ input[type="date"]:focus{
  font-size:13px;
 }
 
-#result{display:none;margin-top:28px}
+#result{
+ display:none;
+ margin-top:28px;
+}
 
 .result-heading{
  font-family:'Outfit',sans-serif;
@@ -248,6 +299,7 @@ input[type="date"]:focus{
  font-weight:900;
  background:linear-gradient(90deg,#ff4967,#ad75ff);
  -webkit-background-clip:text;
+ background-clip:text;
  color:transparent;
  overflow-wrap:anywhere;
 }
@@ -325,12 +377,19 @@ input[type="date"]:focus{
  cursor:pointer;
 }
 
-.section{margin-top:65px}
+.secondary:hover{
+ border-color:var(--purple);
+}
+
+.section{
+ margin-top:65px;
+}
 
 .section h2{
  font-family:'Outfit',sans-serif;
  font-size:29px;
  margin-bottom:15px;
+ line-height:1.3;
 }
 
 .section>p{
@@ -338,6 +397,10 @@ input[type="date"]:focus{
  font-size:14px;
  line-height:1.9;
  margin-bottom:18px;
+}
+
+.section h3{
+ line-height:1.5;
 }
 
 .info-grid{
@@ -363,6 +426,10 @@ input[type="date"]:focus{
  color:var(--muted);
  font-size:13px;
  line-height:1.8;
+}
+
+.steps{
+ counter-reset:step;
 }
 
 .faq{
@@ -402,6 +469,17 @@ input[type="date"]:focus{
  color:white;
 }
 
+.note{
+ padding:18px;
+ margin-top:18px;
+ border-radius:15px;
+ border:1px solid var(--border);
+ background:rgba(255,255,255,.035);
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.8;
+}
+
 footer{
  margin-top:65px;
  padding:25px 0;
@@ -412,19 +490,49 @@ footer{
  line-height:2;
 }
 
+footer a:hover{
+ color:white;
+}
+
 @media(max-width:750px){
- body{padding:16px}
- nav{margin-bottom:40px}
- .calculator{padding:19px}
- .info-grid{grid-template-columns:1fr}
+ body{
+  padding:16px;
+ }
+
+ nav{
+  margin-bottom:40px;
+ }
+
+ .calculator{
+  padding:19px;
+ }
+
+ .info-grid{
+  grid-template-columns:1fr;
+ }
 }
 
 @media(max-width:480px){
- .age-grid{grid-template-columns:repeat(3,1fr);gap:8px}
- .age-card{padding:17px 5px}
- .extra-grid{grid-template-columns:1fr}
- .age-num{font-size:29px}
- h1{letter-spacing:-1px}
+ .age-grid{
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+ }
+
+ .age-card{
+  padding:17px 5px;
+ }
+
+ .extra-grid{
+  grid-template-columns:1fr;
+ }
+
+ .age-num{
+  font-size:29px;
+ }
+
+ h1{
+  letter-spacing:-1px;
+ }
 }
 </style>
 </head>
@@ -432,65 +540,101 @@ footer{
 <body>
 <div class="container">
 
-<nav>
+<nav aria-label="Main navigation">
  <a href="index.html" class="logo">TOOLORA<span> AI</span></a>
  <a href="index.html" class="back">← Home</a>
 </nav>
 
 <header class="hero">
- <span class="tag">FREE BIRTHDAY & AGE TOOL</span>
- <h1>Exact <span>Age Calculator</span></h1>
- <p>Discover your exact age in years, months and days. Calculate your next birthday countdown, birth day and zodiac sign instantly.</p>
+ <span class="tag">FREE ONLINE AGE CALCULATOR</span>
+ <h1>Free Online <span>Age Calculator</span></h1>
+ <p>
+  Calculate your exact age from your date of birth in years, months and days.
+  Find your total days lived, day of birth and next birthday countdown with
+  Toolora AI's free age calculator.
+ </p>
 </header>
 
 <main>
 
-<section class="calculator">
- <div class="form-title">🎂 Calculate Your Age</div>
- <p class="form-sub">Enter your date of birth to get your age details.</p>
+<section class="calculator" aria-labelledby="calculator-title">
 
- <label for="dob">Select Your Date of Birth</label>
- <input type="date" id="dob">
+ <h2 class="form-title" id="calculator-title">🎂 Calculate Your Exact Age</h2>
 
- <button class="primary" onclick="calculateAge()">Calculate My Age →</button>
+ <p class="form-sub">
+  Enter your date of birth below to calculate your age instantly.
+ </p>
+
+ <form id="ageForm">
+
+  <label for="dob">Select Your Date of Birth</label>
+
+  <input
+   type="date"
+   id="dob"
+   name="birthDate"
+   autocomplete="bday"
+   required
+   aria-describedby="date-help"
+  >
+
+  <p id="date-help" class="form-sub" style="margin:9px 0 0">
+   Select your birth date using the calendar.
+  </p>
+
+  <button class="primary" type="submit">
+   Calculate My Age →
+  </button>
+
+ </form>
 
  <div class="error" id="error" role="alert"></div>
 
  <div id="result" aria-live="polite">
-  <div class="result-heading">Your Age Details</div>
+
+  <h2 class="result-heading">Your Age Details</h2>
 
   <div class="age-grid">
+
    <div class="age-card">
     <div class="age-num" id="years">0</div>
     <div class="age-label">Years</div>
    </div>
+
    <div class="age-card">
     <div class="age-num" id="months">0</div>
     <div class="age-label">Months</div>
    </div>
+
    <div class="age-card">
     <div class="age-num" id="days">0</div>
     <div class="age-label">Days</div>
    </div>
+
   </div>
 
   <div class="extra-grid">
+
    <div class="extra-card">
     <div class="small-label">Total Days Lived</div>
     <div class="value" id="totalDays">0</div>
    </div>
+
    <div class="extra-card">
     <div class="small-label">Day of Birth</div>
     <div class="value" id="birthDay">-</div>
    </div>
+
    <div class="extra-card">
     <div class="small-label">Zodiac Sign</div>
     <div class="value" id="zodiac">-</div>
    </div>
+
    <div class="extra-card">
     <div class="small-label">Next Birthday</div>
     <div class="value" id="nextDate">-</div>
    </div>
+
   </div>
 
   <div class="birthday">
@@ -499,88 +643,286 @@ footer{
   </div>
 
   <div class="result-actions">
-   <button class="secondary" onclick="copyResult()">Copy Results</button>
-   <button class="secondary" onclick="resetCalculator()">Reset</button>
+   <button class="secondary" type="button" id="copyButton">
+    Copy Results
+   </button>
+
+   <button class="secondary" type="button" id="resetButton">
+    Reset
+   </button>
   </div>
+
  </div>
+
 </section>
 
 <section class="section">
- <h2>About Age Calculator</h2>
- <p>Toolora AI's free online age calculator helps you find your exact age from your date of birth. It calculates completed years, months and remaining days using calendar dates. You can also check your total days lived, day of birth, traditional zodiac sign and the time remaining until your next birthday.</p>
+
+ <h2>What Is an Age Calculator?</h2>
+
+ <p>
+  An age calculator is an online tool that calculates the time between
+  your date of birth and a selected current date. Instead of simply
+  subtracting birth years, an exact age calculator considers calendar
+  months, different month lengths and leap years to show your completed
+  years, months and remaining days.
+ </p>
+
+ <p>
+  Toolora AI's free online age calculator makes it easy to calculate age
+  from date of birth. It also displays the total number of calendar days
+  between the two dates, your birth weekday and the date of your next
+  birthday.
+ </p>
 
  <div class="info-grid">
+
   <div class="info-card">
-   <h3>Exact Age</h3>
-   <p>Calculate your completed years, months and days instead of relying on a simple year subtraction.</p>
+   <h3>Exact Age in Years, Months and Days</h3>
+   <p>
+    Find your completed age in calendar years, months and remaining days.
+    The result is more detailed than a simple year subtraction.
+   </p>
   </div>
+
   <div class="info-card">
-   <h3>Birthday Countdown</h3>
-   <p>Find how many days remain until your next birthday and see its calendar date.</p>
+   <h3>Next Birthday Countdown</h3>
+   <p>
+    Check the date of your upcoming birthday and how many complete
+    calendar days remain until it arrives.
+   </p>
   </div>
+
   <div class="info-card">
-   <h3>Birth Details</h3>
-   <p>Discover the weekday on which you were born and your traditional zodiac sign.</p>
+   <h3>Date of Birth Details</h3>
+   <p>
+    Discover the weekday of your birth, total days lived and a traditional
+    Western zodiac sign based on your birth date.
+   </p>
   </div>
+
  </div>
+
 </section>
 
 <section class="section">
- <h2>How to Use the Age Calculator</h2>
+
+ <h2>How to Calculate Your Age Online</h2>
+
+ <p>
+  Follow these three simple steps to calculate your exact age using
+  this free birthday and age calculator.
+ </p>
+
  <div class="info-grid">
+
   <div class="info-card">
-   <h3>01. Select Date</h3>
-   <p>Choose your date of birth using the date picker.</p>
+   <h3>01. Enter Your Birth Date</h3>
+   <p>
+    Select your day, month and year of birth from the date picker.
+   </p>
   </div>
+
   <div class="info-card">
-   <h3>02. Calculate</h3>
-   <p>Click Calculate My Age to generate your age details.</p>
+   <h3>02. Calculate Your Age</h3>
+   <p>
+    Select the Calculate My Age button to process your date of birth
+    against today's local calendar date.
+   </p>
   </div>
+
   <div class="info-card">
-   <h3>03. View Results</h3>
-   <p>Check your age, total days, birth weekday and next birthday countdown.</p>
+   <h3>03. View Your Results</h3>
+   <p>
+    View your age in years, months and days, total days lived,
+    birth weekday and next birthday countdown.
+   </p>
   </div>
+
  </div>
+
 </section>
 
 <section class="section">
- <h2>Frequently Asked Questions</h2>
 
- <div class="faq">
-  <h3>1. Is this age calculator free?</h3>
-  <p>Yes. Toolora AI's age calculator is free to use and does not require an account.</p>
- </div>
+ <h2>How Does Exact Age Calculation Work?</h2>
 
- <div class="faq">
-  <h3>2. How is exact age calculated?</h3>
-  <p>The calculator compares your date of birth with today's date and calculates completed calendar years, months and remaining days.</p>
- </div>
+ <p>
+  Your chronological age is calculated by comparing your date of birth
+  with the current calendar date. The calculator first finds the number
+  of completed years, then counts the completed months and remaining
+  days after the latest birthday anniversary.
+ </p>
 
- <div class="faq">
-  <h3>3. Does it support leap year birthdays?</h3>
-  <p>Yes. The calculator handles February 29 birthdays. In non-leap years, the birthday countdown uses February 28 as the birthday date.</p>
- </div>
+ <p>
+  For example, if someone was born on 15 January 2000 and the current
+  date is 20 March 2025, their calendar age is 25 years, 2 months
+  and 5 days.
+ </p>
 
- <div class="faq">
-  <h3>4. What is total days lived?</h3>
-  <p>It is the number of complete calendar days between your date of birth and the current date.</p>
- </div>
+ <p>
+  The total days lived result is calculated separately using the
+  difference between the two calendar dates. This calculation accounts
+  for leap days in the Gregorian calendar.
+ </p>
 
- <div class="faq">
-  <h3>5. Is my date of birth stored?</h3>
-  <p>No. The calculation happens in your browser. This page does not send your date of birth to a server.</p>
- </div>
-
- <div class="faq">
-  <h3>6. What does the zodiac sign mean?</h3>
-  <p>The zodiac sign shown is based on traditional Western astrology date ranges. It is provided for general interest.</p>
- </div>
 </section>
 
 <section class="section">
- <h2>Explore More Free Tools</h2>
- <p>Discover more useful tools and utilities from Toolora AI.</p>
+
+ <h2>Age Calculator and Leap Year Birthdays</h2>
+
+ <p>
+  A leap year has 366 days instead of the usual 365 days. February
+  normally has 28 days, but it has 29 days in a leap year.
+  This matters when calculating the age of someone born on February 29.
+ </p>
+
+ <p>
+  This calculator uses February 28 as the birthday anniversary
+  in non-leap years for people born on February 29. The same
+  convention is used for the birthday countdown.
+ </p>
+
+</section>
+
+<section class="section">
+
+ <h2>Why Use Toolora AI's Free Age Calculator?</h2>
+
+ <div class="info-grid">
+
+  <div class="info-card">
+   <h3>Free to Use</h3>
+   <p>
+    Calculate your age online without paying a fee or creating an account.
+   </p>
+  </div>
+
+  <div class="info-card">
+   <h3>Instant Results</h3>
+   <p>
+    Get your age details immediately after entering your date of birth.
+   </p>
+  </div>
+
+  <div class="info-card">
+   <h3>Privacy Friendly</h3>
+   <p>
+    Date calculations happen locally in your browser. The calculator
+    does not send your entered birth date to a calculation server.
+   </p>
+  </div>
+
+ </div>
+
+ <div class="note">
+  <strong>Privacy note:</strong> Your date of birth is processed by this
+  page's JavaScript in your browser. It is not submitted to a backend
+  by this calculator.
+ </div>
+
+</section>
+
+<section class="section">
+
+ <h2>Frequently Asked Questions About Age Calculation</h2>
+
+ <div class="faq">
+  <h3>1. How do I calculate my exact age?</h3>
+  <p>
+   Enter your date of birth into the age calculator and select
+   Calculate My Age. It compares your birth date with today's
+   calendar date and displays completed years, months and days.
+  </p>
+ </div>
+
+ <div class="faq">
+  <h3>2. Is this online age calculator free?</h3>
+  <p>
+   Yes. Toolora AI's age calculator is free to use and does not
+   require an account or registration.
+  </p>
+ </div>
+
+ <div class="faq">
+  <h3>3. Can I calculate my age in years, months and days?</h3>
+  <p>
+   Yes. The calculator shows your completed years, completed
+   months and remaining days separately.
+  </p>
+ </div>
+
+ <div class="faq">
+  <h3>4. Does the calculator handle leap year birthdays?</h3>
+  <p>
+   Yes. It accounts for February 29 birthdays. In non-leap years,
+   February 28 is used as the birthday anniversary.
+  </p>
+ </div>
+
+ <div class="faq">
+  <h3>5. What does total days lived mean?</h3>
+  <p>
+   Total days lived is the number of complete calendar days between
+   your date of birth and the current date. It includes leap days
+   that fall within that period.
+  </p>
+ </div>
+
+ <div class="faq">
+  <h3>6. Can I find the weekday on which I was born?</h3>
+  <p>
+   Yes. The calculator uses your date of birth to find its
+   corresponding weekday, such as Monday, Tuesday or Sunday.
+  </p>
+ </div>
+
+ <div class="faq">
+  <h3>7. How does the birthday countdown work?</h3>
+  <p>
+   It finds your next birthday using the current local calendar date
+   and calculates the number of complete days remaining.
+  </p>
+ </div>
+
+ <div class="faq">
+  <h3>8. Is my date of birth stored?</h3>
+  <p>
+   The calculator processes your date of birth in your browser.
+   The calculation itself does not send your entered date to a server.
+  </p>
+ </div>
+
+ <div class="faq">
+  <h3>9. What zodiac sign does the age calculator show?</h3>
+  <p>
+   It displays a traditional Western zodiac sign based on your
+   birth month and day. This is provided for general interest.
+  </p>
+ </div>
+
+ <div class="faq">
+  <h3>10. Can I use the age calculator on my phone?</h3>
+  <p>
+   Yes. The page is responsive and works with modern mobile,
+   tablet and desktop browsers that support JavaScript.
+  </p>
+ </div>
+
+</section>
+
+<section class="section">
+
+ <h2>Explore More Free Online Tools</h2>
+
+ <p>
+  Explore other useful online calculators, productivity tools
+  and utilities from Toolora AI.
+ </p>
+
  <div class="links">
+
   <a href="word-counter.html">Word Counter</a>
   <a href="essay-writer.html">AI Essay Writer</a>
   <a href="color-picker.html">Color Picker</a>
@@ -593,19 +935,26 @@ footer{
   <a href="countdown-timer.html">Countdown Timer</a>
   <a href="qr-generator.html">QR Generator</a>
   <a href="expense-tracker.html">Expense Tracker</a>
-  <a href="about.html">About Us</a>
-  <a href="faq.html">FAQ</a>
-  <a href="privacy.html">Privacy Policy</a>
-  <a href="contact.html">Contact</a>
+
  </div>
+
 </section>
 
 </main>
 
 <footer>
+
  <p>© 2026 Toolora AI. All rights reserved.</p>
- <p>Free Online Tools • AI Tools • Calculators • Utilities</p>
- <p><a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="contact.html">Contact</a></p>
+
+ <p>Free Online Tools • Calculators • AI Tools • Utilities</p>
+
+ <p>
+  <a href="about.html">About</a> ·
+  <a href="privacy.html">Privacy</a> ·
+  <a href="contact.html">Contact</a> ·
+  <a href="faq.html">FAQ</a>
+ </p>
+
 </footer>
 
 </div>
@@ -614,101 +963,130 @@ footer{
 const dobInput = document.getElementById("dob");
 const resultBox = document.getElementById("result");
 const errorBox = document.getElementById("error");
+const ageForm = document.getElementById("ageForm");
 
-// Use local calendar dates, converted to UTC for reliable day arithmetic.
+const DAY_MS = 86400000;
+
+// Create UTC calendar dates to avoid daylight-saving
+// and timezone differences during date arithmetic.
 function dateUTC(year, month, day){
  return new Date(Date.UTC(year, month, day));
 }
 
-function daysBetween(a,b){
- return Math.round((b-a)/86400000);
+function daysBetween(a, b){
+ return Math.round((b.getTime() - a.getTime()) / DAY_MS);
 }
 
-function daysInMonth(year,month){
- return new Date(Date.UTC(year,month+1,0)).getUTCDate();
+function daysInMonth(year, month){
+ return new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
 }
 
-function zodiac(day,month){
+// February 29 birthdays use February 28 in non-leap years.
+function anniversaryForYear(birth, year){
+ const month = birth.getUTCMonth();
+
+ const day = Math.min(
+  birth.getUTCDate(),
+  daysInMonth(year, month)
+ );
+
+ return dateUTC(year, month, day);
+}
+
+function zodiac(day, month){
  const signs = [
-  ["Capricorn",20],["Aquarius",19],["Pisces",21],
-  ["Aries",20],["Taurus",21],["Gemini",21],
-  ["Cancer",23],["Leo",23],["Virgo",23],
-  ["Libra",23],["Scorpio",22],["Sagittarius",22],
+  ["Capricorn",20],
+  ["Aquarius",19],
+  ["Pisces",21],
+  ["Aries",20],
+  ["Taurus",21],
+  ["Gemini",21],
+  ["Cancer",23],
+  ["Leo",23],
+  ["Virgo",23],
+  ["Libra",23],
+  ["Scorpio",22],
+  ["Sagittarius",22],
   ["Capricorn",20]
  ];
 
- return day < signs[month-1][1]
-  ? signs[month-1][0]
+ return day < signs[month - 1][1]
+  ? signs[month - 1][0]
   : signs[month][0];
 }
 
-function getAge(birth,today){
- let years = today.getUTCFullYear()-birth.getUTCFullYear();
+function getAge(birth, today){
 
- let anniversary = dateUTC(
-  birth.getUTCFullYear()+years,
-  birth.getUTCMonth(),
-  birth.getUTCDate()
- );
+ let years =
+  today.getUTCFullYear() - birth.getUTCFullYear();
 
- // If this year's birthday has not arrived, subtract one year.
- if(anniversary>today){
+ let anniversary = anniversaryForYear(birth, birth.getUTCFullYear() + years);
+
+ if(anniversary > today){
   years--;
-  anniversary = dateUTC(
-   birth.getUTCFullYear()+years,
-   birth.getUTCMonth(),
-   birth.getUTCDate()
+  anniversary = anniversaryForYear(
+   birth,
+   birth.getUTCFullYear() + years
   );
  }
 
  let months = 0;
  let cursor = anniversary;
 
- while(months<11){
-  const nextMonthIndex = cursor.getUTCMonth()+1;
-  const nextYear = cursor.getUTCFullYear()+Math.floor(nextMonthIndex/12);
-  const nextMonth = nextMonthIndex%12;
+ while(months < 11){
+
+  const nextMonthIndex = cursor.getUTCMonth() + 1;
+
+  const nextYear =
+   cursor.getUTCFullYear() +
+   Math.floor(nextMonthIndex / 12);
+
+  const nextMonth = nextMonthIndex % 12;
+
   const nextDay = Math.min(
    birth.getUTCDate(),
-   daysInMonth(nextYear,nextMonth)
+   daysInMonth(nextYear, nextMonth)
   );
 
-  const nextDate = dateUTC(nextYear,nextMonth,nextDay);
+  const nextDate = dateUTC(
+   nextYear,
+   nextMonth,
+   nextDay
+  );
 
-  if(nextDate>today) break;
+  if(nextDate > today){
+   break;
+  }
 
   cursor = nextDate;
   months++;
  }
 
- const days = daysBetween(cursor,today);
+ const days = daysBetween(cursor, today);
 
- return {years,months,days};
+ return {
+  years,
+  months,
+  days
+ };
 }
 
-function getBirthdayDate(birth,today){
+function getBirthdayDate(birth, today){
+
  let year = today.getUTCFullYear();
 
- function birthdayFor(y){
-  const month = birth.getUTCMonth();
-  const day = Math.min(
-   birth.getUTCDate(),
-   daysInMonth(y,month)
-  );
-  return dateUTC(y,month,day);
- }
+ let next = anniversaryForYear(birth, year);
 
- let next = birthdayFor(year);
-
- if(next<today){
-  next = birthdayFor(year+1);
+ if(next < today){
+  next = anniversaryForYear(birth, year + 1);
  }
 
  return next;
 }
 
 function formatDate(date){
- return new Intl.DateTimeFormat("en-IN",{
+
+ return new Intl.DateTimeFormat("en-IN", {
   day:"numeric",
   month:"long",
   year:"numeric",
@@ -716,122 +1094,214 @@ function formatDate(date){
  }).format(date);
 }
 
-function calculateAge(){
- errorBox.style.display="none";
+function getToday(){
+
+ const now = new Date();
+
+ return dateUTC(
+  now.getFullYear(),
+  now.getMonth(),
+  now.getDate()
+ );
+}
+
+function showError(message){
+
+ errorBox.textContent = message;
+ errorBox.style.display = "block";
+}
+
+function hideError(){
+
+ errorBox.textContent = "";
+ errorBox.style.display = "none";
+}
+
+function calculateAge(event){
+
+ if(event){
+  event.preventDefault();
+ }
+
+ hideError();
 
  if(!dobInput.value){
   showError("Please select your date of birth first.");
+  resultBox.style.display = "none";
   return;
  }
 
  const parts = dobInput.value.split("-").map(Number);
- const [year,month,day] = parts;
 
- const birth = dateUTC(year,month-1,day);
+ const year = parts[0];
+ const month = parts[1];
+ const day = parts[2];
 
- const todayNow = new Date();
- const today = dateUTC(
-  todayNow.getFullYear(),
-  todayNow.getMonth(),
-  todayNow.getDate()
- );
+ const birth = dateUTC(year, month - 1, day);
+ const today = getToday();
 
+ // Validate the selected calendar date.
  if(
-  birth.getUTCFullYear()!==year ||
-  birth.getUTCMonth()!==month-1 ||
-  birth.getUTCDate()!==day
+  birth.getUTCFullYear() !== year ||
+  birth.getUTCMonth() !== month - 1 ||
+  birth.getUTCDate() !== day
  ){
   showError("Please select a valid date.");
+  resultBox.style.display = "none";
   return;
  }
 
- if(birth>today){
+ if(birth > today){
   showError("Date of birth cannot be in the future.");
-  resultBox.style.display="none";
+  resultBox.style.display = "none";
   return;
  }
 
- const age = getAge(birth,today);
- const totalDays = daysBetween(birth,today);
- const nextBirthday = getBirthdayDate(birth,today);
- const daysRemaining = daysBetween(today,nextBirthday);
+ const age = getAge(birth, today);
 
- const weekday = new Intl.DateTimeFormat("en-IN",{
+ const totalDays = daysBetween(birth, today);
+
+ const nextBirthday = getBirthdayDate(birth, today);
+
+ const daysRemaining = daysBetween(today, nextBirthday);
+
+ const weekday = new Intl.DateTimeFormat("en-IN", {
   weekday:"long",
   timeZone:"UTC"
  }).format(birth);
 
- document.getElementById("years").textContent=age.years;
- document.getElementById("months").textContent=age.months;
- document.getElementById("days").textContent=age.days;
+ document.getElementById("years").textContent =
+  age.years;
 
- document.getElementById("totalDays").textContent=
+ document.getElementById("months").textContent =
+  age.months;
+
+ document.getElementById("days").textContent =
+  age.days;
+
+ document.getElementById("totalDays").textContent =
   totalDays.toLocaleString("en-IN");
 
- document.getElementById("birthDay").textContent=weekday;
+ document.getElementById("birthDay").textContent =
+  weekday;
 
- document.getElementById("zodiac").textContent=
-  zodiac(day,month);
+ document.getElementById("zodiac").textContent =
+  zodiac(day, month);
 
- document.getElementById("nextDate").textContent=
+ document.getElementById("nextDate").textContent =
   formatDate(nextBirthday);
 
- document.getElementById("countdown").textContent=
-  daysRemaining===0
+ document.getElementById("countdown").textContent =
+  daysRemaining === 0
    ? "Happy Birthday! Today is your birthday 🎂"
-   : daysRemaining+" days remaining until your next birthday on "+formatDate(nextBirthday)+".";
+   : daysRemaining +
+     " days remaining until your next birthday on " +
+     formatDate(nextBirthday) + ".";
 
- resultBox.style.display="block";
-}
+ resultBox.style.display = "block";
 
-function showError(message){
- errorBox.textContent=message;
- errorBox.style.display="block";
+ resultBox.scrollIntoView({
+  behavior:"smooth",
+  block:"nearest"
+ });
 }
 
 async function copyResult(){
- if(resultBox.style.display==="none"){
+
+ if(resultBox.style.display === "none"){
   showError("Calculate your age first.");
   return;
  }
 
  const output =
-  "TOOLORA AI - AGE CALCULATOR\n"+
-  "Age: "+document.getElementById("years").textContent+" years, "+
-  document.getElementById("months").textContent+" months, "+
-  document.getElementById("days").textContent+" days\n"+
-  "Total Days: "+document.getElementById("totalDays").textContent+"\n"+
-  "Day of Birth: "+document.getElementById("birthDay").textContent+"\n"+
-  "Zodiac Sign: "+document.getElementById("zodiac").textContent+"\n"+
-  "Next Birthday: "+document.getElementById("nextDate").textContent+"\n"+
+  "TOOLORA AI - AGE CALCULATOR\n" +
+  "Age: " +
+  document.getElementById("years").textContent +
+  " years, " +
+  document.getElementById("months").textContent +
+  " months, " +
+  document.getElementById("days").textContent +
+  " days\n" +
+  "Total Days: " +
+  document.getElementById("totalDays").textContent +
+  "\n" +
+  "Day of Birth: " +
+  document.getElementById("birthDay").textContent +
+  "\n" +
+  "Zodiac Sign: " +
+  document.getElementById("zodiac").textContent +
+  "\n" +
+  "Next Birthday: " +
+  document.getElementById("nextDate").textContent +
+  "\n" +
   document.getElementById("countdown").textContent;
 
  try{
+
   await navigator.clipboard.writeText(output);
+
   alert("Age results copied successfully!");
+
  }catch(error){
+
   const temp = document.createElement("textarea");
-  temp.value=output;
+
+  temp.value = output;
+
   document.body.appendChild(temp);
+
   temp.select();
-  document.execCommand("copy");
+
+  const copied = document.execCommand("copy");
+
   temp.remove();
-  alert("Age results copied!");
+
+  alert(
+   copied
+    ? "Age results copied!"
+    : "Unable to copy results. Please try again."
+  );
  }
 }
 
 function resetCalculator(){
- dobInput.value="";
- resultBox.style.display="none";
- errorBox.style.display="none";
+
+ dobInput.value = "";
+
+ resultBox.style.display = "none";
+
+ hideError();
+
  dobInput.focus();
 }
 
-const today = new Date();
-dobInput.max =
- today.getFullYear()+"-"+
- String(today.getMonth()+1).padStart(2,"0")+"-"+
- String(today.getDate()).padStart(2,"0");
+// Restrict date selection to today's local calendar date.
+function setMaximumDate(){
+
+ const today = new Date();
+
+ const year = today.getFullYear();
+
+ const month = String(
+  today.getMonth() + 1
+ ).padStart(2, "0");
+
+ const day = String(
+  today.getDate()
+ ).padStart(2, "0");
+
+ dobInput.max = `${year}-${month}-${day}`;
+}
+
+ageForm.addEventListener("submit", calculateAge);
+
+document.getElementById("copyButton")
+ .addEventListener("click", copyResult);
+
+document.getElementById("resetButton")
+ .addEventListener("click", resetCalculator);
+
+setMaximumDate();
 </script>
 
 </body>
