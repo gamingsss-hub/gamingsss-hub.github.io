@@ -3,327 +3,741 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080810">
-<title>Free Image Upscaler | Toolora AI</title>
-<meta name="description" content="Free browser-based image upscaler. Enlarge, sharpen and enhance images without uploading them to a server.">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080816">
+
+<title>AI Photo Studio | Toolora AI</title>
+<meta name="description" content="Edit photos with premium cinematic effects, creative filters and professional photo adjustments using Toolora AI Photo Studio.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-:root{--bg:#080810;--panel:#131321;--panel2:#1b1b2c;--line:#ffffff13;--muted:#9999ae;--blue:#5879ff;--purple:#985cff;--cyan:#39d8e8}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% -15%,#25204c,transparent 42%),var(--bg);color:#fff;font-family:Poppins,Arial,sans-serif}
-button,input,select{font:inherit}
+:root{
+  --bg:#080816;
+  --panel:#111225;
+  --panel2:#17182e;
+  --blue:#4f7cff;
+  --purple:#925cff;
+  --cyan:#00e5ff;
+  --text:#f5f6ff;
+  --muted:#9294ad;
+  --border:rgba(255,255,255,.09);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  background:
+    radial-gradient(circle at 15% 0%,rgba(79,124,255,.13),transparent 30%),
+    radial-gradient(circle at 90% 20%,rgba(146,92,255,.12),transparent 30%),
+    var(--bg);
+  color:var(--text);
+  font-family:'Outfit',sans-serif;
+  min-height:100vh;
+}
+
+button,input{font:inherit}
 button{cursor:pointer}
-.nav{height:70px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#080810d9;position:sticky;top:0;z-index:5;backdrop-filter:blur(15px)}
-.logo{font:800 24px Outfit;color:#fff;text-decoration:none}.logo span{color:#7890ff}
-.pill{font-size:11px;background:#202c30;color:#80f0d1;border:1px solid #286b5c;padding:7px 12px;border-radius:30px}
-main{max-width:1150px;margin:auto;padding:42px 20px 70px}
-.hero{text-align:center;margin-bottom:32px}
-.eyebrow{font-size:11px;color:#b6c3ff;background:#232344;border:1px solid #41457b;padding:8px 13px;border-radius:30px;display:inline-block}
-h1{font:800 clamp(34px,6vw,55px)/1.1 Outfit;margin:18px 0 10px;letter-spacing:-1.5px}
-h1 span{background:linear-gradient(90deg,#6f8fff,#bd7cff,#42e3e8);background-clip:text;color:transparent}
-.hero p{color:var(--muted);font-size:13px;line-height:1.8;max-width:650px;margin:auto}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.panel{background:linear-gradient(145deg,#19192a,#11111d);border:1px solid var(--line);border-radius:19px;padding:22px}
-.heading{font:700 19px Outfit;margin:0 0 17px}
-.drop{min-height:215px;border:1.5px dashed #5c6396;border-radius:15px;background:#20213b55;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px;transition:.2s;cursor:pointer}
-.drop.drag{background:#353b7055;border-color:#9eabff}
-.upload-icon{width:55px;height:55px;border-radius:17px;background:linear-gradient(135deg,var(--blue),var(--purple));display:grid;place-items:center;font-size:23px;margin-bottom:12px}
-.drop h3{font:700 17px Outfit;margin:0 0 5px}.drop p{font-size:11px;color:var(--muted)}
-.btn{border:0;border-radius:10px;padding:11px 15px;font-size:12px;font-weight:700}
-.primary{background:linear-gradient(100deg,var(--blue),var(--purple));color:white}
-.secondary{background:#29293d;color:#eee;border:1px solid var(--line)}
-.btn:disabled{opacity:.4;cursor:not-allowed}
-.file{display:none;align-items:center;gap:11px;background:#202033;padding:11px;border-radius:11px;margin-top:12px}
-.file img{width:45px;height:45px;object-fit:cover;border-radius:7px}
-.file b{font-size:11px;display:block;overflow-wrap:anywhere}.file small{font-size:10px;color:var(--muted)}
-.file button{margin-left:auto;border:0;background:none;color:#ff7996}
-.label{font-size:12px;font-weight:600;color:#cccce0;display:block;margin:20px 0 9px}
-.options{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.option{background:#202033;color:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 5px}
-.option b{font:700 16px Outfit;display:block}.option small{font-size:9px;color:var(--muted)}
-.option.active{border-color:#8294ff;background:#303253}
-.control{margin-top:18px}
-.control-top{display:flex;justify-content:space-between;font-size:11px;color:#c9c9dd}
-input[type=range]{width:100%;accent-color:#8a9cff;margin-top:10px}
-select{width:100%;padding:11px;background:#202033;color:white;border:1px solid var(--line);border-radius:9px;margin-top:8px}
-.process{width:100%;margin-top:22px;padding:14px;font-size:14px}
-.preview{min-height:270px;border:1px solid var(--line);border-radius:13px;background:#0b0b14;display:grid;place-items:center;overflow:hidden}
-.placeholder{text-align:center;color:#77778d;padding:25px}.placeholder i{font-size:35px}
-.placeholder p{font-size:11px}
-#resultCanvas{display:none;max-width:100%;max-height:440px;object-fit:contain}
-.comparison{display:none;position:relative;width:100%;overflow:hidden;background:#090910}
-.comparison canvas{display:block;width:100%;height:auto;max-height:440px;object-fit:contain}
-#beforeLayer{position:absolute;inset:0 auto 0 0;width:50%;overflow:hidden;border-right:2px solid white}
-#beforeCanvas{max-width:none}
-.tags{display:flex;justify-content:space-between;margin-top:10px;font-size:10px;color:#aaa}
-.downloads{display:none;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-.downloads button{width:100%}
-.status{font-size:11px;color:#aab7ff;margin-top:12px;line-height:1.6}
-.stats{display:none;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.stat{background:#202033;border-radius:9px;padding:10px}.stat small{display:block;color:var(--muted);font-size:9px}.stat b{font:700 13px Outfit}
-.security{font-size:10px;color:#84dfbc;line-height:1.7;margin-top:15px}
-footer{text-align:center;color:#73738a;border-top:1px solid var(--line);padding:24px;font-size:10px}
-@media(max-width:780px){.grid{grid-template-columns:1fr}main{padding:30px 13px}.panel{padding:16px}}
+
+.navbar{
+  height:72px;
+  padding:0 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--border);
+  background:rgba(8,8,22,.8);
+  backdrop-filter:blur(18px);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+.logo{
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:-1px;
+}
+.logo span{
+  background:linear-gradient(90deg,var(--blue),var(--cyan));
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.nav-right{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.home-link{
+  text-decoration:none;
+  color:white;
+  border:1px solid var(--border);
+  padding:9px 15px;
+  border-radius:10px;
+}
+
+main{
+  max-width:1400px;
+  margin:auto;
+  padding:42px 5% 70px;
+}
+
+.hero{
+  text-align:center;
+  margin-bottom:35px;
+}
+
+.eyebrow{
+  display:inline-block;
+  color:#a9baff;
+  font-size:11px;
+  letter-spacing:2px;
+  font-weight:700;
+  padding:8px 15px;
+  border:1px solid rgba(79,124,255,.3);
+  background:rgba(79,124,255,.09);
+  border-radius:30px;
+  margin-bottom:16px;
+}
+
+.hero h1{
+  font-size:clamp(34px,5vw,58px);
+  font-weight:800;
+  letter-spacing:-2px;
+}
+
+.gradient-text{
+  background:linear-gradient(90deg,#4f7cff,#a77aff,#00e5ff);
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.hero p{
+  color:var(--muted);
+  margin-top:12px;
+  font-size:15px;
+}
+
+.workspace{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 340px;
+  gap:22px;
+  align-items:start;
+}
+
+.panel{
+  background:rgba(17,18,37,.85);
+  border:1px solid var(--border);
+  border-radius:19px;
+  overflow:hidden;
+}
+
+.panel-heading{
+  padding:17px 20px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.panel-heading h3{
+  font-size:15px;
+  font-weight:600;
+}
+
+.panel-heading small{
+  color:var(--muted);
+  font-size:11px;
+}
+
+.canvas-area{
+  min-height:470px;
+  padding:25px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:
+    linear-gradient(45deg,#17182b 25%,transparent 25%),
+    linear-gradient(-45deg,#17182b 25%,transparent 25%),
+    linear-gradient(45deg,transparent 75%,#17182b 75%),
+    linear-gradient(-45deg,transparent 75%,#17182b 75%);
+  background-size:24px 24px;
+  background-position:0 0,0 12px,12px -12px,-12px 0;
+}
+
+.empty-state{
+  width:100%;
+  max-width:470px;
+  min-height:340px;
+  border:1px dashed rgba(140,150,210,.35);
+  border-radius:17px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:30px;
+  background:rgba(8,8,22,.7);
+}
+
+.upload-icon{
+  width:76px;
+  height:76px;
+  display:grid;
+  place-items:center;
+  border-radius:22px;
+  background:linear-gradient(135deg,rgba(79,124,255,.22),rgba(146,92,255,.2));
+  font-size:34px;
+  margin-bottom:20px;
+}
+
+.empty-state h2{font-size:21px}
+.empty-state p{
+  color:var(--muted);
+  font-size:13px;
+  margin:10px 0 22px;
+  line-height:1.6;
+}
+
+.primary-btn{
+  border:0;
+  border-radius:11px;
+  padding:12px 21px;
+  color:white;
+  font-weight:700;
+  background:linear-gradient(110deg,var(--blue),var(--purple));
+  box-shadow:0 6px 25px rgba(79,124,255,.2);
+  transition:.2s;
+}
+
+.primary-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 9px 30px rgba(79,124,255,.35);
+}
+
+.secondary-btn{
+  background:rgba(255,255,255,.06);
+  color:white;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:10px 14px;
+}
+
+#photoCanvas{
+  display:none;
+  max-width:100%;
+  max-height:650px;
+  object-fit:contain;
+  border-radius:8px;
+  box-shadow:0 15px 55px rgba(0,0,0,.4);
+}
+
+.canvas-actions{
+  padding:14px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  border-top:1px solid var(--border);
+}
+
+.canvas-actions small{color:var(--muted)}
+
+.action-group{display:flex;gap:9px;flex-wrap:wrap}
+
+.editor-panel{padding-bottom:18px}
+
+.section{
+  padding:19px;
+  border-bottom:1px solid var(--border);
+}
+
+.section:last-child{border-bottom:0}
+
+.section-title{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:15px;
+  font-size:14px;
+  font-weight:600;
+}
+
+.section-title span{
+  color:var(--muted);
+  font-size:11px;
+  font-weight:400;
+}
+
+.upload-small{
+  width:100%;
+  padding:11px;
+  border-radius:10px;
+  background:rgba(79,124,255,.1);
+  color:#b9c9ff;
+  border:1px solid rgba(79,124,255,.3);
+  font-size:13px;
+  font-weight:600;
+}
+
+.presets{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+}
+
+.preset{
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.035);
+  color:#d8d9ec;
+  border-radius:10px;
+  padding:12px 4px;
+  font-size:11px;
+  transition:.2s;
+}
+
+.preset:hover,.preset.active{
+  border-color:var(--blue);
+  background:rgba(79,124,255,.15);
+  color:white;
+}
+
+.preset .emoji{
+  display:block;
+  font-size:19px;
+  margin-bottom:6px;
+}
+
+.range-row{margin-bottom:17px}
+.range-row:last-child{margin-bottom:0}
+
+.range-label{
+  display:flex;
+  justify-content:space-between;
+  color:#c5c6da;
+  font-size:12px;
+  margin-bottom:9px;
+}
+
+.range-label span:last-child{
+  color:var(--cyan);
+  font-variant-numeric:tabular-nums;
+}
+
+input[type=range]{
+  width:100%;
+  accent-color:var(--blue);
+  cursor:pointer;
+}
+
+.download-btn{
+  width:100%;
+  padding:14px;
+  border:0;
+  border-radius:11px;
+  color:white;
+  font-weight:700;
+  font-size:14px;
+  background:linear-gradient(100deg,#4f7cff,#925cff);
+  margin-top:10px;
+}
+
+.download-btn:disabled{
+  opacity:.4;
+  cursor:not-allowed;
+}
+
+.tip{
+  margin-top:18px;
+  padding:14px;
+  border-radius:12px;
+  border:1px solid rgba(0,229,255,.13);
+  background:rgba(0,229,255,.045);
+  color:#aebbd4;
+  font-size:11px;
+  line-height:1.6;
+}
+
+.footer{
+  text-align:center;
+  padding:22px;
+  color:#74758e;
+  font-size:12px;
+  border-top:1px solid var(--border);
+}
+
+.hidden{display:none!important}
+
+@media(max-width:950px){
+  .workspace{grid-template-columns:1fr}
+  .editor-panel{display:grid;grid-template-columns:1fr 1fr}
+  .section{border-right:1px solid var(--border)}
+  .canvas-area{min-height:390px}
+}
+
+@media(max-width:600px){
+  .navbar{padding:0 5%;height:62px}
+  .logo{font-size:20px}
+  .nav-right{gap:8px}
+  .nav-right span{display:none}
+  main{padding:30px 4% 45px}
+  .hero{margin-bottom:25px}
+  .hero h1{letter-spacing:-1.3px}
+  .workspace{gap:14px}
+  .canvas-area{min-height:290px;padding:12px}
+  .editor-panel{display:block}
+  .section{border-right:0}
+  .canvas-actions{align-items:flex-start;flex-direction:column}
+  #photoCanvas{max-height:440px}
+}
 </style>
 </head>
+
 <body>
-<header class="nav">
-<a href="index.html" class="logo">Toolora<span>AI</span></a>
-<div class="pill"><i class="fa-solid fa-lock"></i> 100% Browser Processing</div>
+
+<header class="navbar">
+  <div class="logo">TOOLORA<span> AI</span></div>
+  <div class="nav-right">
+    <span>Creative Studio</span>
+    <a href="index.html" class="home-link">← Home</a>
+  </div>
 </header>
 
 <main>
-<section class="hero">
-<div class="eyebrow"><i class="fa-solid fa-wand-magic-sparkles"></i> FREE IMAGE ENHANCEMENT STUDIO</div>
-<h1>Upscale Your <span>Images.</span></h1>
-<p>Enlarge images, improve sharpness and adjust visual quality directly in your browser. No API key or server upload required.</p>
-</section>
 
-<div class="grid">
-<section class="panel">
-<h2 class="heading"><i class="fa-regular fa-image"></i> Upload Image</h2>
-<div class="drop" id="drop">
-<div class="upload-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
-<h3>Drop your image here</h3>
-<p>JPG, PNG or WebP · Maximum 10 MB</p>
-<button class="btn secondary" type="button" id="browse">Choose Image</button>
-<input type="file" id="input" accept="image/jpeg,image/png,image/webp" hidden>
-</div>
-<div class="file" id="fileInfo">
-<img id="thumb" alt="Selected image">
-<div><b id="fileName"></b><small id="fileSize"></small></div>
-<button id="remove" title="Remove"><i class="fa-solid fa-xmark"></i></button>
-</div>
+  <section class="hero">
+    <div class="eyebrow">✦ CREATIVE AI STUDIO</div>
+    <h1>AI Photo <span class="gradient-text">Studio</span></h1>
+    <p>Turn ordinary photos into extraordinary visuals.</p>
+  </section>
 
-<span class="label">Upscale size</span>
-<div class="options">
-<button class="option active" data-scale="2"><b>2×</b><small>Balanced</small></button>
-<button class="option" data-scale="3"><b>3×</b><small>Large</small></button>
-<button class="option" data-scale="4"><b>4×</b><small>Maximum</small></button>
-</div>
+  <section class="workspace">
 
-<div class="control">
-<div class="control-top"><label for="sharp">Sharpness</label><b id="sharpValue">35%</b></div>
-<input type="range" id="sharp" min="0" max="100" value="35">
-</div>
-<div class="control">
-<div class="control-top"><label for="brightness">Brightness</label><b id="brightValue">100%</b></div>
-<input type="range" id="brightness" min="50" max="150" value="100">
-</div>
-<div class="control">
-<div class="control-top"><label for="contrast">Contrast</label><b id="contrastValue">100%</b></div>
-<input type="range" id="contrast" min="50" max="150" value="100">
-</div>
-<span class="label">Download format</span>
-<select id="format">
-<option value="image/png">PNG – Best quality</option>
-<option value="image/jpeg">JPG – Smaller file</option>
-<option value="image/webp">WebP – Modern format</option>
-</select>
-<button class="btn primary process" id="process" disabled><i class="fa-solid fa-wand-magic-sparkles"></i> Enhance Image</button>
-<div class="security"><i class="fa-solid fa-shield-halved"></i> Your image stays on your device. This tool processes images locally in your browser.</div>
-</section>
+    <div class="panel">
+      <div class="panel-heading">
+        <h3>✦ Photo Workspace</h3>
+        <small id="imageStatus">No image uploaded</small>
+      </div>
 
-<section class="panel">
-<h2 class="heading"><i class="fa-solid fa-sparkles"></i> Preview Result</h2>
-<div class="preview">
-<div class="placeholder" id="placeholder"><i class="fa-solid fa-photo-film"></i><p>Your enhanced image appears here</p></div>
-<div class="comparison" id="comparison">
-<canvas id="afterCanvas"></canvas>
-<div id="beforeLayer"><canvas id="beforeCanvas"></canvas></div>
-</div>
-</div>
-<div class="tags" id="tags" style="display:none"><span>BEFORE</span><span>AFTER</span></div>
-<div id="sliderWrap" style="display:none">
-<input type="range" id="compare" min="0" max="100" value="50" aria-label="Before and after comparison">
-</div>
-<div class="stats" id="stats">
-<div class="stat"><small>Original resolution</small><b id="originalRes">—</b></div>
-<div class="stat"><small>Enhanced resolution</small><b id="newRes">—</b></div>
-</div>
-<div class="downloads" id="downloads">
-<button class="btn primary" id="download"><i class="fa-solid fa-download"></i> Download</button>
-<button class="btn secondary" id="reset"><i class="fa-solid fa-rotate"></i> Start Again</button>
-</div>
-<div class="status" id="status">Waiting for image...</div>
-</section>
-</div>
+      <div class="canvas-area">
+
+        <div class="empty-state" id="emptyState">
+          <div class="upload-icon">✧</div>
+          <h2>Upload your photo</h2>
+          <p>Start creating. Upload a JPG, PNG or WEBP image to explore creative effects.</p>
+          <button class="primary-btn" id="mainUpload">Upload Image ↗</button>
+        </div>
+
+        <canvas id="photoCanvas"></canvas>
+
+      </div>
+
+      <div class="canvas-actions">
+        <small>Toolora Photo Editor · Browser processing</small>
+        <div class="action-group">
+          <button class="secondary-btn" id="compareBtn" disabled>Original</button>
+          <button class="secondary-btn" id="resetBtn" disabled>↺ Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="panel editor-panel">
+
+      <div class="section">
+        <div class="section-title">Upload Image <span>01 / START</span></div>
+        <button class="upload-small" id="sideUpload">＋ Choose Photo</button>
+        <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp" hidden>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Creative Presets <span>02 / STYLE</span></div>
+
+        <div class="presets">
+          <button class="preset active" data-preset="original">
+            <span class="emoji">◈</span>Original
+          </button>
+          <button class="preset" data-preset="cinematic">
+            <span class="emoji">🎬</span>Cinematic
+          </button>
+          <button class="preset" data-preset="bw">
+            <span class="emoji">◐</span>B&W
+          </button>
+          <button class="preset" data-preset="vintage">
+            <span class="emoji">📷</span>Vintage
+          </button>
+          <button class="preset" data-preset="warm">
+            <span class="emoji">☀️</span>Warm
+          </button>
+          <button class="preset" data-preset="cool">
+            <span class="emoji">❄️</span>Cool
+          </button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Adjustments <span>03 / FINE TUNE</span></div>
+
+        <div class="range-row">
+          <div class="range-label">
+            <span>Brightness</span><span id="brightnessValue">100%</span>
+          </div>
+          <input type="range" id="brightness" min="0" max="200" value="100">
+        </div>
+
+        <div class="range-row">
+          <div class="range-label">
+            <span>Contrast</span><span id="contrastValue">100%</span>
+          </div>
+          <input type="range" id="contrast" min="0" max="200" value="100">
+        </div>
+
+        <div class="range-row">
+          <div class="range-label">
+            <span>Saturation</span><span id="saturationValue">100%</span>
+          </div>
+          <input type="range" id="saturation" min="0" max="200" value="100">
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Export <span>04 / FINISH</span></div>
+        <button class="download-btn" id="downloadBtn" disabled>
+          ↓ Download HD Photo
+        </button>
+
+        <div class="tip">
+          ✦ Your photo is processed locally in your browser. This version does not upload your image to a server.
+        </div>
+      </div>
+
+    </aside>
+
+  </section>
 </main>
-<footer>© 2026 Toolora AI · Free Browser Image Upscaler</footer>
+
+<footer class="footer">
+  © 2026 Toolora AI · Create Without Limits
+</footer>
 
 <script>
-const $=id=>document.getElementById(id);
-let sourceImage=null,sourceURL=null,scale=2,outputBlob=null,outputName="toolora-enhanced.png";
+const fileInput = document.getElementById("fileInput");
+const canvas = document.getElementById("photoCanvas");
+const ctx = canvas.getContext("2d", { willReadFrequently: true });
 
-const input=$("input");
-$("browse").onclick=()=>input.click();
-$("drop").onclick=()=>input.click();
+const emptyState = document.getElementById("emptyState");
+const imageStatus = document.getElementById("imageStatus");
+const downloadBtn = document.getElementById("downloadBtn");
+const compareBtn = document.getElementById("compareBtn");
+const resetBtn = document.getElementById("resetBtn");
 
-["dragover","dragenter"].forEach(e=>$("drop").addEventListener(e,event=>{
- event.preventDefault();$("drop").classList.add("drag");
-}));
-["dragleave","drop"].forEach(e=>$("drop").addEventListener(e,event=>{
- event.preventDefault();$("drop").classList.remove("drag");
-}));
-$("drop").addEventListener("drop",e=>loadFile(e.dataTransfer.files[0]));
-input.onchange=()=>loadFile(input.files[0]);
+let originalImage = null;
+let originalUrl = null;
+let showingOriginal = false;
 
-function loadFile(file){
- if(!file)return;
- if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
-  alert("Please choose a JPG, PNG or WebP image.");return;
- }
- if(file.size>10*1024*1024){
-  alert("Image must be smaller than 10 MB.");return;
- }
- const url=URL.createObjectURL(file);
- const img=new Image();
- img.onload=()=>{
-  if(sourceURL)URL.revokeObjectURL(sourceURL);
-  sourceURL=url;sourceImage=img;outputBlob=null;
-  $("thumb").src=url;
-  $("fileName").textContent=file.name;
-  $("fileSize").textContent=(file.size/1024/1024).toFixed(2)+" MB";
-  $("fileInfo").style.display="flex";
-  $("drop").style.display="none";
-  $("process").disabled=false;
-  $("placeholder").style.display="block";
-  $("comparison").style.display="none";
-  $("tags").style.display="none";
-  $("sliderWrap").style.display="none";
-  $("stats").style.display="none";
-  $("downloads").style.display="none";
-  $("status").textContent=`Loaded ${img.naturalWidth} × ${img.naturalHeight} image.`;
- };
- img.onerror=()=>{URL.revokeObjectURL(url);alert("Could not load this image.");};
- img.src=url;
-}
-$("remove").onclick=reset;
-$("reset").onclick=reset;
+const defaults = {
+  brightness: 100,
+  contrast: 100,
+  saturation: 100
+};
 
-function reset(){
- if(sourceURL)URL.revokeObjectURL(sourceURL);
- sourceURL=null;sourceImage=null;outputBlob=null;input.value="";
- $("fileInfo").style.display="none";$("drop").style.display="flex";
- $("process").disabled=true;
- $("placeholder").style.display="block";
- $("comparison").style.display="none";
- $("tags").style.display="none";$("sliderWrap").style.display="none";
- $("stats").style.display="none";$("downloads").style.display="none";
- $("status").textContent="Waiting for image...";
+let settings = {...defaults};
+let preset = "original";
+
+const presets = {
+  original: {brightness:100,contrast:100,saturation:100},
+  cinematic: {brightness:92,contrast:125,saturation:82},
+  bw: {brightness:105,contrast:120,saturation:0},
+  vintage: {brightness:105,contrast:90,saturation:72},
+  warm: {brightness:108,contrast:105,saturation:120},
+  cool: {brightness:100,contrast:112,saturation:88}
+};
+
+function openPicker(){
+  fileInput.click();
 }
 
-document.querySelectorAll(".option").forEach(btn=>btn.onclick=()=>{
- document.querySelectorAll(".option").forEach(b=>b.classList.remove("active"));
- btn.classList.add("active");scale=Number(btn.dataset.scale);
+document.getElementById("mainUpload").addEventListener("click",openPicker);
+document.getElementById("sideUpload").addEventListener("click",openPicker);
+
+fileInput.addEventListener("change",event=>{
+  const file = event.target.files[0];
+  if(!file) return;
+
+  if(!file.type.startsWith("image/")){
+    alert("Please choose a valid image.");
+    return;
+  }
+
+  if(file.size > 20 * 1024 * 1024){
+    alert("Please choose an image smaller than 20 MB.");
+    return;
+  }
+
+  if(originalUrl) URL.revokeObjectURL(originalUrl);
+
+  originalUrl = URL.createObjectURL(file);
+  const img = new Image();
+
+  img.onload = ()=>{
+    originalImage = img;
+
+    canvas.width = img.naturalWidth;
+    canvas.height = img.naturalHeight;
+
+    emptyState.classList.add("hidden");
+    canvas.style.display = "block";
+
+    settings = {...defaults};
+    preset = "original";
+    showingOriginal = false;
+
+    updateControls();
+    renderImage();
+
+    imageStatus.textContent =
+      `${img.naturalWidth} × ${img.naturalHeight}`;
+
+    downloadBtn.disabled = false;
+    compareBtn.disabled = false;
+    resetBtn.disabled = false;
+  };
+
+  img.onerror = ()=>{
+    alert("Could not open this image. Please try another file.");
+    URL.revokeObjectURL(originalUrl);
+    originalUrl = null;
+  };
+
+  img.src = originalUrl;
+  fileInput.value = "";
 });
 
-function bindRange(id,valueId,suffix="%"){
- $(id).oninput=()=>$(valueId).textContent=$(id).value+suffix;
-}
-bindRange("sharp","sharpValue");
-bindRange("brightness","brightValue");
-bindRange("contrast","contrastValue");
+function renderImage(){
+  if(!originalImage) return;
 
-function sharpen(ctx,w,h,amount){
- if(amount<=0)return;
- const imageData=ctx.getImageData(0,0,w,h);
- const src=imageData.data;
- const copy=new Uint8ClampedArray(src);
- const strength=amount/100;
- for(let y=1;y<h-1;y++){
-  for(let x=1;x<w-1;x++){
-   const i=(y*w+x)*4;
-   for(let c=0;c<3;c++){
-    const center=copy[i+c];
-    const neighbors=copy[i-4+c]+copy[i+4+c]+copy[i-w*4+c]+copy[i+w*4+c];
-    const blurred=neighbors/4;
-    src[i+c]=Math.max(0,Math.min(255,center+(center-blurred)*strength*1.7));
-   }
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  if(showingOriginal){
+    ctx.filter = "none";
+    ctx.drawImage(originalImage,0,0,canvas.width,canvas.height);
+    return;
   }
- }
- ctx.putImageData(imageData,0,0);
+
+  ctx.filter =
+    `brightness(${settings.brightness}%) ` +
+    `contrast(${settings.contrast}%) ` +
+    `saturate(${settings.saturation}%)`;
+
+  ctx.drawImage(originalImage,0,0,canvas.width,canvas.height);
+  ctx.filter = "none";
 }
 
-function canvasToBlob(canvas,type,quality){
- return new Promise((resolve,reject)=>{
-  canvas.toBlob(blob=>blob?resolve(blob):reject(new Error("Could not export image.")),type,quality);
- });
+function updateControls(){
+  ["brightness","contrast","saturation"].forEach(key=>{
+    document.getElementById(key).value = settings[key];
+    document.getElementById(key+"Value").textContent =
+      settings[key]+"%";
+  });
+
+  document.querySelectorAll(".preset").forEach(btn=>{
+    btn.classList.toggle(
+      "active",
+      btn.dataset.preset === preset
+    );
+  });
 }
 
-$("process").onclick=async()=>{
- if(!sourceImage)return;
- const btn=$("process");
- btn.disabled=true;
- btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Enhancing...';
- $("status").textContent="Preparing high-resolution canvas...";
- try{
-  const w=sourceImage.naturalWidth*scale;
-  const h=sourceImage.naturalHeight*scale;
-  const maxPixels=30000000;
-  if(w*h>maxPixels)throw new Error("This upscale would create an image larger than 30 megapixels. Choose a smaller scale or image.");
-  const canvas=$("afterCanvas");
-  const before=$("beforeCanvas");
-  canvas.width=w;canvas.height=h;
-  before.width=w;before.height=h;
-  const ctx=canvas.getContext("2d",{willReadFrequently:true});
-  const bctx=before.getContext("2d");
-  const brightness=Number($("brightness").value);
-  const contrast=Number($("contrast").value);
-  ctx.imageSmoothingEnabled=true;
-  ctx.imageSmoothingQuality="high";
-  ctx.filter=`brightness(${brightness}%) contrast(${contrast}%)`;
-  ctx.drawImage(sourceImage,0,0,w,h);
-  ctx.filter="none";
-  bctx.imageSmoothingEnabled=true;
-  bctx.imageSmoothingQuality="high";
-  bctx.drawImage(sourceImage,0,0,w,h);
-  $("status").textContent="Applying sharpness enhancement...";
-  await new Promise(resolve=>setTimeout(resolve,30));
-  sharpen(ctx,w,h,Number($("sharp").value));
-  const type=$("format").value;
-  outputBlob=await canvasToBlob(canvas,type,.95);
-  const extension=type==="image/jpeg"?"jpg":type==="image/webp"?"webp":"png";
-  outputName="toolora-upscaled-"+scale+"x."+extension;
-  $("placeholder").style.display="none";
-  $("comparison").style.display="block";
-  $("tags").style.display="flex";
-  $("sliderWrap").style.display="block";
-  $("stats").style.display="grid";
-  $("downloads").style.display="grid";
-  $("originalRes").textContent=sourceImage.naturalWidth+" × "+sourceImage.naturalHeight;
-  $("newRes").textContent=w+" × "+h;
-  $("status").textContent="Enhancement completed. Compare the original and enlarged image using the slider.";
-  updateComparison();
- }catch(error){
-  $("status").textContent=error.message;
- }finally{
-  btn.disabled=false;
-  btn.innerHTML='<i class="fa-solid fa-wand-magic-sparkles"></i> Enhance Image';
- }
-};
+["brightness","contrast","saturation"].forEach(key=>{
+  document.getElementById(key).addEventListener("input",event=>{
+    settings[key] = Number(event.target.value);
+    preset = "custom";
+    showingOriginal = false;
+    updateControls();
+    renderImage();
+  });
+});
 
-function updateComparison(){
- const range=Number($("compare").value);
- $("beforeLayer").style.width=range+"%";
- const canvas=$("afterCanvas");
- const before=$("beforeCanvas");
- before.style.width=canvas.clientWidth+"px";
- before.style.height=canvas.clientHeight+"px";
-}
-$("compare").oninput=updateComparison;
-window.addEventListener("resize",updateComparison);
+document.querySelectorAll(".preset").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    if(!originalImage){
+      alert("Upload a photo first.");
+      return;
+    }
 
-$("download").onclick=()=>{
- if(!outputBlob)return;
- const url=URL.createObjectURL(outputBlob);
- const a=document.createElement("a");
- a.href=url;a.download=outputName;
- document.body.appendChild(a);a.click();a.remove();
- setTimeout(()=>URL.revokeObjectURL(url),2000);
-};
+    preset = btn.dataset.preset;
+    settings = {...presets[preset]};
+    showingOriginal = false;
+
+    updateControls();
+    renderImage();
+  });
+});
+
+compareBtn.addEventListener("click",()=>{
+  if(!originalImage) return;
+
+  showingOriginal = !showingOriginal;
+  compareBtn.textContent =
+    showingOriginal ? "Show Edited" : "Original";
+
+  renderImage();
+});
+
+resetBtn.addEventListener("click",()=>{
+  if(!originalImage) return;
+
+  settings = {...defaults};
+  preset = "original";
+  showingOriginal = false;
+
+  compareBtn.textContent = "Original";
+  updateControls();
+  renderImage();
+});
+
+downloadBtn.addEventListener("click",()=>{
+  if(!originalImage) return;
+
+  const wasOriginal = showingOriginal;
+
+  if(wasOriginal){
+    showingOriginal = false;
+    renderImage();
+  }
+
+  canvas.toBlob(blob=>{
+    if(!blob){
+      alert("Could not export this image.");
+      return;
+    }
+
+    const link = document.createElement("a");
+    const imageName = "toolora-edited-photo.png";
+
+    const downloadURL = URL.createObjectURL(blob);
+    link.href = downloadURL;
+    link.download = imageName;
+    link.click();
+
+    setTimeout(()=>URL.revokeObjectURL(downloadURL),1000);
+
+    if(wasOriginal){
+      showingOriginal = true;
+      renderImage();
+    }
+  },"image/png");
+});
+
+window.addEventListener("beforeunload",()=>{
+  if(originalUrl) URL.revokeObjectURL(originalUrl);
+});
 </script>
+
 </body>
 </html>
