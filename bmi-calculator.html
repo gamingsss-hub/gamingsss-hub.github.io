@@ -3,243 +3,855 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#eef4ff">
 
-<title>BMI Calculator | Toolora AI</title>
-<meta name="description" content="Calculate Body Mass Index with Toolora AI's simple BMI calculator. Supports metric and imperial units.">
+<title>Free BMI Calculator – Metric & Imperial Units | Toolora AI</title>
+<meta name="description" content="Calculate BMI using metric or imperial units with Toolora AI's free online BMI calculator. Learn how BMI works and understand its limitations.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Toolora AI">
 
+<!-- Add the canonical URL after confirming this page's exact filename. -->
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free BMI Calculator | Toolora AI">
+<meta property="og:description" content="Calculate Body Mass Index using metric or imperial measurements with this free online calculator.">
+<meta property="og:site_name" content="Toolora AI">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free BMI Calculator | Toolora AI">
+<meta name="twitter:description" content="A simple BMI calculator with metric and imperial units.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "BMI Calculator",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "description": "A free online Body Mass Index calculator supporting metric and imperial measurements.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "Toolora AI"
+  }
+}
+</script>
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+:root{
+ --ink:#17243d;
+ --muted:#71809b;
+ --primary:#4f46e5;
+ --blue:#0ea5e9;
+ --border:#dce4f2;
+ --surface:#ffffffd9;
+ --soft:#f5f7ff;
+ --success:#087c59;
+ --warning:#9a5317;
+ --danger:#dc2626;
+}
+
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
+html{
+ scroll-behavior:smooth;
+}
+
 body{
-min-height:100vh;padding:25px 15px;
-font-family:Outfit,sans-serif;color:#17243d;
-background:
-radial-gradient(circle at 10% 10%,#dbeafe,transparent 35%),
-radial-gradient(circle at 90% 90%,#e9d5ff,transparent 35%),
-#f5f7ff;
+ min-height:100vh;
+ padding:25px 15px;
+ font-family:Outfit,sans-serif;
+ color:var(--ink);
+ background:
+ radial-gradient(circle at 10% 10%,#dbeafe,transparent 35%),
+ radial-gradient(circle at 90% 90%,#e9d5ff,transparent 35%),
+ #f5f7ff;
 }
-.wrap{max-width:900px;margin:auto}
-.header{text-align:center;margin:15px 0 28px}
-.brand{font-size:12px;font-weight:800;letter-spacing:3px;color:#536baf}
-h1{font-size:clamp(30px,6vw,43px);margin:12px 0;color:#172554}
-.header p{font-size:14px;color:#71809b}
+
+button,input{
+ font:inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible{
+ outline:3px solid #818cf8;
+ outline-offset:3px;
+}
+
+.wrap{
+ max-width:920px;
+ margin:auto;
+}
+
+.header{
+ text-align:center;
+ margin:15px 0 28px;
+}
+
+.brand{
+ font-size:12px;
+ font-weight:800;
+ letter-spacing:3px;
+ color:#536baf;
+}
+
+h1{
+ font-size:clamp(30px,6vw,43px);
+ margin:12px 0;
+ color:#172554;
+ line-height:1.2;
+}
+
+.header p{
+ font-size:14px;
+ color:var(--muted);
+ line-height:1.7;
+}
+
 .card{
-background:#ffffffc9;backdrop-filter:blur(18px);
-border:1px solid #ffffff;border-radius:26px;padding:28px;
-box-shadow:0 25px 70px #29477b15;
+ background:var(--surface);
+ backdrop-filter:blur(18px);
+ border:1px solid #ffffff;
+ border-radius:26px;
+ padding:28px;
+ box-shadow:0 25px 70px #29477b15;
 }
-.unit-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
-.unit-label{font-size:13px;font-weight:700;color:#52627f}
-.switch{display:flex;gap:5px;background:#edf1fa;padding:5px;border-radius:12px}
+
+.unit-row{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ flex-wrap:wrap;
+ margin-bottom:22px;
+}
+
+.unit-label{
+ font-size:13px;
+ font-weight:700;
+ color:#52627f;
+}
+
+.switch{
+ display:flex;
+ gap:5px;
+ background:#edf1fa;
+ padding:5px;
+ border-radius:12px;
+}
+
 .switch button{
-border:0;background:transparent;padding:9px 15px;border-radius:9px;
-font-weight:700;color:#64748b;cursor:pointer
+ border:0;
+ background:transparent;
+ padding:9px 15px;
+ border-radius:9px;
+ font-weight:700;
+ color:#64748b;
+ cursor:pointer;
+ transition:.2s;
 }
-.switch button.active{background:white;color:#4f46e5;box-shadow:0 2px 9px #1e293b15}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
-.field label{display:block;font-size:12px;font-weight:700;color:#53627e;margin-bottom:8px}
+
+.switch button.active{
+ background:white;
+ color:var(--primary);
+ box-shadow:0 2px 9px #1e293b15;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:17px;
+}
+
+.field label{
+ display:block;
+ font-size:12px;
+ font-weight:700;
+ color:#53627e;
+ margin-bottom:8px;
+}
+
 .field input{
-width:100%;padding:15px;border:1px solid #dce4f2;
-border-radius:13px;background:#f8faff;font:600 16px Outfit;color:#172554;outline:none;
+ width:100%;
+ min-width:0;
+ padding:15px;
+ border:1px solid var(--border);
+ border-radius:13px;
+ background:#f8faff;
+ font-size:16px;
+ font-weight:600;
+ color:#172554;
+ outline:none;
+ transition:.2s;
 }
-.field input:focus{border-color:#818cf8;box-shadow:0 0 0 3px #818cf822}
-.field small{display:block;font-size:10px;color:#91a0b8;margin-top:6px}
-.full{grid-column:1/-1}
-.feet-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.actions{display:flex;gap:10px;margin-top:22px}
+
+.field input:focus{
+ border-color:#818cf8;
+ box-shadow:0 0 0 3px #818cf822;
+}
+
+.field small{
+ display:block;
+ font-size:10px;
+ color:#91a0b8;
+ margin-top:6px;
+ line-height:1.5;
+}
+
+.full{
+ grid-column:1/-1;
+}
+
+.feet-row{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+
+.actions{
+ display:flex;
+ gap:10px;
+ margin-top:22px;
+}
+
 .btn{
-border:0;border-radius:13px;padding:15px;font:700 14px Outfit;cursor:pointer;transition:.2s
+ border:0;
+ border-radius:13px;
+ padding:15px;
+ font-size:14px;
+ font-weight:700;
+ cursor:pointer;
+ transition:.2s;
 }
-.btn:hover{transform:translateY(-2px)}
-.primary{flex:1;color:white;background:linear-gradient(100deg,#4f46e5,#0ea5e9);box-shadow:0 8px 20px #4f46e533}
-.reset{background:#edf1fa;color:#475569;padding:15px 22px}
-.result{display:none;margin-top:22px}
+
+.btn:hover{
+ transform:translateY(-2px);
+}
+
+.primary{
+ flex:1;
+ color:white;
+ background:linear-gradient(100deg,var(--primary),var(--blue));
+ box-shadow:0 8px 20px #4f46e533;
+}
+
+.reset{
+ background:#edf1fa;
+ color:#475569;
+ padding:15px 22px;
+}
+
+.error{
+ color:var(--danger);
+ font-size:12px;
+ margin-top:12px;
+ display:none;
+ line-height:1.6;
+}
+
+.result{
+ display:none;
+ margin-top:22px;
+}
+
 .result-card{
-background:linear-gradient(145deg,#eef2ff,#f0f9ff);
-border:1px solid #dce7ff;border-radius:21px;padding:23px;text-align:center
+ background:linear-gradient(145deg,#eef2ff,#f0f9ff);
+ border:1px solid #dce7ff;
+ border-radius:21px;
+ padding:23px;
+ text-align:center;
 }
-.result-label{font-size:11px;font-weight:800;letter-spacing:2px;color:#65759a}
-.number{font-size:clamp(46px,10vw,65px);font-weight:800;color:#4338ca;margin:8px 0}
-.explanation{font-size:13px;line-height:1.8;color:#586783;margin-top:8px}
+
+.result-label{
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:2px;
+ color:#65759a;
+}
+
+.number{
+ font-size:clamp(46px,10vw,65px);
+ font-weight:800;
+ color:#4338ca;
+ margin:8px 0;
+ line-height:1.2;
+ overflow-wrap:anywhere;
+}
+
+.result-description{
+ font-size:13px;
+ line-height:1.8;
+ color:#586783;
+ margin-top:8px;
+}
+
 .info{
-margin-top:15px;background:#f8faff;border:1px solid #e2e8f0;
-border-radius:16px;padding:17px;text-align:left
+ margin-top:15px;
+ background:#f8faff;
+ border:1px solid #e2e8f0;
+ border-radius:16px;
+ padding:17px;
 }
-.info h3{font-size:14px;margin-bottom:7px;color:#334155}
-.info p{font-size:12px;line-height:1.8;color:#64748b}
+
+.info h2{
+ font-size:15px;
+ margin-bottom:7px;
+ color:#334155;
+}
+
+.info p{
+ font-size:12px;
+ line-height:1.8;
+ color:#64748b;
+}
+
 .notice{
-margin-top:16px;padding:15px;border-radius:14px;
-background:#fff7ed;border:1px solid #fed7aa;color:#9a5317;
-font-size:12px;line-height:1.7
+ margin-top:16px;
+ padding:15px;
+ border-radius:14px;
+ background:#fff7ed;
+ border:1px solid #fed7aa;
+ color:var(--warning);
+ font-size:12px;
+ line-height:1.8;
 }
+
 .formula{
-margin-top:17px;padding:15px;border-radius:14px;
-background:#eef2ff;color:#4f46e5;font-size:13px;text-align:center;font-weight:700
+ margin-top:17px;
+ padding:15px;
+ border-radius:14px;
+ background:#eef2ff;
+ color:var(--primary);
+ font-size:13px;
+ text-align:center;
+ font-weight:700;
+ overflow-wrap:anywhere;
 }
-.error{color:#dc2626;font-size:12px;margin-top:12px;display:none}
-.footer{text-align:center;color:#8290a8;font-size:11px;margin-top:22px}
+
+.guide{
+ margin-top:25px;
+}
+
+.guide h2{
+ color:#172554;
+ font-size:20px;
+ margin-bottom:10px;
+}
+
+.guide p{
+ font-size:13px;
+ color:#64748b;
+ line-height:1.9;
+ margin-bottom:12px;
+}
+
+.guide-grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+ margin-top:15px;
+}
+
+.guide-item{
+ background:#ffffffb8;
+ border:1px solid #ffffff;
+ padding:16px;
+ border-radius:15px;
+}
+
+.guide-item h3{
+ font-size:13px;
+ color:#334155;
+ margin-bottom:6px;
+}
+
+.guide-item p{
+ margin:0;
+ font-size:11px;
+ line-height:1.7;
+}
+
+.footer{
+ text-align:center;
+ color:#8290a8;
+ font-size:11px;
+ margin-top:22px;
+ line-height:1.8;
+}
+
+.footer a{
+ color:#536baf;
+ text-decoration:none;
+ font-weight:700;
+}
+
+.footer a:hover{
+ text-decoration:underline;
+}
+
 @media(max-width:550px){
-.card{padding:19px}.grid{grid-template-columns:1fr}
-.full{grid-column:auto}.actions{flex-direction:column}
+ body{padding:17px 12px}
+ .card{padding:19px;border-radius:20px}
+ .grid{grid-template-columns:1fr}
+ .full{grid-column:auto}
+ .actions{flex-direction:column}
+ .reset{width:100%}
+ .guide-grid{grid-template-columns:1fr}
+ .header{margin-top:8px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{
+  animation-duration:.01ms!important;
+  transition-duration:.01ms!important;
+ }
 }
 </style>
 </head>
 
 <body>
+
 <div class="wrap">
+
 <header class="header">
-<div class="brand">TOOLORA AI / WELLNESS</div>
-<h1>⚖️ BMI Calculator</h1>
-<p>A simple tool to understand the Body Mass Index formula.</p>
+ <div class="brand">TOOLORA AI / WELLNESS</div>
+ <h1>⚖️ BMI Calculator</h1>
+ <p>
+  Calculate Body Mass Index using metric or imperial measurements.
+  Understand what this screening measurement can and cannot tell you.
+ </p>
 </header>
 
-<main class="card">
-<div class="unit-row">
-<span class="unit-label">MEASUREMENT UNITS</span>
-<div class="switch">
-<button class="active" id="metricBtn" type="button">Metric</button>
-<button id="imperialBtn" type="button">Imperial</button>
-</div>
-</div>
+<main>
 
-<div class="grid">
-<div class="field">
-<label for="age">AGE (YEARS)</label>
-<input id="age" type="number" min="2" max="120" placeholder="Enter age">
-<small>Used to determine the appropriate guidance.</small>
-</div>
+<section class="card" aria-labelledby="calculatorHeading">
 
-<div class="field">
-<label for="weight">WEIGHT (<span id="weightUnit">kg</span>)</label>
-<input id="weight" type="number" min="1" max="700" step="any" placeholder="Enter weight">
-<small>Your current measurement.</small>
-</div>
+ <h2 id="calculatorHeading" style="font-size:17px;margin-bottom:18px;color:#334155">
+  Calculate your BMI
+ </h2>
 
-<div class="field full">
-<label>HEIGHT (<span id="heightUnit">cm</span>)</label>
-<div id="metricHeight">
-<input id="heightCm" type="number" min="50" max="250" placeholder="Height in centimetres">
-</div>
-<div id="imperialHeight" class="feet-row" style="display:none">
-<input id="heightFt" type="number" min="1" max="8" placeholder="Feet">
-<input id="heightIn" type="number" min="0" max="11.9" step="any" placeholder="Inches">
-</div>
-</div>
-</div>
+ <div class="unit-row">
+  <span class="unit-label">MEASUREMENT UNITS</span>
 
-<div class="error" id="error"></div>
+  <div class="switch" role="group" aria-label="Choose measurement units">
+   <button class="active" id="metricBtn" type="button" aria-pressed="true">Metric</button>
+   <button id="imperialBtn" type="button" aria-pressed="false">Imperial</button>
+  </div>
+ </div>
 
-<div class="actions">
-<button class="btn primary" id="calculateBtn" type="button">CALCULATE BMI →</button>
-<button class="btn reset" id="resetBtn" type="button">RESET</button>
-</div>
+ <form id="bmiForm" novalidate>
 
-<div class="result" id="result">
-<div class="result-card">
-<div class="result-label">YOUR BMI VALUE</div>
-<div class="number" id="bmiValue">0.0</div>
-<p class="explanation" id="resultText"></p>
-</div>
+  <div class="grid">
 
-<div class="info">
-<h3>Understanding BMI</h3>
-<p>BMI is calculated by dividing weight in kilograms by height in metres squared. It is a screening measurement, not a complete assessment of health.</p>
-</div>
+   <div class="field">
+    <label for="age">AGE (YEARS)</label>
+    <input
+     id="age"
+     type="number"
+     min="2"
+     max="120"
+     step="1"
+     inputmode="numeric"
+     placeholder="Enter age"
+     required
+    >
+    <small>Age is needed to explain how BMI should be interpreted.</small>
+   </div>
 
-<div class="formula" id="formula">BMI = Weight (kg) ÷ Height (m)²</div>
+   <div class="field">
+    <label for="weight">WEIGHT (<span id="weightUnit">kg</span>)</label>
+    <input
+     id="weight"
+     type="number"
+     min="1"
+     max="700"
+     step="any"
+     inputmode="decimal"
+     placeholder="Enter weight"
+     required
+    >
+    <small>Enter a valid measurement in your selected unit.</small>
+   </div>
 
-<div class="notice" id="notice">
-BMI cannot independently determine someone's health. For personal health questions, consult a qualified healthcare professional.
-</div>
-</div>
+   <div class="field full">
+    <label>HEIGHT (<span id="heightUnit">cm</span>)</label>
+
+    <div id="metricHeight">
+     <input
+      id="heightCm"
+      type="number"
+      min="50"
+      max="250"
+      step="any"
+      inputmode="decimal"
+      placeholder="Height in centimetres"
+     >
+    </div>
+
+    <div id="imperialHeight" class="feet-row" style="display:none">
+     <input
+      id="heightFt"
+      type="number"
+      min="1"
+      max="8"
+      step="1"
+      inputmode="numeric"
+      placeholder="Feet"
+      aria-label="Height in feet"
+     >
+
+     <input
+      id="heightIn"
+      type="number"
+      min="0"
+      max="11.99"
+      step="any"
+      inputmode="decimal"
+      placeholder="Inches"
+      aria-label="Additional height in inches"
+     >
+    </div>
+
+    <small>Enter your height using the selected measurement system.</small>
+   </div>
+
+  </div>
+
+  <div class="error" id="error" role="alert" aria-live="assertive"></div>
+
+  <div class="actions">
+   <button class="btn primary" type="submit">CALCULATE BMI →</button>
+   <button class="btn reset" id="resetBtn" type="button">RESET</button>
+  </div>
+
+ </form>
+
+ <section class="result" id="result" aria-live="polite" aria-atomic="true">
+
+  <div class="result-card">
+   <div class="result-label">CALCULATED BMI VALUE</div>
+   <div class="number" id="bmiValue">0.0</div>
+   <p class="result-description" id="resultText"></p>
+  </div>
+
+  <div class="info">
+   <h2>Understanding BMI</h2>
+   <p>
+    Body Mass Index (BMI) is a screening measurement calculated
+    using weight and height. It does not directly measure body fat
+    or provide a complete picture of someone's health.
+   </p>
+  </div>
+
+  <div class="formula" id="formula">
+   BMI = Weight (kg) ÷ Height (m)²
+  </div>
+
+  <div class="notice" id="notice">
+   BMI is not a diagnosis. For personal health questions,
+   discuss your result with a qualified healthcare professional.
+  </div>
+
+ </section>
+
+</section>
+
+<section class="guide" aria-labelledby="guideHeading">
+
+ <h2 id="guideHeading">BMI Calculator – How It Works</h2>
+
+ <p>
+  This online BMI calculator uses your height and weight to calculate
+  a numerical Body Mass Index value. You can choose metric measurements
+  (kilograms and centimetres) or imperial measurements (pounds, feet
+  and inches).
+ </p>
+
+ <div class="guide-grid">
+
+  <article class="guide-item">
+   <h3>Metric calculation</h3>
+   <p>
+    Weight in kilograms is divided by height in metres squared.
+   </p>
+  </article>
+
+  <article class="guide-item">
+   <h3>Imperial calculation</h3>
+   <p>
+    Weight is converted from pounds to kilograms and height from
+    feet and inches to metres before calculating BMI.
+   </p>
+  </article>
+
+  <article class="guide-item">
+   <h3>For adults</h3>
+   <p>
+    Adult BMI reference ranges are general screening categories,
+    not individual health diagnoses.
+   </p>
+  </article>
+
+  <article class="guide-item">
+   <h3>For children and teens</h3>
+   <p>
+    BMI is interpreted using age- and sex-specific growth charts.
+    Adult reference ranges should not be used.
+   </p>
+  </article>
+
+ </div>
+
+ <div class="notice">
+  <strong>Important:</strong> BMI has limitations and may not be
+  appropriate for every person or situation. A healthcare professional
+  can help interpret it in the context of individual health.
+ </div>
+
+</section>
+
 </main>
 
-<div class="footer">TOOLORA AI • WELLNESS TOOLS • INFORMATIONAL USE</div>
+<footer class="footer">
+ TOOLORA AI • WELLNESS TOOLS • INFORMATIONAL USE
+ <br>
+ <a href="index.html">Home</a>
+ <span aria-hidden="true"> · </span>
+ <a href="formula-hub.html">Formula Hub</a>
+</footer>
+
 </div>
 
 <script>
+"use strict";
+
 const $=id=>document.getElementById(id);
+
 let unit="metric";
 
-function setUnit(next){
-unit=next;
-$("metricBtn").classList.toggle("active",unit==="metric");
-$("imperialBtn").classList.toggle("active",unit==="imperial");
-$("metricHeight").style.display=unit==="metric"?"block":"none";
-$("imperialHeight").style.display=unit==="imperial"?"grid":"none";
-$("weightUnit").textContent=unit==="metric"?"kg":"lbs";
-$("heightUnit").textContent=unit==="metric"?"cm":"ft / in";
-$("result").style.display="none";
-$("error").style.display="none";
+const form=$("bmiForm");
+const errorBox=$("error");
+const result=$("result");
+
+function showError(message){
+ errorBox.textContent=message;
+ errorBox.style.display="block";
+ result.style.display="none";
 }
 
-$("metricBtn").onclick=()=>setUnit("metric");
-$("imperialBtn").onclick=()=>setUnit("imperial");
+function clearError(){
+ errorBox.textContent="";
+ errorBox.style.display="none";
+}
+
+function hideResult(){
+ result.style.display="none";
+}
+
+function setUnit(next){
+ unit=next;
+
+ const metric=unit==="metric";
+
+ $("metricBtn").classList.toggle("active",metric);
+ $("imperialBtn").classList.toggle("active",!metric);
+
+ $("metricBtn").setAttribute("aria-pressed",String(metric));
+ $("imperialBtn").setAttribute("aria-pressed",String(!metric));
+
+ $("metricHeight").style.display=metric?"block":"none";
+ $("imperialHeight").style.display=metric?"none":"grid";
+
+ $("weightUnit").textContent=metric?"kg":"lbs";
+ $("heightUnit").textContent=metric?"cm":"ft / in";
+
+ clearError();
+ hideResult();
+}
+
+$("metricBtn").addEventListener("click",()=>setUnit("metric"));
+$("imperialBtn").addEventListener("click",()=>setUnit("imperial"));
 
 function getHeight(){
-if(unit==="metric"){
-return Number($("heightCm").value)/100;
-}
-const feet=Number($("heightFt").value);
-const inches=Number($("heightIn").value);
-return (feet*12+inches)*0.0254;
+ if(unit==="metric"){
+  return Number($("heightCm").value)/100;
+ }
+
+ const feetValue=$("heightFt").value;
+ const inchesValue=$("heightIn").value;
+
+ if(feetValue.trim()===""||inchesValue.trim()===""){
+  return NaN;
+ }
+
+ const feet=Number(feetValue);
+ const inches=Number(inchesValue);
+
+ if(!Number.isFinite(feet)||!Number.isFinite(inches)){
+  return NaN;
+ }
+
+ if(!Number.isInteger(feet)||feet<1||feet>8){
+  return NaN;
+ }
+
+ if(inches<0||inches>=12){
+  return NaN;
+ }
+
+ return (feet*12+inches)*0.0254;
 }
 
 function calculate(){
-const age=Number($("age").value);
-let weight=Number($("weight").value);
-const height=getHeight();
-const error=$("error");
 
-error.style.display="none";
+ clearError();
 
-if(!age||age<2||age>120||!weight||!height||height<=0){
-error.textContent="Please enter a valid age, height and weight.";
-error.style.display="block";
-$("result").style.display="none";
-return;
-}
+ const ageValue=$("age").value.trim();
+ const weightValue=$("weight").value.trim();
 
-if(unit==="imperial")weight=weight*0.45359237;
+ if(ageValue===""||weightValue===""){
+  showError("Please enter your age and weight.");
+  return;
+ }
 
-if(weight<=0||weight>700||height<0.5||height>2.5){
-error.textContent="Please check your measurements and try again.";
-error.style.display="block";
-$("result").style.display="none";
-return;
-}
+ const age=Number(ageValue);
+ let weight=Number(weightValue);
 
-const bmi=weight/(height*height);
-$("bmiValue").textContent=bmi.toFixed(1);
-$("result").style.display="block";
+ if(!Number.isInteger(age)||age<2||age>120){
+  showError("Please enter a valid whole-number age between 2 and 120.");
+  return;
+ }
 
-if(age<18){
-$("resultText").textContent="For children and teenagers, BMI needs to be interpreted using age- and sex-specific growth charts. This number alone cannot tell whether someone's weight is healthy.";
-$("notice").textContent="Please ask a qualified healthcare professional to interpret BMI using the appropriate growth chart. Adult BMI ranges are not suitable for people under 18.";
-}else{
-let category="";
-if(bmi<18.5)category="Below the standard adult reference range";
-else if(bmi<25)category="Within the standard adult reference range";
-else if(bmi<30)category="Above the standard adult reference range";
-else category="Higher than the standard adult reference range";
+ if(!Number.isFinite(weight)||weight<=0){
+  showError("Please enter a valid positive weight.");
+  return;
+ }
 
-$("resultText").textContent=category+". BMI is only one screening measure and does not account for every factor affecting health.";
-$("notice").textContent="Adult BMI reference ranges are general screening guidance, not a diagnosis. They may not be suitable for everyone. A healthcare professional can help interpret the result in context.";
-}
-$("formula").textContent="BMI = "+weight.toFixed(1)+" kg ÷ ("+height.toFixed(2)+" m × "+height.toFixed(2)+" m)";
-$("result").scrollIntoView({behavior:"smooth",block:"nearest"});
+ const height=getHeight();
+
+ if(!Number.isFinite(height)||height<=0){
+  showError(
+   unit==="metric"
+    ?"Please enter a valid height in centimetres."
+    :"Please enter valid feet and inches. Inches must be less than 12."
+  );
+  return;
+ }
+
+ if(unit==="imperial"){
+  weight=weight*0.45359237;
+ }
+
+ if(weight>700){
+  showError("Please check your weight measurement and try again.");
+  return;
+ }
+
+ if(height<0.5||height>2.5){
+  showError("Please check your height measurement and try again.");
+  return;
+ }
+
+ const bmi=weight/(height*height);
+
+ if(!Number.isFinite(bmi)||bmi<=0){
+  showError("Unable to calculate BMI. Please check your measurements.");
+  return;
+ }
+
+ $("bmiValue").textContent=bmi.toFixed(1);
+
+ $("formula").textContent=
+  "BMI = "+weight.toFixed(2)+" kg ÷ ("+
+  height.toFixed(2)+" m × "+height.toFixed(2)+" m)";
+
+ if(age<18){
+
+  $("resultText").textContent=
+   "Your calculated BMI value is "+bmi.toFixed(1)+
+   ". For children and teenagers, BMI must be interpreted using "+
+   "age- and sex-specific growth charts. This number alone cannot "+
+   "determine whether someone's weight is healthy.";
+
+  $("notice").textContent=
+   "Adult BMI categories are not appropriate for people under 18. "+
+   "A qualified healthcare professional can interpret this result "+
+   "using the appropriate growth chart.";
+
+ }else{
+
+  let explanation="";
+
+  if(bmi<18.5){
+   explanation="This falls below the standard adult BMI reference range.";
+  }else if(bmi<25){
+   explanation="This falls within the standard adult BMI reference range.";
+  }else if(bmi<30){
+   explanation="This falls within the above-standard adult BMI reference range.";
+  }else{
+   explanation="This falls within the higher adult BMI reference range.";
+  }
+
+  $("resultText").textContent=
+   "Your calculated BMI is "+bmi.toFixed(1)+". "+
+   explanation+
+   " BMI is only a screening measurement and is not a diagnosis.";
+
+  $("notice").textContent=
+   "Adult BMI reference ranges are general screening guidance. "+
+   "They do not account for every factor affecting health and may "+
+   "not be suitable for everyone. Discuss personal health concerns "+
+   "with a qualified healthcare professional.";
+ }
+
+ result.style.display="block";
+
+ result.scrollIntoView({
+  behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches
+   ?"auto":"smooth",
+  block:"nearest"
+ });
 }
 
 function reset(){
-["age","weight","heightCm","heightFt","heightIn"].forEach(id=>$(id).value="");
-$("result").style.display="none";
-$("error").style.display="none";
+ form.reset();
+ clearError();
+ hideResult();
+ $("age").focus();
 }
-$("calculateBtn").onclick=calculate;
-$("resetBtn").onclick=reset;
+
+form.addEventListener("submit",e=>{
+ e.preventDefault();
+ calculate();
+});
+
+$("resetBtn").addEventListener("click",reset);
+
+/* Hide outdated results when measurements change. */
+
+["age","weight","heightCm","heightFt","heightIn"].forEach(id=>{
+ $(id).addEventListener("input",()=>{
+  hideResult();
+  clearError();
+ });
+});
+
 </script>
+
 </body>
 </html>
