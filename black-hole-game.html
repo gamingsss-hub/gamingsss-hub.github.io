@@ -3,12 +3,47 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#030611">
-<title>Black Hole Survivor – Space Survival Game | Toolora AI</title>
-<meta name="description" content="Play Black Hole Survivor online. Absorb stars, collect crystals, dodge meteors and survive in this exciting space arcade game.">
-<meta name="keywords" content="black hole game, space survival game, star collector, meteor dodge game, online arcade game">
+
+<title>Black Hole Survivor Game – Free Online Space Survival Arcade | Toolora AI</title>
+<meta name="description" content="Play Black Hole Survivor, a free online space arcade game. Absorb stars, collect bonus crystals, dodge meteors and survive as long as possible.">
+<meta name="keywords" content="Black Hole Survivor, free space game, black hole game online, space survival arcade, star collector game, meteor dodge game, browser arcade game">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Toolora AI">
+
+<!-- Add canonical after confirming the exact GitHub Pages filename. -->
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Black Hole Survivor – Space Survival Game | Toolora AI">
+<meta property="og:description" content="Absorb stars, collect crystals and dodge meteors in this free online space survival arcade game.">
+<meta property="og:site_name" content="Toolora AI">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Black Hole Survivor – Toolora AI">
+<meta name="twitter:description" content="Play a free space survival arcade game. Absorb stars and survive the meteor storm.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Black Hole Survivor",
+  "description": "A browser-based space survival arcade game where players absorb stars, collect crystals and avoid meteors.",
+  "gamePlatform": "Web browser",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any",
+  "author": {
+    "@type": "Organization",
+    "name": "Toolora AI"
+  },
+  "genre": ["Arcade", "Space Survival"]
+}
+</script>
+
 <style>
 :root{
  --cyan:#35dfff;
@@ -21,118 +56,322 @@
  --panel:#0b1426;
  --muted:#91a2bd;
 }
+
 *{box-sizing:border-box;margin:0;padding:0}
+
+html{
+ scroll-behavior:smooth;
+}
+
 body{
- background:var(--bg);color:white;
+ background:var(--bg);
+ color:white;
  font-family:Outfit,Arial,sans-serif;
- min-height:100vh;overflow:hidden;
+ min-height:100vh;
+ overflow:hidden;
 }
+
 button{font:inherit}
-#space{
- position:fixed;inset:0;width:100%;height:100%;
- z-index:0;pointer-events:none;
+
+button:focus-visible,
+a:focus-visible{
+ outline:2px solid var(--cyan);
+ outline-offset:4px;
 }
-.app{position:relative;z-index:1;height:100vh;display:flex;flex-direction:column}
+
+#space{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ z-index:0;
+ pointer-events:none;
+}
+
+.app{
+ position:relative;
+ z-index:1;
+ min-height:100vh;
+ height:100svh;
+ display:flex;
+ flex-direction:column;
+}
+
 .header{
- display:flex;align-items:center;justify-content:space-between;
- padding:15px 22px;gap:12px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:15px 22px;
+ gap:12px;
  background:linear-gradient(180deg,#050b19ed,#050b1988);
  border-bottom:1px solid #35dfff20;
+ flex-shrink:0;
 }
-.brand{display:flex;align-items:center;gap:11px}
+
+.brand{
+ display:flex;
+ align-items:center;
+ gap:11px;
+}
+
 .brand-icon{
- width:42px;height:42px;border-radius:13px;
- display:grid;place-items:center;font-size:23px;
+ width:42px;
+ height:42px;
+ border-radius:13px;
+ display:grid;
+ place-items:center;
+ font-size:23px;
  background:linear-gradient(135deg,#167aff,#9a5cff);
  box-shadow:0 0 25px #398cff55;
 }
-.brand-name{font-family:Orbitron,sans-serif;font-size:14px;font-weight:900;letter-spacing:1px}
+
+.brand-name{
+ font-family:Orbitron,sans-serif;
+ font-size:14px;
+ font-weight:900;
+ letter-spacing:1px;
+}
+
 .brand-name span{color:var(--cyan)}
-.brand-sub{font-size:9px;color:var(--muted);letter-spacing:2px;margin-top:4px}
-.header-right{display:flex;gap:8px;align-items:center}
+
+.brand-sub{
+ font-size:9px;
+ color:var(--muted);
+ letter-spacing:2px;
+ margin-top:4px;
+}
+
+.header-right{
+ display:flex;
+ gap:8px;
+ align-items:center;
+}
+
 .icon-btn{
- border:1px solid #ffffff20;background:#ffffff0c;color:white;
- border-radius:11px;padding:10px 13px;cursor:pointer;
+ min-width:42px;
+ border:1px solid #ffffff20;
+ background:#ffffff0c;
+ color:white;
+ border-radius:11px;
+ padding:10px 13px;
+ cursor:pointer;
+ transition:.2s;
 }
-.icon-btn:hover{border-color:var(--cyan);background:#35dfff13}
-.main{flex:1;min-height:0;display:flex;flex-direction:column;padding:15px 18px 12px}
+
+.icon-btn:hover{
+ border-color:var(--cyan);
+ background:#35dfff13;
+}
+
+.icon-btn:disabled{
+ opacity:.4;
+ cursor:not-allowed;
+}
+
+.main{
+ flex:1;
+ min-height:0;
+ display:flex;
+ flex-direction:column;
+ padding:15px 18px 12px;
+}
+
 .stats{
- display:grid;grid-template-columns:repeat(4,1fr);
- gap:10px;width:min(100%,850px);margin:0 auto 12px;
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:10px;
+ width:min(100%,850px);
+ margin:0 auto 12px;
+ flex-shrink:0;
 }
+
 .stat{
- background:#0a1426d9;border:1px solid #35dfff20;
- border-radius:13px;padding:10px 12px;text-align:center;
+ background:#0a1426d9;
+ border:1px solid #35dfff20;
+ border-radius:13px;
+ padding:10px 12px;
+ text-align:center;
  backdrop-filter:blur(10px);
 }
-.stat small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.5px}
-.stat strong{display:block;font-family:Orbitron,sans-serif;font-size:20px;margin-top:5px}
+
+.stat small{
+ display:block;
+ color:var(--muted);
+ font-size:9px;
+ letter-spacing:1.5px;
+}
+
+.stat strong{
+ display:block;
+ font-family:Orbitron,sans-serif;
+ font-size:20px;
+ margin-top:5px;
+}
+
 #score{color:var(--cyan)}
 #best{color:var(--gold)}
 #lives{color:#ff718b;letter-spacing:3px;font-family:Arial}
 #level{color:#b994ff}
+
 .game-wrap{
- flex:1;min-height:0;position:relative;width:100%;
- max-width:1050px;margin:auto;border:1px solid #35dfff25;
- border-radius:22px;overflow:hidden;
+ flex:1;
+ min-height:0;
+ position:relative;
+ width:100%;
+ max-width:1050px;
+ margin:auto;
+ border:1px solid #35dfff25;
+ border-radius:22px;
+ overflow:hidden;
  background:radial-gradient(ellipse at center,#101a35b8,#030611e8 75%);
  box-shadow:0 0 60px #1265ff12,inset 0 0 70px #1265ff0c;
 }
-#gameCanvas{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
-.overlay{
- position:absolute;inset:0;display:flex;align-items:center;
- justify-content:center;padding:20px;background:#030611a8;
- backdrop-filter:blur(7px);z-index:5;
+
+#gameCanvas{
+ width:100%;
+ height:100%;
+ display:block;
+ touch-action:none;
+ cursor:crosshair;
 }
+
+.overlay{
+ position:absolute;
+ inset:0;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ background:#030611a8;
+ backdrop-filter:blur(7px);
+ z-index:5;
+}
+
 .overlay.hidden{display:none}
+
 .modal{
- width:min(100%,430px);padding:28px;
- text-align:center;border:1px solid #35dfff35;border-radius:23px;
+ width:min(100%,430px);
+ max-height:100%;
+ overflow-y:auto;
+ padding:28px;
+ text-align:center;
+ border:1px solid #35dfff35;
+ border-radius:23px;
  background:linear-gradient(145deg,#111e35f5,#080f20f5);
  box-shadow:0 0 70px #278dff20;
 }
-.modal-icon{font-size:53px;filter:drop-shadow(0 0 15px #398cff66)}
+
+.modal-icon{
+ font-size:53px;
+ filter:drop-shadow(0 0 15px #398cff66);
+}
+
 .modal h1{
- font-family:Orbitron,sans-serif;font-size:clamp(23px,5vw,32px);
- margin:13px 0 10px;line-height:1.25;
+ font-family:Orbitron,sans-serif;
+ font-size:clamp(23px,5vw,32px);
+ margin:13px 0 10px;
+ line-height:1.25;
 }
+
 .modal h1 span{color:var(--cyan)}
-.modal p{color:#a4b4cc;font-size:13px;line-height:1.7}
-.features{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:20px 0}
-.feature{
- background:#ffffff09;border:1px solid #ffffff12;
- padding:11px 7px;border-radius:11px;font-size:11px;color:#d8e6ff;
+
+.modal p{
+ color:#a4b4cc;
+ font-size:13px;
+ line-height:1.7;
 }
+
+.features{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:9px;
+ margin:20px 0;
+}
+
+.feature{
+ background:#ffffff09;
+ border:1px solid #ffffff12;
+ padding:11px 7px;
+ border-radius:11px;
+ font-size:11px;
+ color:#d8e6ff;
+}
+
 .primary{
- width:100%;border:0;border-radius:13px;padding:15px;
- color:#06101b;font-weight:900;cursor:pointer;
+ width:100%;
+ border:0;
+ border-radius:13px;
+ padding:15px;
+ color:#06101b;
+ font-weight:900;
+ cursor:pointer;
  background:linear-gradient(100deg,#27c8f7,#778bff);
  box-shadow:0 7px 25px #298eff30;
  transition:.2s;
 }
-.primary:hover{filter:brightness(1.12);transform:translateY(-2px)}
+
+.primary:hover{
+ filter:brightness(1.12);
+ transform:translateY(-2px);
+}
+
 .secondary{
- width:100%;margin-top:10px;padding:12px;border-radius:12px;
- border:1px solid #ffffff22;background:#ffffff0b;color:white;cursor:pointer;
+ width:100%;
+ margin-top:10px;
+ padding:12px;
+ border-radius:12px;
+ border:1px solid #ffffff22;
+ background:#ffffff0b;
+ color:white;
+ cursor:pointer;
+ transition:.2s;
 }
-.instructions{font-size:11px!important;margin-top:13px;color:#8093b1!important}
+
+.secondary:hover{
+ border-color:var(--cyan);
+}
+
+.instructions{
+ font-size:11px!important;
+ margin-top:13px;
+ color:#8093b1!important;
+}
+
 .footer{
- text-align:center;color:#60728f;font-size:10px;padding:8px;
+ text-align:center;
+ color:#60728f;
+ font-size:10px;
+ padding:8px;
+ flex-shrink:0;
 }
+
 #toast{
- position:absolute;top:20px;left:50%;transform:translateX(-50%);
- padding:10px 18px;border-radius:30px;
- background:#142744;border:1px solid #35dfff55;
- color:var(--cyan);font-weight:700;font-size:12px;
- z-index:3;opacity:0;transition:.3s;pointer-events:none;
+ position:absolute;
+ top:20px;
+ left:50%;
+ transform:translateX(-50%);
+ padding:10px 18px;
+ border-radius:30px;
+ background:#142744;
+ border:1px solid #35dfff55;
+ color:var(--cyan);
+ font-weight:700;
+ font-size:12px;
+ z-index:3;
+ opacity:0;
+ transition:.3s;
+ pointer-events:none;
+ white-space:nowrap;
 }
+
 #toast.show{opacity:1}
+
 @media(max-width:600px){
  .header{padding:11px 13px}
  .brand-icon{width:37px;height:37px}
  .brand-name{font-size:11px}
  .brand-sub{font-size:8px}
- .icon-btn{padding:9px 10px}
+ .icon-btn{padding:9px 10px;min-width:38px}
  .main{padding:10px 9px 8px}
  .stats{gap:6px;margin-bottom:8px}
  .stat{padding:9px 4px}
@@ -142,458 +381,878 @@ button{font:inherit}
  .footer{font-size:9px}
  .modal{padding:22px 17px}
 }
+
+@media(max-height:570px){
+ .header{padding:7px 13px}
+ .brand-icon{width:33px;height:33px}
+ .main{padding:7px 9px}
+ .stats{margin-bottom:6px}
+ .stat{padding:5px}
+ .stat strong{font-size:14px;margin-top:2px}
+ .footer{padding:4px}
+ .modal{padding:15px}
+ .modal-icon{font-size:35px}
+ .features{margin:10px 0}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  scroll-behavior:auto!important;
+  transition-duration:.01ms!important;
+  animation-duration:.01ms!important;
+ }
+}
 </style>
 </head>
+
 <body>
-<canvas id="space"></canvas>
+
+<canvas id="space" aria-hidden="true"></canvas>
 
 <div class="app">
+
 <header class="header">
  <div class="brand">
-  <div class="brand-icon">🌌</div>
+  <div class="brand-icon" aria-hidden="true">🌌</div>
   <div>
    <div class="brand-name">TOOLORA <span>SPACE</span></div>
    <div class="brand-sub">BLACK HOLE SURVIVOR</div>
   </div>
  </div>
+
  <div class="header-right">
-  <button class="icon-btn" id="soundBtn" aria-label="Toggle sound">🔊</button>
-  <button class="icon-btn" id="pauseBtn" aria-label="Pause game">Ⅱ</button>
+  <button class="icon-btn" id="soundBtn" type="button" aria-label="Turn sound off" title="Toggle sound">🔊</button>
+  <button class="icon-btn" id="pauseBtn" type="button" aria-label="Pause game" title="Pause game" disabled>Ⅱ</button>
  </div>
 </header>
 
 <main class="main">
- <div class="stats">
-  <div class="stat"><small>SCORE</small><strong id="score">0</strong></div>
-  <div class="stat"><small>BEST</small><strong id="best">0</strong></div>
-  <div class="stat"><small>LIVES</small><strong id="lives">❤️❤️❤️</strong></div>
-  <div class="stat"><small>LEVEL</small><strong id="level">1</strong></div>
+
+ <div class="stats" aria-label="Game statistics">
+  <div class="stat">
+   <small>SCORE</small>
+   <strong id="score" aria-live="polite">0</strong>
+  </div>
+  <div class="stat">
+   <small>BEST</small>
+   <strong id="best">0</strong>
+  </div>
+  <div class="stat">
+   <small>LIVES</small>
+   <strong id="lives">❤️❤️❤️</strong>
+  </div>
+  <div class="stat">
+   <small>LEVEL</small>
+   <strong id="level">1</strong>
+  </div>
  </div>
 
- <div class="game-wrap" id="gameWrap">
-  <canvas id="gameCanvas"></canvas>
-  <div id="toast"></div>
+ <section class="game-wrap" id="gameWrap" aria-label="Black Hole Survivor game area">
+
+  <canvas id="gameCanvas" aria-label="Game area. Move the black hole to collect stars and avoid meteors."></canvas>
+
+  <div id="toast" role="status" aria-live="polite"></div>
 
   <div class="overlay" id="startOverlay">
    <div class="modal">
-    <div class="modal-icon">🕳️</div>
+    <div class="modal-icon" aria-hidden="true">🕳️</div>
     <h1>BLACK HOLE <span>SURVIVOR</span></h1>
-    <p>Become the ultimate cosmic force. Absorb stars, collect crystals and survive the meteor storm!</p>
+    <p>
+     Become the ultimate cosmic force. Absorb stars, collect crystals
+     and survive the meteor storm!
+    </p>
+
     <div class="features">
      <div class="feature">⭐ Absorb Stars</div>
      <div class="feature">☄️ Dodge Meteors</div>
      <div class="feature">💎 Bonus Crystals</div>
      <div class="feature">❤️ 3 Lives</div>
     </div>
-    <button class="primary" id="startBtn">START MISSION 🚀</button>
-    <p class="instructions">Move your mouse or drag your finger to control the black hole.</p>
+
+    <button class="primary" id="startBtn" type="button">START MISSION 🚀</button>
+    <p class="instructions">
+     Move your mouse or drag your finger to control the black hole.
+     Keyboard: Arrow keys or WASD.
+    </p>
    </div>
   </div>
 
   <div class="overlay hidden" id="pauseOverlay">
    <div class="modal">
-    <div class="modal-icon">⏸️</div>
+    <div class="modal-icon" aria-hidden="true">⏸️</div>
     <h1>GAME <span>PAUSED</span></h1>
     <p>Your cosmic journey is on hold.</p>
-    <button class="primary" id="resumeBtn">RESUME GAME ▶</button>
-    <button class="secondary" id="restartPause">RESTART MISSION ↻</button>
+    <button class="primary" id="resumeBtn" type="button">RESUME GAME ▶</button>
+    <button class="secondary" id="restartPause" type="button">RESTART MISSION ↻</button>
    </div>
   </div>
 
   <div class="overlay hidden" id="gameOverOverlay">
    <div class="modal">
-    <div class="modal-icon">🌠</div>
+    <div class="modal-icon" aria-hidden="true">🌠</div>
     <h1>MISSION <span>OVER</span></h1>
     <p>Your black hole has completed its journey.</p>
+
     <div class="features">
-     <div class="feature">FINAL SCORE<br><strong id="finalScore" style="font-size:23px;color:#35dfff">0</strong></div>
-     <div class="feature">BEST SCORE<br><strong id="finalBest" style="font-size:23px;color:#ffd166">0</strong></div>
+     <div class="feature">
+      FINAL SCORE<br>
+      <strong id="finalScore" style="font-size:23px;color:#35dfff">0</strong>
+     </div>
+     <div class="feature">
+      BEST SCORE<br>
+      <strong id="finalBest" style="font-size:23px;color:#ffd166">0</strong>
+     </div>
     </div>
+
     <p id="resultMessage">Keep going. Every mission makes you stronger.</p>
-    <button class="primary" id="againBtn">PLAY AGAIN ↻</button>
+    <button class="primary" id="againBtn" type="button">PLAY AGAIN ↻</button>
    </div>
   </div>
- </div>
+
+ </section>
 </main>
-<footer class="footer">TOOLORA AI · SPACE ARCADE · ABSORB • DODGE • SURVIVE</footer>
+
+<footer class="footer">
+ TOOLORA AI · SPACE ARCADE · ABSORB • DODGE • SURVIVE
+</footer>
+
 </div>
 
 <script>
 (()=>{
 "use strict";
 
+/* ELEMENTS */
+
 const canvas=document.getElementById("gameCanvas");
 const ctx=canvas.getContext("2d");
 const space=document.getElementById("space");
 const sctx=space.getContext("2d");
+
 const $=id=>document.getElementById(id);
 
 let W=0,H=0,dpr=1;
 let state="menu";
-let score=0,best=Number(localStorage.getItem("holeBest")||0);
-let lives=3,level=1,frame=0;
-let objects=[],particles=[],stars=[];
-let lastTime=0,spawnTimer=0;
-let soundOn=true,audio=null;
+let score=0;
+let best=readBest();
+let lives=3;
+let level=1;
+let frame=0;
+
+let objects=[];
+let particles=[];
+let stars=[];
+
+let lastTime=0;
+let spawnTimer=0;
+let soundOn=true;
+let audio=null;
 let invincible=0;
-let pointer={x:0,y:0,active:false};
-let hole={x:0,y:0,r:27,angle:0};
 let toastTimer=null;
 
-$("best").textContent=best;
+let pointer={x:0,y:0,active:false};
+let keys={};
+
+const hole={
+ x:0,y:0,r:27,angle:0
+};
+
+const MAX_LIVES=3;
+
+/* STORAGE */
+
+function readBest(){
+ try{
+  return Math.max(0,Number(localStorage.getItem("holeBest")||0));
+ }catch(e){
+  return 0;
+ }
+}
+
+function saveBest(){
+ try{
+  localStorage.setItem("holeBest",String(best));
+ }catch(e){}
+}
+
+/* RESIZE */
 
 function resize(){
  const rect=$("gameWrap").getBoundingClientRect();
+
+ if(rect.width<=0||rect.height<=0)return;
+
  dpr=Math.min(window.devicePixelRatio||1,2);
- W=rect.width;H=rect.height;
+
+ W=rect.width;
+ H=rect.height;
+
  canvas.width=Math.round(W*dpr);
  canvas.height=Math.round(H*dpr);
+
  ctx.setTransform(dpr,0,0,dpr,0,0);
- if(!pointer.active){hole.x=W/2;hole.y=H*.72}
+
+ hole.x=Math.max(hole.r,Math.min(W-hole.r,hole.x||W/2));
+ hole.y=Math.max(hole.r,Math.min(H-hole.r,hole.y||H*.72));
+
  resizeSpace();
 }
+
 function resizeSpace(){
  space.width=Math.round(innerWidth*dpr);
  space.height=Math.round(innerHeight*dpr);
+
  space.style.width=innerWidth+"px";
  space.style.height=innerHeight+"px";
+
  sctx.setTransform(dpr,0,0,dpr,0,0);
- stars=Array.from({length:100},()=>({
-  x:Math.random()*innerWidth,y:Math.random()*innerHeight,
-  size:Math.random()*1.7+.3,alpha:Math.random()*.7+.2,
+
+ stars=Array.from({length:110},()=>({
+  x:Math.random()*innerWidth,
+  y:Math.random()*innerHeight,
+  size:Math.random()*1.7+.3,
+  alpha:Math.random()*.7+.2,
   speed:Math.random()*.4+.1
  }));
 }
+
 window.addEventListener("resize",resize);
+
+/* SOUND */
 
 function tone(freq=500,duration=.1,type="sine"){
  if(!soundOn)return;
+
  try{
   const AC=window.AudioContext||window.webkitAudioContext;
   if(!AC)return;
+
   audio=audio||new AC();
+
   if(audio.state==="suspended")audio.resume();
-  const o=audio.createOscillator(),g=audio.createGain();
-  o.type=type;o.frequency.value=freq;
-  g.gain.setValueAtTime(.09,audio.currentTime);
+
+  const o=audio.createOscillator();
+  const g=audio.createGain();
+
+  o.type=type;
+  o.frequency.value=freq;
+
+  g.gain.setValueAtTime(.08,audio.currentTime);
   g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);
-  o.connect(g);g.connect(audio.destination);
-  o.start();o.stop(audio.currentTime+duration);
+
+  o.connect(g);
+  g.connect(audio.destination);
+
+  o.start();
+  o.stop(audio.currentTime+duration);
  }catch(e){}
 }
-function soundCollect(){tone(760,.1);setTimeout(()=>tone(1050,.12),65)}
-function soundHit(){tone(125,.3,"sawtooth")}
-function showToast(text){
- const t=$("toast");t.textContent=text;t.classList.add("show");
- clearTimeout(toastTimer);
- toastTimer=setTimeout(()=>t.classList.remove("show"),1200);
+
+function soundCollect(){
+ tone(760,.1);
+ setTimeout(()=>tone(1050,.12),65);
 }
+
+function soundHit(){
+ tone(125,.3,"sawtooth");
+}
+
+/* UI */
+
+function showToast(text){
+ const t=$("toast");
+
+ t.textContent=text;
+ t.classList.add("show");
+
+ clearTimeout(toastTimer);
+
+ toastTimer=setTimeout(()=>{
+  t.classList.remove("show");
+ },1200);
+}
+
 function updateHUD(){
  $("score").textContent=score;
  $("best").textContent=best;
- $("lives").textContent="❤️".repeat(lives)+"🖤".repeat(3-lives);
+ $("lives").textContent="❤️".repeat(lives)+"🖤".repeat(MAX_LIVES-lives);
  $("level").textContent=level;
 }
 
-function newGame(){
- score=0;lives=3;level=1;frame=0;spawnTimer=0;
- objects=[];particles=[];invincible=0;
- pointer.active=false;
- hole.x=W/2;hole.y=H*.72;
- state="playing";
- $("startOverlay").classList.add("hidden");
- $("pauseOverlay").classList.add("hidden");
- $("gameOverOverlay").classList.add("hidden");
- $("pauseBtn").textContent="Ⅱ";
- updateHUD();
- lastTime=performance.now();
+function showOverlay(name){
+ ["startOverlay","pauseOverlay","gameOverOverlay"].forEach(id=>{
+  $(id).classList.toggle("hidden",id!==name);
+ });
 }
+
+/* GAME START */
+
+function newGame(){
+ score=0;
+ lives=MAX_LIVES;
+ level=1;
+ frame=0;
+ spawnTimer=0;
+
+ objects=[];
+ particles=[];
+
+ invincible=0;
+ pointer.active=false;
+ keys={};
+
+ hole.x=W/2;
+ hole.y=H*.72;
+
+ state="playing";
+
+ showOverlay("");
+ $("pauseBtn").disabled=false;
+ $("pauseBtn").textContent="Ⅱ";
+
+ updateHUD();
+
+ lastTime=performance.now();
+ tone(550,.12);
+}
+
+/* GAME OVER */
+
 function endGame(){
  if(state!=="playing")return;
+
  state="over";
- best=Math.max(best,score);
- localStorage.setItem("holeBest",best);
+
+ if(score>best){
+  best=score;
+  saveBest();
+ }
+
  updateHUD();
+
  $("finalScore").textContent=score;
  $("finalBest").textContent=best;
- $("resultMessage").textContent=score>=100
-  ?"Amazing cosmic performance! You're a space legend."
-  :score>=40?"Nice journey! You collected plenty of cosmic energy."
-  :"The universe is waiting for your next mission.";
- $("gameOverOverlay").classList.remove("hidden");
+
+ $("resultMessage").textContent=
+  score>=100
+   ?"Amazing cosmic performance! You're a space legend."
+   :score>=40
+    ?"Nice journey! You collected plenty of cosmic energy."
+    :"The universe is waiting for your next mission.";
+
+ showOverlay("gameOverOverlay");
+
+ $("pauseBtn").disabled=true;
+ $("pauseBtn").textContent="Ⅱ";
+
  tone(100,.45,"triangle");
 }
+
+/* PAUSE */
+
 function pauseGame(){
  if(state==="playing"){
   state="paused";
-  $("pauseOverlay").classList.remove("hidden");
+  showOverlay("pauseOverlay");
   $("pauseBtn").textContent="▶";
  }else if(state==="paused"){
   state="playing";
-  $("pauseOverlay").classList.add("hidden");
+  showOverlay("");
   $("pauseBtn").textContent="Ⅱ";
   lastTime=performance.now();
  }
 }
-function restartGame(){newGame()}
+
+/* POINTER CONTROLS */
 
 function setPointer(e){
  const r=canvas.getBoundingClientRect();
+
  pointer.x=e.clientX-r.left;
  pointer.y=e.clientY-r.top;
  pointer.active=true;
 }
+
 canvas.addEventListener("pointermove",e=>{
  if(state!=="playing")return;
  setPointer(e);
 });
+
 canvas.addEventListener("pointerdown",e=>{
  if(state!=="playing")return;
+
  setPointer(e);
+
+ if(canvas.setPointerCapture){
+  try{canvas.setPointerCapture(e.pointerId)}catch(err){}
+ }
 });
-canvas.addEventListener("pointerleave",()=>{pointer.active=false});
+
+canvas.addEventListener("pointerup",()=>{
+ pointer.active=false;
+});
+
+canvas.addEventListener("pointercancel",()=>{
+ pointer.active=false;
+});
+
+/* KEYBOARD CONTROLS */
+
+document.addEventListener("keydown",e=>{
+ const key=e.key.toLowerCase();
+
+ if(["arrowup","arrowdown","arrowleft","arrowright"," "].includes(key)){
+  e.preventDefault();
+ }
+
+ if(key==="escape"||key==="p"){
+  if(state==="playing"||state==="paused")pauseGame();
+  return;
+ }
+
+ if(state!=="playing")return;
+
+ keys[key]=true;
+});
+
+document.addEventListener("keyup",e=>{
+ keys[e.key.toLowerCase()]=false;
+});
+
+window.addEventListener("blur",()=>{
+ if(state==="playing")pauseGame();
+});
+
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden&&state==="playing")pauseGame();
+});
+
+/* OBJECT SPAWNING */
 
 function spawnObject(){
  const roll=Math.random();
+
  let type="star";
+
  if(roll<.20)type="meteor";
  else if(roll<.29)type="crystal";
 
- const radius=type==="meteor"?17:type==="crystal"?13:11;
+ const radius=
+  type==="meteor"?17:
+  type==="crystal"?13:11;
+
  objects.push({
-  type,x:Math.random()*(W-50)+25,y:-30,
-  r:radius,speed:(1.7+Math.random()*1.1+level*.22),
+  type,
+  x:Math.random()*(W-50)+25,
+  y:-30,
+  r:radius,
+  speed:1.7+Math.random()*1.1+level*.22,
   drift:(Math.random()-.5)*.65,
   rotation:Math.random()*6,
   spin:(Math.random()-.5)*.08
  });
 }
 
+/* PARTICLES */
+
 function burst(x,y,color,count=12){
  for(let i=0;i<count;i++){
   const a=Math.random()*Math.PI*2;
   const speed=Math.random()*3+1;
+
   particles.push({
-   x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,
-   life:30+Math.random()*20,max:50,
-   size:Math.random()*3+1,color
+   x,y,
+   vx:Math.cos(a)*speed,
+   vy:Math.sin(a)*speed,
+   life:30+Math.random()*20,
+   max:50,
+   size:Math.random()*3+1,
+   color
   });
  }
 }
 
-function drawHole(dt){
+/* PLAYER MOVEMENT */
+
+function moveHole(dt){
+ const factor=dt/16.67;
+
  if(pointer.active){
-  const dx=pointer.x-hole.x,dy=pointer.y-hole.y;
+  const dx=pointer.x-hole.x;
+  const dy=pointer.y-hole.y;
+
   hole.x+=dx*Math.min(1,dt*.015);
   hole.y+=dy*Math.min(1,dt*.015);
  }
+
+ const keyboardSpeed=5.2*factor;
+
+ if(keys.arrowleft||keys.a)hole.x-=keyboardSpeed;
+ if(keys.arrowright||keys.d)hole.x+=keyboardSpeed;
+ if(keys.arrowup||keys.w)hole.y-=keyboardSpeed;
+ if(keys.arrowdown||keys.s)hole.y+=keyboardSpeed;
+
  hole.x=Math.max(hole.r,Math.min(W-hole.r,hole.x));
  hole.y=Math.max(hole.r,Math.min(H-hole.r,hole.y));
+}
+
+/* DRAW BLACK HOLE */
+
+function drawHole(dt){
+ if(state==="playing")moveHole(dt);
+
  hole.angle+=dt*.0015;
 
- const x=hole.x,y=hole.y;
+ const x=hole.x;
+ const y=hole.y;
+
  ctx.save();
  ctx.translate(x,y);
  ctx.rotate(hole.angle);
 
- // Outer energy rings
  for(let i=0;i<3;i++){
   ctx.beginPath();
-  ctx.ellipse(0,0,hole.r+13+i*5,hole.r*.43+i*4,0,0,Math.PI*2);
+
+  ctx.ellipse(
+   0,0,
+   hole.r+13+i*5,
+   hole.r*.43+i*4,
+   0,0,Math.PI*2
+  );
+
   ctx.strokeStyle=`rgba(52,180,255,${.4-i*.1})`;
   ctx.lineWidth=2;
   ctx.stroke();
  }
- // Glowing outer aura
+
  const aura=ctx.createRadialGradient(0,0,8,0,0,hole.r+32);
+
  aura.addColorStop(0,"#000");
  aura.addColorStop(.5,"rgba(28,117,255,.4)");
  aura.addColorStop(1,"rgba(42,207,255,0)");
- ctx.fillStyle=aura;
- ctx.beginPath();ctx.arc(0,0,hole.r+32,0,Math.PI*2);ctx.fill();
 
- // Accretion disk
+ ctx.fillStyle=aura;
+ ctx.beginPath();
+ ctx.arc(0,0,hole.r+32,0,Math.PI*2);
+ ctx.fill();
+
  const disk=ctx.createLinearGradient(-hole.r*1.8,0,hole.r*1.8,0);
+
  disk.addColorStop(0,"#793cff");
  disk.addColorStop(.5,"#35e8ff");
  disk.addColorStop(1,"#8d4dff");
+
  ctx.beginPath();
  ctx.ellipse(0,0,hole.r+13,hole.r*.38,0,0,Math.PI*2);
- ctx.strokeStyle=disk;ctx.lineWidth=8;ctx.stroke();
+ ctx.strokeStyle=disk;
+ ctx.lineWidth=8;
+ ctx.stroke();
 
- // Black centre
  const centre=ctx.createRadialGradient(-7,-8,1,0,0,hole.r);
+
  centre.addColorStop(0,"#000");
  centre.addColorStop(.8,"#01020a");
  centre.addColorStop(1,"#11152b");
+
  ctx.fillStyle=centre;
- ctx.beginPath();ctx.arc(0,0,hole.r,0,Math.PI*2);ctx.fill();
+ ctx.beginPath();
+ ctx.arc(0,0,hole.r,0,Math.PI*2);
+ ctx.fill();
+
  ctx.restore();
 
- if(invincible>0){
-  ctx.beginPath();ctx.arc(x,y,hole.r+37,0,Math.PI*2);
+ if(invincible>0&&state==="playing"){
+  ctx.beginPath();
+  ctx.arc(x,y,hole.r+37,0,Math.PI*2);
   ctx.strokeStyle=`rgba(255,209,102,${.35+Math.sin(frame*.3)*.25})`;
-  ctx.lineWidth=3;ctx.stroke();
+  ctx.lineWidth=3;
+  ctx.stroke();
  }
 }
+
+/* DRAW OBJECTS */
 
 function drawObject(o){
  ctx.save();
  ctx.translate(o.x,o.y);
  ctx.rotate(o.rotation);
+
  if(o.type==="star"){
-  ctx.shadowBlur=18;ctx.shadowColor="#ffe16b";
+  ctx.shadowBlur=18;
+  ctx.shadowColor="#ffe16b";
   ctx.fillStyle="#ffe16b";
-  ctx.font="27px Arial";ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.font="27px Arial";
+  ctx.textAlign="center";
+  ctx.textBaseline="middle";
   ctx.fillText("⭐",0,0);
+
  }else if(o.type==="crystal"){
-  ctx.shadowBlur=22;ctx.shadowColor="#45eaff";
+  ctx.shadowBlur=22;
+  ctx.shadowColor="#45eaff";
   ctx.fillStyle="#45eaff";
+
   ctx.beginPath();
-  ctx.moveTo(0,-15);ctx.lineTo(12,0);ctx.lineTo(0,15);ctx.lineTo(-12,0);
-  ctx.closePath();ctx.fill();
+  ctx.moveTo(0,-15);
+  ctx.lineTo(12,0);
+  ctx.lineTo(0,15);
+  ctx.lineTo(-12,0);
+  ctx.closePath();
+  ctx.fill();
+
   ctx.fillStyle="#d8ffff";
-  ctx.beginPath();ctx.moveTo(0,-10);ctx.lineTo(4,0);ctx.lineTo(0,8);ctx.lineTo(-4,0);ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(0,-10);
+  ctx.lineTo(4,0);
+  ctx.lineTo(0,8);
+  ctx.lineTo(-4,0);
+  ctx.fill();
+
  }else{
-  ctx.shadowBlur=16;ctx.shadowColor="#ff455e";
+  ctx.shadowBlur=16;
+  ctx.shadowColor="#ff455e";
   ctx.fillStyle="#b83c4f";
-  ctx.beginPath();ctx.arc(0,0,o.r,0,Math.PI*2);ctx.fill();
+
+  ctx.beginPath();
+  ctx.arc(0,0,o.r,0,Math.PI*2);
+  ctx.fill();
+
   ctx.fillStyle="#ff9b75";
-  ctx.beginPath();ctx.arc(-5,-5,5,0,Math.PI*2);ctx.fill();
-  ctx.strokeStyle="#ff9a74";ctx.lineWidth=3;
-  ctx.beginPath();ctx.moveTo(0,-o.r);ctx.lineTo(6,-o.r-9);ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(-5,-5,5,0,Math.PI*2);
+  ctx.fill();
+
+  ctx.strokeStyle="#ff9a74";
+  ctx.lineWidth=3;
+  ctx.beginPath();
+  ctx.moveTo(0,-o.r);
+  ctx.lineTo(6,-o.r-9);
+  ctx.stroke();
  }
+
  ctx.restore();
 }
 
+/* UPDATE GAME */
+
 function update(dt){
  if(state!=="playing")return;
- frame++;
- if(invincible>0)invincible-=dt;
 
- // Increase difficulty gradually
+ frame++;
+
+ if(invincible>0){
+  invincible=Math.max(0,invincible-dt);
+ }
+
+ const speedFactor=dt/16.67;
+
  level=1+Math.floor(score/15);
+
  const spawnDelay=Math.max(230,660-level*38);
+
  spawnTimer+=dt;
+
  if(spawnTimer>=spawnDelay){
   spawnTimer=0;
   spawnObject();
-  if(level>=4&&Math.random()<.22)spawnObject();
+
+  if(level>=4&&Math.random()<.22){
+   spawnObject();
+  }
  }
+
  updateHUD();
 
- const speedFactor=dt/16.67;
  for(let i=objects.length-1;i>=0;i--){
   const o=objects[i];
+
   o.y+=o.speed*speedFactor;
   o.x+=o.drift*speedFactor;
   o.rotation+=o.spin*speedFactor;
 
-  const dx=o.x-hole.x,dy=o.y-hole.y;
+  const dx=o.x-hole.x;
+  const dy=o.y-hole.y;
   const distance=Math.hypot(dx,dy);
 
   if(distance<hole.r+o.r+7){
+
    if(o.type==="meteor"){
+
     if(invincible<=0){
      lives--;
      invincible=1500;
+
      burst(o.x,o.y,"#ff536c",22);
      soundHit();
      showToast("☄️ METEOR HIT! -1 LIFE");
+
      updateHUD();
-     if(lives<=0){objects.splice(i,1);endGame();return}
+
+     if(lives<=0){
+      objects.splice(i,1);
+      endGame();
+      return;
+     }
+
     }else{
      burst(o.x,o.y,"#ffd166",10);
     }
+
    }else if(o.type==="crystal"){
+
     score+=5;
     burst(o.x,o.y,"#35dfff",18);
     soundCollect();
     showToast("💎 BONUS +5");
+
    }else{
+
     score++;
     burst(o.x,o.y,"#ffe16b",9);
     tone(650,.06);
    }
+
+   if(score>best){
+    best=score;
+    saveBest();
+   }
+
    objects.splice(i,1);
    continue;
   }
-  if(o.y>H+45){objects.splice(i,1)}
+
+  if(o.y>H+45){
+   objects.splice(i,1);
+  }
  }
+
  for(let i=particles.length-1;i>=0;i--){
   const p=particles[i];
-  p.x+=p.vx*speedFactor;p.y+=p.vy*speedFactor;
+
+  p.x+=p.vx*speedFactor;
+  p.y+=p.vy*speedFactor;
   p.life-=speedFactor;
-  if(p.life<=0)particles.splice(i,1);
+
+  if(p.life<=0){
+   particles.splice(i,1);
+  }
  }
 }
+
+/* DRAW PARTICLES */
 
 function drawParticles(){
  particles.forEach(p=>{
   ctx.globalAlpha=Math.max(0,p.life/p.max);
   ctx.fillStyle=p.color;
-  ctx.shadowBlur=10;ctx.shadowColor=p.color;
-  ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();
+  ctx.shadowBlur=10;
+  ctx.shadowColor=p.color;
+
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+  ctx.fill();
  });
- ctx.globalAlpha=1;ctx.shadowBlur=0;
+
+ ctx.globalAlpha=1;
+ ctx.shadowBlur=0;
 }
+
+/* BACKGROUND */
+
 function drawBackground(){
  ctx.clearRect(0,0,W,H);
- const g=ctx.createRadialGradient(W*.5,H*.4,10,W*.5,H*.4,W*.8);
+
+ const g=ctx.createRadialGradient(
+  W*.5,H*.4,10,
+  W*.5,H*.4,W*.8
+ );
+
  g.addColorStop(0,"rgba(24,48,91,.18)");
  g.addColorStop(1,"rgba(2,5,16,0)");
- ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+
+ ctx.fillStyle=g;
+ ctx.fillRect(0,0,W,H);
 }
+
 function drawSpace(){
  sctx.clearRect(0,0,innerWidth,innerHeight);
+
  stars.forEach(s=>{
   s.y+=s.speed;
-  if(s.y>innerHeight){s.y=0;s.x=Math.random()*innerWidth}
+
+  if(s.y>innerHeight){
+   s.y=0;
+   s.x=Math.random()*innerWidth;
+  }
+
   sctx.globalAlpha=s.alpha*(.65+.35*Math.sin(Date.now()*.001+s.x));
   sctx.fillStyle="#b9d9ff";
-  sctx.beginPath();sctx.arc(s.x,s.y,s.size,0,Math.PI*2);sctx.fill();
+
+  sctx.beginPath();
+  sctx.arc(s.x,s.y,s.size,0,Math.PI*2);
+  sctx.fill();
  });
+
  sctx.globalAlpha=1;
 }
+
+/* MAIN LOOP */
 
 function loop(now){
  const dt=Math.min(now-lastTime||16,40);
  lastTime=now;
+
  drawSpace();
  drawBackground();
- if(state==="playing"||state==="paused"||state==="over"){
-  objects.forEach(drawObject);
-  drawParticles();
-  drawHole(dt);
-  update(dt);
- }else{
-  drawHole(dt);
- }
+
+ objects.forEach(drawObject);
+ drawParticles();
+
+ drawHole(dt);
+ update(dt);
+
  requestAnimationFrame(loop);
 }
+
+/* BUTTONS */
 
 $("startBtn").addEventListener("click",newGame);
 $("againBtn").addEventListener("click",newGame);
 $("restartPause").addEventListener("click",newGame);
 $("resumeBtn").addEventListener("click",pauseGame);
-$("pauseBtn").addEventListener("click",()=>{
- if(state==="playing"||state==="paused")pauseGame();
-});
-$("soundBtn").addEventListener("click",()=>{
- soundOn=!soundOn;
- $("soundBtn").textContent=soundOn?"🔊":"🔇";
-});
 
-document.addEventListener("keydown",e=>{
- if(e.code==="Escape"||e.code==="KeyP"){
-  if(state==="playing"||state==="paused")pauseGame();
+$("pauseBtn").addEventListener("click",()=>{
+ if(state==="playing"||state==="paused"){
+  pauseGame();
  }
 });
 
+$("soundBtn").addEventListener("click",()=>{
+ soundOn=!soundOn;
+
+ $("soundBtn").textContent=soundOn?"🔊":"🔇";
+ $("soundBtn").setAttribute(
+  "aria-label",
+  soundOn?"Turn sound off":"Turn sound on"
+ );
+
+ if(soundOn)tone(700,.1);
+});
+
+/* INITIALIZATION */
+
 resize();
-hole.x=W/2;hole.y=H*.72;
+
+hole.x=W/2;
+hole.y=H*.72;
+
+$("best").textContent=best;
+updateHUD();
+
+lastTime=performance.now();
 requestAnimationFrame(loop);
+
 })();
 </script>
+
 </body>
 </html>
