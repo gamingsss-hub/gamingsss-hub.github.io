@@ -2,1390 +2,948 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#07121d">
-
-<title>Neon Arena 3D – Free Aim Trainer Game | Toolora AI</title>
-<meta name="description" content="Play Neon Arena 3D, a futuristic free aim trainer game. Test your speed, accuracy, reaction time and reflexes with multiple difficulty levels.">
-<meta name="keywords" content="aim trainer, reaction time game, reflex game, target practice, arcade game">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://gamingsss-hub.github.io/aim-trainer.html">
-
-<meta property="og:title" content="Neon Arena 3D – Aim Trainer">
-<meta property="og:description" content="Enter the futuristic arena and test your reflexes.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://gamingsss-hub.github.io/aim-trainer.html">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<style>
-:root{
---bg:#050d16;
---panel:#0b1b29;
---cyan:#43f5ff;
---blue:#258bff;
---orange:#ffad55;
---text:#eafaff;
---muted:#8ca8b8;
---line:rgba(105,218,255,.17);
-}
-
-*{box-sizing:border-box}
-
-body{
-margin:0;
-min-height:100vh;
-overflow-x:hidden;
-background:
-radial-gradient(ellipse at 50% -15%,rgba(20,142,196,.2),transparent 55%),
-linear-gradient(180deg,#071622,#030910 80%);
-color:var(--text);
-font-family:'Rajdhani',sans-serif;
-}
-
-button{font:inherit;cursor:pointer}
-
-.topbar{
-height:68px;
-padding:0 5%;
-display:flex;
-align-items:center;
-justify-content:space-between;
-border-bottom:1px solid var(--line);
-background:rgba(3,12,20,.88);
-backdrop-filter:blur(15px);
-}
-
-.brand{
-display:flex;
-align-items:center;
-gap:11px;
-color:white;
-text-decoration:none;
-}
-
-.brand-mark{
-width:37px;
-height:37px;
-border:1px solid var(--cyan);
-border-radius:10px;
-display:grid;
-place-items:center;
-color:var(--cyan);
-font-size:22px;
-box-shadow:0 0 18px rgba(67,245,255,.2);
-}
-
-.brand-name{
-font:800 15px 'Orbitron';
-letter-spacing:1.5px;
-}
-
-.brand-name span{color:var(--cyan)}
-
-.top-links{display:flex;gap:22px}
-
-.top-links a{
-color:#a8bfcc;
-text-decoration:none;
-font-weight:700;
-}
-
-.top-links a:hover{color:var(--cyan)}
-
-.page{
-width:min(1180px,94%);
-margin:auto;
-padding:32px 0 55px;
-}
-
-.heading{text-align:center;margin-bottom:25px}
-
-.eyebrow{
-color:var(--cyan);
-font:700 10px 'Orbitron';
-letter-spacing:4px;
-margin-bottom:12px;
-}
-
-h1{
-font:900 clamp(27px,5vw,46px) 'Orbitron';
-margin:0;
-}
-
-h1 span{
-color:var(--cyan);
-text-shadow:0 0 25px rgba(67,245,255,.4);
-}
-
-.subtitle{
-color:var(--muted);
-font-size:17px;
-margin-top:12px;
-}
-
-.game-shell{
-background:linear-gradient(145deg,rgba(14,36,52,.97),rgba(5,15,25,.98));
-border:1px solid rgba(80,208,242,.25);
-border-radius:20px;
-padding:17px;
-box-shadow:0 20px 70px rgba(0,0,0,.4);
-}
-
-.hud{
-display:grid;
-grid-template-columns:repeat(4,1fr);
-gap:10px;
-margin-bottom:14px;
-}
-
-.stat{
-border:1px solid var(--line);
-background:rgba(3,15,25,.8);
-border-radius:12px;
-padding:12px;
-text-align:center;
-}
-
-.stat-label{
-font:600 9px 'Orbitron';
-color:var(--muted);
-letter-spacing:1.4px;
-}
-
-.stat-value{
-font:800 25px 'Orbitron';
-margin-top:6px;
-}
-
-.cyan{color:var(--cyan)}
-.orange{color:var(--orange)}
-
-.arena-wrap{
-position:relative;
-overflow:hidden;
-border-radius:14px;
-border:1px solid rgba(67,245,255,.3);
-background:#06131e;
-isolation:isolate;
-}
-
-#arena{
-width:100%;
-height:clamp(340px,53vw,560px);
-display:block;
-touch-action:manipulation;
-cursor:crosshair;
-}
-
-.arena-top{
-position:absolute;
-top:13px;
-left:15px;
-right:15px;
-display:flex;
-justify-content:space-between;
-pointer-events:none;
-}
-
-.live-tag{
-font:700 10px 'Orbitron';
-color:var(--cyan);
-background:rgba(2,15,24,.8);
-border:1px solid var(--line);
-padding:8px 11px;
-border-radius:7px;
-}
-
-.arena-message{
-position:absolute;
-inset:0;
-display:flex;
-align-items:center;
-justify-content:center;
-flex-direction:column;
-text-align:center;
-padding:20px;
-background:rgba(3,12,20,.72);
-}
-
-.arena-message.hidden{display:none}
-
-.message-title{
-font:900 clamp(22px,4vw,34px) 'Orbitron';
-}
-
-.message-title span{color:var(--cyan)}
-
-.message-text{
-font-size:17px;
-color:#aac2cf;
-margin-top:10px;
-}
-
-.controls{
-display:flex;
-justify-content:space-between;
-flex-wrap:wrap;
-gap:12px;
-margin-top:14px;
-}
-
-.control-left,.control-right{
-display:flex;
-gap:9px;
-flex-wrap:wrap;
-}
-
-.btn{
-border:1px solid var(--line);
-border-radius:9px;
-padding:11px 17px;
-background:#102638;
-color:#e8faff;
-font-weight:700;
-font-size:15px;
-transition:.2s;
-min-height:42px;
-}
-
-.btn:hover{
-border-color:var(--cyan);
-transform:translateY(-2px);
-}
-
-.btn.primary{
-color:#03131a;
-background:linear-gradient(120deg,#43f5ff,#4ba6ff);
-border:0;
-}
-
-.btn:disabled{
-opacity:.4;
-cursor:not-allowed;
-transform:none;
-}
-
-.settings{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:14px;
-margin-top:17px;
-}
-
-.setting-card{
-background:rgba(4,16,26,.8);
-border:1px solid var(--line);
-border-radius:12px;
-padding:15px;
-}
-
-.setting-title{
-font:700 10px 'Orbitron';
-letter-spacing:1.4px;
-color:var(--muted);
-margin-bottom:11px;
-}
-
-.segment{
-display:flex;
-gap:7px;
-flex-wrap:wrap;
-}
-
-.segment button{
-background:#102334;
-border:1px solid var(--line);
-border-radius:7px;
-padding:8px 13px;
-color:#b6cbd5;
-font-weight:700;
-}
-
-.segment button.active{
-color:#06131c;
-background:var(--cyan);
-border-color:var(--cyan);
-}
-
-.segment button:disabled{
-opacity:.45;
-cursor:not-allowed;
-}
-
-.help-row{
-display:flex;
-justify-content:space-between;
-gap:15px;
-flex-wrap:wrap;
-color:var(--muted);
-font-size:14px;
-margin:14px 2px 0;
-}
-
-kbd{
-background:#183044;
-border:1px solid #315269;
-border-radius:4px;
-padding:2px 6px;
-color:#d9f8ff;
-}
-
-.result-panel{
-display:none;
-margin-top:18px;
-padding:22px;
-border:1px solid rgba(67,245,255,.3);
-border-radius:14px;
-background:linear-gradient(135deg,rgba(9,37,52,.95),rgba(8,18,31,.98));
-}
-
-.result-panel.show{
-display:block;
-animation:rise .35s ease;
-}
-
-@keyframes rise{
-from{opacity:0;transform:translateY(10px)}
-to{opacity:1;transform:translateY(0)}
-}
-
-.result-heading{
-text-align:center;
-font:800 22px 'Orbitron';
-margin-bottom:18px;
-}
-
-.result-heading span{color:var(--cyan)}
-
-.result-grid{
-display:grid;
-grid-template-columns:repeat(4,1fr);
-gap:10px;
-}
-
-.result-item{
-text-align:center;
-background:rgba(2,13,22,.65);
-padding:13px 7px;
-border-radius:9px;
-}
-
-.result-item strong{
-display:block;
-font:800 22px 'Orbitron';
-color:var(--cyan);
-}
-
-.result-item small{
-color:var(--muted);
-font-size:12px;
-}
-
-.result-actions{
-display:flex;
-justify-content:center;
-gap:10px;
-flex-wrap:wrap;
-margin-top:18px;
-}
-
-.content-section{
-margin-top:35px;
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:16px;
-}
-
-.info-card{
-background:rgba(9,25,38,.7);
-border:1px solid var(--line);
-border-radius:14px;
-padding:20px;
-}
-
-.info-card h2{
-font:700 15px 'Orbitron';
-color:var(--cyan);
-margin:0 0 10px;
-}
-
-.info-card p,.info-card li{
-color:#a9bfca;
-font-size:16px;
-line-height:1.6;
-}
-
-.info-card ul{padding-left:19px}
-
-footer{
-border-top:1px solid var(--line);
-padding:22px 5%;
-text-align:center;
-color:#7894a3;
-font-size:14px;
-}
-
-footer a{
-color:var(--cyan);
-text-decoration:none;
-}
-
-@media(max-width:650px){
-.topbar{height:60px;padding:0 4%}
-.top-links{gap:11px}
-.top-links a{font-size:13px}
-.brand-name{font-size:12px}
-.page{padding-top:25px}
-.game-shell{padding:10px;border-radius:14px}
-.hud{grid-template-columns:repeat(2,1fr);gap:7px}
-.stat{padding:9px}
-.stat-value{font-size:21px}
-#arena{height:420px}
-.settings{grid-template-columns:1fr}
-.controls{align-items:stretch}
-.control-left,.control-right{width:100%}
-.control-left .btn,.control-right .btn{flex:1}
-.result-grid{grid-template-columns:repeat(2,1fr)}
-.content-section{grid-template-columns:1fr}
-}
-
-@media(prefers-reduced-motion:reduce){
-*,*:before,*:after{
-animation-duration:.01ms!important;
-transition-duration:.01ms!important;
-}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b16">
+
+  <title>Free Online Aim Trainer Game – Test Your Accuracy | Toolora AI</title>
+  <meta name="description" content="Play a free online aim trainer game with neon targets. Test your clicking accuracy, reaction time and reflexes with 3 difficulty levels and timed challenges.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://gamingsss-hub.github.io/aim-trainer.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Online Aim Trainer Game | Toolora AI">
+  <meta property="og:description" content="Challenge your clicking accuracy and reaction time in this free neon arcade target game.">
+  <meta property="og:url" content="https://gamingsss-hub.github.io/aim-trainer.html">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Free Online Aim Trainer Game | Toolora AI">
+  <meta name="twitter:description" content="Play a free neon target-clicking game and test your accuracy and reaction time.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #080b16;
+      --panel: rgba(17, 24, 43, .88);
+      --cyan: #00eaff;
+      --blue: #5577ff;
+      --orange: #ff8a35;
+      --text: #f2f7ff;
+      --muted: #8995ad;
+      --border: rgba(0, 234, 255, .16);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 15% 0%, rgba(36, 72, 160, .2), transparent 38%),
+        radial-gradient(ellipse at 90% 30%, rgba(0, 234, 255, .08), transparent 32%),
+        var(--bg);
+      font-family: "Rajdhani", sans-serif;
+    }
+
+    button, select { font: inherit; }
+
+    a { color: inherit; text-decoration: none; }
+
+    .topbar {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6%;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      background: rgba(8,11,22,.82);
+    }
+
+    .brand {
+      font-family: Orbitron, sans-serif;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .brand span { color: var(--cyan); }
+
+    .nav {
+      display: flex;
+      gap: 26px;
+      color: #aeb8cb;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .nav a:hover { color: var(--cyan); }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: auto;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 52px 12px 26px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--cyan);
+      border: 1px solid var(--border);
+      background: rgba(0,234,255,.06);
+      border-radius: 30px;
+      padding: 7px 15px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    h1 {
+      font-family: Orbitron, sans-serif;
+      font-size: clamp(27px, 5vw, 48px);
+      line-height: 1.2;
+      margin: 20px 0 12px;
+    }
+
+    h1 span {
+      color: var(--cyan);
+      text-shadow: 0 0 24px rgba(0,234,255,.3);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .game-panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 18px 65px rgba(0,0,0,.32);
+    }
+
+    .hud {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 17px;
+    }
+
+    .hud-card {
+      padding: 12px;
+      background: rgba(255,255,255,.035);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 11px;
+      text-align: center;
+    }
+
+    .hud-card small {
+      color: var(--muted);
+      display: block;
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .hud-card strong {
+      display: block;
+      margin-top: 4px;
+      color: var(--cyan);
+      font-family: Orbitron, sans-serif;
+      font-size: clamp(18px, 3vw, 25px);
+    }
+
+    .arena-wrap {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      height: 440px;
+      border: 1px solid rgba(0,234,255,.25);
+      border-radius: 13px;
+      background:
+        linear-gradient(rgba(0,234,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,234,255,.035) 1px, transparent 1px),
+        radial-gradient(ellipse at center, #14243b, #080e1d 72%);
+      background-size: 35px 35px, 35px 35px, auto;
+      cursor: crosshair;
+      touch-action: manipulation;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      background: rgba(5,9,20,.72);
+      backdrop-filter: blur(5px);
+    }
+
+    .overlay.hidden { display: none; }
+
+    .overlay-content h2 {
+      font-family: Orbitron, sans-serif;
+      font-size: clamp(22px, 4vw, 34px);
+      margin: 0 0 10px;
+    }
+
+    .overlay-content p {
+      color: #aab7cc;
+      font-size: 17px;
+      margin: 0 0 20px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .btn {
+      border: 0;
+      padding: 11px 23px;
+      border-radius: 8px;
+      color: #06111b;
+      background: var(--cyan);
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      transition: .2s;
+      box-shadow: 0 0 18px rgba(0,234,255,.14);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 25px rgba(0,234,255,.3);
+    }
+
+    .btn.secondary {
+      color: var(--text);
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: none;
+    }
+
+    .btn.orange {
+      background: var(--orange);
+      color: #1b0b02;
+    }
+
+    select {
+      background: #111b2d;
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 8px;
+      padding: 10px 13px;
+      outline: none;
+    }
+
+    .control-label {
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .result-card {
+      background: rgba(255,255,255,.035);
+      border: 1px solid rgba(255,255,255,.07);
+      padding: 15px;
+      border-radius: 10px;
+    }
+
+    .result-card small { color: var(--muted); }
+
+    .result-card strong {
+      display: block;
+      font-family: Orbitron, sans-serif;
+      color: var(--cyan);
+      font-size: 20px;
+      margin-top: 5px;
+    }
+
+    .content-section {
+      margin: 28px 0;
+      padding: 25px;
+      border: 1px solid rgba(255,255,255,.08);
+      background: rgba(17,24,43,.7);
+      border-radius: 15px;
+    }
+
+    .content-section h2 {
+      font-family: Orbitron, sans-serif;
+      font-size: 21px;
+      margin: 0 0 12px;
+    }
+
+    .content-section p,
+    .content-section li {
+      color: #aeb9cc;
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    .content-section h3 {
+      color: #eaf6ff;
+      margin: 20px 0 5px;
+      font-size: 19px;
+    }
+
+    .content-section ul { padding-left: 22px; }
+
+    .faq-item {
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding: 13px 0;
+    }
+
+    .faq-item h3 { margin: 0 0 5px; }
+
+    .faq-item p { margin: 0; }
+
+    footer {
+      text-align: center;
+      color: #748198;
+      padding: 25px 12px 35px;
+      border-top: 1px solid rgba(255,255,255,.07);
+      margin-top: 40px;
+    }
+
+    footer a { color: var(--cyan); }
+
+    @media(max-width:650px) {
+      .topbar { padding: 0 4%; height: 62px; }
+      .brand { font-size: 15px; }
+      .nav { gap: 12px; font-size: 14px; }
+      .hero { padding-top: 38px; }
+      .game-panel { padding: 11px; }
+      .hud { gap: 6px; }
+      .hud-card { padding: 9px 4px; }
+      .hud-card small { font-size: 10px; }
+      .arena-wrap { height: 390px; }
+      .result-grid { grid-template-columns: repeat(2, 1fr); }
+      .content-section { padding: 18px; }
+    }
+
+    @media(max-width:390px) {
+      .nav { gap: 8px; font-size: 12px; }
+      .arena-wrap { height: 340px; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Neon Arena Aim Trainer",
+    "url": "https://gamingsss-hub.github.io/aim-trainer.html",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript and a modern web browser",
+    "description": "A free browser-based arcade target-clicking game for testing clicking accuracy, reaction time and reflexes.",
+    "isAccessibleForFree": true
+  }
+  </script>
 </head>
 
 <body>
-
-<header class="topbar">
-<a class="brand" href="index.html">
-<div class="brand-mark">✦</div>
-<div class="brand-name">TOOLORA <span>AI</span></div>
-</a>
-
-<nav class="top-links">
-<a href="index.html">Home</a>
-<a href="aim-trainer.html">Aim Trainer</a>
-<a href="faq.html">Help</a>
-</nav>
-</header>
-
-<main class="page">
-
-<div class="heading">
-<div class="eyebrow">ARCADE SIMULATION // TRAINING MODULE 01</div>
-<h1>NEON <span>ARENA 3D</span></h1>
-<p class="subtitle">Enter the holographic arena. Test your reflexes. Beat your best.</p>
-</div>
-
-<section class="game-shell">
-
-<div class="hud">
-<div class="stat">
-<div class="stat-label">SCORE</div>
-<div class="stat-value cyan" id="score">0000</div>
-</div>
-
-<div class="stat">
-<div class="stat-label">TIME LEFT</div>
-<div class="stat-value orange" id="time">30.0</div>
-</div>
-
-<div class="stat">
-<div class="stat-label">ACCURACY</div>
-<div class="stat-value" id="accuracy">100%</div>
-</div>
-
-<div class="stat">
-<div class="stat-label">COMBO</div>
-<div class="stat-value cyan" id="combo">x0</div>
-</div>
-</div>
-
-<div class="arena-wrap">
-
-<canvas id="arena" aria-label="Interactive arcade target arena"></canvas>
-
-<div class="arena-top">
-<div class="live-tag">✦ NEON ARENA</div>
-<div class="live-tag" id="arenaMode">NORMAL // 30 SEC</div>
-</div>
-
-<div class="arena-message" id="overlay">
-<div class="message-title">READY TO <span>ENTER?</span></div>
-<div class="message-text">Hit the glowing energy targets. Avoid empty clicks.</div>
-</div>
-
-</div>
-
-<div class="controls">
-
-<div class="control-left">
-<button class="btn primary" id="startBtn">▶ START GAME</button>
-<button class="btn" id="pauseBtn" disabled>Ⅱ PAUSE</button>
-<button class="btn" id="resetBtn">↻ RESET</button>
-</div>
-
-<div class="control-right">
-<button class="btn" id="soundBtn" aria-pressed="false">♫ SOUND OFF</button>
-<button class="btn" id="fullBtn">⛶ FULLSCREEN</button>
-</div>
-
-</div>
-
-<div class="settings">
-
-<div class="setting-card">
-<div class="setting-title">GAME DURATION</div>
-<div class="segment" id="durationOptions">
-<button data-value="15">15 SEC</button>
-<button data-value="30" class="active">30 SEC</button>
-<button data-value="60">60 SEC</button>
-</div>
-</div>
-
-<div class="setting-card">
-<div class="setting-title">ARENA DIFFICULTY</div>
-<div class="segment" id="difficultyOptions">
-<button data-value="easy">EASY</button>
-<button data-value="normal" class="active">NORMAL</button>
-<button data-value="hard">HARD</button>
-</div>
-</div>
-
-</div>
-
-<div class="help-row">
-<span>◉ Click / tap the glowing targets to score points.</span>
-<span><kbd>P</kbd> Pause &nbsp; <kbd>R</kbd> Restart</span>
-</div>
-
-<div class="result-panel" id="resultPanel">
-
-<div class="result-heading">ARENA <span>REPORT</span></div>
-
-<div class="result-grid">
-
-<div class="result-item"><strong id="finalScore">0</strong><small>FINAL SCORE</small></div>
-<div class="result-item"><strong id="finalAccuracy">0%</strong><small>ACCURACY</small></div>
-<div class="result-item"><strong id="finalHits">0</strong><small>TARGET HITS</small></div>
-<div class="result-item"><strong id="finalReaction">0 ms</strong><small>AVG REACTION</small></div>
-<div class="result-item"><strong id="finalMisses">0</strong><small>MISSES</small></div>
-<div class="result-item"><strong id="finalCombo">0</strong><small>BEST COMBO</small></div>
-<div class="result-item"><strong id="finalRate">0</strong><small>HITS / MIN</small></div>
-<div class="result-item"><strong id="finalBest">0</strong><small>PERSONAL BEST</small></div>
-
-</div>
-
-<div class="result-actions">
-<button class="btn primary" id="playAgain">↻ PLAY AGAIN</button>
-<button class="btn" id="copyResult">▣ COPY RESULT</button>
-</div>
-
-</div>
-
-</section>
-
-<section class="content-section">
-
-<article class="info-card">
-<h2>HOW TO PLAY</h2>
-<ul>
-<li>Choose your game duration and difficulty.</li>
-<li>Press Start Game to enter the arena.</li>
-<li>Click or tap glowing targets.</li>
-<li>Build combos with consecutive hits.</li>
-<li>Avoid empty clicks and improve your accuracy.</li>
-</ul>
-</article>
-
-<article class="info-card">
-<h2>ABOUT NEON ARENA</h2>
-<p>Neon Arena 3D is a futuristic browser-based arcade reflex game. Experience animated energy targets, a perspective arena and fast-paced target challenges.</p>
-<p>Your personal best is stored locally in your browser. No account is required.</p>
-</article>
-
-</section>
-
-</main>
-
-<footer>
-<p>© 2026 Toolora AI · <a href="privacy.html">Privacy Policy</a> · <a href="contact.html">Contact</a></p>
-</footer>
-
-<script>
-(() => {
-"use strict";
-
-const $ = id => document.getElementById(id);
-const canvas = $("arena");
-const ctx = canvas.getContext("2d");
-
-const state = {
-running:false,
-paused:false,
-finished:false,
-duration:30,
-timeLeft:30,
-difficulty:"normal",
-score:0,
-hits:0,
-misses:0,
-combo:0,
-bestCombo:0,
-reactions:[],
-targets:[],
-particles:[],
-startAt:0,
-lastFrame:0,
-lastSpawn:0,
-pauseAt:0,
-pausedTotal:0,
-sound:false,
-audio:null,
-raf:0,
-width:0,
-height:0,
-best:Math.max(0,Number(localStorage.getItem("toolora_aim_best")||0))
-};
-
-const config = {
-easy:{radius:31,speed:.7,interval:1100,points:100,lifetime:4000,maxTargets:3},
-normal:{radius:25,speed:1,interval:850,points:120,lifetime:3000,maxTargets:3},
-hard:{radius:19,speed:1.3,interval:650,points:150,lifetime:2400,maxTargets:4}
-};
-
-function rand(min,max){
-return Math.random()*(max-min)+min;
-}
-
-function resizeCanvas(){
-const rect=canvas.getBoundingClientRect();
-const dpr=Math.min(window.devicePixelRatio||1,2);
-
-state.width=rect.width;
-state.height=rect.height;
-
-canvas.width=Math.round(rect.width*dpr);
-canvas.height=Math.round(rect.height*dpr);
-
-ctx.setTransform(dpr,0,0,dpr,0,0);
-
-state.targets.forEach(t=>{
-t.x=Math.min(Math.max(t.x,t.radius*1.5),state.width-t.radius*1.5);
-t.y=Math.min(Math.max(t.y,state.height*.2),state.height*.85);
-});
-
-drawArena(performance.now());
-}
-
-window.addEventListener("resize",resizeCanvas);
-
-function drawBackground(now){
-const w=state.width;
-const h=state.height;
-const horizon=h*.49;
-
-const gradient=ctx.createLinearGradient(0,0,0,h);
-gradient.addColorStop(0,"#102d40");
-gradient.addColorStop(.5,"#0a1c2b");
-gradient.addColorStop(1,"#030a12");
-
-ctx.fillStyle=gradient;
-ctx.fillRect(0,0,w,h);
-
-const glow=ctx.createRadialGradient(w*.5,h*.4,2,w*.5,h*.4,w*.55);
-glow.addColorStop(0,"rgba(38,174,205,.18)");
-glow.addColorStop(1,"rgba(2,12,20,0)");
-
-ctx.fillStyle=glow;
-ctx.fillRect(0,0,w,h);
-
-ctx.fillStyle="#071722";
-ctx.beginPath();
-ctx.moveTo(0,horizon);
-ctx.lineTo(w,horizon);
-ctx.lineTo(w,h);
-ctx.lineTo(0,h);
-ctx.closePath();
-ctx.fill();
-
-ctx.save();
-ctx.beginPath();
-ctx.rect(0,horizon,w,h-horizon);
-ctx.clip();
-
-ctx.strokeStyle="rgba(48,202,231,.22)";
-ctx.lineWidth=1;
-
-for(let i=-12;i<=12;i++){
-ctx.beginPath();
-ctx.moveTo(w/2+i*2,horizon);
-ctx.lineTo(w/2+i*w*.105,h);
-ctx.stroke();
-}
-
-for(let j=0;j<15;j++){
-const p=j/14;
-const y=horizon+(h-horizon)*p*p;
-ctx.beginPath();
-ctx.moveTo(0,y);
-ctx.lineTo(w,y);
-ctx.stroke();
-}
-
-const scan=(now*.00009)%1;
-const sy=horizon+(h-horizon)*scan*scan;
-
-ctx.strokeStyle="rgba(67,245,255,.4)";
-ctx.shadowColor="#43f5ff";
-ctx.shadowBlur=10;
-ctx.beginPath();
-ctx.moveTo(0,sy);
-ctx.lineTo(w,sy);
-ctx.stroke();
-
-ctx.restore();
-
-for(let side=0;side<2;side++){
-const x=side===0?w*.07:w*.93;
-
-ctx.fillStyle="rgba(10,45,63,.8)";
-ctx.beginPath();
-
-if(side===0){
-ctx.moveTo(0,h*.18);
-ctx.lineTo(x,h*.28);
-ctx.lineTo(x,h*.82);
-ctx.lineTo(0,h*.92);
-}else{
-ctx.moveTo(w,h*.18);
-ctx.lineTo(x,h*.28);
-ctx.lineTo(x,h*.82);
-ctx.lineTo(w,h*.92);
-}
-
-ctx.closePath();
-ctx.fill();
-
-ctx.strokeStyle="rgba(67,245,255,.35)";
-ctx.lineWidth=2;
-ctx.beginPath();
-ctx.moveTo(x,h*.28);
-ctx.lineTo(x,h*.82);
-ctx.stroke();
-}
-
-const pulse=1+Math.sin(now*.0018)*.025;
-
-ctx.save();
-ctx.translate(w/2,h*.43);
-ctx.scale(pulse,1);
-
-for(let i=0;i<3;i++){
-ctx.beginPath();
-ctx.ellipse(0,0,Math.min(w*.19,180)-i*13,Math.min(h*.21,110)-i*9,0,0,Math.PI*2);
-ctx.strokeStyle=`rgba(67,245,255,${.28-i*.06})`;
-ctx.lineWidth=2;
-ctx.shadowColor="#43f5ff";
-ctx.shadowBlur=12;
-ctx.stroke();
-}
-
-ctx.restore();
-}
-
-function drawTarget(t,now){
-const pulse=1+Math.sin(now*.008+t.phase)*.08;
-const r=t.radius*pulse;
-
-ctx.save();
-ctx.translate(t.x,t.y);
-ctx.scale(t.depth,t.depth);
-
-const halo=ctx.createRadialGradient(0,0,r*.15,0,0,r*2.2);
-halo.addColorStop(0,"rgba(67,245,255,.25)");
-halo.addColorStop(.55,"rgba(67,245,255,.08)");
-halo.addColorStop(1,"rgba(67,245,255,0)");
-
-ctx.fillStyle=halo;
-ctx.beginPath();
-ctx.arc(0,0,r*2.2,0,Math.PI*2);
-ctx.fill();
-
-const colors=["#43f5ff","#a3ffff","#238dff"];
-
-for(let i=0;i<3;i++){
-ctx.beginPath();
-ctx.arc(0,0,r*(1-i*.27),0,Math.PI*2);
-ctx.strokeStyle=colors[i];
-ctx.lineWidth=i===0?3:2;
-ctx.shadowColor=colors[i];
-ctx.shadowBlur=13;
-ctx.stroke();
-}
-
-const core=ctx.createRadialGradient(-r*.25,-r*.3,1,0,0,r*.72);
-core.addColorStop(0,"#e9ffff");
-core.addColorStop(.22,"#8effff");
-core.addColorStop(.62,"#1b9fb9");
-core.addColorStop(1,"#073d59");
-
-ctx.fillStyle=core;
-ctx.beginPath();
-ctx.arc(0,0,r*.68,0,Math.PI*2);
-ctx.fill();
-
-ctx.strokeStyle="rgba(255,255,255,.8)";
-ctx.lineWidth=1.3;
-ctx.stroke();
-
-ctx.fillStyle="rgba(255,255,255,.7)";
-ctx.beginPath();
-ctx.ellipse(-r*.2,-r*.27,r*.17,r*.09,-.6,0,Math.PI*2);
-ctx.fill();
-
-const a=now*.0015+t.phase;
-
-ctx.strokeStyle="rgba(161,255,255,.85)";
-ctx.lineWidth=2;
-ctx.beginPath();
-ctx.arc(0,0,r*1.5,a,a+Math.PI*.65);
-ctx.stroke();
-
-ctx.restore();
-}
-
-function drawParticles(now){
-state.particles=state.particles.filter(p=>now-p.born<550);
-
-for(const p of state.particles){
-const progress=(now-p.born)/550;
-
-ctx.globalAlpha=1-progress;
-ctx.fillStyle=p.color;
-ctx.shadowColor=p.color;
-ctx.shadowBlur=9;
-
-ctx.beginPath();
-ctx.arc(
-p.x+p.vx*progress*35,
-p.y+p.vy*progress*35,
-Math.max(1,p.size*(1-progress)),
-0,Math.PI*2
-);
-ctx.fill();
-}
-
-ctx.globalAlpha=1;
-ctx.shadowBlur=0;
-}
-
-function drawArena(now){
-if(!state.width||!state.height)return;
-
-drawBackground(now);
-
-[...state.targets]
-.sort((a,b)=>a.depth-b.depth)
-.forEach(t=>drawTarget(t,now));
-
-drawParticles(now);
-}
-
-function spawnTarget(now){
-const cfg=config[state.difficulty];
-const w=state.width;
-const h=state.height;
-
-if(w<100||h<100)return;
-
-const depth=rand(.8,1.2);
-const radius=cfg.radius;
-const margin=radius*1.6+10;
-
-const minY=Math.max(radius*1.6,h*.2);
-const maxY=Math.max(minY+10,h*.82);
-
-state.targets.push({
-x:rand(margin,Math.max(margin,w-margin)),
-y:rand(minY,maxY),
-radius,
-depth,
-born:now,
-phase:rand(0,Math.PI*2),
-vx:rand(-1,1)*cfg.speed*.35,
-vy:rand(-1,1)*cfg.speed*.25
-});
-}
-
-function addBurst(x,y){
-const now=performance.now();
-
-for(let i=0;i<16;i++){
-const angle=rand(0,Math.PI*2);
-const speed=rand(.5,2.5);
-
-state.particles.push({
-x,y,
-vx:Math.cos(angle)*speed,
-vy:Math.sin(angle)*speed,
-size:rand(2,5),
-born:now,
-color:Math.random()>.25?"#43f5ff":"#ffb45e"
-});
-}
-}
-
-function playTone(freq=600,duration=.07){
-if(!state.sound)return;
-
-try{
-const AudioContext=window.AudioContext||window.webkitAudioContext;
-
-if(!state.audio)state.audio=new AudioContext();
-
-if(state.audio.state==="suspended")state.audio.resume();
-
-const osc=state.audio.createOscillator();
-const gain=state.audio.createGain();
-
-osc.type="sine";
-osc.frequency.value=freq;
-
-gain.gain.setValueAtTime(.06,state.audio.currentTime);
-gain.gain.exponentialRampToValueAtTime(.001,state.audio.currentTime+duration);
-
-osc.connect(gain);
-gain.connect(state.audio.destination);
-
-osc.start();
-osc.stop(state.audio.currentTime+duration);
-}catch(e){}
-}
-
-function updateHUD(){
-$("score").textContent=String(state.score).padStart(4,"0");
-$("time").textContent=Math.max(0,state.timeLeft).toFixed(1);
-
-const total=state.hits+state.misses;
-const accuracy=total?Math.round(state.hits/total*100):100;
-
-$("accuracy").textContent=accuracy+"%";
-$("combo").textContent="x"+state.combo;
-
-$("arenaMode").textContent=
-state.difficulty.toUpperCase()+" // "+state.duration+" SEC";
-}
-
-function updateTargets(now,dt){
-const cfg=config[state.difficulty];
-
-for(let i=state.targets.length-1;i>=0;i--){
-const t=state.targets[i];
-
-const age=now-t.born;
-
-if(age>=cfg.lifetime){
-state.targets.splice(i,1);
-state.misses++;
-state.combo=0;
-continue;
-}
-
-const factor=dt*60;
-
-t.x+=t.vx*factor;
-t.y+=t.vy*factor;
-
-const margin=t.radius*1.4;
-
-if(t.x<margin||t.x>state.width-margin)t.vx*=-1;
-if(t.y<state.height*.19||t.y>state.height*.84)t.vy*=-1;
-
-t.x=Math.max(margin,Math.min(state.width-margin,t.x));
-t.y=Math.max(state.height*.19,Math.min(state.height*.84,t.y));
-}
-}
-
-function gameLoop(now){
-if(!state.running||state.paused)return;
-
-const dt=Math.min((now-state.lastFrame)/1000,.05);
-state.lastFrame=now;
-
-const elapsed=(now-state.startAt-state.pausedTotal)/1000;
-
-state.timeLeft=Math.max(0,state.duration-elapsed);
-
-const cfg=config[state.difficulty];
-
-updateTargets(now,dt);
-
-if(now-state.lastSpawn>=cfg.interval&&state.targets.length<cfg.maxTargets){
-spawnTarget(now);
-state.lastSpawn=now;
-}
-
-drawArena(now);
-updateHUD();
-
-if(state.timeLeft<=0){
-finishGame();
-return;
-}
-
-state.raf=requestAnimationFrame(gameLoop);
-}
-
-function lockSettings(locked){
-document.querySelectorAll("#durationOptions button,#difficultyOptions button")
-.forEach(button=>button.disabled=locked);
-}
-
-function startGame(){
-cancelAnimationFrame(state.raf);
-
-state.running=true;
-state.paused=false;
-state.finished=false;
-
-state.score=0;
-state.hits=0;
-state.misses=0;
-state.combo=0;
-state.bestCombo=0;
-
-state.reactions=[];
-state.targets=[];
-state.particles=[];
-
-state.timeLeft=state.duration;
-state.pausedTotal=0;
-
-const now=performance.now();
-
-state.startAt=now;
-state.lastFrame=now;
-state.lastSpawn=now;
-
-$("overlay").classList.add("hidden");
-$("resultPanel").classList.remove("show");
-
-$("startBtn").textContent="↻ RESTART";
-$("pauseBtn").disabled=false;
-$("pauseBtn").textContent="Ⅱ PAUSE";
-
-lockSettings(true);
-
-spawnTarget(now);
-updateHUD();
-
-state.raf=requestAnimationFrame(gameLoop);
-}
-
-function pauseGame(){
-if(!state.running||state.finished)return;
-
-if(!state.paused){
-state.paused=true;
-state.pauseAt=performance.now();
-
-cancelAnimationFrame(state.raf);
-
-$("pauseBtn").textContent="▶ RESUME";
-
-$("overlay").classList.remove("hidden");
-$("overlay").innerHTML=
-'<div class="message-title">GAME <span>PAUSED</span></div><div class="message-text">Resume whenever you are ready.</div>';
-
-}else{
-const now=performance.now();
-
-state.pausedTotal+=now-state.pauseAt;
-state.lastFrame=now;
-state.lastSpawn=now;
-
-state.paused=false;
-
-$("pauseBtn").textContent="Ⅱ PAUSE";
-$("overlay").classList.add("hidden");
-
-state.raf=requestAnimationFrame(gameLoop);
-}
-}
-
-function finishGame(){
-if(state.finished)return;
-
-state.running=false;
-state.paused=false;
-state.finished=true;
-
-cancelAnimationFrame(state.raf);
-
-state.timeLeft=0;
-
-state.best=Math.max(state.best,state.score);
-
-try{
-localStorage.setItem("toolora_aim_best",String(state.best));
-}catch(e){}
-
-const total=state.hits+state.misses;
-const accuracy=total?Math.round(state.hits/total*100):0;
-
-const avg=state.reactions.length?
-Math.round(state.reactions.reduce((a,b)=>a+b,0)/state.reactions.length):0;
-
-$("finalScore").textContent=state.score;
-$("finalAccuracy").textContent=accuracy+"%";
-$("finalHits").textContent=state.hits;
-$("finalReaction").textContent=avg+" ms";
-$("finalMisses").textContent=state.misses;
-$("finalCombo").textContent=state.bestCombo;
-$("finalRate").textContent=Math.round(state.hits/(state.duration/60));
-$("finalBest").textContent=state.best;
-
-$("resultPanel").classList.add("show");
-
-$("overlay").classList.remove("hidden");
-$("overlay").innerHTML=
-'<div class="message-title">SESSION <span>COMPLETE</span></div><div class="message-text">Your arena report is ready below.</div>';
-
-$("startBtn").textContent="▶ PLAY AGAIN";
-$("pauseBtn").disabled=true;
-
-lockSettings(false);
-
-updateHUD();
-drawArena(performance.now());
-}
-
-function resetGame(){
-cancelAnimationFrame(state.raf);
-
-state.running=false;
-state.paused=false;
-state.finished=false;
-
-state.score=0;
-state.hits=0;
-state.misses=0;
-state.combo=0;
-state.bestCombo=0;
-
-state.reactions=[];
-state.targets=[];
-state.particles=[];
-
-state.timeLeft=state.duration;
-state.pausedTotal=0;
-
-$("resultPanel").classList.remove("show");
-
-$("overlay").classList.remove("hidden");
-$("overlay").innerHTML=
-'<div class="message-title">READY TO <span>ENTER?</span></div><div class="message-text">Hit the glowing energy targets. Avoid empty clicks.</div>';
-
-$("startBtn").textContent="▶ START GAME";
-$("pauseBtn").disabled=true;
-$("pauseBtn").textContent="Ⅱ PAUSE";
-
-lockSettings(false);
-
-updateHUD();
-drawArena(performance.now());
-}
-
-function handleHit(event){
-if(!state.running||state.paused||state.finished)return;
-
-if(event.cancelable)event.preventDefault();
-
-const rect=canvas.getBoundingClientRect();
-
-const x=event.clientX-rect.left;
-const y=event.clientY-rect.top;
-
-let hitIndex=-1;
-
-for(let i=state.targets.length-1;i>=0;i--){
-const t=state.targets[i];
-
-const dx=x-t.x;
-const dy=y-t.y;
-
-const distance=Math.hypot(dx,dy);
-
-if(distance<t.radius*t.depth*1.12){
-hitIndex=i;
-break;
-}
-}
-
-if(hitIndex>=0){
-
-const t=state.targets.splice(hitIndex,1)[0];
-
-const reaction=Math.max(0,Math.round(performance.now()-t.born));
-
-state.reactions.push(reaction);
-
-state.hits++;
-state.combo++;
-
-state.bestCombo=Math.max(state.bestCombo,state.combo);
-
-const cfg=config[state.difficulty];
-
-const speedBonus=Math.max(0,Math.round((1200-reaction)/25));
-const comboBonus=Math.min(state.combo*5,100);
-
-state.score+=cfg.points+speedBonus+comboBonus;
-
-addBurst(t.x,t.y);
-playTone(650+Math.min(state.combo*18,300),.08);
-
-spawnTarget(performance.now());
-
-}else{
-
-state.misses++;
-state.combo=0;
-
-playTone(180,.06);
-
-state.particles.push({
-x,y,vx:0,vy:0,size:8,
-born:performance.now(),
-color:"#ff9d43"
-});
-
-}
-
-updateHUD();
-}
-
-canvas.addEventListener("pointerdown",handleHit,{passive:false});
-
-$("startBtn").addEventListener("click",startGame);
-$("pauseBtn").addEventListener("click",pauseGame);
-$("resetBtn").addEventListener("click",resetGame);
-$("playAgain").addEventListener("click",startGame);
-
-$("durationOptions").addEventListener("click",e=>{
-const b=e.target.closest("button[data-value]");
-
-if(!b||state.running)return;
-
-state.duration=Number(b.dataset.value);
-
-document.querySelectorAll("#durationOptions button")
-.forEach(x=>x.classList.toggle("active",x===b));
-
-resetGame();
-});
-
-$("difficultyOptions").addEventListener("click",e=>{
-const b=e.target.closest("button[data-value]");
-
-if(!b||state.running)return;
-
-state.difficulty=b.dataset.value;
-
-document.querySelectorAll("#difficultyOptions button")
-.forEach(x=>x.classList.toggle("active",x===b));
-
-resetGame();
-});
-
-$("soundBtn").addEventListener("click",()=>{
-state.sound=!state.sound;
-
-$("soundBtn").textContent=
-state.sound?"♫ SOUND ON":"♫ SOUND OFF";
-
-$("soundBtn").setAttribute("aria-pressed",String(state.sound));
-
-if(state.sound)playTone(600,.08);
-});
-
-$("fullBtn").addEventListener("click",async()=>{
-try{
-if(!document.fullscreenElement){
-await $("arena").parentElement.requestFullscreen();
-}else{
-await document.exitFullscreen();
-}
-}catch(e){
-$("fullBtn").textContent="FULLSCREEN UNAVAILABLE";
-}
-});
-
-document.addEventListener("fullscreenchange",()=>{
-$("fullBtn").textContent=
-document.fullscreenElement?"✕ EXIT FULLSCREEN":"⛶ FULLSCREEN";
-});
-
-document.addEventListener("keydown",e=>{
-if(["INPUT","TEXTAREA"].includes(document.activeElement.tagName))return;
-
-if(e.key.toLowerCase()==="p"&&state.running){
-pauseGame();
-}
-
-if(e.key.toLowerCase()==="r"){
-startGame();
-}
-});
-
-$("copyResult").addEventListener("click",async()=>{
-const text=
-`NEON ARENA 3D RESULTS
-
-Score: ${state.score}
-Accuracy: ${$("finalAccuracy").textContent}
-Hits: ${state.hits}
-Misses: ${state.misses}
-Average Reaction: ${$("finalReaction").textContent}
-Best Combo: ${state.bestCombo}
-Personal Best: ${state.best}
-
-Powered by Toolora AI`;
-
-try{
-await navigator.clipboard.writeText(text);
-
-$("copyResult").textContent="✓ COPIED";
-
-setTimeout(()=>{
-$("copyResult").textContent="▣ COPY RESULT";
-},1500);
-
-}catch(e){
-$("copyResult").textContent="COPY NOT AVAILABLE";
-}
-});
-
-document.addEventListener("visibilitychange",()=>{
-if(document.hidden&&state.running&&!state.paused){
-pauseGame();
-}
-});
-
-resizeCanvas();
-updateHUD();
-
-})();
-</script>
-
+  <header class="topbar">
+    <a class="brand" href="index.html">TOOLORA<span> AI</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="aim-trainer.html">Games</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">FREE BROWSER ARCADE GAME</span>
+      <h1>FREE ONLINE <span>AIM TRAINER</span></h1>
+      <p>Enter Neon Arena. Test your clicking accuracy, reaction time and reflexes in a fast-paced target challenge.</p>
+    </section>
+
+    <section class="game-panel" aria-label="Aim trainer game">
+      <div class="hud">
+        <div class="hud-card"><small>Score</small><strong id="score">0</strong></div>
+        <div class="hud-card"><small>Time Left</small><strong id="time">30</strong></div>
+        <div class="hud-card"><small>Accuracy</small><strong id="accuracy">100%</strong></div>
+        <div class="hud-card"><small>Combo</small><strong id="combo">0</strong></div>
+      </div>
+
+      <div class="arena-wrap" id="arena">
+        <canvas id="gameCanvas" aria-label="Click the glowing targets as they appear"></canvas>
+
+        <div class="overlay" id="overlay">
+          <div class="overlay-content">
+            <h2 id="overlayTitle">NEON ARENA</h2>
+            <p id="overlayText">Ready to test your reflexes?</p>
+            <button class="btn" id="overlayStart">START GAME</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <span class="control-label">Duration</span>
+        <select id="duration" aria-label="Game duration">
+          <option value="15">15 Seconds</option>
+          <option value="30" selected>30 Seconds</option>
+          <option value="60">60 Seconds</option>
+        </select>
+
+        <span class="control-label">Difficulty</span>
+        <select id="difficulty" aria-label="Game difficulty">
+          <option value="easy">Easy</option>
+          <option value="normal" selected>Normal</option>
+          <option value="hard">Hard</option>
+        </select>
+
+        <button class="btn" id="startBtn">START</button>
+        <button class="btn secondary" id="pauseBtn">PAUSE</button>
+        <button class="btn secondary" id="resetBtn">RESET</button>
+        <button class="btn orange" id="soundBtn" aria-pressed="false">SOUND: OFF</button>
+        <button class="btn secondary" id="fullscreenBtn">FULLSCREEN</button>
+      </div>
+
+      <div class="result-grid">
+        <div class="result-card"><small>Target Hits</small><strong id="hits">0</strong></div>
+        <div class="result-card"><small>Average Reaction</small><strong id="reaction">—</strong></div>
+        <div class="result-card"><small>Missed Targets</small><strong id="misses">0</strong></div>
+        <div class="result-card"><small>Best Combo</small><strong id="bestCombo">0</strong></div>
+        <div class="result-card"><small>Hits Per Minute</small><strong id="hpm">0</strong></div>
+        <div class="result-card"><small>Personal Best</small><strong id="personalBest">0</strong></div>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>About This Free Online Aim Trainer Game</h2>
+      <p>
+        Neon Arena is a free browser-based arcade aim trainer game designed around
+        clicking accuracy, quick reactions and target tracking. Glowing targets
+        appear in the arena, and your goal is to click them before they disappear.
+        Choose a difficulty and challenge yourself in a timed session.
+      </p>
+      <p>
+        The game runs directly in your browser. You do not need to install a
+        separate application or create an account to play.
+      </p>
+    </section>
+
+    <section class="content-section">
+      <h2>How to Play</h2>
+      <ul>
+        <li>Select a session duration: 15, 30 or 60 seconds.</li>
+        <li>Choose Easy, Normal or Hard difficulty.</li>
+        <li>Press Start to begin the challenge.</li>
+        <li>Click or tap the glowing targets when they appear.</li>
+        <li>Try to earn points while keeping your accuracy high.</li>
+        <li>Review your score and statistics after the session.</li>
+      </ul>
+    </section>
+
+    <section class="content-section">
+      <h2>Game Features</h2>
+      <h3>Three Difficulty Levels</h3>
+      <p>Choose a comfortable starting level or increase the challenge as you become familiar with the game.</p>
+
+      <h3>Timed Challenges</h3>
+      <p>Play short 15-second rounds or choose a longer 30- or 60-second session.</p>
+
+      <h3>Performance Statistics</h3>
+      <p>Review your score, recorded hits, accuracy, average target reaction time and best combo.</p>
+
+      <h3>Personal Best</h3>
+      <p>Your best score is saved locally in your browser when local storage is available. It is not uploaded by this game.</p>
+    </section>
+
+    <section class="content-section">
+      <h2>Frequently Asked Questions</h2>
+
+      <div class="faq-item">
+        <h3>Is this online aim trainer game free?</h3>
+        <p>Yes. Neon Arena is free to play in a modern web browser.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Can I play on a mobile phone?</h3>
+        <p>Yes. You can tap the targets on a touchscreen or click them with a mouse on a desktop or laptop.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Do I need to download anything?</h3>
+        <p>No separate game download is required. Open the page in your browser and start playing.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>How is accuracy calculated?</h3>
+        <p>Accuracy is calculated from recorded hits divided by recorded hits plus misses during the session.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>What does average reaction time mean?</h3>
+        <p>It measures the average time between a target appearing and being clicked. It is a game statistic, not a clinical reaction-time test.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Where is my personal best saved?</h3>
+        <p>Your best score is stored locally in your browser using local storage, if your browser allows it.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Toolora AI. All rights reserved.</p>
+    <p><a href="privacy.html">Privacy Policy</a> · <a href="contact.html">Contact</a></p>
+  </footer>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const canvas = document.getElementById("gameCanvas");
+      const ctx = canvas.getContext("2d");
+      const arena = document.getElementById("arena");
+
+      const $ = id => document.getElementById(id);
+
+      const ui = {
+        score: $("score"),
+        time: $("time"),
+        accuracy: $("accuracy"),
+        combo: $("combo"),
+        hits: $("hits"),
+        reaction: $("reaction"),
+        misses: $("misses"),
+        bestCombo: $("bestCombo"),
+        hpm: $("hpm"),
+        personalBest: $("personalBest"),
+        overlay: $("overlay"),
+        overlayTitle: $("overlayTitle"),
+        overlayText: $("overlayText")
+      };
+
+      const BEST_KEY = "toolora_aim_best";
+
+      function getSavedBest() {
+        try {
+          return Math.max(0, Number(localStorage.getItem(BEST_KEY)) || 0);
+        } catch {
+          return 0;
+        }
+      }
+
+      let bestScore = getSavedBest();
+      let score = 0;
+      let hits = 0;
+      let misses = 0;
+      let combo = 0;
+      let bestCombo = 0;
+      let remaining = 30;
+      let duration = 30;
+      let running = false;
+      let paused = false;
+      let soundEnabled = false;
+      let targets = [];
+      let reactionTimes = [];
+      let lastFrame = 0;
+      let spawnTimer = 0;
+      let animationId = null;
+      let audioContext = null;
+
+      const settings = {
+        easy:   { radius: 24, life: 1900, spawn: 950 },
+        normal: { radius: 19, life: 1450, spawn: 750 },
+        hard:   { radius: 15, life: 1050, spawn: 570 }
+      };
+
+      let currentSettings = settings.normal;
+
+      function resizeCanvas() {
+        const rect = arena.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        if (!running) drawScene();
+      }
+
+      function dimensions() {
+        const rect = arena.getBoundingClientRect();
+        return { width: rect.width, height: rect.height };
+      }
+
+      function updateUI() {
+        const total = hits + misses;
+        const accuracy = total ? Math.round((hits / total) * 100) : 100;
+
+        ui.score.textContent = score;
+        ui.time.textContent = Math.max(0, Math.ceil(remaining));
+        ui.accuracy.textContent = accuracy + "%";
+        ui.combo.textContent = combo;
+        ui.hits.textContent = hits;
+        ui.misses.textContent = misses;
+        ui.bestCombo.textContent = bestCombo;
+        ui.reaction.textContent = reactionTimes.length
+          ? Math.round(reactionTimes.reduce((a,b) => a + b, 0) / reactionTimes.length) + " ms"
+          : "—";
+
+        const elapsed = duration - remaining;
+        ui.hpm.textContent = elapsed > 0
+          ? Math.round(hits / elapsed * 60)
+          : 0;
+
+        ui.personalBest.textContent = bestScore;
+      }
+
+      function playTone(frequency = 650) {
+        if (!soundEnabled) return;
+
+        try {
+          audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
+
+          const oscillator = audioContext.createOscillator();
+          const gain = audioContext.createGain();
+
+          oscillator.type = "sine";
+          oscillator.frequency.value = frequency;
+          gain.gain.setValueAtTime(.045, audioContext.currentTime);
+          gain.gain.exponentialRampToValueAtTime(.001, audioContext.currentTime + .09);
+
+          oscillator.connect(gain);
+          gain.connect(audioContext.destination);
+
+          oscillator.start();
+          oscillator.stop(audioContext.currentTime + .1);
+        } catch {}
+      }
+
+      function spawnTarget() {
+        const { width, height } = dimensions();
+        const r = currentSettings.radius;
+        const padding = r + 12;
+
+        targets.push({
+          x: padding + Math.random() * Math.max(1, width - padding * 2),
+          y: padding + Math.random() * Math.max(1, height - padding * 2),
+          r,
+          born: performance.now(),
+          life: currentSettings.life,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+
+      function drawBackground() {
+        const { width, height } = dimensions();
+
+        ctx.clearRect(0, 0, width, height);
+
+        ctx.save();
+        ctx.strokeStyle = "rgba(0,234,255,.06)";
+        ctx.lineWidth = 1;
+
+        for (let x = 0; x < width; x += 35) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, height);
+          ctx.stroke();
+        }
+
+        for (let y = 0; y < height; y += 35) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(width, y);
+          ctx.stroke();
+        }
+
+        ctx.restore();
+      }
+
+      function drawTarget(target, now) {
+        const elapsed = now - target.born;
+        const progress = Math.min(1, elapsed / target.life);
+        const pulse = Math.sin(now / 130 + target.phase) * 2;
+
+        ctx.save();
+        ctx.translate(target.x, target.y);
+
+        ctx.shadowBlur = 22;
+        ctx.shadowColor = "#00eaff";
+
+        ctx.beginPath();
+        ctx.arc(0, 0, target.r + pulse, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(0,234,255,.13)";
+        ctx.fill();
+
+        ctx.shadowBlur = 12;
+        ctx.strokeStyle = "#00eaff";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(0, 0, target.r, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = "rgba(255,138,53,.92)";
+        ctx.beginPath();
+        ctx.arc(0, 0, target.r * .55, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#fff";
+        ctx.beginPath();
+        ctx.arc(0, 0, target.r * .19, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = `rgba(255,138,53,${1 - progress})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(0, 0, target.r + 7 + progress * 10, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      function drawScene(now = performance.now()) {
+        drawBackground();
+        targets.forEach(target => drawTarget(target, now));
+      }
+
+      function showOverlay(title, message, buttonText = "START GAME") {
+        ui.overlayTitle.textContent = title;
+        ui.overlayText.textContent = message;
+        $("overlayStart").textContent = buttonText;
+        ui.overlay.classList.remove("hidden");
+      }
+
+      function hideOverlay() {
+        ui.overlay.classList.add("hidden");
+      }
+
+      function resetStats() {
+        score = 0;
+        hits = 0;
+        misses = 0;
+        combo = 0;
+        bestCombo = 0;
+        reactionTimes = [];
+        targets = [];
+        duration = Number($("duration").value);
+        remaining = duration;
+        updateUI();
+      }
+
+      function startGame() {
+        if (running && !paused) return;
+
+        if (!running) {
+          resetStats();
+          currentSettings = settings[$("difficulty").value] || settings.normal;
+          spawnTimer = 0;
+        }
+
+        running = true;
+        paused = false;
+        lastFrame = performance.now();
+        hideOverlay();
+
+        if (animationId) cancelAnimationFrame(animationId);
+        animationId = requestAnimationFrame(gameLoop);
+      }
+
+      function pauseGame() {
+        if (!running || paused) return;
+
+        paused = true;
+        running = false;
+
+        if (animationId) cancelAnimationFrame(animationId);
+
+        showOverlay("PAUSED", "Take a moment. Your session is waiting.", "RESUME");
+      }
+
+      function finishGame() {
+        running = false;
+        paused = false;
+        targets = [];
+
+        if (animationId) cancelAnimationFrame(animationId);
+
+        if (score > bestScore) {
+          bestScore = score;
+          try {
+            localStorage.setItem(BEST_KEY, String(bestScore));
+          } catch {}
+        }
+
+        updateUI();
+        drawScene();
+
+        showOverlay(
+          "SESSION COMPLETE",
+          `Score: ${score} · Accuracy: ${ui.accuracy.textContent} · Hits: ${hits}`,
+          "PLAY AGAIN"
+        );
+      }
+
+      function gameLoop(now) {
+        if (!running || paused) return;
+
+        const delta = Math.min(now - lastFrame, 60);
+        lastFrame = now;
+
+        remaining -= delta / 1000;
+        spawnTimer += delta;
+
+        if (spawnTimer >= currentSettings.spawn && targets.length < 4) {
+          spawnTarget();
+          spawnTimer = 0;
+        }
+
+        const before = targets.length;
+        targets = targets.filter(target => now - target.born < target.life);
+
+        if (targets.length < before) {
+          misses += before - targets.length;
+          combo = 0;
+        }
+
+        drawScene(now);
+        updateUI();
+
+        if (remaining <= 0) {
+          remaining = 0;
+          finishGame();
+          return;
+        }
+
+        animationId = requestAnimationFrame(gameLoop);
+      }
+
+      function handleTargetClick(event) {
+        if (!running || paused) return;
+
+        const rect = canvas.getBoundingClientRect();
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+
+        let foundIndex = -1;
+
+        for (let i = targets.length - 1; i >= 0; i--) {
+          const target = targets[i];
+          const distance = Math.hypot(x - target.x, y - target.y);
+
+          if (distance <= target.r + 5) {
+            foundIndex = i;
+            break;
+          }
+        }
+
+        if (foundIndex >= 0) {
+          const target = targets.splice(foundIndex, 1)[0];
+          const reaction = performance.now() - target.born;
+
+          reactionTimes.push(reaction);
+          hits++;
+          combo++;
+          bestCombo = Math.max(bestCombo, combo);
+
+          score += Math.max(10, Math.round(100 - reaction / 25));
+          playTone(720);
+        } else {
+          misses++;
+          combo = 0;
+          playTone(230);
+        }
+
+        updateUI();
+        drawScene();
+      }
+
+      $("startBtn").addEventListener("click", startGame);
+      $("overlayStart").addEventListener("click", startGame);
+      $("pauseBtn").addEventListener("click", pauseGame);
+
+      $("resetBtn").addEventListener("click", () => {
+        running = false;
+        paused = false;
+
+        if (animationId) cancelAnimationFrame(animationId);
+
+        resetStats();
+        drawScene();
+        showOverlay("NEON ARENA", "Ready to test your reflexes?", "START GAME");
+      });
+
+      $("soundBtn").addEventListener("click", () => {
+        soundEnabled = !soundEnabled;
+        $("soundBtn").textContent = soundEnabled ? "SOUND: ON" : "SOUND: OFF";
+        $("soundBtn").setAttribute("aria-pressed", String(soundEnabled));
+        playTone();
+      });
+
+      $("fullscreenBtn").addEventListener("click", async () => {
+        try {
+          if (!document.fullscreenElement) {
+            await arena.requestFullscreen();
+          } else {
+            await document.exitFullscreen();
+          }
+        } catch {
+          showOverlay("FULLSCREEN UNAVAILABLE", "Your browser may not support fullscreen mode.", "CONTINUE");
+        }
+      });
+
+      canvas.addEventListener("pointerdown", handleTargetClick);
+
+      window.addEventListener("resize", resizeCanvas);
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden && running) pauseGame();
+      });
+
+      document.addEventListener("keydown", event => {
+        const tag = document.activeElement?.tagName;
+        const typing = ["INPUT", "TEXTAREA", "SELECT", "BUTTON"].includes(tag);
+
+        if (typing || event.repeat) return;
+
+        if (event.code === "Space") {
+          event.preventDefault();
+          if (running) pauseGame();
+          else startGame();
+        }
+      });
+
+      resizeCanvas();
+      updateUI();
+      showOverlay("NEON ARENA", "Ready to test your reflexes?", "START GAME");
+    })();
+  </script>
 </body>
 </html>
