@@ -1,1188 +1,577 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07111f">
+<title>Toolora Flight Radar Pro | Live Aircraft Tracker</title>
+<meta name="description" content="Explore aircraft positions, flight trails, altitude, speed and heading with Toolora Flight Radar Pro.">
 
-<title>Toolora Live Flight Radar | Aircraft Tracker</title>
-<meta name="description" content="Explore available aircraft positions on an interactive live flight radar map. Track aircraft altitude, speed, heading and location.">
-<meta name="keywords" content="live flight radar, aircraft tracker, flight map, ADS-B tracker, Toolora Radar">
-
-<link rel="preconnect" href="https://unpkg.com">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --bg:#07111f;
-  --panel:#0a1829;
-  --panel2:#11253a;
-  --line:rgba(148,184,218,.17);
-  --muted:#91a6ba;
-  --text:#edf6ff;
-  --cyan:#50dcff;
-  --green:#62e6b0;
-  --red:#ff929c;
+:root{
+ --bg:#07111f;--panel:#0b192a;--panel2:#11263b;
+ --line:#ffffff19;--text:#edf6ff;--muted:#8ea5bd;
+ --cyan:#50dcff;--green:#62e6b0;--red:#ff929c;
 }
-
-* {
-  box-sizing:border-box;
-}
-
-html,body {
-  margin:0;
-  width:100%;
-  height:100%;
-  overflow:hidden;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Manrope,Arial,sans-serif;
-}
-
-button,select {
-  font:inherit;
-}
-
-button {
-  cursor:pointer;
-  color:var(--text);
-  background:#142a40;
-  border:1px solid var(--line);
-  border-radius:10px;
-  padding:10px 13px;
-  font-size:12px;
-  font-weight:800;
-  transition:.2s;
-}
-
-button:hover {
-  background:#1b3b57;
-  border-color:#50dcff88;
-}
-
-#map {
-  position:absolute;
-  inset:0;
-  z-index:1;
-  background:#102235;
-}
-
-.topbar {
-  position:absolute;
-  z-index:500;
-  top:14px;
-  left:14px;
-  right:14px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  pointer-events:none;
-}
-
-.brand,.livepill,.top-actions {
-  background:rgba(8,20,35,.95);
-  border:1px solid var(--line);
-  backdrop-filter:blur(16px);
-  box-shadow:0 12px 40px #0005;
-  pointer-events:auto;
-}
-
-.brand {
-  padding:10px 14px;
-  border-radius:15px;
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font-weight:800;
-}
-
-.brandmark {
-  width:34px;
-  height:34px;
-  border-radius:10px;
-  background:linear-gradient(135deg,#38cfff,#637dff);
-  display:grid;
-  place-items:center;
-  color:#061321;
-  font-size:19px;
-}
-
-.brand small {
-  display:block;
-  color:var(--muted);
-  font-size:9px;
-  letter-spacing:1.5px;
-  margin-top:3px;
-}
-
-.livepill {
-  padding:11px 15px;
-  border-radius:30px;
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:1px;
-}
-
-.dot {
-  display:inline-block;
-  width:8px;
-  height:8px;
-  border-radius:50%;
-  background:var(--green);
-  box-shadow:0 0 12px var(--green);
-  margin-right:7px;
-}
-
-.top-actions {
-  display:flex;
-  gap:7px;
-  padding:6px;
-  border-radius:14px;
-}
-
-.panel {
-  position:absolute;
-  z-index:400;
-  top:85px;
-  left:14px;
-  bottom:15px;
-  width:330px;
-  display:flex;
-  flex-direction:column;
-  background:rgba(8,20,35,.97);
-  border:1px solid var(--line);
-  border-radius:19px;
-  backdrop-filter:blur(18px);
-  box-shadow:0 18px 55px #0006;
-  overflow:hidden;
-}
-
-.panelhead {
-  padding:16px 15px 13px;
-  border-bottom:1px solid var(--line);
-}
-
-.eyebrow {
-  font:10px 'DM Mono',monospace;
-  color:var(--cyan);
-  letter-spacing:2px;
-  text-transform:uppercase;
-}
-
-h1 {
-  font-size:20px;
-  margin:8px 0 6px;
-  letter-spacing:-.7px;
-}
-
-.sub {
-  font-size:11px;
-  color:var(--muted);
-  line-height:1.6;
-}
-
-.searchrow {
-  display:flex;
-  gap:7px;
-  margin-top:13px;
-}
-
-.searchrow select {
-  flex:1;
-  min-width:0;
-  background:#10243a;
-  color:var(--text);
-  border:1px solid var(--line);
-  border-radius:10px;
-  padding:10px;
-  font-size:12px;
-  outline:none;
-}
-
-.stats {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:7px;
-  padding:11px;
-  border-bottom:1px solid var(--line);
-}
-
-.stat {
-  background:#102238;
-  border:1px solid #ffffff0c;
-  border-radius:11px;
-  padding:9px;
-}
-
-.stat b {
-  display:block;
-  font:700 18px 'DM Mono',monospace;
-  color:var(--cyan);
-}
-
-.stat span {
-  font-size:9px;
-  color:var(--muted);
-  text-transform:uppercase;
-  letter-spacing:.7px;
-}
-
-.listhead {
-  padding:12px 14px 8px;
-  display:flex;
-  justify-content:space-between;
-  font-size:11px;
-  font-weight:800;
-}
-
-#aircraftList {
-  overflow:auto;
-  padding:0 9px 12px;
-  scrollbar-width:thin;
-  scrollbar-color:#28445e transparent;
-}
-
-.flight {
-  padding:10px 9px;
-  border:1px solid transparent;
-  border-radius:12px;
-  display:flex;
-  gap:9px;
-  align-items:center;
-  cursor:pointer;
-}
-
-.flight:hover,.flight.active {
-  background:#142b42;
-  border-color:#50dcff44;
-}
-
-.planeicon {
-  width:34px;
-  height:34px;
-  border-radius:10px;
-  background:#1a3850;
-  color:var(--cyan);
-  display:grid;
-  place-items:center;
-  font-size:19px;
-  flex:none;
-}
-
-.flightmain {
-  min-width:0;
-  flex:1;
-}
-
-.callsign {
-  font:500 12px 'DM Mono',monospace;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-
-.route {
-  font-size:10px;
-  color:var(--muted);
-  margin-top:4px;
-}
-
-.flightmeta {
-  text-align:right;
-  font:10px 'DM Mono',monospace;
-  color:#c4d5e4;
-  line-height:1.7;
-}
-
-.empty {
-  padding:23px 13px;
-  text-align:center;
-  color:var(--muted);
-  font-size:11px;
-  line-height:1.7;
-}
-
-.error {
-  color:var(--red);
-}
-
-.detail {
-  position:absolute;
-  z-index:450;
-  right:14px;
-  top:85px;
-  width:275px;
-  background:rgba(8,20,35,.97);
-  border:1px solid var(--line);
-  border-radius:17px;
-  padding:15px;
-  backdrop-filter:blur(18px);
-  box-shadow:0 18px 55px #0006;
-  display:none;
-}
-
-.detail.show {
-  display:block;
-}
-
-.detailtop {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-
-.detail h2 {
-  font:700 19px 'DM Mono',monospace;
-  margin:12px 0 4px;
-}
-
-.detail p {
-  font-size:10px;
-  color:var(--muted);
-  margin:0 0 12px;
-}
-
-.detailgrid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:8px;
-}
-
-.dcell {
-  padding:9px;
-  border-radius:10px;
-  background:#102238;
-}
-
-.dcell span {
-  display:block;
-  color:var(--muted);
-  font-size:9px;
-  text-transform:uppercase;
-  letter-spacing:.8px;
-}
-
-.dcell b {
-  display:block;
-  margin-top:5px;
-  font:500 12px 'DM Mono',monospace;
-}
-
-.mapnote {
-  position:absolute;
-  z-index:300;
-  right:14px;
-  bottom:15px;
-  background:rgba(8,20,35,.95);
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:10px 13px;
-  max-width:285px;
-  color:var(--muted);
-  font-size:10px;
-  line-height:1.5;
-  backdrop-filter:blur(14px);
-}
-
-.mapnote strong {
-  color:var(--text);
-}
-
-#mapStatus {
-  position:absolute;
-  z-index:300;
-  right:14px;
-  top:85px;
-  padding:9px 11px;
-  background:rgba(8,20,35,.94);
-  border:1px solid var(--line);
-  border-radius:10px;
-  color:var(--muted);
-  font-size:10px;
-  max-width:250px;
-}
-
-.aircraft-marker {
-  background:transparent;
-  border:0;
-}
-
-.aircraft-marker div {
-  font-size:23px;
-  color:#6ce5ff;
-  text-shadow:0 0 8px #00bfff,0 2px 5px #001;
-  transform-origin:center;
-  line-height:1;
-}
-
-.leaflet-control-attribution {
-  font-size:9px!important;
-  background:#081523dd!important;
-  color:#9eb2c5!important;
-}
-
-.leaflet-control-attribution a {
-  color:#62c9e9!important;
-}
-
-.leaflet-control-zoom a {
-  background:#102238!important;
-  color:#eaf4ff!important;
-  border-color:#ffffff22!important;
-}
-
-@media(max-width:700px) {
-  .topbar {
-    top:8px;
-    left:8px;
-    right:8px;
-    flex-wrap:wrap;
-  }
-
-  .brand {
-    padding:8px 10px;
-  }
-
-  .brandmark {
-    width:29px;
-    height:29px;
-  }
-
-  .livepill {
-    padding:8px 10px;
-  }
-
-  .top-actions {
-    padding:4px;
-  }
-
-  .top-actions button {
-    padding:8px;
-  }
-
-  .panel {
-    top:auto;
-    left:8px;
-    right:8px;
-    bottom:8px;
-    width:auto;
-    height:43%;
-    min-height:255px;
-    border-radius:17px;
-  }
-
-  .panelhead {
-    padding:10px 12px 9px;
-  }
-
-  h1 {
-    font-size:17px;
-    margin:5px 0;
-  }
-
-  .sub {
-    display:none;
-  }
-
-  .searchrow {
-    margin-top:8px;
-  }
-
-  .stats {
-    padding:8px;
-  }
-
-  .stat {
-    padding:7px;
-  }
-
-  .stat b {
-    font-size:15px;
-  }
-
-  .listhead {
-    padding:8px 12px 5px;
-  }
-
-  .detail {
-    top:72px;
-    right:8px;
-    width:220px;
-    padding:11px;
-  }
-
-  .mapnote {
-    right:8px;
-    bottom:calc(43% + 15px);
-    max-width:190px;
-  }
-
-  #mapStatus {
-    top:72px;
-    right:8px;
-    max-width:175px;
-  }
-
-  .leaflet-bottom {
-    bottom:43%;
-  }
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:Manrope,Arial,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer;color:var(--text);background:#142a40;border:1px solid var(--line);border-radius:9px;padding:9px 12px;font-size:11px;font-weight:800;transition:.2s}
+button:hover{background:#1d3b55;border-color:#50dcff88}
+button:disabled{opacity:.5;cursor:not-allowed}
+#map{position:absolute;inset:0;background:#102235;z-index:1}
+.topbar{position:absolute;z-index:500;top:12px;left:12px;right:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;pointer-events:none}
+.brand,.live,.actions{background:#081523ed;border:1px solid var(--line);backdrop-filter:blur(15px);box-shadow:0 10px 35px #0005;pointer-events:auto}
+.brand{padding:9px 13px;border-radius:13px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:13px}
+.brandmark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#38cfff,#637dff);display:grid;place-items:center;color:#061321;font-size:19px}
+.brand small{display:block;color:var(--muted);font-size:8px;letter-spacing:1.5px;margin-top:3px}
+.live{padding:11px 14px;border-radius:25px;font-size:10px;font-weight:800;letter-spacing:1px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);margin-right:7px}
+.actions{display:flex;gap:6px;padding:5px;border-radius:12px}
+.panel{position:absolute;z-index:400;top:78px;left:12px;bottom:12px;width:335px;display:flex;flex-direction:column;background:#081523f5;border:1px solid var(--line);border-radius:17px;backdrop-filter:blur(18px);box-shadow:0 18px 55px #0007;overflow:hidden}
+.panelhead{padding:15px;border-bottom:1px solid var(--line)}
+.eyebrow{font:10px 'DM Mono',monospace;color:var(--cyan);letter-spacing:2px;text-transform:uppercase}
+h1{font-size:20px;margin:7px 0 5px;letter-spacing:-.7px}
+.sub{font-size:10px;color:var(--muted);line-height:1.6}
+.search{width:100%;margin-top:12px;padding:11px 12px;background:#10243a;border:1px solid var(--line);border-radius:9px;color:white;outline:none;font-size:11px}
+.search:focus{border-color:var(--cyan)}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.filters select,.cityselect{min-width:0;width:100%;background:#10243a;color:white;border:1px solid var(--line);border-radius:9px;padding:9px;font-size:10px;outline:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:10px;border-bottom:1px solid var(--line)}
+.stat{background:#102238;border:1px solid #ffffff0c;border-radius:10px;padding:9px}
+.stat b{display:block;font:700 17px 'DM Mono',monospace;color:var(--cyan)}
+.stat span{font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.listhead{padding:11px 13px 8px;display:flex;justify-content:space-between;font-size:10px;font-weight:800}
+#aircraftList{overflow:auto;padding:0 8px 12px;scrollbar-width:thin;scrollbar-color:#28445e transparent}
+.flight{padding:10px 8px;border:1px solid transparent;border-radius:11px;display:flex;gap:9px;align-items:center;cursor:pointer}
+.flight:hover,.flight.active{background:#142b42;border-color:#50dcff55}
+.planeicon{width:33px;height:33px;border-radius:9px;background:#1a3850;color:var(--cyan);display:grid;place-items:center;font-size:18px;flex:none}
+.flightmain{min-width:0;flex:1}
+.callsign{font:500 11px 'DM Mono',monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.route{font-size:9px;color:var(--muted);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flightmeta{text-align:right;font:9px 'DM Mono',monospace;color:#c4d5e4;line-height:1.7}
+.empty{padding:22px 12px;text-align:center;color:var(--muted);font-size:10px;line-height:1.8}
+.error{color:var(--red)}
+.detail{position:absolute;z-index:450;right:12px;top:78px;width:285px;background:#081523f5;border:1px solid var(--line);border-radius:16px;padding:14px;backdrop-filter:blur(18px);box-shadow:0 18px 55px #0007;display:none}
+.detail.show{display:block}
+.detailtop{display:flex;justify-content:space-between;align-items:center}
+.detail h2{font:700 19px 'DM Mono',monospace;margin:12px 0 4px}
+.detail p{font-size:10px;color:var(--muted);margin:0 0 12px}
+.detailgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.dcell{padding:9px;border-radius:9px;background:#102238;min-width:0}
+.dcell span{display:block;color:var(--muted);font-size:8px;text-transform:uppercase;letter-spacing:.8px}
+.dcell b{display:block;margin-top:5px;font:500 11px 'DM Mono',monospace;overflow-wrap:anywhere}
+.detailactions{display:flex;gap:7px;margin-top:10px}
+.detailactions button{flex:1}
+.maptools{position:absolute;z-index:350;right:12px;top:135px;display:flex;flex-direction:column;gap:7px}
+.maptools button{background:#081523ed;backdrop-filter:blur(10px)}
+.mapnote{position:absolute;z-index:300;right:12px;bottom:13px;background:#081523ed;border:1px solid var(--line);border-radius:11px;padding:10px 12px;max-width:260px;color:var(--muted);font-size:9px;line-height:1.6;backdrop-filter:blur(12px)}
+.mapnote strong{color:var(--text)}
+#mapStatus{position:absolute;z-index:300;left:365px;bottom:14px;padding:8px 11px;background:#081523ed;border:1px solid var(--line);border-radius:9px;color:var(--muted);font-size:9px}
+.aircraft-marker{background:transparent;border:0}
+.aircraft-marker div{font-size:23px;color:#6ce5ff;text-shadow:0 0 9px #00bfff,0 2px 5px #001;transform-origin:center;line-height:1}
+.aircraft-marker.selected div{color:#fff;text-shadow:0 0 13px #50dcff,0 0 25px #50dcff}
+.leaflet-control-attribution{font-size:8px!important;background:#081523dd!important;color:#9eb2c5!important}
+.leaflet-control-attribution a{color:#62c9e9!important}
+.leaflet-control-zoom a{background:#102238!important;color:#eaf4ff!important;border-color:#ffffff22!important}
+.leaflet-container{background:#102235}
+@media(max-width:700px){
+ .topbar{top:7px;left:7px;right:7px;flex-wrap:wrap}
+ .brand{padding:7px 9px;font-size:11px}
+ .brandmark{width:29px;height:29px}
+ .live{padding:8px 10px}
+ .actions{padding:3px;gap:3px}
+ .actions button{padding:7px;font-size:9px}
+ .panel{top:auto;left:7px;right:7px;bottom:7px;width:auto;height:46%;min-height:270px;border-radius:15px}
+ .panelhead{padding:10px}
+ h1{font-size:16px;margin:5px 0}
+ .sub{display:none}
+ .search{margin-top:8px;padding:9px}
+ .filters{margin-top:6px}
+ .filters select{padding:7px}
+ .stats{padding:7px}
+ .stat{padding:7px}
+ .stat b{font-size:14px}
+ .stat span{font-size:7px}
+ .listhead{padding:8px 10px 5px}
+ .detail{top:75px;right:7px;width:min(265px,75vw);padding:10px}
+ .detail h2{font-size:16px}
+ .maptools{top:120px;right:7px}
+ .maptools button{padding:8px}
+ .mapnote{right:7px;bottom:calc(46% + 13px);max-width:175px;font-size:8px}
+ #mapStatus{left:7px;bottom:calc(46% + 13px);font-size:8px}
+ .leaflet-bottom{bottom:46%}
 }
 </style>
 </head>
-
 <body>
 
 <div id="map"></div>
 
 <header class="topbar">
-
-  <div class="brand">
-    <div class="brandmark">✈</div>
-    <div>
-      TOOLORA <span style="color:var(--cyan)">RADAR</span>
-      <small>LIVE AIRCRAFT EXPLORER</small>
-    </div>
+ <div class="brand">
+  <div class="brandmark">✈</div>
+  <div>TOOLORA <span style="color:var(--cyan)">RADAR PRO</span>
+   <small>LIVE AIRCRAFT EXPLORER</small>
   </div>
-
-  <div class="livepill">
-    <span class="dot"></span>
-    <span id="liveState">CONNECTING</span>
-  </div>
-
-  <div class="top-actions">
-    <button id="refreshBtn">↻ Refresh</button>
-    <button id="locateBtn">◎ Locate</button>
-  </div>
-
+ </div>
+ <div class="live"><span class="dot"></span><span id="liveState">CONNECTING</span></div>
+ <div class="actions">
+  <button id="refreshBtn">↻ Refresh</button>
+  <button id="locateBtn">◎ Locate</button>
+ </div>
 </header>
 
 <aside class="panel">
+ <div class="panelhead">
+  <div class="eyebrow">Air traffic intelligence</div>
+  <h1>Aircraft Explorer</h1>
+  <div class="sub">Search, filter and inspect aircraft broadcasting public ADS-B signals.</div>
 
-  <div class="panelhead">
-    <div class="eyebrow">Air traffic intelligence</div>
-    <h1>Aircraft around you</h1>
+  <input id="searchInput" class="search" placeholder="Search callsign or ICAO24..." autocomplete="off">
 
-    <div class="sub">
-      Explore aircraft broadcasting public ADS-B signals.
-      Select an aircraft to inspect its available flight information.
-    </div>
-
-    <div class="searchrow">
-      <select id="areaSelect">
-        <option value="28.6139,77.2090">Delhi • India</option>
-        <option value="19.0760,72.8777">Mumbai • India</option>
-        <option value="12.9716,77.5946">Bengaluru • India</option>
-        <option value="22.7196,75.8577">Indore • India</option>
-        <option value="25.2048,55.2708">Dubai • UAE</option>
-        <option value="51.5072,-0.1276">London • UK</option>
-        <option value="40.7128,-74.0060">New York • USA</option>
-        <option value="35.6762,139.6503">Tokyo • Japan</option>
-        <option value="48.8566,2.3522">Paris • France</option>
-        <option value="1.3521,103.8198">Singapore</option>
-      </select>
-
-      <button id="goBtn">Go</button>
-    </div>
+  <div class="filters">
+   <select id="altFilter">
+    <option value="all">All altitudes</option>
+    <option value="ground">On ground</option>
+    <option value="low">Below 10,000 ft</option>
+    <option value="mid">10,000–30,000 ft</option>
+    <option value="high">Above 30,000 ft</option>
+   </select>
+   <select id="typeFilter">
+    <option value="all">All aircraft</option>
+    <option value="identified">Identified type</option>
+    <option value="unknown">Unknown type</option>
+   </select>
   </div>
 
-  <div class="stats">
-    <div class="stat">
-      <b id="count">—</b>
-      <span>Aircraft</span>
-    </div>
-
-    <div class="stat">
-      <b id="highCount">—</b>
-      <span>Above 30K ft</span>
-    </div>
-
-    <div class="stat">
-      <b id="updated">—</b>
-      <span>Updated</span>
-    </div>
+  <div style="display:flex;gap:7px;margin-top:8px">
+   <select id="areaSelect" class="cityselect">
+    <option value="28.6139,77.2090">Delhi • India</option>
+    <option value="19.0760,72.8777">Mumbai • India</option>
+    <option value="12.9716,77.5946">Bengaluru • India</option>
+    <option value="22.7196,75.8577">Indore • India</option>
+    <option value="25.2048,55.2708">Dubai • UAE</option>
+    <option value="51.5072,-0.1276">London • UK</option>
+    <option value="40.7128,-74.0060">New York • USA</option>
+    <option value="35.6762,139.6503">Tokyo • Japan</option>
+    <option value="48.8566,2.3522">Paris • France</option>
+    <option value="1.3521,103.8198">Singapore</option>
+   </select>
+   <button id="goBtn">GO</button>
   </div>
+ </div>
 
-  <div class="listhead">
-    <span>NEARBY AIRCRAFT</span>
-    <span style="color:var(--muted);font:10px 'DM Mono',monospace">
-      100 NM RANGE
-    </span>
-  </div>
+ <div class="stats">
+  <div class="stat"><b id="count">—</b><span>Visible</span></div>
+  <div class="stat"><b id="highCount">—</b><span>Above 30K</span></div>
+  <div class="stat"><b id="updated">—</b><span>Updated</span></div>
+ </div>
 
-  <div id="aircraftList">
-    <div class="empty">Connecting to aircraft feed…</div>
-  </div>
-
+ <div class="listhead">
+  <span>NEARBY AIRCRAFT</span>
+  <span id="listCount" style="color:var(--muted);font:10px 'DM Mono'">0</span>
+ </div>
+ <div id="aircraftList"><div class="empty">Connecting to aircraft feed…</div></div>
 </aside>
 
 <section class="detail" id="detail">
-
-  <div class="detailtop">
-    <span class="eyebrow">Flight details</span>
-    <button id="closeDetail" style="padding:5px 8px">✕</button>
-  </div>
-
-  <h2 id="dCall">—</h2>
-  <p id="dHex">ICAO24 —</p>
-
-  <div class="detailgrid">
-    <div class="dcell">
-      <span>Altitude</span>
-      <b id="dAlt">—</b>
-    </div>
-
-    <div class="dcell">
-      <span>Ground speed</span>
-      <b id="dSpeed">—</b>
-    </div>
-
-    <div class="dcell">
-      <span>Heading</span>
-      <b id="dHeading">—</b>
-    </div>
-
-    <div class="dcell">
-      <span>Vertical rate</span>
-      <b id="dVrate">—</b>
-    </div>
-
-    <div class="dcell">
-      <span>Latitude</span>
-      <b id="dLat">—</b>
-    </div>
-
-    <div class="dcell">
-      <span>Longitude</span>
-      <b id="dLon">—</b>
-    </div>
-  </div>
-
+ <div class="detailtop">
+  <span class="eyebrow">Flight information</span>
+  <button id="closeDetail" style="padding:5px 8px">✕</button>
+ </div>
+ <h2 id="dCall">—</h2>
+ <p id="dHex">ICAO24 —</p>
+ <div class="detailgrid">
+  <div class="dcell"><span>Altitude</span><b id="dAlt">—</b></div>
+  <div class="dcell"><span>Ground speed</span><b id="dSpeed">—</b></div>
+  <div class="dcell"><span>Heading</span><b id="dHeading">—</b></div>
+  <div class="dcell"><span>Vertical rate</span><b id="dVrate">—</b></div>
+  <div class="dcell"><span>Latitude</span><b id="dLat">—</b></div>
+  <div class="dcell"><span>Longitude</span><b id="dLon">—</b></div>
+  <div class="dcell"><span>Aircraft type</span><b id="dType">—</b></div>
+  <div class="dcell"><span>Registration</span><b id="dReg">—</b></div>
+ </div>
+ <div class="detailactions">
+  <button id="followBtn">◎ Follow</button>
+  <button id="trailBtn">⌁ Trail ON</button>
+ </div>
 </section>
 
-<div id="mapStatus">
-  Map: OpenStreetMap
+<div class="maptools">
+ <button id="darkMapBtn">◐ Dark map</button>
+ <button id="lightMapBtn">☀ Light map</button>
+ <button id="satMapBtn">▧ Satellite</button>
+ <button id="fullscreenBtn">⛶ Fullscreen</button>
 </div>
 
+<div id="mapStatus">Map: Dark</div>
+
 <div class="mapnote">
-  <strong>Public ADS-B data</strong><br>
-  Aircraft visibility depends on receiver coverage.
-  Positions may be delayed or unavailable.
-  Not for navigation or air-traffic control.
+ <strong>PUBLIC ADS-B DATA</strong><br>
+ Aircraft visibility depends on receiver coverage. Positions may be delayed or unavailable. Not for navigation or air-traffic control.
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
 <script>
 (() => {
-
 "use strict";
 
 const $ = id => document.getElementById(id);
 
-const WORKER_URL =
-  "https://toolora-flight-api.yt3766701.workers.dev/";
+const WORKER_URL = "https://toolora-flight-api.yt3766701.workers.dev/";
 
-const map = L.map("map", {
-  zoomControl:false
-}).setView([28.6139,77.2090],6);
+const map = L.map("map",{zoomControl:false}).setView([28.6139,77.2090],6);
 
-L.tileLayer(
-  "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-  {
-    maxZoom:19,
-    attribution:"&copy; OpenStreetMap contributors"
-  }
-).addTo(map);
-
-L.control.zoom({
-  position:"bottomright"
-}).addTo(map);
-
-const aircraftLayer = L.layerGroup().addTo(map);
-const markers = new Map();
-
-let aircraft = [];
-let selected = null;
-let busy = false;
-
-let center = {
-  lat:28.6139,
-  lon:77.2090
+const tileLayers = {
+ dark:L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",{
+  maxZoom:19,attribution:"&copy; OpenStreetMap &copy; CARTO"
+ }),
+ light:L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
+  maxZoom:19,attribution:"&copy; OpenStreetMap contributors"
+ }),
+ satellite:L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{
+  maxZoom:19,attribution:"Tiles &copy; Esri"
+ })
 };
 
-let refreshTimer = null;
+tileLayers.dark.addTo(map);
+L.control.zoom({position:"bottomright"}).addTo(map);
 
-function setState(text) {
-  $("liveState").textContent = text;
+const aircraftLayer=L.layerGroup().addTo(map);
+const trailLayer=L.layerGroup().addTo(map);
+const markers=new Map();
+const trails=new Map();
+
+let aircraft=[];
+let selectedHex=null;
+let follow=false;
+let trailsEnabled=true;
+let busy=false;
+let center={lat:28.6139,lon:77.2090};
+let lastSuccess=null;
+
+function setState(value){$("liveState").textContent=value;}
+
+function validNumber(v){
+ return v!==null && v!==undefined && Number.isFinite(Number(v));
 }
 
-function altitude(value) {
+function altitude(v){
+ if(v==="ground")return "GROUND";
+ if(!validNumber(v))return "—";
+ return Math.round(Number(v)).toLocaleString()+" ft";
+}
 
-  if (
-    value === null ||
-    value === undefined ||
-    value === "ground"
-  ) {
-    return value === "ground" ? "GROUND" : "—";
+function speed(v){
+ if(!validNumber(v))return "—";
+ return Math.round(Number(v))+" kt / "+Math.round(Number(v)*1.852)+" km/h";
+}
+
+function selectedAircraft(){
+ return aircraft.find(a=>a.hex===selectedHex)||null;
+}
+
+function iconFor(a,active){
+ const heading=validNumber(a.track)?Number(a.track):0;
+ return L.divIcon({
+  className:"aircraft-marker"+(active?" selected":""),
+  html:`<div style="transform:rotate(${heading}deg)">✈</div>`,
+  iconSize:[28,28],iconAnchor:[14,14]
+ });
+}
+
+function getFilteredAircraft(){
+ const q=$("searchInput").value.trim().toLowerCase();
+ const alt=$("altFilter").value;
+ const type=$("typeFilter").value;
+
+ return aircraft.filter(a=>{
+  const identity=((a.flight||"")+" "+(a.hex||"")+" "+(a.r||"")).toLowerCase();
+  if(q&&!identity.includes(q))return false;
+
+  const h=a.alt_baro;
+  if(alt==="ground"&&h!=="ground")return false;
+  if(alt==="low"&&(!validNumber(h)||Number(h)>=10000))return false;
+  if(alt==="mid"&&(!validNumber(h)||Number(h)<10000||Number(h)>30000))return false;
+  if(alt==="high"&&(!validNumber(h)||Number(h)<=30000))return false;
+
+  const identified=!!(a.t||a.desc||a.category);
+  if(type==="identified"&&!identified)return false;
+  if(type==="unknown"&&identified)return false;
+  return true;
+ });
+}
+
+function addTrail(a){
+ if(!trails.has(a.hex))trails.set(a.hex,[]);
+ const points=trails.get(a.hex);
+ const last=points[points.length-1];
+
+ if(!last||last[0]!==a.lat||last[1]!==a.lon){
+  points.push([a.lat,a.lon]);
+ }
+ if(points.length>35)points.shift();
+}
+
+function renderTrails(){
+ trailLayer.clearLayers();
+ if(!trailsEnabled)return;
+
+ const target=selectedHex?[[selectedHex,trails.get(selectedHex)]]:[...trails.entries()];
+ target.forEach(([hex,points])=>{
+  if(points&&points.length>1){
+   L.polyline(points,{
+    color:hex===selectedHex?"#50dcff":"#3988b5",
+    weight:hex===selectedHex?3:1.5,
+    opacity:hex===selectedHex?.85:.35,
+    dashArray:hex===selectedHex?null:"5 7"
+   }).addTo(trailLayer);
   }
-
-  return Math.round(Number(value)).toLocaleString() + " ft";
+ });
 }
 
-function speed(value) {
+function updateMap(){
+ const visible=getFilteredAircraft();
+ const visibleHex=new Set(visible.map(a=>a.hex));
 
-  if (value === null || value === undefined) {
-    return "—";
+ for(const [hex,marker] of markers){
+  if(!visibleHex.has(hex)){
+   aircraftLayer.removeLayer(marker);
+   markers.delete(hex);
   }
+ }
 
-  return Math.round(Number(value) * 1.15078) + " mph";
+ visible.forEach(a=>{
+  if(!a.hex)return;
+  let marker=markers.get(a.hex);
+  if(!marker){
+   marker=L.marker([a.lat,a.lon],{
+    icon:iconFor(a,a.hex===selectedHex),
+    keyboard:true
+   }).addTo(aircraftLayer);
+   markers.set(a.hex,marker);
+  }else{
+   marker.setLatLng([a.lat,a.lon]);
+   marker.setIcon(iconFor(a,a.hex===selectedHex));
+  }
+  marker.off("click");
+  marker.on("click",()=>selectAircraft(a.hex,true));
+ });
+
+ renderTrails();
 }
 
-function aircraftIcon(track) {
+function renderList(){
+ const visible=getFilteredAircraft();
+ const list=$("aircraftList");
+ list.innerHTML="";
+ $("listCount").textContent=visible.length+" shown";
+ $("count").textContent=visible.length;
+ $("highCount").textContent=aircraft.filter(a=>validNumber(a.alt_baro)&&Number(a.alt_baro)>30000).length;
 
-  const angle = Number.isFinite(Number(track))
-    ? Number(track)
-    : 0;
+ if(!visible.length){
+  list.innerHTML='<div class="empty">No matching aircraft found.<br>Try changing the filters or selecting another area.</div>';
+  return;
+ }
 
-  return L.divIcon({
-    className:"aircraft-marker",
-    html:`<div style="transform:rotate(${angle}deg)">✈</div>`,
-    iconSize:[28,28],
-    iconAnchor:[14,14]
+ visible.slice(0,200).forEach(a=>{
+  const row=document.createElement("div");
+  row.className="flight"+(a.hex===selectedHex?" active":"");
+  row.innerHTML='<div class="planeicon">✈</div><div class="flightmain"><div class="callsign"></div><div class="route"></div></div><div class="flightmeta"></div>';
+  row.querySelector(".callsign").textContent=(a.flight||a.hex||"UNKNOWN").trim();
+  row.querySelector(".route").textContent=(a.t||a.desc||"Aircraft details unavailable")+" · "+a.hex;
+  row.querySelector(".flightmeta").textContent=altitude(a.alt_baro);
+  row.onclick=()=>selectAircraft(a.hex,true);
+  list.appendChild(row);
+ });
+}
+
+function showDetails(a){
+ $("detail").classList.add("show");
+ $("dCall").textContent=(a.flight||a.hex||"UNKNOWN").trim();
+ $("dHex").textContent="ICAO24 • "+(a.hex||"—");
+ $("dAlt").textContent=altitude(a.alt_baro);
+ $("dSpeed").textContent=speed(a.gs);
+ $("dHeading").textContent=validNumber(a.track)?Math.round(a.track)+"°":"—";
+ $("dVrate").textContent=validNumber(a.baro_rate)?Math.round(a.baro_rate)+" ft/min":"—";
+ $("dLat").textContent=a.lat.toFixed(4);
+ $("dLon").textContent=a.lon.toFixed(4);
+ $("dType").textContent=a.t||a.desc||"Not provided";
+ $("dReg").textContent=a.r||"Not provided";
+ $("followBtn").textContent=follow?"◎ Following":"◎ Follow";
+ $("trailBtn").textContent=trailsEnabled?"⌁ Trail ON":"⌁ Trail OFF";
+}
+
+function selectAircraft(hex,moveMap){
+ const a=aircraft.find(x=>x.hex===hex);
+ if(!a)return;
+ selectedHex=hex;
+ showDetails(a);
+ updateMap();
+ renderList();
+ if(moveMap)map.flyTo([a.lat,a.lon],Math.max(8,map.getZoom()),{duration:.7});
+}
+
+async function requestData(){
+ const url=new URL(WORKER_URL);
+ url.searchParams.set("lat",center.lat);
+ url.searchParams.set("lon",center.lon);
+ url.searchParams.set("dist","100");
+
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),18000);
+
+ try{
+  const response=await fetch(url.toString(),{
+   method:"GET",cache:"no-store",signal:controller.signal
   });
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||"HTTP "+response.status);
+  if(!Array.isArray(data.aircraft))throw new Error("Aircraft data missing from response");
+  return data;
+ }finally{clearTimeout(timer);}
 }
 
-/* CLOUDflare WORKER CONNECTION */
-
-async function requestData() {
-
-  const url = new URL(WORKER_URL);
-
-  url.searchParams.set("lat",center.lat);
-  url.searchParams.set("lon",center.lon);
-  url.searchParams.set("dist","100");
-
-  const controller = new AbortController();
-
-  const timeout = setTimeout(() => {
-    controller.abort();
-  },18000);
-
-  try {
-
-    const response = await fetch(url.toString(), {
-      method:"GET",
-      cache:"no-store",
-      signal:controller.signal
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(
-        data.error || "Worker error: HTTP " + response.status
-      );
-    }
-
-    if (!Array.isArray(data.aircraft)) {
-      throw new Error("Aircraft list missing in response");
-    }
-
-    return data;
-
-  } finally {
-    clearTimeout(timeout);
-  }
-}
-
-/* AIRCRAFT DETAILS */
-
-function showDetails(a) {
-
-  selected = a;
-
-  $("detail").classList.add("show");
-
-  $("dCall").textContent =
-    (a.flight || a.hex || "UNKNOWN").trim();
-
-  $("dHex").textContent =
-    "ICAO24 • " + (a.hex || "—");
-
-  $("dAlt").textContent =
-    altitude(a.alt_baro);
-
-  $("dSpeed").textContent =
-    speed(a.gs);
-
-  $("dHeading").textContent =
-    a.track == null
-      ? "—"
-      : Math.round(a.track) + "°";
-
-  $("dVrate").textContent =
-    a.baro_rate == null
-      ? "—"
-      : Math.round(a.baro_rate) + " ft/min";
-
-  $("dLat").textContent =
-    Number(a.lat).toFixed(4);
-
-  $("dLon").textContent =
-    Number(a.lon).toFixed(4);
-
-}
-
-/* AIRCRAFT LIST */
-
-function renderList() {
-
-  const list = $("aircraftList");
-
-  list.innerHTML = "";
-
-  if (!aircraft.length) {
-
-    list.innerHTML = `
-      <div class="empty">
-        No aircraft found in this area right now.
-        <br>Try another city or refresh later.
-      </div>
-    `;
-
-    return;
-  }
-
-  aircraft.slice(0,150).forEach(a => {
-
-    const row = document.createElement("div");
-
-    row.className =
-      "flight" +
-      (
-        selected && selected.hex === a.hex
-          ? " active"
-          : ""
-      );
-
-    row.innerHTML = `
-      <div class="planeicon">✈</div>
-
-      <div class="flightmain">
-        <div class="callsign"></div>
-        <div class="route"></div>
-      </div>
-
-      <div class="flightmeta"></div>
-    `;
-
-    row.querySelector(".callsign").textContent =
-      (a.flight || a.hex || "UNKNOWN").trim();
-
-    row.querySelector(".route").textContent =
-      (a.r || "Route unavailable") + " · " + (a.hex || "");
-
-    row.querySelector(".flightmeta").textContent =
-      altitude(a.alt_baro) + " / " + speed(a.gs);
-
-    row.onclick = () => {
-
-      showDetails(a);
-
-      map.flyTo(
-        [a.lat,a.lon],
-        Math.max(8,map.getZoom()),
-        {duration:.6}
-      );
-
-      renderList();
-
-    };
-
-    list.appendChild(row);
-
-  });
-
-}
-
-/* UPDATE MAP */
-
-function updateMap() {
-
-  const activeHex = new Set(
-    aircraft.map(a => a.hex)
-  );
-
-  for (const [hex,marker] of markers) {
-
-    if (!activeHex.has(hex)) {
-
-      aircraftLayer.removeLayer(marker);
-      markers.delete(hex);
-
-    }
-
-  }
-
-  aircraft.forEach(a => {
-
-    if (!a.hex) return;
-
-    let marker = markers.get(a.hex);
-
-    if (!marker) {
-
-      marker = L.marker(
-        [a.lat,a.lon],
-        {
-          icon:aircraftIcon(a.track),
-          keyboard:true
-        }
-      ).addTo(aircraftLayer);
-
-      markers.set(a.hex,marker);
-
-    } else {
-
-      marker.setLatLng([a.lat,a.lon]);
-      marker.setIcon(aircraftIcon(a.track));
-
-    }
-
-    marker.off("click");
-
-    marker.on("click",() => {
-      showDetails(a);
-      renderList();
-    });
-
-  });
-
-}
-
-/* MAIN LOADER */
-
-async function loadAircraft() {
-
-  if (busy) return;
-
-  busy = true;
-
-  setState("CONNECTING");
-
-  $("aircraftList").innerHTML =
-    '<div class="empty">Connecting to live aircraft feed…</div>';
-
-  try {
-
-    const data = await requestData();
-
-    aircraft = data.aircraft
-      .filter(a =>
-        a.hex &&
-        a.lat !== null &&
-        a.lon !== null &&
-        Number.isFinite(Number(a.lat)) &&
-        Number.isFinite(Number(a.lon))
-      )
-      .map(a => ({
-        ...a,
-        lat:Number(a.lat),
-        lon:Number(a.lon)
-      }));
-
-    updateMap();
-
-    $("count").textContent =
-      aircraft.length;
-
-    $("highCount").textContent =
-      aircraft.filter(a =>
-        typeof a.alt_baro === "number" &&
-        a.alt_baro > 30000
-      ).length;
-
-    $("updated").textContent =
-      new Date().toLocaleTimeString([],{
-        hour:"2-digit",
-        minute:"2-digit"
-      });
-
-    setState("LIVE");
-
-    $("mapStatus").textContent =
-      "Aircraft source: Cloudflare Worker";
-
-    renderList();
-
-    if (selected) {
-
-      const fresh = aircraft.find(
-        a => a.hex === selected.hex
-      );
-
-      if (fresh) {
-        showDetails(fresh);
-      } else {
-        selected = null;
-        $("detail").classList.remove("show");
-      }
-
-    }
-
-  } catch(error) {
-
-    console.error("Toolora Radar:",error);
-
-    setState("DATA OFFLINE");
-
-    $("aircraftList").innerHTML = `
-      <div class="empty error">
-        Aircraft feed could not be loaded.
-        <br>${error.name === "AbortError"
-          ? "Request timed out. Try again."
-          : error.message}
-        <br><br>
-        <button id="retryButton">Try Again</button>
-      </div>
-    `;
-
-    $("retryButton").onclick = loadAircraft;
-
-    $("mapStatus").textContent =
-      "Aircraft connection unavailable";
-
-  } finally {
-
-    busy = false;
-
-  }
-
-}
-
-/* CITY SELECTION */
-
-function chooseArea() {
-
-  const values = $("areaSelect")
-    .value.split(",")
-    .map(Number);
-
-  center = {
-    lat:values[0],
-    lon:values[1]
-  };
-
-  selected = null;
-
-  $("detail").classList.remove("show");
-
-  map.flyTo(
-    [center.lat,center.lon],
-    6,
-    {duration:.7}
-  );
-
-  loadAircraft();
-
-}
-
-/* LOCATION */
-
-function locateUser() {
-
-  if (!navigator.geolocation) {
-    alert("Geolocation is not supported by this browser.");
-    return;
-  }
-
-  $("locateBtn").textContent = "Locating…";
-
-  navigator.geolocation.getCurrentPosition(
-
-    position => {
-
-      center = {
-        lat:position.coords.latitude,
-        lon:position.coords.longitude
-      };
-
-      map.flyTo(
-        [center.lat,center.lon],
-        7
-      );
-
-      $("locateBtn").textContent = "◎ Locate";
-
-      loadAircraft();
-
-    },
-
-    error => {
-
-      $("locateBtn").textContent = "◎ Locate";
-
-      alert(
-        error.code === 1
-          ? "Please allow location permission."
-          : "Could not determine your location."
-      );
-
-    },
-
-    {
-      enableHighAccuracy:true,
-      timeout:10000
-    }
-
-  );
-
-}
-
-/* BUTTONS */
-
-$("goBtn").addEventListener(
-  "click",
-  chooseArea
-);
-
-$("areaSelect").addEventListener(
-  "change",
-  chooseArea
-);
-
-$("refreshBtn").addEventListener(
-  "click",
-  loadAircraft
-);
-
-$("locateBtn").addEventListener(
-  "click",
-  locateUser
-);
-
-$("closeDetail").addEventListener(
-  "click",
-  () => {
+async function loadAircraft(){
+ if(busy)return;
+ busy=true;
+ $("refreshBtn").disabled=true;
+ setState("UPDATING");
+
+ try{
+  const data=await requestData();
+  const previous=selectedHex;
+
+  aircraft=data.aircraft.filter(a=>
+   a.hex&&validNumber(a.lat)&&validNumber(a.lon)
+  ).map(a=>({...a,lat:Number(a.lat),lon:Number(a.lon)}));
+
+  aircraft.forEach(addTrail);
+  lastSuccess=Date.now();
+
+  updateMap();
+  renderList();
+
+  $("updated").textContent=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+  setState("LIVE");
+  $("mapStatus").textContent="Feed updated • "+new Date().toLocaleTimeString();
+
+  if(previous){
+   const fresh=aircraft.find(a=>a.hex===previous);
+   if(fresh){
+    showDetails(fresh);
+    if(follow)map.panTo([fresh.lat,fresh.lon],{animate:true,duration:.6});
+   }else{
+    selectedHex=null;
+    follow=false;
     $("detail").classList.remove("show");
-    selected = null;
+    updateMap();
     renderList();
+   }
   }
-);
+ }catch(error){
+  console.error("Toolora Radar:",error);
+  setState("FEED ERROR");
+  $("mapStatus").textContent="Last successful update: "+(lastSuccess?new Date(lastSuccess).toLocaleTimeString():"None");
+  $("aircraftList").innerHTML=
+   '<div class="empty error">Could not load aircraft feed.<br>'+
+   (error.name==="AbortError"?"Request timed out.":error.message)+
+   '<br><br><button id="retryBtn">Try Again</button></div>';
+  $("retryBtn").onclick=loadAircraft;
+ }finally{
+  busy=false;
+  $("refreshBtn").disabled=false;
+ }
+}
 
-/* INITIAL LOAD + AUTO REFRESH */
+function chooseArea(){
+ const values=$("areaSelect").value.split(",").map(Number);
+ center={lat:values[0],lon:values[1]};
+ selectedHex=null;
+ follow=false;
+ $("detail").classList.remove("show");
+ map.flyTo([center.lat,center.lon],6,{duration:.7});
+ trails.clear();
+ trailLayer.clearLayers();
+ loadAircraft();
+}
+
+function locateUser(){
+ if(!navigator.geolocation){
+  alert("Location is not supported by this browser.");return;
+ }
+ $("locateBtn").textContent="Locating…";
+ navigator.geolocation.getCurrentPosition(pos=>{
+  center={lat:pos.coords.latitude,lon:pos.coords.longitude};
+  selectedHex=null;
+  follow=false;
+  $("detail").classList.remove("show");
+  map.flyTo([center.lat,center.lon],7);
+  $("locateBtn").textContent="◎ Locate";
+  loadAircraft();
+ },()=>{
+  $("locateBtn").textContent="◎ Locate";
+  alert("Location unavailable. Please check browser location permission.");
+ },{enableHighAccuracy:true,timeout:10000});
+}
+
+function changeLayer(name){
+ Object.values(tileLayers).forEach(layer=>map.removeLayer(layer));
+ tileLayers[name].addTo(map);
+ $("mapStatus").textContent="Map: "+name.charAt(0).toUpperCase()+name.slice(1);
+}
+
+$("searchInput").addEventListener("input",()=>{renderList();updateMap();});
+$("altFilter").addEventListener("change",()=>{renderList();updateMap();});
+$("typeFilter").addEventListener("change",()=>{renderList();updateMap();});
+$("goBtn").onclick=chooseArea;
+$("areaSelect").onchange=chooseArea;
+$("refreshBtn").onclick=loadAircraft;
+$("locateBtn").onclick=locateUser;
+
+$("closeDetail").onclick=()=>{
+ selectedHex=null;follow=false;
+ $("detail").classList.remove("show");
+ updateMap();renderList();
+};
+
+$("followBtn").onclick=()=>{
+ follow=!follow;
+ const a=selectedAircraft();
+ if(a&&follow)map.panTo([a.lat,a.lon]);
+ $("followBtn").textContent=follow?"◎ Following":"◎ Follow";
+};
+
+$("trailBtn").onclick=()=>{
+ trailsEnabled=!trailsEnabled;
+ $("trailBtn").textContent=trailsEnabled?"⌁ Trail ON":"⌁ Trail OFF";
+ renderTrails();
+};
+
+$("darkMapBtn").onclick=()=>changeLayer("dark");
+$("lightMapBtn").onclick=()=>changeLayer("light");
+$("satMapBtn").onclick=()=>changeLayer("satellite");
+
+$("fullscreenBtn").onclick=async()=>{
+ try{
+  if(!document.fullscreenElement)await document.documentElement.requestFullscreen();
+  else await document.exitFullscreen();
+ }catch(e){console.warn("Fullscreen unavailable",e);}
+};
+
+map.on("click",e=>{
+ if(e.originalEvent.target===map.getContainer())return;
+});
 
 loadAircraft();
-
-refreshTimer = setInterval(() => {
-  loadAircraft();
-},30000);
+setInterval(loadAircraft,30000);
 
 })();
 </script>
-
 </body>
 </html>
