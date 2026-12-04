@@ -1,424 +1,1805 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090807">
 
-<title>Image Format Converter | JPG PNG WEBP Converter | Toolora</title>
+<title>Free Image Converter Online | JPG PNG WEBP | Toolora</title>
+<meta name="description" content="Convert JPG, PNG and WEBP images online for free with Toolora. Batch image conversion, quality controls, file size comparison and instant downloads.">
+<meta name="keywords" content="image converter, JPG to PNG, PNG to JPG, WEBP converter, convert images online, batch image converter, free image format converter">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://gamingsss-hub.github.io/image-converter.html">
 
-<meta name="description" content="Convert JPG, PNG and WEBP images online for free. Fast, secure and high quality image converter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<meta name="keywords" content="image converter,jpg to png,png to jpg,webp converter,image tools">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"WebApplication",
+ "name":"Toolora Image Converter",
+ "url":"https://gamingsss-hub.github.io/image-converter.html",
+ "applicationCategory":"MultimediaApplication",
+ "operatingSystem":"Any",
+ "description":"Free browser-based JPG, PNG and WEBP image converter with batch processing.",
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
+}
+</script>
 
 <style>
+*{margin:0;padding:0;box-sizing:border-box}
 
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Poppins,sans-serif;
+:root{
+--bg:#090807;
+--panel:rgba(22,20,18,.95);
+--gold:#e9a23b;
+--gold2:#ffc66e;
+--text:#f7f3ed;
+--muted:#aaa198;
+--border:rgba(255,255,255,.10);
+--green:#56d69b;
+--red:#ff8585;
 }
+
+html{scroll-behavior:smooth}
 
 body{
-
-background:
-linear-gradient(135deg,#050816,#0f172a,#1e3a8a,#7c3aed);
-
 min-height:100vh;
+font-family:'DM Sans',sans-serif;
+background:#090807;
+color:var(--text);
+overflow-x:hidden;
+}
 
+body::before{
+content:"";
+position:fixed;
+inset:0;
+z-index:-3;
+background:url("https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=2200&q=85") center/cover no-repeat;
+}
+
+body::after{
+content:"";
+position:fixed;
+inset:0;
+z-index:-2;
+background:linear-gradient(110deg,rgba(7,7,6,.97),rgba(10,9,8,.90),rgba(8,8,7,.97));
+}
+
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+
+.navbar{
+max-width:1200px;
+margin:auto;
+padding:22px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid rgba(255,255,255,.07);
+}
+
+.logo{
+font-family:'Outfit',sans-serif;
+font-size:28px;
+font-weight:800;
+letter-spacing:-1.5px;
+}
+
+.logo span{color:var(--gold)}
+
+.nav-right{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.nav-link{
+font-size:12px;
+color:#d6c9b9;
+padding:9px 13px;
+border:1px solid var(--border);
+border-radius:9px;
+}
+
+.nav-tag{
+border:1px solid rgba(233,162,59,.3);
+background:rgba(233,162,59,.08);
+color:var(--gold2);
+padding:9px 14px;
+border-radius:30px;
+font-size:10px;
+font-weight:700;
+letter-spacing:1px;
+}
+
+.hero{
+max-width:850px;
+margin:65px auto 40px;
+padding:0 20px;
+text-align:center;
+}
+
+.hero-tag{
+display:inline-flex;
+padding:8px 15px;
+border:1px solid rgba(233,162,59,.25);
+border-radius:30px;
+color:var(--gold2);
+background:rgba(233,162,59,.07);
+font-size:11px;
+font-weight:700;
+letter-spacing:1.4px;
+margin-bottom:20px;
+}
+
+.hero h1{
+font-family:'Outfit',sans-serif;
+font-size:clamp(36px,6vw,64px);
+line-height:1.1;
+letter-spacing:-2px;
+}
+
+.hero h1 span{color:var(--gold)}
+
+.hero p{
+max-width:660px;
+margin:17px auto 0;
+font-size:14px;
+line-height:1.9;
+color:#c0b8ae;
+}
+
+.hero-points{
 display:flex;
 justify-content:center;
-align-items:center;
-
-padding:20px;
-
-color:white;
-
+flex-wrap:wrap;
+gap:10px;
+margin-top:20px;
 }
 
-.container{
-
-width:100%;
-max-width:900px;
-
-background:rgba(255,255,255,.08);
-
-backdrop-filter:blur(18px);
-
+.hero-points span{
+font-size:11px;
+color:#d9c7ae;
+background:rgba(255,255,255,.045);
+border:1px solid var(--border);
 border-radius:30px;
-
-padding:35px;
-
-border:1px solid rgba(255,255,255,.12);
-
-box-shadow:0 20px 60px rgba(0,0,0,.4);
-
+padding:7px 12px;
 }
 
-h1{
-
-font-size:38px;
-
-text-align:center;
-
-margin-bottom:10px;
-
+.main{
+max-width:1150px;
+padding:0 20px;
+margin:auto;
 }
 
-.sub{
-
-text-align:center;
-
-color:#d1d5db;
-
-margin-bottom:35px;
-
-}
-
-.upload{
-
-border:3px dashed #60a5fa;
-
+.workspace{
+background:var(--panel);
+border:1px solid rgba(233,162,59,.15);
 border-radius:25px;
-
-padding:45px;
-
-text-align:center;
-
-cursor:pointer;
-
-transition:.3s;
-
+padding:26px;
+backdrop-filter:blur(25px);
+box-shadow:0 30px 100px rgba(0,0,0,.55);
 }
 
-.upload:hover{
-
-background:rgba(255,255,255,.05);
-
-}
-
-input[type=file]{
-
-display:none;
-
-}
-
-.preview{
-
-display:none;
-
-margin-top:35px;
-
-text-align:center;
-
-}
-
-.preview img{
-
-width:100%;
-
-max-height:350px;
-
-object-fit:contain;
-
-background:#111827;
-
+.upload-area{
+border:2px dashed rgba(233,162,59,.43);
+background:rgba(233,162,59,.035);
 border-radius:20px;
-
-padding:15px;
-
-}
-
-select{
-
-width:100%;
-
-margin-top:25px;
-
-padding:18px;
-
-border:none;
-
-outline:none;
-
-border-radius:18px;
-
-background:#111827;
-
-color:white;
-
-font-size:17px;
-
-}
-
-.buttons{
-
-display:flex;
-
-gap:15px;
-
-margin-top:25px;
-
-}
-
-button{
-
-flex:1;
-
-padding:18px;
-
-border:none;
-
-border-radius:18px;
-
-font-size:17px;
-
-font-weight:700;
-
+padding:43px 20px;
+text-align:center;
+transition:.3s;
 cursor:pointer;
-
 }
 
-.convertBtn{
-
-background:linear-gradient(45deg,#2563eb,#7c3aed);
-
-color:white;
-
+.upload-area:hover,.upload-area.dragging{
+border-color:var(--gold2);
+background:rgba(233,162,59,.08);
 }
 
-.downloadBtn{
+.upload-icon{
+height:70px;
+width:70px;
+border-radius:22px;
+display:grid;
+place-items:center;
+font-size:31px;
+margin:0 auto 17px;
+background:linear-gradient(140deg,#75410f,#e9a23b);
+box-shadow:0 12px 35px rgba(233,162,59,.18);
+}
 
+.upload-area h2{
+font-family:'Outfit',sans-serif;
+font-size:22px;
+margin-bottom:8px;
+}
+
+.upload-area p{
+font-size:13px;
+color:var(--muted);
+line-height:1.8;
+}
+
+.upload-area strong{color:var(--gold2)}
+
+#imageInput{display:none}
+
+.upload-formats{
+display:flex;
+justify-content:center;
+gap:8px;
+margin-top:16px;
+flex-wrap:wrap;
+}
+
+.format{
+border:1px solid var(--border);
+background:rgba(255,255,255,.04);
+padding:5px 11px;
+border-radius:7px;
+font-size:10px;
+color:#d4c9bc;
+font-weight:700;
+}
+
+.toolbar{
 display:none;
-
-background:#22c55e;
-
-color:white;
-
+align-items:center;
+justify-content:space-between;
+gap:12px;
+flex-wrap:wrap;
+margin-top:25px;
+padding:15px;
+background:#12110f;
+border:1px solid var(--border);
+border-radius:13px;
 }
 
-</style>
+.toolbar-info h3{
+font-family:'Outfit',sans-serif;
+font-size:14px;
+}
 
+.toolbar-info p{
+color:var(--muted);
+font-size:11px;
+margin-top:4px;
+}
+
+.toolbar-actions{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+}
+
+.small-btn{
+padding:9px 12px;
+border-radius:8px;
+border:1px solid var(--border);
+background:rgba(255,255,255,.05);
+color:white;
+font-size:11px;
+font-weight:700;
+}
+
+.small-btn:hover{
+border-color:var(--gold);
+color:var(--gold2);
+}
+
+.file-list{
+display:grid;
+gap:12px;
+margin-top:17px;
+}
+
+.file-card{
+display:grid;
+grid-template-columns:105px minmax(0,1fr) auto;
+align-items:center;
+gap:15px;
+padding:14px;
+background:#12110f;
+border:1px solid var(--border);
+border-radius:15px;
+min-width:0;
+}
+
+.file-thumb{
+height:85px;
+width:105px;
+object-fit:contain;
+border-radius:10px;
+background:
+linear-gradient(45deg,#1b1b1b 25%,transparent 25%),
+linear-gradient(-45deg,#1b1b1b 25%,transparent 25%),
+linear-gradient(45deg,transparent 75%,#1b1b1b 75%),
+linear-gradient(-45deg,transparent 75%,#1b1b1b 75%);
+background-size:16px 16px;
+background-position:0 0,0 8px,8px -8px,-8px 0;
+}
+
+.file-info{min-width:0}
+
+.file-name{
+font-size:13px;
+font-weight:700;
+overflow-wrap:anywhere;
+}
+
+.file-meta{
+color:var(--muted);
+font-size:10px;
+line-height:1.8;
+margin-top:5px;
+}
+
+.file-status{
+font-size:10px;
+color:var(--gold2);
+margin-top:5px;
+}
+
+.file-result{
+display:none;
+margin-top:7px;
+font-size:11px;
+line-height:1.8;
+color:#c8d8cc;
+}
+
+.file-result strong{color:var(--green)}
+
+.file-actions{
+display:flex;
+flex-direction:column;
+gap:7px;
+}
+
+.remove-btn,.download-one{
+border:1px solid var(--border);
+padding:8px 11px;
+border-radius:8px;
+font-size:10px;
+font-weight:700;
+background:rgba(255,255,255,.05);
+color:white;
+white-space:nowrap;
+}
+
+.download-one{
+background:rgba(86,214,155,.13);
+border-color:rgba(86,214,155,.3);
+color:var(--green);
+display:none;
+}
+
+.remove-btn:hover{border-color:var(--red);color:var(--red)}
+
+.settings{
+margin-top:26px;
+}
+
+.section-title{
+font-family:'Outfit',sans-serif;
+font-size:18px;
+font-weight:700;
+margin-bottom:14px;
+}
+
+.settings-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:13px;
+}
+
+.setting{
+padding:17px;
+border:1px solid var(--border);
+background:rgba(255,255,255,.035);
+border-radius:14px;
+min-width:0;
+}
+
+.setting label{
+display:block;
+font-size:12px;
+font-weight:700;
+margin-bottom:11px;
+}
+
+.setting select,.setting input[type=range]{
+width:100%;
+}
+
+.setting select{
+padding:10px;
+border:1px solid var(--border);
+background:#100f0d;
+color:white;
+border-radius:9px;
+outline:none;
+}
+
+.setting input[type=range]{accent-color:var(--gold)}
+
+.setting small{
+display:block;
+color:var(--muted);
+font-size:10px;
+line-height:1.7;
+margin-top:8px;
+}
+
+.range-heading{
+display:flex;
+justify-content:space-between;
+gap:8px;
+}
+
+.range-heading span{
+color:var(--gold2);
+font-size:12px;
+font-weight:800;
+}
+
+.color-row{
+display:flex;
+align-items:center;
+gap:9px;
+}
+
+.color-row input{
+height:36px;
+width:50px;
+border:0;
+background:transparent;
+cursor:pointer;
+}
+
+.batch-info{
+margin-top:17px;
+padding:15px;
+border:1px solid var(--border);
+background:rgba(255,255,255,.025);
+border-radius:12px;
+display:flex;
+justify-content:space-between;
+gap:10px;
+flex-wrap:wrap;
+font-size:11px;
+color:var(--muted);
+}
+
+.batch-info strong{color:var(--gold2)}
+
+.action-row{
+display:flex;
+gap:10px;
+margin-top:20px;
+flex-wrap:wrap;
+}
+
+.btn{
+border:0;
+border-radius:11px;
+padding:13px 18px;
+font-size:12px;
+font-weight:800;
+transition:.2s;
+}
+
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+
+.btn-gold{
+color:#17110a;
+background:linear-gradient(110deg,#d58b27,#ffc66e);
+box-shadow:0 8px 25px rgba(233,162,59,.15);
+}
+
+.btn-dark{
+color:white;
+background:rgba(255,255,255,.07);
+border:1px solid var(--border);
+}
+
+.btn-green{
+color:#071b12;
+background:linear-gradient(110deg,#42c58a,#82edb7);
+}
+
+.status{
+margin-top:15px;
+font-size:11px;
+color:var(--muted);
+min-height:20px;
+line-height:1.7;
+}
+
+.progress-wrap{
+display:none;
+height:7px;
+background:#28231d;
+border-radius:20px;
+overflow:hidden;
+margin-top:14px;
+}
+
+.progress-bar{
+height:100%;
+width:0;
+background:linear-gradient(90deg,#d58b27,#ffc66e);
+transition:width .2s;
+}
+
+.content-section{
+max-width:1100px;
+margin:65px auto 0;
+padding:0 20px;
+}
+
+.section-heading{
+text-align:center;
+margin-bottom:27px;
+}
+
+.section-heading .eyebrow{
+font-size:10px;
+letter-spacing:1.6px;
+font-weight:800;
+color:var(--gold2);
+margin-bottom:10px;
+}
+
+.section-heading h2{
+font-family:'Outfit',sans-serif;
+font-size:clamp(25px,4vw,36px);
+letter-spacing:-.8px;
+}
+
+.section-heading p{
+max-width:670px;
+margin:10px auto 0;
+color:var(--muted);
+font-size:13px;
+line-height:1.8;
+}
+
+.feature-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:14px;
+}
+
+.feature-card{
+padding:22px;
+border:1px solid var(--border);
+background:rgba(19,17,15,.91);
+border-radius:16px;
+}
+
+.feature-icon{
+width:43px;
+height:43px;
+display:grid;
+place-items:center;
+border-radius:13px;
+background:rgba(233,162,59,.12);
+font-size:20px;
+margin-bottom:14px;
+}
+
+.feature-card h3{
+font-family:'Outfit',sans-serif;
+font-size:15px;
+margin-bottom:8px;
+}
+
+.feature-card p{
+color:var(--muted);
+font-size:12px;
+line-height:1.8;
+}
+
+.steps-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:13px;
+}
+
+.step{
+padding:20px;
+border-radius:15px;
+background:rgba(19,17,15,.91);
+border:1px solid var(--border);
+}
+
+.step-number{
+font-family:'Outfit',sans-serif;
+font-size:26px;
+font-weight:800;
+color:var(--gold);
+margin-bottom:12px;
+}
+
+.step h3{
+font-size:14px;
+margin-bottom:8px;
+}
+
+.step p{
+color:var(--muted);
+font-size:11px;
+line-height:1.8;
+}
+
+.guide-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+
+.guide-card{
+padding:23px;
+background:rgba(19,17,15,.92);
+border:1px solid var(--border);
+border-radius:16px;
+}
+
+.guide-card h3{
+font-family:'Outfit',sans-serif;
+font-size:16px;
+margin-bottom:11px;
+}
+
+.guide-card p,.guide-card li{
+color:var(--muted);
+font-size:12px;
+line-height:1.9;
+}
+
+.guide-card ul{padding-left:18px;margin-top:8px}
+
+.format-table{
+width:100%;
+border-collapse:collapse;
+border-radius:14px;
+overflow:hidden;
+background:rgba(19,17,15,.92);
+font-size:12px;
+}
+
+.format-table th,.format-table td{
+padding:14px;
+text-align:left;
+border-bottom:1px solid var(--border);
+}
+
+.format-table th{
+color:var(--gold2);
+font-weight:700;
+background:rgba(233,162,59,.07);
+}
+
+.format-table td{color:#c9c1b7}
+.format-table tr:last-child td{border-bottom:0}
+
+.faq-list{
+max-width:850px;
+margin:auto;
+display:grid;
+gap:10px;
+}
+
+.faq-item{
+background:rgba(19,17,15,.93);
+border:1px solid var(--border);
+border-radius:13px;
+overflow:hidden;
+}
+
+.faq-item summary{
+cursor:pointer;
+padding:17px 19px;
+font-size:13px;
+font-weight:700;
+list-style:none;
+display:flex;
+justify-content:space-between;
+gap:15px;
+}
+
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";color:var(--gold);font-size:18px}
+.faq-item[open] summary::after{content:"−"}
+
+.faq-answer{
+padding:0 19px 18px;
+color:var(--muted);
+font-size:12px;
+line-height:1.9;
+}
+
+.privacy-banner{
+max-width:1100px;
+margin:55px auto 0;
+padding:25px;
+border-radius:17px;
+border:1px solid rgba(86,214,155,.2);
+background:rgba(32,110,76,.09);
+display:flex;
+align-items:center;
+gap:18px;
+}
+
+.privacy-icon{font-size:30px}
+
+.privacy-banner h3{
+font-family:'Outfit',sans-serif;
+font-size:16px;
+margin-bottom:5px;
+}
+
+.privacy-banner p{
+font-size:12px;
+line-height:1.8;
+color:#b9c9be;
+}
+
+.footer{
+max-width:1100px;
+margin:60px auto 0;
+padding:30px 20px;
+border-top:1px solid var(--border);
+text-align:center;
+color:#8e877e;
+font-size:11px;
+line-height:2;
+}
+
+.toast{
+position:fixed;
+bottom:24px;
+left:50%;
+transform:translateX(-50%);
+z-index:9999;
+padding:13px 20px;
+background:#262016;
+border:1px solid rgba(233,162,59,.4);
+border-radius:12px;
+box-shadow:0 10px 40px #0009;
+font-size:12px;
+max-width:calc(100% - 30px);
+text-align:center;
+}
+
+@media(max-width:850px){
+.settings-grid{grid-template-columns:repeat(2,1fr)}
+.steps-grid{grid-template-columns:repeat(2,1fr)}
+.feature-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:600px){
+.navbar{padding:17px 15px}
+.logo{font-size:24px}
+.nav-link{display:none}
+.nav-tag{font-size:9px}
+.hero{margin:45px auto 30px}
+.hero h1{letter-spacing:-1.3px}
+.main{padding:0 12px}
+.workspace{padding:14px;border-radius:18px}
+.upload-area{padding:35px 12px}
+.upload-area h2{font-size:19px}
+.settings-grid{grid-template-columns:1fr}
+.file-card{
+grid-template-columns:75px minmax(0,1fr);
+gap:10px;
+}
+.file-thumb{width:75px;height:75px}
+.file-actions{
+grid-column:1/-1;
+flex-direction:row;
+justify-content:flex-end;
+}
+.toolbar{align-items:flex-start}
+.toolbar-actions{width:100%}
+.action-row{display:grid;grid-template-columns:1fr 1fr}
+.action-row .btn{padding:12px 7px;font-size:11px}
+.feature-grid{grid-template-columns:1fr}
+.steps-grid{grid-template-columns:1fr 1fr}
+.guide-grid{grid-template-columns:1fr}
+.format-table th,.format-table td{padding:10px 7px;font-size:10px}
+.privacy-banner{margin-left:12px;margin-right:12px;padding:17px}
+}
+</style>
 </head>
 
 <body>
 
-<div class="container">
+<header class="navbar">
+<a class="logo" href="index.html">Toolora<span>.</span></a>
 
-<h1>🖼 Image Format Converter</h1>
+<div class="nav-right">
+<a class="nav-link" href="image-compressor.html">Image Compressor</a>
+<a class="nav-link" href="image-cropper.html">Image Cropper</a>
+<div class="nav-tag">FREE ONLINE TOOL</div>
+</div>
+</header>
 
-<p class="sub">
+<section class="hero">
+<div class="hero-tag">✦ PROFESSIONAL IMAGE CONVERSION</div>
 
-Convert JPG • PNG • WEBP Instantly
+<h1>Image <span>Converter</span></h1>
 
+<p>
+Convert your images into JPG, PNG and WEBP formats in seconds.
+Process multiple photos together, control image quality and download
+your converted files without complicated software.
 </p>
 
-<label class="upload">
+<div class="hero-points">
+<span>⚡ Fast Conversion</span>
+<span>📁 Batch Processing</span>
+<span>🖼 Multiple Formats</span>
+<span>🔒 Browser-Based</span>
+</div>
+</section>
 
-<input
-type="file"
-id="imageInput"
-accept="image/*">
+<main class="main">
+<section class="workspace">
 
-<div style="font-size:70px;">📤</div>
+<label class="upload-area" id="dropZone" for="imageInput">
+<input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp" multiple>
 
-<h2>Choose Image</h2>
+<div class="upload-icon">📤</div>
 
-<p>Upload JPG, PNG or WEBP Image</p>
+<h2>Upload Your Images</h2>
 
+<p>Drag and drop images here or <strong>browse your device</strong></p>
+<p style="margin-top:7px">Maximum 20 MB per image · Up to 30 images</p>
+
+<div class="upload-formats">
+<span class="format">JPG</span>
+<span class="format">PNG</span>
+<span class="format">WEBP</span>
+</div>
 </label>
 
-<div
-class="preview"
-id="preview">
-
-<img id="previewImage">
-
+<div class="toolbar" id="toolbar">
+<div class="toolbar-info">
+<h3 id="fileCount">0 Images Selected</h3>
+<p>Manage your images before converting</p>
 </div>
 
-<select id="format">
+<div class="toolbar-actions">
+<button class="small-btn" id="addMoreBtn">＋ Add More</button>
+<button class="small-btn" id="clearAllBtn">✕ Clear All</button>
+</div>
+</div>
 
-<option value="image/png">
+<div class="file-list" id="fileList"></div>
 
-PNG
+<section class="settings">
 
-</option>
+<div class="section-title">⚙ Conversion Settings</div>
 
-<option value="image/jpeg">
+<div class="settings-grid">
 
-JPG
-
-</option>
-
-<option value="image/webp">
-
-WEBP
-
-</option>
-
+<div class="setting">
+<label for="outputFormat">Output Format</label>
+<select id="outputFormat">
+<option value="image/png">PNG</option>
+<option value="image/jpeg">JPG</option>
+<option value="image/webp">WEBP</option>
 </select>
+<small>Select the format for your converted images.</small>
+</div>
 
-<div class="buttons">
+<div class="setting">
+<div class="range-heading">
+<label for="quality">Image Quality</label>
+<span id="qualityValue">90%</span>
+</div>
 
-<button
-class="convertBtn"
-id="convertBtn">
+<input type="range" id="quality" min="10" max="100" value="90">
 
-🔄 Convert Image
+<small>Quality applies to JPG and WEBP. PNG uses lossless encoding.</small>
+</div>
 
-</button>
+<div class="setting">
+<label for="backgroundColor">JPG Background Color</label>
 
-<button
-class="downloadBtn"
-id="downloadBtn">
+<div class="color-row">
+<input type="color" id="backgroundColor" value="#ffffff">
+<span style="font-size:11px;color:var(--muted)">Used when transparency is removed.</span>
+</div>
 
-⬇ Download
-
-</button>
+<small>Choose a background for transparent PNG or WEBP images converted to JPG.</small>
+</div>
 
 </div>
+
+</section>
+
+<div class="batch-info">
+<span>Selected: <strong id="selectedCount">0 images</strong></span>
+<span>Original size: <strong id="originalTotal">0 KB</strong></span>
+<span>Converted size: <strong id="convertedTotal">—</strong></span>
+</div>
+
+<div class="progress-wrap" id="progressWrap">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+
+<div class="action-row">
+<button class="btn btn-dark" id="resetBtn">↺ Reset Results</button>
+<button class="btn btn-gold" id="convertBtn">🔄 Convert Images</button>
+<button class="btn btn-green" id="zipBtn" disabled>↓ Download All ZIP</button>
+</div>
+
+<div class="status" id="status" role="status" aria-live="polite">
+Upload images to begin.
+</div>
+
+</section>
+</main>
+
+<section class="content-section">
+<div class="section-heading">
+<div class="eyebrow">WHY TOOLORA?</div>
+<h2>Powerful Image Conversion Features</h2>
+<p>Convert your images with flexible settings and a straightforward workflow.</p>
+</div>
+
+<div class="feature-grid">
+
+<article class="feature-card">
+<div class="feature-icon">📁</div>
+<h3>Batch Image Conversion</h3>
+<p>Add multiple images and convert them together into your selected output format.</p>
+</article>
+
+<article class="feature-card">
+<div class="feature-icon">🖼️</div>
+<h3>Three Popular Formats</h3>
+<p>Convert between JPG, PNG and WEBP for different image and website requirements.</p>
+</article>
+
+<article class="feature-card">
+<div class="feature-icon">🎚️</div>
+<h3>Quality Control</h3>
+<p>Adjust JPG and WEBP output quality with a simple slider to balance file size and appearance.</p>
+</article>
+
+<article class="feature-card">
+<div class="feature-icon">📊</div>
+<h3>File Size Comparison</h3>
+<p>Check original and converted file sizes to understand how your output has changed.</p>
+</article>
+
+<article class="feature-card">
+<div class="feature-icon">📦</div>
+<h3>ZIP Download</h3>
+<p>Collect successfully converted images into one ZIP archive for convenient batch downloading.</p>
+</article>
+
+<article class="feature-card">
+<div class="feature-icon">🔒</div>
+<h3>Local Processing</h3>
+<p>Image conversion happens inside your browser rather than being uploaded to a Toolora processing server.</p>
+</article>
+
+</div>
+</section>
+
+<section class="content-section">
+<div class="section-heading">
+<div class="eyebrow">QUICK WORKFLOW</div>
+<h2>How to Convert Images</h2>
+<p>Convert your images in four easy steps.</p>
+</div>
+
+<div class="steps-grid">
+
+<article class="step">
+<div class="step-number">01</div>
+<h3>Select Images</h3>
+<p>Upload one image or choose multiple JPG, PNG and WEBP files.</p>
+</article>
+
+<article class="step">
+<div class="step-number">02</div>
+<h3>Choose a Format</h3>
+<p>Select JPG, PNG or WEBP as the desired output format.</p>
+</article>
+
+<article class="step">
+<div class="step-number">03</div>
+<h3>Adjust Settings</h3>
+<p>Set quality and choose a JPG background color if required.</p>
+</article>
+
+<article class="step">
+<div class="step-number">04</div>
+<h3>Download Results</h3>
+<p>Convert your images and download files individually or as a ZIP.</p>
+</article>
+
+</div>
+</section>
+
+<section class="content-section">
+<div class="section-heading">
+<div class="eyebrow">FORMAT GUIDE</div>
+<h2>JPG vs PNG vs WEBP</h2>
+<p>Understand the differences before selecting an output format.</p>
+</div>
+
+<div style="overflow-x:auto;border:1px solid var(--border);border-radius:14px">
+<table class="format-table">
+<thead>
+<tr>
+<th>Format</th>
+<th>Transparency</th>
+<th>Compression</th>
+<th>Common Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JPG / JPEG</td>
+<td>No</td>
+<td>Lossy</td>
+<td>Photographs and everyday images</td>
+</tr>
+<tr>
+<td>PNG</td>
+<td>Yes</td>
+<td>Lossless</td>
+<td>Logos, graphics and transparent images</td>
+</tr>
+<tr>
+<td>WEBP</td>
+<td>Yes</td>
+<td>Lossy or lossless</td>
+<td>Web images and website performance</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="content-section">
+<div class="section-heading">
+<div class="eyebrow">IMAGE KNOWLEDGE</div>
+<h2>Which Image Format Should You Choose?</h2>
+<p>Different image formats are designed for different needs.</p>
+</div>
+
+<div class="guide-grid">
+
+<article class="guide-card">
+<h3>📷 When to Use JPG</h3>
+<p>JPG is widely supported and commonly used for photographs. It uses lossy compression, which can reduce file size but may also reduce image detail.</p>
+<ul>
+<li>Everyday photography</li>
+<li>Photo sharing</li>
+<li>Smaller image files</li>
+</ul>
+</article>
+
+<article class="guide-card">
+<h3>🎨 When to Use PNG</h3>
+<p>PNG uses lossless compression and supports transparency. It is often useful when sharp graphics or transparent backgrounds matter.</p>
+<ul>
+<li>Logos and icons</li>
+<li>Transparent graphics</li>
+<li>Text-heavy images</li>
+</ul>
+</article>
+
+<article class="guide-card">
+<h3>🌐 When to Use WEBP</h3>
+<p>WEBP supports transparency and both lossy and lossless compression. It is a popular format for website images.</p>
+<ul>
+<li>Website graphics</li>
+<li>Web page images</li>
+<li>Modern browser workflows</li>
+</ul>
+</article>
+
+<article class="guide-card">
+<h3>⚙ Understand Image Quality</h3>
+<p>Higher lossy encoding quality generally preserves more visual detail but may create larger files. Lower quality may reduce file size at the cost of visible artifacts.</p>
+<ul>
+<li>Compare output before publishing</li>
+<li>Keep an original backup</li>
+<li>Use PNG when lossless output matters</li>
+</ul>
+</article>
+
+</div>
+</section>
+
+<section class="privacy-banner">
+<div class="privacy-icon">🔒</div>
+<div>
+<h3>Your Images Stay on Your Device</h3>
+<p>Toolora processes selected images locally in your browser. The image files are not uploaded to a Toolora image-processing server. The ZIP library is loaded from a third-party CDN.</p>
+</div>
+</section>
+
+<section class="content-section">
+<div class="section-heading">
+<div class="eyebrow">HELP CENTER</div>
+<h2>Frequently Asked Questions</h2>
+<p>Common questions about online image conversion.</p>
+</div>
+
+<div class="faq-list">
+
+<details class="faq-item">
+<summary>How can I convert JPG to PNG online?</summary>
+<div class="faq-answer">
+Upload your JPG image, select PNG from the output format menu and click Convert Images. Download the converted PNG when processing finishes.
+</div>
+</details>
+
+<details class="faq-item">
+<summary>Can I convert PNG to JPG?</summary>
+<div class="faq-answer">
+Yes. Upload your PNG image and choose JPG as the output format. If the PNG contains transparency, the transparent areas will be filled with your selected background color.
+</div>
+</details>
+
+<details class="faq-item">
+<summary>Can I convert multiple images together?</summary>
+<div class="faq-answer">
+Yes. Select multiple supported images or add more files using the Add More button. The tool processes them one by one and provides individual download options.
+</div>
+</details>
+
+<details class="faq-item">
+<summary>Does image conversion reduce quality?</summary>
+<div class="faq-answer">
+It depends on the output format. JPG and lossy WEBP encoding can reduce detail depending on the quality setting. PNG uses lossless encoding, although converting from a lossy source cannot restore detail already lost.
+</div>
+</details>
+
+<details class="faq-item">
+<summary>Does WEBP support transparency?</summary>
+<div class="faq-answer">
+Yes. WEBP supports transparent images. The result depends on the source image and the selected output settings.
+</div>
+</details>
+
+<details class="faq-item">
+<summary>Is Toolora Image Converter free?</summary>
+<div class="faq-answer">
+Yes. This browser-based converter is available without a paid subscription or account.
+</div>
+</details>
+
+<details class="faq-item">
+<summary>Are my images uploaded to a server?</summary>
+<div class="faq-answer">
+No. Image conversion is performed locally in your browser. The image files are not sent to a Toolora processing server.
+</div>
+</details>
+
+<details class="faq-item">
+<summary>Can I download all converted images together?</summary>
+<div class="faq-answer">
+Yes. After successful conversion, use Download All ZIP to collect the converted files in one archive. Individual download buttons are also available.
+</div>
+</details>
+
+<details class="faq-item">
+<summary>Why is my converted file larger than the original?</summary>
+<div class="faq-answer">
+Different formats use different encoding methods. A PNG can be larger than a JPG, and a high-quality export may also produce a larger file. Conversion does not guarantee smaller file sizes.
+</div>
+</details>
+
+<details class="faq-item">
+<summary>Does the converter work on mobile devices?</summary>
+<div class="faq-answer">
+Yes. The interface is responsive and works in compatible modern mobile browsers. Processing speed depends on your device and image dimensions.
+</div>
+</details>
+
+</div>
+</section>
+
+<footer class="footer">
+<p><strong style="color:#e9a23b">Toolora AI</strong> — Smart Tools for Everyday Work</p>
+<p>Free online image editing and productivity tools.</p>
+<p>© 2026 Toolora AI. All rights reserved.</p>
+</footer>
 
 <script>
-
 const imageInput=document.getElementById("imageInput");
-const preview=document.getElementById("preview");
-const previewImage=document.getElementById("previewImage");
+const dropZone=document.getElementById("dropZone");
+const fileList=document.getElementById("fileList");
+const toolbar=document.getElementById("toolbar");
 
-const format=document.getElementById("format");
+const outputFormat=document.getElementById("outputFormat");
+const quality=document.getElementById("quality");
+const qualityValue=document.getElementById("qualityValue");
+const backgroundColor=document.getElementById("backgroundColor");
 
 const convertBtn=document.getElementById("convertBtn");
-const downloadBtn=document.getElementById("downloadBtn");
+const zipBtn=document.getElementById("zipBtn");
+const resetBtn=document.getElementById("resetBtn");
 
-let convertedImage="";
+const fileCount=document.getElementById("fileCount");
+const selectedCount=document.getElementById("selectedCount");
+const originalTotal=document.getElementById("originalTotal");
+const convertedTotal=document.getElementById("convertedTotal");
 
-// ===== Upload =====
+const statusBox=document.getElementById("status");
+const progressWrap=document.getElementById("progressWrap");
+const progressBar=document.getElementById("progressBar");
 
-imageInput.addEventListener("change",function(){
+let items=[];
+let busy=false;
+let toastTimer=null;
 
-const file=this.files[0];
+const MAX_FILE_SIZE=20*1024*1024;
+const MAX_FILES=30;
+const MAX_DIMENSION=20000;
+const MAX_PIXELS=40000000;
 
-if(!file) return;
+const allowedTypes=[
+"image/jpeg",
+"image/png",
+"image/webp"
+];
 
-const reader=new FileReader();
+function toast(message){
+ document.querySelector(".toast")?.remove();
 
-reader.onload=function(e){
+ const el=document.createElement("div");
+ el.className="toast";
+ el.textContent=message;
+ document.body.appendChild(el);
 
-preview.style.display="block";
-
-previewImage.src=e.target.result;
-
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>el.remove(),2800);
 }
 
-reader.readAsDataURL(file);
+function setStatus(message){
+ statusBox.textContent=message;
+}
 
+function formatBytes(bytes){
+ if(bytes===0)return "0 Bytes";
+ if(!Number.isFinite(bytes))return "Unknown";
+
+ const units=["Bytes","KB","MB","GB"];
+ const i=Math.min(Math.floor(Math.log(bytes)/Math.log(1024)),3);
+
+ return (bytes/Math.pow(1024,i)).toFixed(i===0?0:2)+" "+units[i];
+}
+
+function getExtension(type){
+ return {
+ "image/png":"png",
+ "image/jpeg":"jpg",
+ "image/webp":"webp"
+ }[type];
+}
+
+function updateSummary(){
+ const totalOriginal=items.reduce((sum,item)=>sum+item.file.size,0);
+ const converted=items.reduce((sum,item)=>sum+(item.blob?item.blob.size:0),0);
+
+ fileCount.textContent=items.length+" Image"+(items.length===1?"":"s")+" Selected";
+ selectedCount.textContent=items.length+" images";
+ originalTotal.textContent=formatBytes(totalOriginal);
+ convertedTotal.textContent=items.some(item=>item.blob)?formatBytes(converted):"—";
+
+ toolbar.style.display=items.length?"flex":"none";
+
+ const completed=items.length>0&&items.every(item=>item.blob);
+ zipBtn.disabled=!completed||busy;
+}
+
+function releaseItem(item){
+ if(item.sourceURL){
+  URL.revokeObjectURL(item.sourceURL);
+  item.sourceURL=null;
+ }
+
+ if(item.outputURL){
+  URL.revokeObjectURL(item.outputURL);
+  item.outputURL=null;
+ }
+}
+
+function renderItems(){
+ fileList.innerHTML="";
+
+ items.forEach(item=>{
+  const card=document.createElement("article");
+  card.className="file-card";
+
+  const thumb=document.createElement("img");
+  thumb.className="file-thumb";
+  thumb.src=item.sourceURL;
+  thumb.alt="Image preview";
+
+  const info=document.createElement("div");
+  info.className="file-info";
+
+  const name=document.createElement("div");
+  name.className="file-name";
+  name.textContent=item.file.name;
+
+  const meta=document.createElement("div");
+  meta.className="file-meta";
+  meta.textContent=formatBytes(item.file.size)+" · "+item.width+" × "+item.height+" px";
+
+  const status=document.createElement("div");
+  status.className="file-status";
+  status.textContent=item.error|| (item.blob?"Converted successfully":"Ready to convert");
+
+  const result=document.createElement("div");
+  result.className="file-result";
+
+  if(item.blob){
+   result.style.display="block";
+   result.textContent="Original: "+formatBytes(item.file.size)+" · Converted: "+formatBytes(item.blob.size);
+
+   if(item.blob.size<item.file.size){
+    const saved=((1-item.blob.size/item.file.size)*100).toFixed(1);
+    result.textContent+=" · "+saved+"% smaller";
+   }else if(item.blob.size>item.file.size){
+    result.textContent+=" · Larger output";
+   }else{
+    result.textContent+=" · Same size";
+   }
+  }
+
+  info.append(name,meta,status,result);
+
+  const actions=document.createElement("div");
+  actions.className="file-actions";
+
+  const remove=document.createElement("button");
+  remove.className="remove-btn";
+  remove.textContent="✕ Remove";
+  remove.disabled=busy;
+
+  remove.addEventListener("click",()=>{
+   if(busy)return;
+   removeItem(item.id);
+  });
+
+  const download=document.createElement("button");
+  download.className="download-one";
+  download.textContent="↓ Download";
+  download.style.display=item.blob?"block":"none";
+
+  download.addEventListener("click",()=>{
+   downloadItem(item);
+  });
+
+  actions.append(remove,download);
+  card.append(thumb,info,actions);
+  fileList.appendChild(card);
+ });
+
+ updateSummary();
+}
+
+function removeItem(id){
+ const index=items.findIndex(item=>item.id===id);
+ if(index<0)return;
+
+ releaseItem(items[index]);
+ items.splice(index,1);
+
+ renderItems();
+ setStatus("Image removed.");
+}
+
+function resetResults(){
+ items.forEach(item=>{
+  if(item.outputURL){
+   URL.revokeObjectURL(item.outputURL);
+   item.outputURL=null;
+  }
+  item.blob=null;
+  item.error="";
+ });
+
+ progressWrap.style.display="none";
+ progressBar.style.width="0%";
+
+ zipBtn.disabled=true;
+ convertedTotal.textContent="—";
+
+ renderItems();
+ setStatus("Conversion results reset.");
+}
+
+function addFiles(files){
+ if(busy)return;
+
+ const incoming=Array.from(files);
+ let added=0;
+
+ for(const file of incoming){
+  if(items.length>=MAX_FILES){
+   toast("Maximum 30 images allowed.");
+   break;
+  }
+
+  if(!allowedTypes.includes(file.type)){
+   toast("Unsupported file: "+file.name);
+   continue;
+  }
+
+  if(file.size>MAX_FILE_SIZE){
+   toast(file.name+" is larger than 20 MB.");
+   continue;
+  }
+
+  if(file.size===0){
+   toast(file.name+" is empty.");
+   continue;
+  }
+
+  if(items.some(item=>item.file.name===file.name&&item.file.size===file.size)){
+   continue;
+  }
+
+  const sourceURL=URL.createObjectURL(file);
+  const item={
+   id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),
+   file,
+   sourceURL,
+   outputURL:null,
+   blob:null,
+   width:0,
+   height:0,
+   error:""
+  };
+
+  items.push(item);
+  added++;
+
+  const probe=new Image();
+
+  probe.onload=()=>{
+   item.width=probe.naturalWidth;
+   item.height=probe.naturalHeight;
+
+   if(item.width>MAX_DIMENSION||item.height>MAX_DIMENSION||item.width*item.height>MAX_PIXELS){
+    item.error="Image dimensions are too large for this tool.";
+    item.invalid=true;
+   }
+
+   probe.src="";
+   renderItems();
+  };
+
+  probe.onerror=()=>{
+   item.error="Could not read this image.";
+   item.invalid=true;
+   renderItems();
+  };
+
+  probe.src=sourceURL;
+ }
+
+ renderItems();
+
+ if(added){
+  setStatus(added+" image(s) added. Choose settings and convert.");
+  toast(added+" image(s) added.");
+ }
+
+ if(items.length===0){
+  setStatus("Upload JPG, PNG or WEBP images to begin.");
+ }
+}
+
+imageInput.addEventListener("change",()=>{
+ addFiles(imageInput.files);
+ imageInput.value="";
 });
 
-// ===== Convert =====
-
-convertBtn.addEventListener("click",()=>{
-
-const file=imageInput.files[0];
-
-if(!file){
-
-alert("Please select an image.");
-
-return;
-
-}
-
-const img=new Image();
-
-img.onload=function(){
-
-const canvas=document.createElement("canvas");
-
-const ctx=canvas.getContext("2d");
-
-canvas.width=img.width;
-canvas.height=img.height;
-
-ctx.drawImage(img,0,0);
-
-convertedImage=canvas.toDataURL(format.value,1);
-
-previewImage.src=convertedImage;
-
-downloadBtn.style.display="block";
-
-showToast("✅ Image Converted Successfully");
-
-}
-
-img.src=URL.createObjectURL(file);
-
+document.getElementById("addMoreBtn").addEventListener("click",()=>{
+ imageInput.click();
 });
 
-// ===== Download =====
-
-downloadBtn.addEventListener("click",()=>{
-
-const link=document.createElement("a");
-
-link.href=convertedImage;
-
-if(format.value==="image/png"){
-
-link.download="toolora-image.png";
-
-}
-
-else if(format.value==="image/jpeg"){
-
-link.download="toolora-image.jpg";
-
-}
-
-else{
-
-link.download="toolora-image.webp";
-
-}
-
-link.click();
-
+document.getElementById("clearAllBtn").addEventListener("click",()=>{
+ if(busy)return;
+ clearAll();
 });
 
-// ===== Toast =====
-
-function showToast(message){
-
-const toast=document.createElement("div");
-
-toast.innerHTML=message;
-
-toast.style.position="fixed";
-toast.style.bottom="20px";
-toast.style.right="20px";
-toast.style.background="#22c55e";
-toast.style.color="#fff";
-toast.style.padding="15px 22px";
-toast.style.borderRadius="14px";
-toast.style.fontWeight="700";
-toast.style.boxShadow="0 10px 30px rgba(0,0,0,.35)";
-toast.style.zIndex="9999";
-
-document.body.appendChild(toast);
-
-setTimeout(()=>{
-
-toast.remove();
-
-},2000);
-
+function clearAll(){
+ items.forEach(releaseItem);
+ items=[];
+ fileList.innerHTML="";
+ updateSummary();
+ resetProgress();
+ setStatus("All images cleared.");
 }
 
+function resetProgress(){
+ progressWrap.style.display="none";
+ progressBar.style.width="0%";
+ zipBtn.disabled=true;
+}
+
+["dragenter","dragover"].forEach(event=>{
+ dropZone.addEventListener(event,e=>{
+  e.preventDefault();
+  dropZone.classList.add("dragging");
+ });
+});
+
+["dragleave","drop"].forEach(event=>{
+ dropZone.addEventListener(event,e=>{
+  e.preventDefault();
+  dropZone.classList.remove("dragging");
+ });
+});
+
+dropZone.addEventListener("drop",e=>{
+ addFiles(e.dataTransfer.files);
+});
+
+quality.addEventListener("input",()=>{
+ qualityValue.textContent=quality.value+"%";
+});
+
+function lockUI(value){
+ busy=value;
+ convertBtn.disabled=value;
+ resetBtn.disabled=value;
+
+ document.getElementById("clearAllBtn").disabled=value;
+ document.getElementById("addMoreBtn").disabled=value;
+
+ renderItems();
+}
+
+function loadImage(item){
+ return new Promise((resolve,reject)=>{
+  const img=new Image();
+
+  img.onload=()=>resolve(img);
+  img.onerror=()=>reject(new Error("Image could not be decoded."));
+
+  img.src=item.sourceURL;
+ });
+}
+
+function canvasToBlob(canvas,type,q){
+ return new Promise((resolve,reject)=>{
+  canvas.toBlob(blob=>{
+   if(!blob){
+    reject(new Error("Browser could not encode this format."));
+    return;
+   }
+
+   if(blob.type!==type){
+    reject(new Error("This browser does not support "+getExtension(type).toUpperCase()+" export."));
+    return;
+   }
+
+   resolve(blob);
+  },type,q);
+ });
+}
+
+async function convertOne(item,type,q,bg){
+ item.blob=null;
+
+ if(item.outputURL){
+  URL.revokeObjectURL(item.outputURL);
+  item.outputURL=null;
+ }
+
+ if(item.invalid){
+  throw new Error(item.error||"Image is not supported.");
+ }
+
+ const img=await loadImage(item);
+
+ const width=img.naturalWidth;
+ const height=img.naturalHeight;
+
+ if(!width||!height||width*height>MAX_PIXELS){
+  throw new Error("Image dimensions exceed the processing limit.");
+ }
+
+ const canvas=document.createElement("canvas");
+ canvas.width=width;
+ canvas.height=height;
+
+ const ctx=canvas.getContext("2d");
+
+ if(!ctx){
+  throw new Error("Canvas is not supported by this browser.");
+ }
+
+ if(type==="image/jpeg"){
+  ctx.fillStyle=bg;
+  ctx.fillRect(0,0,width,height);
+ }
+
+ ctx.drawImage(img,0,0,width,height);
+
+ try{
+  const blob=await canvasToBlob(canvas,type,q);
+
+  item.blob=blob;
+  item.outputURL=URL.createObjectURL(blob);
+
+  return blob;
+ }finally{
+  canvas.width=0;
+  canvas.height=0;
+  img.src="";
+ }
+}
+
+function downloadItem(item){
+ if(!item.blob||!item.outputURL)return;
+
+ const link=document.createElement("a");
+ link.href=item.outputURL;
+ link.download=item.file.name.replace(/\.[^.]+$/,"")+"-converted."+getExtension(item.blob.type);
+
+ document.body.appendChild(link);
+ link.click();
+ link.remove();
+}
+
+convertBtn.addEventListener("click",async()=>{
+ if(busy)return;
+
+ if(!items.length){
+  toast("Please upload at least one image.");
+  return;
+ }
+
+ const type=outputFormat.value;
+ const q=Number(quality.value)/100;
+ const bg=backgroundColor.value;
+
+ resetResults();
+ lockUI(true);
+
+ progressWrap.style.display="block";
+ setStatus("Preparing images...");
+
+ let success=0;
+ let failed=0;
+
+ const total=items.length;
+
+ try{
+  for(let i=0;i<total;i++){
+   const item=items[i];
+
+   item.error="";
+   item.blob=null;
+
+   setStatus("Converting "+(i+1)+" of "+total+": "+item.file.name);
+
+   try{
+    await convertOne(item,type,q,bg);
+    success++;
+   }catch(error){
+    item.error=error.message;
+    failed++;
+   }
+
+   progressBar.style.width=Math.round(((i+1)/total)*100)+"%";
+   renderItems();
+
+   await new Promise(resolve=>setTimeout(resolve,0));
+  }
+
+  setStatus("Conversion finished: "+success+" successful, "+failed+" failed.");
+
+  toast(success+" image(s) converted successfully.");
+
+ }finally{
+  lockUI(false);
+  updateSummary();
+
+  const allDone=items.length>0&&items.every(item=>item.blob);
+  zipBtn.disabled=!allDone;
+ }
+});
+
+zipBtn.addEventListener("click",async()=>{
+ if(busy)return;
+
+ const completed=items.filter(item=>item.blob);
+
+ if(!completed.length){
+  toast("No converted images available.");
+  return;
+ }
+
+ if(!window.JSZip){
+  toast("ZIP library unavailable. Try individual downloads.");
+  return;
+ }
+
+ busy=true;
+ zipBtn.disabled=true;
+ zipBtn.textContent="Preparing ZIP...";
+
+ try{
+  const zip=new JSZip();
+
+  completed.forEach((item,index)=>{
+   const extension=getExtension(item.blob.type);
+   const base=item.file.name.replace(/\.[^.]+$/,"");
+   const filename=base+"-converted."+extension;
+
+   zip.file(filename,item.blob);
+  });
+
+  const zipBlob=await zip.generateAsync({
+   type:"blob",
+   compression:"DEFLATE",
+   compressionOptions:{level:5}
+  },metadata=>{
+   progressWrap.style.display="block";
+   progressBar.style.width=metadata.percent.toFixed(0)+"%";
+  });
+
+  const url=URL.createObjectURL(zipBlob);
+  const link=document.createElement("a");
+
+  link.href=url;
+  link.download="toolora-converted-images.zip";
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+
+  toast("ZIP download started!");
+
+ }catch(error){
+  toast("Could not create ZIP. Try individual downloads.");
+ }finally{
+  busy=false;
+  zipBtn.textContent="↓ Download All ZIP";
+  updateSummary();
+ }
+});
+
+resetBtn.addEventListener("click",()=>{
+ if(busy)return;
+ resetResults();
+});
+
+window.addEventListener("beforeunload",()=>{
+ items.forEach(releaseItem);
+});
 </script>
-
-</div>
 
 </body>
 </html>
