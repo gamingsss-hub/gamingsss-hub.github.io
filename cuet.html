@@ -1,75 +1,640 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
 
-CUET Quiz 2026 | English • GK • Reasoning • Mock Test | QuizEmpire
+<title>CUET Quiz 2026 – Free Mock Tests, English, GK & Reasoning | QuizEmpire</title>
 
-</title>
+<meta name="description" content="Prepare for CUET 2026 with free English quizzes, General Knowledge, Reasoning practice and full-length mock tests on QuizEmpire. Improve your preparation with regular practice.">
 
-<meta
-name="description"
+<meta name="keywords" content="CUET Quiz 2026, CUET Mock Test, CUET English Quiz, CUET GK Questions, CUET Reasoning, CUET Preparation, Free CUET Practice Test, QuizEmpire">
 
-content="Play CUET Quiz 2026 with English, GK, Reasoning and free mock tests. Practice exam-level questions and prepare daily on QuizEmpire.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="QuizEmpire">
 
-<meta
-name="keywords"
+<link rel="canonical" href="https://gamingsss-hub.github.io/cuet.html">
 
-content="CUET Quiz, CUET Mock Test, CUET English Quiz, CUET GK Quiz, CUET Reasoning Quiz, CUET 2026">
+<meta property="og:title" content="CUET Quiz 2026 | QuizEmpire">
+<meta property="og:description" content="Practice CUET English, GK, Reasoning and full mock tests for free.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gamingsss-hub.github.io/cuet.html">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
-body{
-    margin:0;
-    font-family:Arial;
-    background: linear-gradient(135deg,#0f172a,#1e293b);
-    color:white;
-    text-align:center;
+:root{
+    --bg:#090909;
+    --surface:#141414;
+    --surface2:#1b1b1b;
+    --red:#dc2626;
+    --red2:#991b1b;
+    --text:#ffffff;
+    --muted:#a1a1aa;
+    --border:rgba(255,255,255,.09);
 }
 
-header{
-    padding:25px;
-    font-size:28px;
-    font-weight:bold;
-    background:#111827;
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:
+        radial-gradient(ellipse at 50% 0%,rgba(153,27,27,.18),transparent 42%),
+        var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    overflow-x:hidden;
 }
 
 .container{
-    margin-top:60px;
+    width:min(1180px,92%);
+    margin:auto;
 }
 
-button{
-    display:block;
-    width:260px;
-    margin:15px auto;
-    padding:15px;
-    font-size:18px;
-    border:none;
+/* NAVBAR */
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:22px 0;
+    border-bottom:1px solid var(--border);
+}
+
+.brand{
+    font-size:22px;
+    font-weight:900;
+    letter-spacing:1px;
+}
+
+.brand span{
+    color:var(--red);
+}
+
+.nav-label{
+    font-size:12px;
+    color:#fca5a5;
+    background:rgba(220,38,38,.10);
+    border:1px solid rgba(220,38,38,.25);
+    padding:9px 15px;
+    border-radius:30px;
+}
+
+/* HERO */
+
+.hero{
+    padding:75px 10px 55px;
+    text-align:center;
+}
+
+.hero-badge{
+    display:inline-block;
+    padding:9px 17px;
+    border-radius:30px;
+    background:rgba(220,38,38,.10);
+    border:1px solid rgba(220,38,38,.3);
+    color:#fca5a5;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:1.5px;
+}
+
+.hero h1{
+    font-size:clamp(38px,7vw,68px);
+    font-weight:900;
+    margin-top:23px;
+    letter-spacing:-2px;
+    line-height:1.12;
+}
+
+.hero h1 span{
+    color:var(--red);
+}
+
+.hero p{
+    max-width:650px;
+    margin:20px auto 0;
+    color:var(--muted);
+    font-size:15px;
+    line-height:1.8;
+}
+
+.hero-line{
+    height:4px;
+    width:85px;
+    background:var(--red);
+    margin:26px auto 0;
     border-radius:10px;
-    background:#22c55e;
-    color:black;
-    font-weight:bold;
-    cursor:pointer;
-    transition:0.2s;
+    box-shadow:0 0 20px rgba(220,38,38,.6);
 }
 
-button:hover{
-    transform:scale(1.05);
-    background:#16a34a;
+/* STATS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    max-width:700px;
+    margin:0 auto 65px;
+}
+
+.stat{
+    text-align:center;
+    padding:20px 10px;
+    border:1px solid var(--border);
+    background:rgba(255,255,255,.025);
+    border-radius:15px;
+}
+
+.stat strong{
+    display:block;
+    font-size:25px;
+    color:#f87171;
+}
+
+.stat span{
+    font-size:11px;
+    color:var(--muted);
+    margin-top:5px;
+    display:block;
+}
+
+/* SECTION */
+
+.section-header{
+    margin-bottom:25px;
+}
+
+.section-header h2{
+    font-size:28px;
+    font-weight:800;
+}
+
+.section-header h2 span{
+    color:var(--red);
+}
+
+.section-header p{
+    color:var(--muted);
+    font-size:13px;
+    margin-top:9px;
+}
+
+/* SUBJECT CARDS */
+
+.subjects{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.card{
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(145deg,#191919,#101010);
+    border:1px solid var(--border);
+    border-radius:22px;
+    padding:30px;
+    transition:.3s ease;
+}
+
+.card::before{
+    content:"";
+    position:absolute;
+    width:160px;
+    height:160px;
+    right:-90px;
+    top:-100px;
+    background:rgba(220,38,38,.25);
+    filter:blur(65px);
+    border-radius:50%;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+    border-color:rgba(220,38,38,.55);
+    box-shadow:0 15px 40px rgba(0,0,0,.4),
+               0 0 25px rgba(220,38,38,.08);
+}
+
+.card-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.icon{
+    width:55px;
+    height:55px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:27px;
+    border-radius:16px;
+    background:rgba(220,38,38,.13);
+    border:1px solid rgba(220,38,38,.2);
+}
+
+.card-tag{
+    color:#fca5a5;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:1px;
+}
+
+.card h3{
+    font-size:22px;
+    margin-top:23px;
+    font-weight:800;
+}
+
+.card p{
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.7;
+    margin-top:9px;
+    min-height:45px;
+}
+
+.card-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    margin-top:23px;
+    padding:12px 21px;
+    background:linear-gradient(110deg,#b91c1c,#ef4444);
+    color:white;
+    text-decoration:none;
+    border-radius:9px;
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:.5px;
+    transition:.25s;
+}
+
+.card-btn:hover{
+    background:linear-gradient(110deg,#991b1b,#dc2626);
+    box-shadow:0 5px 20px rgba(220,38,38,.25);
+    transform:translateY(-2px);
+}
+
+/* MOCK TEST FEATURE */
+
+.mock-section{
+    margin-top:65px;
+    padding:40px;
+    background:
+        radial-gradient(ellipse at right,rgba(220,38,38,.17),transparent 55%),
+        #151515;
+    border:1px solid rgba(220,38,38,.23);
+    border-radius:23px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:25px;
+}
+
+.mock-content{
+    max-width:650px;
+}
+
+.mock-label{
+    color:#f87171;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:1.5px;
+}
+
+.mock-content h2{
+    font-size:clamp(25px,4vw,34px);
+    margin-top:12px;
+    font-weight:900;
+}
+
+.mock-content p{
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.8;
+    margin-top:12px;
+}
+
+.mock-icon{
+    font-size:75px;
+    flex-shrink:0;
+}
+
+/* PREPARATION INFO */
+
+.info{
+    margin:65px 0 45px;
+    padding:30px;
+    background:rgba(255,255,255,.025);
+    border:1px solid var(--border);
+    border-radius:20px;
+}
+
+.info h2{
+    font-size:22px;
+    margin-bottom:15px;
+}
+
+.info h2 span{
+    color:var(--red);
+}
+
+.info p{
+    color:#aaa;
+    font-size:13px;
+    line-height:1.9;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:28px 10px 35px;
+    border-top:1px solid var(--border);
+    color:#777;
+    font-size:12px;
+}
+
+footer span{
+    color:#ef4444;
+    font-weight:700;
+}
+
+@media(max-width:650px){
+    .navbar{
+        padding:18px 0;
+    }
+
+    .brand{
+        font-size:18px;
+    }
+
+    .nav-label{
+        font-size:9px;
+        padding:8px 10px;
+    }
+
+    .hero{
+        padding:60px 5px 45px;
+    }
+
+    .hero h1{
+        letter-spacing:-1.5px;
+    }
+
+    .hero p{
+        font-size:13px;
+    }
+
+    .stats{
+        gap:8px;
+        margin-bottom:50px;
+    }
+
+    .stat{
+        padding:15px 5px;
+    }
+
+    .stat strong{
+        font-size:21px;
+    }
+
+    .stat span{
+        font-size:9px;
+    }
+
+    .section-header h2{
+        font-size:24px;
+    }
+
+    .subjects{
+        grid-template-columns:1fr;
+        gap:14px;
+    }
+
+    .card{
+        padding:24px;
+    }
+
+    .card h3{
+        font-size:20px;
+    }
+
+    .mock-section{
+        padding:27px 20px;
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .mock-icon{
+        font-size:48px;
+    }
+
+    .info{
+        padding:23px 19px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+        scroll-behavior:auto!important;
+        transition:none!important;
+    }
 }
 </style>
-
 </head>
 
 <body>
 
-<header>🎓 CUET Exam Portal</header>
-
 <div class="container">
 
-    <button onclick="location.href='cuet-english.html'">📘 English Quiz</button>
-    <button onclick="location.href='cuet-reasoning.html'">🧠 Reasoning Quiz</button>
-    <button onclick="location.href='cuet-gk.html'">🌍 GK Quiz</button>
-    <button onclick="location.href='cuet-mock.html'">🏆 Full Mock Test</button>
+    <nav class="navbar">
+        <div class="brand">QUIZ<span>EMPIRE</span></div>
+        <div class="nav-label">🎓 CUET PREPARATION</div>
+    </nav>
+
+    <header class="hero">
+
+        <div class="hero-badge">CUET 2026 • PRACTICE PORTAL</div>
+
+        <h1>
+            MASTER YOUR<br>
+            <span>CUET PREPARATION</span>
+        </h1>
+
+        <p>
+            Practice English, Reasoning and General Knowledge.
+            Test your preparation with mock tests and build
+            confidence through regular practice.
+        </p>
+
+        <div class="hero-line"></div>
+
+    </header>
+
+    <section class="stats" aria-label="Portal overview">
+
+        <div class="stat">
+            <strong>03</strong>
+            <span>SUBJECT AREAS</span>
+        </div>
+
+        <div class="stat">
+            <strong>01</strong>
+            <span>FULL MOCK TEST</span>
+        </div>
+
+        <div class="stat">
+            <strong>2026</strong>
+            <span>EXAM SESSION</span>
+        </div>
+
+    </section>
+
+    <main>
+
+        <div class="section-header">
+            <h2>Choose Your <span>Subject</span></h2>
+            <p>Select a practice section and begin your preparation.</p>
+        </div>
+
+        <section class="subjects">
+
+            <article class="card">
+                <div class="card-top">
+                    <div class="icon">📘</div>
+                    <span class="card-tag">LANGUAGE</span>
+                </div>
+
+                <h3>English Quiz</h3>
+
+                <p>
+                    Practice vocabulary, grammar and English
+                    language questions to improve your skills.
+                </p>
+
+                <a href="cuet-english.html" class="card-btn">
+                    START PRACTICE →
+                </a>
+            </article>
+
+            <article class="card">
+                <div class="card-top">
+                    <div class="icon">🧠</div>
+                    <span class="card-tag">APTITUDE</span>
+                </div>
+
+                <h3>Reasoning Quiz</h3>
+
+                <p>
+                    Improve logical thinking, analytical ability
+                    and problem-solving skills.
+                </p>
+
+                <a href="cuet-reasoning.html" class="card-btn">
+                    START PRACTICE →
+                </a>
+            </article>
+
+            <article class="card">
+                <div class="card-top">
+                    <div class="icon">🌍</div>
+                    <span class="card-tag">GENERAL AWARENESS</span>
+                </div>
+
+                <h3>General Knowledge</h3>
+
+                <p>
+                    Explore general awareness, important facts
+                    and knowledge-based questions.
+                </p>
+
+                <a href="cuet-gk.html" class="card-btn">
+                    START PRACTICE →
+                </a>
+            </article>
+
+            <article class="card">
+                <div class="card-top">
+                    <div class="icon">🏆</div>
+                    <span class="card-tag">EXAM PRACTICE</span>
+                </div>
+
+                <h3>Full Mock Test</h3>
+
+                <p>
+                    Challenge yourself with a complete mock test
+                    and evaluate your preparation.
+                </p>
+
+                <a href="cuet-mock.html" class="card-btn">
+                    START MOCK TEST →
+                </a>
+            </article>
+
+        </section>
+
+    </main>
+
+    <section class="mock-section">
+
+        <div class="mock-content">
+
+            <div class="mock-label">YOUR NEXT STEP</div>
+
+            <h2>Ready to Test Your Preparation?</h2>
+
+            <p>
+                Take the full mock test to practice your knowledge
+                and understand your current preparation level.
+            </p>
+
+            <a href="cuet-mock.html" class="card-btn">
+                TAKE MOCK TEST →
+            </a>
+
+        </div>
+
+        <div class="mock-icon">🏆</div>
+
+    </section>
+
+    <section class="info">
+
+        <h2>About <span>CUET Preparation</span></h2>
+
+        <p>
+            The Common University Entrance Test (CUET) is an entrance
+            examination used for admission to participating universities.
+            Regular practice, subject knowledge and mock tests can help
+            students become familiar with question formats and improve
+            their exam preparation. Use the QuizEmpire CUET practice portal
+            to explore the available learning sections.
+        </p>
+
+    </section>
+
+    <footer>
+        © 2026 <span>QuizEmpire</span> • CUET Practice Portal
+        <br><br>
+        Learn • Practice • Improve
+    </footer>
 
 </div>
 
