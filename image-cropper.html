@@ -1,487 +1,1575 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090807">
 
-<title>Image Cropper | Toolora</title>
+<title>Free Online Image Cropper | Crop JPG, PNG & WEBP | Toolora</title>
+<meta name="description" content="Crop images online for free with Toolora. Crop JPG, PNG and WEBP photos using custom dimensions, Instagram, YouTube, passport and social media presets.">
+<meta name="keywords" content="image cropper, crop image online, free photo cropper, JPG cropper, PNG cropper, WEBP cropper, passport photo cropper, Instagram image cropper, YouTube thumbnail cropper">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://gamingsss-hub.github.io/image-cropper.html">
 
-<meta name="description" content="Crop JPG, PNG & WEBP images online for free.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.css">
 
-<link
-rel="stylesheet"
-href="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.css"/>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Toolora Image Cropper",
+  "url":"https://gamingsss-hub.github.io/image-cropper.html",
+  "applicationCategory":"MultimediaApplication",
+  "operatingSystem":"Any",
+  "description":"Free online image cropping tool with aspect ratio presets, rotation, zoom and image export.",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
+}
+</script>
 
 <style>
+*{margin:0;padding:0;box-sizing:border-box}
 
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Poppins,sans-serif;
+:root{
+--bg:#090807;
+--panel:rgba(22,20,18,.94);
+--gold:#e9a23b;
+--gold2:#ffc66e;
+--text:#f7f3ed;
+--muted:#aaa198;
+--border:rgba(255,255,255,.10);
+--green:#56d69b;
+--red:#ff8585;
 }
+
+html{scroll-behavior:smooth}
 
 body{
-
-background:
-linear-gradient(135deg,#050816,#111827,#1e3a8a,#7c3aed);
-
 min-height:100vh;
+font-family:'DM Sans',sans-serif;
+color:var(--text);
+background:#090807;
+overflow-x:hidden;
+}
 
+body::before{
+content:"";
+position:fixed;
+inset:0;
+z-index:-3;
+background:url("https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=2200&q=85") center/cover no-repeat;
+}
+
+body::after{
+content:"";
+position:fixed;
+inset:0;
+z-index:-2;
+background:linear-gradient(110deg,rgba(7,7,6,.96),rgba(10,9,8,.89),rgba(8,8,7,.96));
+}
+
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+
+.navbar{
+max-width:1200px;
+margin:auto;
+padding:22px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid rgba(255,255,255,.07);
+}
+
+.logo{
+font-family:'Outfit',sans-serif;
+font-size:28px;
+font-weight:800;
+letter-spacing:-1.5px;
+}
+
+.logo span{color:var(--gold)}
+
+.nav-right{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.nav-link{
+font-size:12px;
+color:#d6c9b9;
+padding:9px 13px;
+border:1px solid var(--border);
+border-radius:9px;
+}
+
+.nav-tag{
+border:1px solid rgba(233,162,59,.3);
+background:rgba(233,162,59,.08);
+color:var(--gold2);
+padding:9px 14px;
+border-radius:30px;
+font-size:10px;
+font-weight:700;
+letter-spacing:1px;
+}
+
+.hero{
+max-width:850px;
+margin:65px auto 40px;
+padding:0 20px;
+text-align:center;
+}
+
+.hero-tag{
+display:inline-flex;
+padding:8px 15px;
+border:1px solid rgba(233,162,59,.25);
+border-radius:30px;
+color:var(--gold2);
+background:rgba(233,162,59,.07);
+font-size:11px;
+font-weight:700;
+letter-spacing:1.4px;
+margin-bottom:20px;
+}
+
+.hero h1{
+font-family:'Outfit',sans-serif;
+font-size:clamp(36px,6vw,64px);
+line-height:1.1;
+letter-spacing:-2px;
+}
+
+.hero h1 span{color:var(--gold)}
+
+.hero p{
+max-width:660px;
+margin:17px auto 0;
+font-size:14px;
+line-height:1.9;
+color:#c0b8ae;
+}
+
+.hero-points{
 display:flex;
 justify-content:center;
-align-items:center;
-
-padding:20px;
-
-color:white;
-
+flex-wrap:wrap;
+gap:10px;
+margin-top:20px;
 }
 
-.container{
-
-width:100%;
-max-width:1000px;
-
-background:rgba(255,255,255,.08);
-
-backdrop-filter:blur(18px);
-
+.hero-points span{
+font-size:11px;
+color:#d9c7ae;
+background:rgba(255,255,255,.045);
+border:1px solid var(--border);
 border-radius:30px;
-
-padding:35px;
-
-border:1px solid rgba(255,255,255,.12);
-
-box-shadow:0 20px 60px rgba(0,0,0,.4);
-
+padding:7px 12px;
 }
 
-h1{
-
-text-align:center;
-
-font-size:38px;
-
-margin-bottom:10px;
-
+.main{
+max-width:1150px;
+padding:0 20px;
+margin:auto;
 }
 
-.sub{
-
-text-align:center;
-
-color:#d1d5db;
-
-margin-bottom:35px;
-
-}
-
-.upload{
-
-border:3px dashed #60a5fa;
-
+.workspace{
+background:var(--panel);
+border:1px solid rgba(233,162,59,.15);
 border-radius:25px;
+padding:26px;
+backdrop-filter:blur(25px);
+box-shadow:0 30px 100px rgba(0,0,0,.55);
+}
 
-padding:45px;
-
+.upload-area{
+border:2px dashed rgba(233,162,59,.43);
+background:rgba(233,162,59,.035);
+border-radius:20px;
+padding:43px 20px;
 text-align:center;
-
-cursor:pointer;
-
 transition:.3s;
-
+cursor:pointer;
 }
 
-.upload:hover{
-
-background:rgba(255,255,255,.05);
-
+.upload-area:hover,.upload-area.dragging{
+border-color:var(--gold2);
+background:rgba(233,162,59,.08);
 }
 
-.upload h2{
-
-margin-top:18px;
-
-font-size:28px;
-
+.upload-icon{
+height:70px;
+width:70px;
+border-radius:22px;
+display:grid;
+place-items:center;
+font-size:31px;
+margin:0 auto 17px;
+background:linear-gradient(140deg,#75410f,#e9a23b);
+box-shadow:0 12px 35px rgba(233,162,59,.18);
 }
 
-.upload p{
-
-margin-top:10px;
-
-color:#cbd5e1;
-
+.upload-area h2{
+font-family:'Outfit',sans-serif;
+font-size:22px;
+margin-bottom:8px;
 }
 
-input[type=file]{
+.upload-area p{
+font-size:13px;
+color:var(--muted);
+line-height:1.8;
+}
 
-display:none;
+.upload-area strong{color:var(--gold2)}
+#imageInput{display:none}
 
+.upload-formats{
+display:flex;
+justify-content:center;
+gap:8px;
+margin-top:16px;
+flex-wrap:wrap;
+}
+
+.format{
+border:1px solid var(--border);
+background:rgba(255,255,255,.04);
+padding:5px 11px;
+border-radius:7px;
+font-size:10px;
+color:#d4c9bc;
+font-weight:700;
 }
 
 .editor{
-
 display:none;
-
-margin-top:35px;
-
-grid-template-columns:2fr 1fr;
-
-gap:25px;
-
+margin-top:27px;
 }
 
-.imageBox{
-
-background:#111827;
-
-padding:15px;
-
-border-radius:20px;
-
+.editor-heading{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+margin-bottom:15px;
 }
 
-.imageBox img{
-
-max-width:100%;
-
-display:block;
-
+.editor-heading h2{
+font-family:'Outfit',sans-serif;
+font-size:19px;
 }
 
-.previewBox{
-
-background:#111827;
-
-padding:20px;
-
-border-radius:20px;
-
-text-align:center;
-
+.editor-heading span{
+color:var(--muted);
+font-size:11px;
 }
 
-.preview{
+.editor-grid{
+display:grid;
+grid-template-columns:minmax(0,1.8fr) minmax(230px,.8fr);
+gap:17px;
+}
 
-width:220px;
+.image-panel,.preview-panel{
+min-width:0;
+background:#12110f;
+border:1px solid var(--border);
+border-radius:17px;
+padding:16px;
+}
 
-height:220px;
+.panel-heading{
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin-bottom:14px;
+gap:10px;
+}
 
-margin:auto;
+.panel-heading h3{
+font-size:13px;
+font-weight:700;
+}
 
+.panel-heading span{
+font-size:10px;
+color:var(--muted);
+}
+
+.image-stage{
+height:430px;
+display:flex;
+align-items:center;
+justify-content:center;
 overflow:hidden;
-
-border-radius:15px;
-
-background:black;
-
+border-radius:11px;
+background:
+linear-gradient(45deg,#151515 25%,transparent 25%),
+linear-gradient(-45deg,#151515 25%,transparent 25%),
+linear-gradient(45deg,transparent 75%,#151515 75%),
+linear-gradient(-45deg,transparent 75%,#151515 75%);
+background-size:22px 22px;
+background-position:0 0,0 11px,11px -11px,-11px 0;
 }
 
-</style>
+.image-stage img{
+display:block;
+max-width:100%;
+max-height:100%;
+}
 
+.cropper-container{max-width:100%}
+
+.preview-stage{
+height:220px;
+width:100%;
+overflow:hidden;
+border-radius:12px;
+background:#080807;
+border:1px solid var(--border);
+}
+
+.preview-stage img{
+max-width:100%;
+}
+
+.preview-info{
+margin-top:15px;
+padding:13px;
+border-radius:10px;
+background:rgba(255,255,255,.035);
+font-size:11px;
+color:var(--muted);
+line-height:1.8;
+}
+
+.preview-info strong{color:var(--gold2)}
+
+.editor-controls{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin-top:13px;
+}
+
+.control-btn{
+border:1px solid var(--border);
+background:rgba(255,255,255,.055);
+color:#eee;
+padding:11px 8px;
+border-radius:10px;
+font-size:11px;
+font-weight:700;
+transition:.2s;
+}
+
+.control-btn:hover,.control-btn.active{
+border-color:var(--gold);
+background:rgba(233,162,59,.12);
+color:var(--gold2);
+}
+
+.ratio-section{margin-top:27px}
+
+.section-title{
+font-family:'Outfit',sans-serif;
+font-size:18px;
+font-weight:700;
+margin-bottom:14px;
+}
+
+.ratio-grid{
+display:grid;
+grid-template-columns:repeat(7,minmax(0,1fr));
+gap:9px;
+}
+
+.ratio-btn{
+padding:13px 5px;
+border-radius:11px;
+border:1px solid var(--border);
+background:rgba(255,255,255,.035);
+color:#e9e2d8;
+font-size:11px;
+font-weight:600;
+transition:.2s;
+}
+
+.ratio-btn:hover,.ratio-btn.active{
+border-color:var(--gold);
+background:rgba(233,162,59,.13);
+color:var(--gold2);
+}
+
+.ratio-btn span{
+display:block;
+font-size:19px;
+margin-bottom:6px;
+}
+
+.settings{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:13px;
+margin-top:25px;
+}
+
+.setting{
+padding:17px;
+border:1px solid var(--border);
+background:rgba(255,255,255,.035);
+border-radius:14px;
+}
+
+.setting label{
+display:block;
+font-size:12px;
+font-weight:700;
+margin-bottom:11px;
+}
+
+.setting select,.setting input[type=range]{
+width:100%;
+}
+
+.setting select{
+padding:10px;
+border:1px solid var(--border);
+background:#100f0d;
+color:white;
+border-radius:9px;
+outline:none;
+}
+
+.setting input[type=range]{accent-color:var(--gold)}
+
+.range-heading{
+display:flex;
+justify-content:space-between;
+gap:8px;
+}
+
+.range-heading span{
+color:var(--gold2);
+font-size:12px;
+font-weight:800;
+}
+
+.setting small{
+display:block;
+color:var(--muted);
+font-size:10px;
+line-height:1.6;
+margin-top:8px;
+}
+
+.action-row{
+display:flex;
+gap:10px;
+margin-top:22px;
+flex-wrap:wrap;
+}
+
+.btn{
+border:0;
+border-radius:11px;
+padding:13px 18px;
+font-size:12px;
+font-weight:800;
+transition:.2s;
+}
+
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+
+.btn-gold{
+color:#17110a;
+background:linear-gradient(110deg,#d58b27,#ffc66e);
+box-shadow:0 8px 25px rgba(233,162,59,.15);
+}
+
+.btn-dark{
+color:white;
+background:rgba(255,255,255,.07);
+border:1px solid var(--border);
+}
+
+.btn-green{
+color:#071b12;
+background:linear-gradient(110deg,#42c58a,#82edb7);
+}
+
+#downloadBtn{display:none}
+
+.editor-status{
+min-height:20px;
+font-size:11px;
+color:var(--muted);
+margin-top:13px;
+}
+
+.content-section{
+max-width:1100px;
+margin:65px auto 0;
+padding:0 20px;
+}
+
+.section-heading{
+text-align:center;
+margin-bottom:27px;
+}
+
+.section-heading .eyebrow{
+font-size:10px;
+letter-spacing:1.6px;
+font-weight:800;
+color:var(--gold2);
+margin-bottom:10px;
+}
+
+.section-heading h2{
+font-family:'Outfit',sans-serif;
+font-size:clamp(25px,4vw,36px);
+letter-spacing:-.8px;
+}
+
+.section-heading p{
+max-width:670px;
+margin:10px auto 0;
+color:var(--muted);
+font-size:13px;
+line-height:1.8;
+}
+
+.feature-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:14px;
+}
+
+.feature-card{
+padding:22px;
+border:1px solid var(--border);
+background:rgba(19,17,15,.91);
+border-radius:16px;
+}
+
+.feature-icon{
+width:43px;
+height:43px;
+display:grid;
+place-items:center;
+border-radius:13px;
+background:rgba(233,162,59,.12);
+font-size:20px;
+margin-bottom:14px;
+}
+
+.feature-card h3{
+font-family:'Outfit',sans-serif;
+font-size:15px;
+margin-bottom:8px;
+}
+
+.feature-card p{
+color:var(--muted);
+font-size:12px;
+line-height:1.8;
+}
+
+.steps-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:13px;
+}
+
+.step{
+padding:20px;
+border-radius:15px;
+background:rgba(19,17,15,.91);
+border:1px solid var(--border);
+}
+
+.step-number{
+font-family:'Outfit',sans-serif;
+font-size:26px;
+font-weight:800;
+color:var(--gold);
+margin-bottom:12px;
+}
+
+.step h3{
+font-size:14px;
+margin-bottom:8px;
+}
+
+.step p{
+color:var(--muted);
+font-size:11px;
+line-height:1.8;
+}
+
+.guide-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+
+.guide-card{
+padding:23px;
+background:rgba(19,17,15,.92);
+border:1px solid var(--border);
+border-radius:16px;
+}
+
+.guide-card h3{
+font-family:'Outfit',sans-serif;
+font-size:16px;
+margin-bottom:11px;
+}
+
+.guide-card p,.guide-card li{
+color:var(--muted);
+font-size:12px;
+line-height:1.9;
+}
+
+.guide-card ul{padding-left:18px;margin-top:8px}
+
+.preset-table{
+width:100%;
+border-collapse:collapse;
+overflow:hidden;
+border-radius:14px;
+background:rgba(19,17,15,.92);
+font-size:12px;
+}
+
+.preset-table th,.preset-table td{
+padding:14px;
+text-align:left;
+border-bottom:1px solid var(--border);
+}
+
+.preset-table th{
+color:var(--gold2);
+font-weight:700;
+background:rgba(233,162,59,.07);
+}
+
+.preset-table td{color:#c9c1b7}
+.preset-table tr:last-child td{border-bottom:0}
+
+.faq-list{
+max-width:850px;
+margin:auto;
+display:grid;
+gap:10px;
+}
+
+.faq-item{
+background:rgba(19,17,15,.93);
+border:1px solid var(--border);
+border-radius:13px;
+overflow:hidden;
+}
+
+.faq-item summary{
+cursor:pointer;
+padding:17px 19px;
+font-size:13px;
+font-weight:700;
+list-style:none;
+display:flex;
+justify-content:space-between;
+gap:15px;
+}
+
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";color:var(--gold);font-size:18px}
+.faq-item[open] summary::after{content:"−"}
+
+.faq-answer{
+padding:0 19px 18px;
+color:var(--muted);
+font-size:12px;
+line-height:1.9;
+}
+
+.privacy-banner{
+max-width:1100px;
+margin:55px auto 0;
+padding:25px;
+border-radius:17px;
+border:1px solid rgba(86,214,155,.2);
+background:rgba(32,110,76,.09);
+display:flex;
+align-items:center;
+gap:18px;
+}
+
+.privacy-icon{font-size:30px}
+
+.privacy-banner h3{
+font-family:'Outfit',sans-serif;
+font-size:16px;
+margin-bottom:5px;
+}
+
+.privacy-banner p{
+font-size:12px;
+line-height:1.8;
+color:#b9c9be;
+}
+
+.footer{
+max-width:1100px;
+margin:60px auto 0;
+padding:30px 20px;
+border-top:1px solid var(--border);
+text-align:center;
+color:#8e877e;
+font-size:11px;
+line-height:2;
+}
+
+.toast{
+position:fixed;
+bottom:24px;
+left:50%;
+transform:translateX(-50%);
+z-index:999;
+padding:13px 20px;
+background:#262016;
+border:1px solid rgba(233,162,59,.4);
+border-radius:12px;
+box-shadow:0 10px 40px #0009;
+font-size:12px;
+white-space:nowrap;
+}
+
+@media(max-width:850px){
+.ratio-grid{grid-template-columns:repeat(4,1fr)}
+.editor-grid{grid-template-columns:1fr}
+.image-stage{height:380px}
+.steps-grid{grid-template-columns:repeat(2,1fr)}
+.feature-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:600px){
+.navbar{padding:17px 15px}
+.logo{font-size:24px}
+.nav-link{display:none}
+.nav-tag{font-size:9px}
+.hero{margin:45px auto 30px}
+.hero h1{letter-spacing:-1.3px}
+.main{padding:0 12px}
+.workspace{padding:14px;border-radius:18px}
+.upload-area{padding:35px 12px}
+.upload-area h2{font-size:19px}
+.image-stage{height:300px}
+.preview-stage{height:190px}
+.ratio-grid{grid-template-columns:repeat(3,1fr)}
+.settings{grid-template-columns:1fr}
+.action-row{display:grid;grid-template-columns:1fr 1fr}
+.action-row .btn{padding:12px 7px;font-size:11px}
+.feature-grid{grid-template-columns:1fr}
+.steps-grid{grid-template-columns:1fr 1fr}
+.guide-grid{grid-template-columns:1fr}
+.preset-table th,.preset-table td{padding:10px 7px;font-size:10px}
+.privacy-banner{margin-left:12px;margin-right:12px;padding:17px}
+}
+</style>
 </head>
 
 <body>
 
-<div class="container">
+<header class="navbar">
+  <a class="logo" href="index.html">Toolora<span>.</span></a>
+  <div class="nav-right">
+    <a class="nav-link" href="image-compressor.html">Image Compressor</a>
+    <div class="nav-tag">FREE ONLINE TOOL</div>
+  </div>
+</header>
 
-<h1>✂️ Image Cropper</h1>
+<section class="hero">
+  <div class="hero-tag">✦ PROFESSIONAL IMAGE EDITING</div>
+  <h1>Image <span>Cropper</span></h1>
+  <p>
+    Crop your photos with precision. Create perfect images for Instagram,
+    YouTube, profile pictures, passport applications and more.
+    All directly inside your browser.
+  </p>
 
-<p class="sub">
+  <div class="hero-points">
+    <span>✂ Easy Cropping</span>
+    <span>📐 Custom Ratios</span>
+    <span>🔍 Zoom & Rotate</span>
+    <span>🔒 Private Processing</span>
+  </div>
+</section>
 
-Crop Images for Instagram, YouTube, Passport & More
+<main class="main">
+<section class="workspace">
 
-</p>
+  <label class="upload-area" id="dropZone" for="imageInput">
+    <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp">
 
-<label class="upload">
+    <div class="upload-icon">📷</div>
+    <h2>Upload Your Image</h2>
+    <p>Drag and drop your photo here or <strong>browse your device</strong></p>
+    <p style="margin-top:7px">Maximum file size: 20 MB</p>
 
-<input
-type="file"
-id="imageInput"
-accept="image/*">
+    <div class="upload-formats">
+      <span class="format">JPG</span>
+      <span class="format">PNG</span>
+      <span class="format">WEBP</span>
+    </div>
+  </label>
 
-<div style="font-size:70px">
+  <section class="editor" id="editor">
 
-📤
+    <div class="editor-heading">
+      <h2>✂ Image Editor</h2>
+      <span id="imageInfo">Your image is ready</span>
+    </div>
 
-</div>
+    <div class="editor-grid">
 
-<h2>
+      <div class="image-panel">
+        <div class="panel-heading">
+          <h3>Crop Area</h3>
+          <span>Drag to adjust</span>
+        </div>
 
-Choose Image
+        <div class="image-stage">
+          <img id="image" alt="Image being cropped">
+        </div>
+      </div>
 
-</h2>
+      <div class="preview-panel">
+        <div class="panel-heading">
+          <h3>Live Preview</h3>
+          <span>Final crop view</span>
+        </div>
 
-<p>
+        <div class="preview-stage">
+          <div class="preview" id="preview"></div>
+        </div>
 
-Upload JPG, PNG or WEBP Image
+        <div class="preview-info" id="cropInfo">
+          <strong>Tip:</strong> Adjust the crop area to frame your subject.
+        </div>
 
-</p>
+        <div class="editor-controls">
+          <button class="control-btn" id="zoomIn">＋ Zoom In</button>
+          <button class="control-btn" id="zoomOut">－ Zoom Out</button>
+          <button class="control-btn" id="rotateLeft">↶ Rotate Left</button>
+          <button class="control-btn" id="rotateRight">↷ Rotate Right</button>
+          <button class="control-btn" id="flipH">⇆ Flip Horizontal</button>
+          <button class="control-btn" id="flipV">⇅ Flip Vertical</button>
+        </div>
+      </div>
 
-</label>
+    </div>
 
-<div
-class="editor"
-id="editor">
+    <div class="ratio-section">
+      <div class="section-title">Choose Aspect Ratio</div>
 
-<div class="imageBox">
+      <div class="ratio-grid">
+        <button class="ratio-btn active" data-ratio="NaN"><span>✥</span>Free</button>
+        <button class="ratio-btn" data-ratio="1"><span>□</span>Square</button>
+        <button class="ratio-btn" data-ratio="1.7777778"><span>▱</span>16:9</button>
+        <button class="ratio-btn" data-ratio="0.5625"><span>▯</span>9:16 Story</button>
+        <button class="ratio-btn" data-ratio="1.3333333"><span>▭</span>4:3</button>
+        <button class="ratio-btn" data-ratio="0.75"><span>▯</span>3:4</button>
+        <button class="ratio-btn" data-ratio="0.7777778"><span>▯</span>Passport</button>
+      </div>
+    </div>
 
-<img id="image">
+    <div class="settings">
+      <div class="setting">
+        <label for="outputFormat">Export Format</label>
+        <select id="outputFormat">
+          <option value="image/png">PNG</option>
+          <option value="image/jpeg">JPG</option>
+          <option value="image/webp">WEBP</option>
+        </select>
+        <small>PNG preserves transparency. JPG uses a white background.</small>
+      </div>
 
-</div>
+      <div class="setting">
+        <div class="range-heading">
+          <label for="quality">Image Quality</label>
+          <span id="qualityValue">90%</span>
+        </div>
+        <input type="range" id="quality" min="10" max="100" value="90">
+        <small>Quality setting applies to JPG and WEBP exports.</small>
+      </div>
 
-<div class="previewBox">
+      <div class="setting">
+        <label for="outputWidth">Export Width (px)</label>
+        <input type="number" id="outputWidth" min="1" max="10000" placeholder="Original crop width">
+        <small>Leave blank to use the crop's natural dimensions.</small>
+      </div>
+    </div>
 
-<h3>
+    <div class="action-row">
+      <button class="btn btn-dark" id="resetBtn">↺ Reset Crop</button>
+      <button class="btn btn-dark" id="clearBtn">✕ Change Image</button>
+      <button class="btn btn-gold" id="cropBtn">✂ Apply Crop</button>
+      <button class="btn btn-green" id="downloadBtn">↓ Download Image</button>
+    </div>
 
-Live Preview
+    <div class="editor-status" id="editorStatus" role="status" aria-live="polite">
+      Choose a crop ratio and adjust the image.
+    </div>
 
-</h3>
+  </section>
 
-<div
-class="preview">
+</section>
+</main>
 
-</div>
+<section class="content-section">
+  <div class="section-heading">
+    <div class="eyebrow">WHY USE TOOLORA?</div>
+    <h2>A Better Way to Crop Images</h2>
+    <p>Get more control over your photos with simple editing tools and flexible export options.</p>
+  </div>
 
-</div>
+  <div class="feature-grid">
+    <article class="feature-card">
+      <div class="feature-icon">✂️</div>
+      <h3>Precise Image Cropping</h3>
+      <p>Select the exact part of your image you want to keep. Adjust the crop area using your mouse or touchscreen.</p>
+    </article>
 
-</div>
+    <article class="feature-card">
+      <div class="feature-icon">📐</div>
+      <h3>Multiple Aspect Ratios</h3>
+      <p>Choose square, landscape, portrait, story or passport proportions for different image requirements.</p>
+    </article>
 
-<div style="margin-top:30px;">
+    <article class="feature-card">
+      <div class="feature-icon">🔍</div>
+      <h3>Zoom and Rotation</h3>
+      <p>Zoom into important details and rotate your image to achieve the right composition.</p>
+    </article>
 
-<h3 style="margin-bottom:15px;">
+    <article class="feature-card">
+      <div class="feature-icon">🔄</div>
+      <h3>Flip Controls</h3>
+      <p>Flip your image horizontally or vertically to create a different visual orientation.</p>
+    </article>
 
-Crop Options
+    <article class="feature-card">
+      <div class="feature-icon">🖼️</div>
+      <h3>Multiple Export Formats</h3>
+      <p>Save your cropped image as PNG, JPG or WEBP, depending on your needs.</p>
+    </article>
 
-</h3>
+    <article class="feature-card">
+      <div class="feature-icon">🔒</div>
+      <h3>Browser-Based Editing</h3>
+      <p>Your selected image is processed locally in your browser. No account or image upload server is needed.</p>
+    </article>
+  </div>
+</section>
 
-<div style="display:grid;
-grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
-gap:12px;">
+<section class="content-section">
+  <div class="section-heading">
+    <div class="eyebrow">SIMPLE WORKFLOW</div>
+    <h2>How to Crop an Image Online</h2>
+    <p>Follow these four simple steps to create your cropped image.</p>
+  </div>
 
-<button onclick="setRatio(NaN)">
-🆓 Free
-</button>
+  <div class="steps-grid">
+    <article class="step">
+      <div class="step-number">01</div>
+      <h3>Upload an Image</h3>
+      <p>Select a JPG, PNG or WEBP image from your device.</p>
+    </article>
 
-<button onclick="setRatio(1)">
-⬜ Square
-</button>
+    <article class="step">
+      <div class="step-number">02</div>
+      <h3>Choose a Ratio</h3>
+      <p>Select a preset aspect ratio or use the free crop option.</p>
+    </article>
 
-<button onclick="setRatio(16/9)">
-▶ YouTube
-</button>
+    <article class="step">
+      <div class="step-number">03</div>
+      <h3>Adjust Your Crop</h3>
+      <p>Move, zoom, rotate or flip your image until it looks right.</p>
+    </article>
 
-<button onclick="setRatio(9/16)">
-📱 Story
-</button>
+    <article class="step">
+      <div class="step-number">04</div>
+      <h3>Download</h3>
+      <p>Apply your crop, choose an export format and download the result.</p>
+    </article>
+  </div>
+</section>
 
-<button onclick="setRatio(4/3)">
-🖼 Landscape
-</button>
+<section class="content-section">
+  <div class="section-heading">
+    <div class="eyebrow">CROP PRESETS</div>
+    <h2>Popular Image Aspect Ratios</h2>
+    <p>Use the right proportions for your intended image layout. Platform requirements can change, so check the destination's current specifications.</p>
+  </div>
 
-<button onclick="setRatio(3/4)">
-📷 Portrait
-</button>
+  <div style="overflow-x:auto;border:1px solid var(--border);border-radius:14px">
+    <table class="preset-table">
+      <thead>
+        <tr>
+          <th>Preset</th>
+          <th>Aspect Ratio</th>
+          <th>Common Use</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Square</td>
+          <td>1:1</td>
+          <td>Profile images and square posts</td>
+        </tr>
+        <tr>
+          <td>Landscape</td>
+          <td>16:9</td>
+          <td>YouTube thumbnails and video frames</td>
+        </tr>
+        <tr>
+          <td>Portrait Story</td>
+          <td>9:16</td>
+          <td>Vertical stories and short-form video covers</td>
+        </tr>
+        <tr>
+          <td>Classic Landscape</td>
+          <td>4:3</td>
+          <td>Traditional photos and presentations</td>
+        </tr>
+        <tr>
+          <td>Portrait</td>
+          <td>3:4</td>
+          <td>Portrait photography</td>
+        </tr>
+        <tr>
+          <td>Passport Proportion</td>
+          <td>35:45</td>
+          <td>Approximate photo framing for some applications</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 
-<button onclick="setRatio(35/45)">
-🪪 Passport
-</button>
+  <p style="font-size:11px;color:var(--muted);line-height:1.8;margin-top:13px">
+    Note: The passport preset controls proportions only. It does not guarantee compliance with official photo size, background, face positioning or application requirements.
+  </p>
+</section>
 
-</div>
+<section class="content-section">
+  <div class="section-heading">
+    <div class="eyebrow">CROPPING GUIDE</div>
+    <h2>Helpful Image Editing Tips</h2>
+    <p>A few simple ideas can help you get cleaner and more useful cropped images.</p>
+  </div>
 
-<div style="margin-top:25px;display:flex;gap:15px;">
+  <div class="guide-grid">
+    <article class="guide-card">
+      <h3>📸 Keep the Main Subject in Focus</h3>
+      <p>Before cropping, identify the main subject of your photo. Keep enough surrounding space so that important details are not accidentally removed.</p>
+    </article>
 
-<button
-id="cropBtn"
-style="flex:1;
-padding:18px;
-border:none;
-border-radius:18px;
-background:linear-gradient(45deg,#2563eb,#7c3aed);
-color:#fff;
-font-size:17px;
-font-weight:700;
-cursor:pointer;">
+    <article class="guide-card">
+      <h3>📱 Choose the Right Proportion</h3>
+      <p>Different platforms and layouts use different image proportions. Square, portrait and landscape crops serve different purposes.</p>
+    </article>
 
-✂ Crop Image
+    <article class="guide-card">
+      <h3>🔍 Avoid Excessive Cropping</h3>
+      <p>Cropping a very small part of a low-resolution image can reduce the available detail. Start with the highest-quality source image you have.</p>
+    </article>
 
-</button>
+    <article class="guide-card">
+      <h3>🖼 Choose the Right Format</h3>
+      <p>PNG is useful when transparency matters. JPG is suitable for many photographs, while WEBP can offer efficient image compression.</p>
+    </article>
+  </div>
+</section>
 
-<button
-id="downloadBtn"
-style="flex:1;
-padding:18px;
-border:none;
-border-radius:18px;
-background:#22c55e;
-color:#fff;
-font-size:17px;
-font-weight:700;
-cursor:pointer;
-display:none;">
+<section class="privacy-banner">
+  <div class="privacy-icon">🔒</div>
+  <div>
+    <h3>Your Images Stay on Your Device</h3>
+    <p>Toolora uses browser-based image editing. Your selected image is not sent to a Toolora image-processing server. External fonts and the Cropper.js library are loaded from their respective providers.</p>
+  </div>
+</section>
 
-⬇ Download
+<section class="content-section">
+  <div class="section-heading">
+    <div class="eyebrow">COMMON QUESTIONS</div>
+    <h2>Frequently Asked Questions</h2>
+    <p>Learn more about cropping images with Toolora.</p>
+  </div>
 
-</button>
+  <div class="faq-list">
 
-</div>
+    <details class="faq-item">
+      <summary>How can I crop an image online for free?</summary>
+      <div class="faq-answer">
+        Upload your image to Toolora, select a crop ratio, adjust the crop area and click Apply Crop. Then choose your preferred output format and download the result.
+      </div>
+    </details>
 
-</div>
+    <details class="faq-item">
+      <summary>Which image formats are supported?</summary>
+      <div class="faq-answer">
+        The tool accepts JPG, PNG and WEBP images. You can export the cropped result as PNG, JPG or WEBP when supported by your browser.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Can I crop images for YouTube?</summary>
+      <div class="faq-answer">
+        Yes. Select the 16:9 preset for a widescreen crop commonly used for YouTube thumbnails and video frames. You can also adjust the crop manually.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Can I create a square profile picture?</summary>
+      <div class="faq-answer">
+        Yes. Select the Square 1:1 preset to create a square image suitable for many profile-picture layouts.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Does the cropper reduce image quality?</summary>
+      <div class="faq-answer">
+        Cropping removes pixels outside the selected area. The export quality setting controls JPG and WEBP encoding quality. PNG export uses lossless encoding, although cropping still changes the image dimensions.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Can I rotate and flip an image?</summary>
+      <div class="faq-answer">
+        Yes. Use the rotate-left, rotate-right, horizontal-flip and vertical-flip controls in the editor.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Are my uploaded images stored online?</summary>
+      <div class="faq-answer">
+        The cropping operation happens in your browser. The tool does not upload the selected image to a Toolora image-processing server.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Can I use this tool on my phone?</summary>
+      <div class="faq-answer">
+        Yes. The page is responsive and supports touch-based crop adjustment on compatible mobile browsers.
+      </div>
+    </details>
+
+    <details class="faq-item">
+      <summary>Does the passport crop guarantee an official passport photo?</summary>
+      <div class="faq-answer">
+        No. The preset only provides an approximate aspect ratio. Official applications may require exact dimensions, backgrounds, face positioning and other rules.
+      </div>
+    </details>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <p><strong style="color:#e9a23b">Toolora AI</strong> — Smart Tools for Everyday Work</p>
+  <p>Free online image editing and productivity tools.</p>
+  <p>© 2026 Toolora AI. All rights reserved.</p>
+</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.js"></script>
 
-  <script>
-
-let cropper;
-
-const image=document.getElementById("image");
+<script>
 const imageInput=document.getElementById("imageInput");
-
+const dropZone=document.getElementById("dropZone");
+const image=document.getElementById("image");
 const editor=document.getElementById("editor");
+const imageInfo=document.getElementById("imageInfo");
+const preview=document.getElementById("preview");
+const cropInfo=document.getElementById("cropInfo");
+const editorStatus=document.getElementById("editorStatus");
+
+const quality=document.getElementById("quality");
+const qualityValue=document.getElementById("qualityValue");
+const outputFormat=document.getElementById("outputFormat");
+const outputWidth=document.getElementById("outputWidth");
 
 const cropBtn=document.getElementById("cropBtn");
 const downloadBtn=document.getElementById("downloadBtn");
+const clearBtn=document.getElementById("clearBtn");
+const resetBtn=document.getElementById("resetBtn");
 
-let croppedCanvas;
+let cropper=null;
+let sourceURL=null;
+let croppedBlob=null;
+let croppedURL=null;
+let currentName="toolora-image";
+let flipX=1;
+let flipY=1;
+let toastTimer=null;
 
-// ========= Upload =========
+function toast(message){
+  document.querySelector(".toast")?.remove();
 
-imageInput.addEventListener("change",function(){
+  const box=document.createElement("div");
+  box.className="toast";
+  box.textContent=message;
+  document.body.appendChild(box);
 
-const file=this.files[0];
-
-if(!file) return;
-
-const reader=new FileReader();
-
-reader.onload=function(e){
-
-editor.style.display="grid";
-
-image.src=e.target.result;
-
-if(cropper){
-
-cropper.destroy();
-
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>box.remove(),2500);
 }
 
-image.onload=function(){
+function clearResult(){
+  croppedBlob=null;
 
-cropper=new Cropper(image,{
+  if(croppedURL){
+    URL.revokeObjectURL(croppedURL);
+    croppedURL=null;
+  }
 
-viewMode:1,
-
-preview:".preview",
-
-autoCropArea:1,
-
-responsive:true,
-
-background:false
-
-});
-
-};
-
-};
-
-reader.readAsDataURL(file);
-
-});
-
-// ========= Aspect Ratio =========
-
-function setRatio(ratio){
-
-if(cropper){
-
-cropper.setAspectRatio(ratio);
-
+  downloadBtn.style.display="none";
 }
 
+function setStatus(message){
+  editorStatus.textContent=message;
 }
 
-// ========= Crop =========
+function loadFile(file){
+  if(!file) return;
 
-cropBtn.addEventListener("click",()=>{
+  const allowed=["image/jpeg","image/png","image/webp"];
 
-if(!cropper) return;
+  if(!allowed.includes(file.type)){
+    toast("Please select a JPG, PNG or WEBP image.");
+    return;
+  }
 
-croppedCanvas=cropper.getCroppedCanvas({
+  if(file.size>20*1024*1024){
+    toast("Image must be smaller than 20 MB.");
+    return;
+  }
 
-imageSmoothingQuality:"high"
+  clearResult();
 
+  if(cropper){
+    cropper.destroy();
+    cropper=null;
+  }
+
+  if(sourceURL){
+    URL.revokeObjectURL(sourceURL);
+  }
+
+  sourceURL=URL.createObjectURL(file);
+  currentName=file.name.replace(/\.[^.]+$/,"")||"toolora-image";
+
+  image.onload=()=>{
+    editor.style.display="block";
+
+    const width=image.naturalWidth;
+    const height=image.naturalHeight;
+
+    imageInfo.textContent=width+" × "+height+" px";
+
+    cropper=new Cropper(image,{
+      viewMode:1,
+      dragMode:"crop",
+      aspectRatio:NaN,
+      autoCropArea:.85,
+      responsive:true,
+      background:false,
+      guides:true,
+      center:true,
+      highlight:true,
+      movable:true,
+      zoomable:true,
+      zoomOnWheel:true,
+      rotatable:true,
+      scalable:true,
+      cropBoxMovable:true,
+      cropBoxResizable:true,
+      toggleDragModeOnDblclick:false,
+      preview:"#preview",
+      ready(){
+        flipX=1;
+        flipY=1;
+        clearResult();
+        setStatus("Image ready. Adjust your crop and click Apply Crop.");
+        updateCropInfo();
+        setActiveRatio("NaN");
+      },
+      crop(){
+        updateCropInfo();
+      }
+    });
+
+    editor.scrollIntoView({behavior:"smooth",block:"start"});
+  };
+
+  image.onerror=()=>{
+    toast("Could not open this image.");
+  };
+
+  image.src=sourceURL;
+}
+
+imageInput.addEventListener("change",()=>{
+  loadFile(imageInput.files[0]);
+  imageInput.value="";
 });
 
-image.src=croppedCanvas.toDataURL();
-
-cropper.destroy();
-
-cropper=new Cropper(image,{
-
-viewMode:1,
-
-preview:".preview"
-
+["dragenter","dragover"].forEach(event=>{
+  dropZone.addEventListener(event,e=>{
+    e.preventDefault();
+    dropZone.classList.add("dragging");
+  });
 });
 
-downloadBtn.style.display="block";
-
-showToast("✅ Image Cropped");
-
+["dragleave","drop"].forEach(event=>{
+  dropZone.addEventListener(event,e=>{
+    e.preventDefault();
+    dropZone.classList.remove("dragging");
+  });
 });
 
-// ========= Download =========
+dropZone.addEventListener("drop",e=>{
+  loadFile(e.dataTransfer.files[0]);
+});
+
+function updateCropInfo(){
+  if(!cropper) return;
+
+  const data=cropper.getData(true);
+
+  cropInfo.innerHTML=
+    "<strong>Crop size:</strong> "+
+    Math.max(0,Math.round(data.width))+" × "+
+    Math.max(0,Math.round(data.height))+
+    " px";
+}
+
+function setActiveRatio(value){
+  document.querySelectorAll(".ratio-btn").forEach(btn=>{
+    btn.classList.toggle("active",btn.dataset.ratio===value);
+  });
+}
+
+document.querySelectorAll(".ratio-btn").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    if(!cropper) return;
+
+    const ratio=Number(btn.dataset.ratio);
+    cropper.setAspectRatio(ratio);
+    setActiveRatio(btn.dataset.ratio);
+    clearResult();
+
+    setStatus("Crop ratio updated.");
+  });
+});
+
+document.getElementById("zoomIn").addEventListener("click",()=>{
+  if(!cropper) return;
+  cropper.zoom(.1);
+  clearResult();
+});
+
+document.getElementById("zoomOut").addEventListener("click",()=>{
+  if(!cropper) return;
+  cropper.zoom(-.1);
+  clearResult();
+});
+
+document.getElementById("rotateLeft").addEventListener("click",()=>{
+  if(!cropper) return;
+  cropper.rotate(-90);
+  clearResult();
+});
+
+document.getElementById("rotateRight").addEventListener("click",()=>{
+  if(!cropper) return;
+  cropper.rotate(90);
+  clearResult();
+});
+
+document.getElementById("flipH").addEventListener("click",()=>{
+  if(!cropper) return;
+  flipX=-flipX;
+  cropper.scaleX(flipX);
+  clearResult();
+});
+
+document.getElementById("flipV").addEventListener("click",()=>{
+  if(!cropper) return;
+  flipY=-flipY;
+  cropper.scaleY(flipY);
+  clearResult();
+});
+
+quality.addEventListener("input",()=>{
+  qualityValue.textContent=quality.value+"%";
+});
+
+cropBtn.addEventListener("click",async()=>{
+  if(!cropper) return;
+
+  clearResult();
+
+  const data=cropper.getData(true);
+  const requestedWidth=outputWidth.value.trim();
+
+  let width=Math.round(data.width);
+  let height=Math.round(data.height);
+
+  if(requestedWidth!==""){
+    const newWidth=Number(requestedWidth);
+
+    if(!Number.isFinite(newWidth)||newWidth<1||newWidth>10000){
+      toast("Enter a valid export width from 1 to 10000.");
+      return;
+    }
+
+    const ratio=height/width;
+    width=Math.round(newWidth);
+    height=Math.max(1,Math.round(width*ratio));
+  }
+
+  if(!width||!height){
+    toast("Please select a valid crop area.");
+    return;
+  }
+
+  if(width*height>50000000){
+    toast("Export dimensions are too large. Reduce the width.");
+    return;
+  }
+
+  cropBtn.disabled=true;
+  cropBtn.textContent="Processing...";
+
+  try{
+    const type=outputFormat.value;
+    const canvas=cropper.getCroppedCanvas({
+      width,
+      height,
+      imageSmoothingEnabled:true,
+      imageSmoothingQuality:"high",
+      fillColor:type==="image/jpeg"?"#ffffff":"transparent"
+    });
+
+    if(!canvas) throw new Error("Could not create the cropped image.");
+
+    const blob=await new Promise((resolve,reject)=>{
+      canvas.toBlob(result=>{
+        if(!result){
+          reject(new Error("Image export failed."));
+          return;
+        }
+
+        if(result.type!==type){
+          reject(new Error("This browser does not support this output format."));
+          return;
+        }
+
+        resolve(result);
+      },type,Number(quality.value)/100);
+    });
+
+    croppedBlob=blob;
+    croppedURL=URL.createObjectURL(blob);
+
+    downloadBtn.style.display="block";
+    setStatus("Crop applied successfully. Your image is ready to download.");
+    toast("Image cropped successfully!");
+
+    canvas.width=0;
+    canvas.height=0;
+
+  }catch(error){
+    toast(error.message);
+    setStatus(error.message);
+  }finally{
+    cropBtn.disabled=false;
+    cropBtn.textContent="✂ Apply Crop";
+  }
+});
 
 downloadBtn.addEventListener("click",()=>{
+  if(!croppedBlob) return;
 
-if(!croppedCanvas) return;
+  const extensions={
+    "image/png":"png",
+    "image/jpeg":"jpg",
+    "image/webp":"webp"
+  };
 
-const link=document.createElement("a");
+  const extension=extensions[croppedBlob.type];
 
-link.download="toolora-cropped-image.png";
+  const link=document.createElement("a");
+  link.href=croppedURL;
+  link.download=currentName+"-cropped."+extension;
 
-link.href=croppedCanvas.toDataURL("image/png");
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
 
-link.click();
-
+  toast("Download started!");
 });
 
-// ========= Toast =========
+resetBtn.addEventListener("click",()=>{
+  if(!cropper) return;
 
-function showToast(msg){
+  cropper.reset();
+  flipX=1;
+  flipY=1;
+  clearResult();
+  setActiveRatio("NaN");
+  setStatus("Crop settings reset.");
+});
 
-const toast=document.createElement("div");
+function clearEditor(){
+  if(cropper){
+    cropper.destroy();
+    cropper=null;
+  }
 
-toast.innerHTML=msg;
+  if(sourceURL){
+    URL.revokeObjectURL(sourceURL);
+    sourceURL=null;
+  }
 
-toast.style.position="fixed";
-toast.style.bottom="20px";
-toast.style.right="20px";
-toast.style.background="#22c55e";
-toast.style.color="#fff";
-toast.style.padding="15px 20px";
-toast.style.borderRadius="14px";
-toast.style.fontWeight="700";
-toast.style.boxShadow="0 10px 30px rgba(0,0,0,.35)";
-toast.style.zIndex="9999";
+  clearResult();
 
-document.body.appendChild(toast);
+  image.removeAttribute("src");
+  editor.style.display="none";
+  imageInput.value="";
 
-setTimeout(()=>{
-
-toast.remove();
-
-},2000);
-
+  setStatus("Choose an image to start again.");
+  toast("Image cleared.");
 }
 
+clearBtn.addEventListener("click",clearEditor);
+
+window.addEventListener("beforeunload",()=>{
+  if(sourceURL) URL.revokeObjectURL(sourceURL);
+  if(croppedURL) URL.revokeObjectURL(croppedURL);
+});
 </script>
 
 </body>
