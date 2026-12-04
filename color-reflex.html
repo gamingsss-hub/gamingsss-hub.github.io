@@ -7,1119 +7,1111 @@
 <meta name="theme-color" content="#08070d">
 
 <title>Color Reflex Game | Test Your Focus & Reaction Speed - Toolora AI</title>
-<meta name="description" content="Play the free Color Reflex Game by Toolora AI. Test your focus, color recognition and reaction speed with Easy, Medium and Hard challenges.">
-<meta name="keywords" content="color reflex game, color reaction test, brain game, focus test, reaction speed game, color recognition game">
+<meta name="description" content="Play Color Reflex, a free brain training game by Toolora AI. Test your focus, color recognition and reaction speed across three difficulty levels.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://gamingsss-hub.github.io/color-reflex.html">
 
 <meta property="og:title" content="Color Reflex Game - Toolora AI">
-<meta property="og:description" content="Challenge your brain with this free color reflex and focus game.">
+<meta property="og:description" content="Challenge your focus and reaction speed in Color Reflex.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gamingsss-hub.github.io/color-reflex.html">
-<meta name="twitter:card" content="summary">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<script type="application/ld+json">
-{
- "@context":"https://schema.org",
- "@type":"WebApplication",
- "name":"Toolora AI Color Reflex Game",
- "url":"https://gamingsss-hub.github.io/color-reflex.html",
- "applicationCategory":"GameApplication",
- "operatingSystem":"Any",
- "description":"A free browser-based color recognition, focus and reaction speed game.",
- "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
-}
-</script>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root{
- --bg:#08070d;
- --panel:#14111e;
- --panel2:#1d1829;
- --red:#ff3155;
- --purple:#995cff;
- --cyan:#54dcff;
- --green:#39e2a0;
- --text:#f8f6ff;
- --muted:#a59db5;
- --border:rgba(255,255,255,.09);
+  --bg:#08070d;
+  --panel:#11101a;
+  --panel2:#171522;
+  --line:rgba(255,255,255,.09);
+  --text:#f6f4ff;
+  --muted:#9692a7;
+  --pink:#ff3155;
+  --purple:#995cff;
+  --cyan:#54dcff;
+  --green:#39e2a0;
+  --yellow:#ffd45c;
+  --radius:20px;
 }
-*{margin:0;padding:0;box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 body{
- min-height:100vh;
- padding:18px;
- color:var(--text);
- font-family:'Poppins',sans-serif;
- background:
- radial-gradient(ellipse at 10% 0%,rgba(255,49,85,.12),transparent 34%),
- radial-gradient(ellipse at 90% 10%,rgba(153,92,255,.14),transparent 35%),
- var(--bg);
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 15% 0%,rgba(153,92,255,.14),transparent 35%),
+    radial-gradient(ellipse at 90% 20%,rgba(84,220,255,.08),transparent 30%),
+    var(--bg);
+  color:var(--text);
+  font-family:'Poppins',sans-serif;
 }
-button{font-family:inherit}
+button{font:inherit}
 button:focus-visible,a:focus-visible{
- outline:2px solid var(--cyan);
- outline-offset:3px;
+  outline:3px solid var(--cyan);
+  outline-offset:4px;
 }
-.topbar{
- max-width:1050px;
- margin:0 auto 25px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:12px;
+a{color:inherit;text-decoration:none}
+.container{width:min(1120px,92%);margin:auto}
+header{
+  height:76px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
 }
-.brand{
- font-family:'Outfit',sans-serif;
- font-size:24px;
- font-weight:900;
- letter-spacing:-1px;
+.logo{
+  font-family:Orbitron,sans-serif;
+  font-size:21px;
+  font-weight:800;
+  letter-spacing:1px;
 }
-.brand span{color:var(--red)}
-.back{
- color:white;
- text-decoration:none;
- padding:10px 15px;
- border:1px solid var(--border);
- border-radius:12px;
- background:rgba(255,255,255,.04);
- font-size:13px;
-}
-.back:hover{border-color:var(--purple)}
-.wrapper{max-width:1050px;margin:auto}
-.hero{text-align:center;margin:8px 0 24px}
-.eyebrow{
- display:inline-block;
- padding:7px 13px;
- border-radius:30px;
- border:1px solid rgba(255,49,85,.25);
- background:rgba(255,49,85,.09);
- color:#ff8da1;
- font-size:10px;
- font-weight:800;
- letter-spacing:1.6px;
+.logo span{color:var(--cyan)}
+.nav{display:flex;gap:24px;color:var(--muted);font-size:13px}
+.nav a:hover{color:var(--cyan)}
+.hero{text-align:center;padding:45px 0 24px}
+.tag{
+  display:inline-flex;
+  padding:7px 14px;
+  border:1px solid rgba(84,220,255,.25);
+  border-radius:50px;
+  color:var(--cyan);
+  font-size:11px;
+  letter-spacing:2px;
+  font-weight:700;
+  background:rgba(84,220,255,.06);
 }
 h1{
- font-family:'Outfit',sans-serif;
- font-size:clamp(34px,6vw,52px);
- line-height:1.12;
- font-weight:900;
- margin:14px 0 9px;
+  font-family:Orbitron,sans-serif;
+  font-size:clamp(27px,5vw,46px);
+  margin:17px 0 12px;
+  line-height:1.2;
 }
-h1 span{
- background:linear-gradient(90deg,var(--red),var(--purple),var(--cyan));
- -webkit-background-clip:text;
- background-clip:text;
- color:transparent;
+.gradient{
+  background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
 }
-.hero p{color:var(--muted);font-size:13px;line-height:1.7}
-.layout{
- display:grid;
- grid-template-columns:minmax(0,1fr) 285px;
- gap:17px;
- align-items:start;
+.hero p{color:var(--muted);font-size:14px;line-height:1.8}
+.game-layout{
+  display:grid;
+  grid-template-columns:1fr 285px;
+  gap:20px;
+  align-items:start;
+  margin:20px auto 40px;
 }
-.panel{
- border:1px solid var(--border);
- border-radius:22px;
- padding:21px;
- background:linear-gradient(145deg,rgba(28,23,41,.97),rgba(15,13,22,.98));
- box-shadow:0 18px 55px rgba(0,0,0,.25);
+.game-card,.side-card,.info-card{
+  background:linear-gradient(145deg,rgba(25,23,39,.96),rgba(13,12,21,.98));
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:0 15px 50px rgba(0,0,0,.22);
 }
-.hidden{display:none!important}
-.panel-title{
- font-family:'Outfit',sans-serif;
- font-size:20px;
- font-weight:800;
-}
-.muted{color:var(--muted);font-size:12px;line-height:1.7}
-.stats{
- display:grid;
- grid-template-columns:repeat(4,minmax(0,1fr));
- gap:9px;
- margin:17px 0;
+.game-card{padding:23px}
+.top-stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
 }
 .stat{
- text-align:center;
- padding:11px 5px;
- background:rgba(255,255,255,.04);
- border:1px solid var(--border);
- border-radius:13px;
- min-width:0;
+  padding:13px 8px;
+  text-align:center;
+  background:rgba(255,255,255,.035);
+  border:1px solid var(--line);
+  border-radius:13px;
 }
 .stat small{
- display:block;
- color:var(--muted);
- font-size:9px;
- font-weight:700;
- letter-spacing:.6px;
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:1px;
+  text-transform:uppercase;
 }
 .stat strong{
- display:block;
- font-family:'Outfit',sans-serif;
- font-size:23px;
- margin-top:3px;
+  display:block;
+  font-family:Orbitron,sans-serif;
+  font-size:22px;
+  margin-top:6px;
 }
-.stat.time strong{color:#ff8297}
-.stat.score strong{color:#c7a2ff}
-.progress-head{
- display:flex;
- justify-content:space-between;
- gap:10px;
- font-size:11px;
- color:var(--muted);
- margin-bottom:8px;
+.stat:nth-child(1) strong{color:var(--cyan)}
+.stat:nth-child(2) strong{color:var(--pink)}
+.stat:nth-child(3) strong{color:var(--green)}
+.stat:nth-child(4) strong{color:var(--yellow)}
+.timer-track{
+  height:7px;
+  background:#292637;
+  border-radius:20px;
+  margin:20px 0 25px;
+  overflow:hidden;
 }
-.progress{
- height:7px;
- background:#292334;
- border-radius:20px;
- overflow:hidden;
+.timer-fill{
+  width:100%;
+  height:100%;
+  border-radius:20px;
+  background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink));
+  transition:width .1s linear;
 }
-.progress-fill{
- width:100%;
- height:100%;
- background:linear-gradient(90deg,var(--red),var(--purple));
- border-radius:20px;
- transform-origin:left;
- transition:transform .2s linear;
+.game-status{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:18px;
+}
+.pill{
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.04);
+  padding:5px 10px;
+  border-radius:30px;
 }
 .challenge{
- margin:19px 0 15px;
- padding:12px;
- border:1px solid var(--border);
- background:rgba(255,255,255,.025);
- border-radius:13px;
- text-align:center;
+  min-height:220px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  border:1px solid rgba(153,92,255,.2);
+  border-radius:17px;
+  background:
+    radial-gradient(circle at center,rgba(153,92,255,.12),transparent 65%),
+    rgba(255,255,255,.018);
+  padding:22px;
 }
 .challenge-label{
- color:var(--muted);
- font-size:10px;
- font-weight:800;
- letter-spacing:1.5px;
-}
-.challenge h2{
- font-family:'Outfit',sans-serif;
- font-size:clamp(18px,3vw,24px);
- margin-top:5px;
-}
-.color-stage{
- min-height:240px;
- display:flex;
- align-items:center;
- justify-content:center;
- padding:20px;
- border:1px solid rgba(153,92,255,.24);
- border-radius:20px;
- background:
- radial-gradient(ellipse at center,rgba(153,92,255,.12),transparent 70%),
- #0c0a13;
- overflow:hidden;
- transition:background .15s;
+  font-size:11px;
+  color:var(--muted);
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-bottom:18px;
 }
 .color-word{
- font-family:'Outfit',sans-serif;
- font-size:clamp(52px,12vw,92px);
- font-weight:900;
- letter-spacing:2px;
- text-shadow:0 7px 28px rgba(0,0,0,.5);
- user-select:none;
+  font-family:Orbitron,sans-serif;
+  font-size:clamp(35px,7vw,58px);
+  font-weight:800;
+  letter-spacing:3px;
+  text-shadow:0 0 25px currentColor;
+  line-height:1.2;
+  overflow-wrap:anywhere;
 }
-.color-caption{
- text-align:center;
- color:var(--muted);
- font-size:11px;
- margin:12px 0 15px;
- min-height:18px;
+.instruction{
+  margin-top:17px;
+  color:var(--text);
+  font-size:13px;
+  line-height:1.7;
 }
-.options{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:11px;
+.instruction b{color:var(--cyan)}
+.answers{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  margin-top:20px;
 }
-.color-option{
- min-height:62px;
- display:flex;
- align-items:center;
- justify-content:center;
- gap:10px;
- border:1px solid var(--border);
- border-radius:14px;
- background:rgba(255,255,255,.045);
- color:white;
- font-size:14px;
- font-weight:800;
- cursor:pointer;
- transition:.18s;
+.answer-btn{
+  min-height:58px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:rgba(255,255,255,.045);
+  color:white;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:4px;
+  transition:.18s;
 }
-.color-option:hover:not(:disabled){
- transform:translateY(-2px);
- border-color:var(--purple);
- background:rgba(153,92,255,.12);
+.answer-btn:hover:not(:disabled){
+  transform:translateY(-3px);
+  border-color:var(--cyan);
+  background:rgba(84,220,255,.09);
 }
-.color-option:disabled{cursor:default;opacity:.75}
-.color-option.correct{
- border-color:var(--green);
- background:rgba(57,226,160,.12);
- color:#75f5bd;
+.answer-btn:disabled{cursor:not-allowed;opacity:.65}
+.answer-btn .answer-name{font-size:12px;font-weight:700}
+.answer-btn .answer-key{font-size:9px;color:var(--muted)}
+.answer-btn.correct{border-color:var(--green);background:rgba(57,226,160,.15)}
+.answer-btn.wrong{border-color:var(--pink);background:rgba(255,49,85,.15)}
+.color-dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:5px}
+.controls{
+  display:flex;
+  gap:10px;
+  margin-top:20px;
 }
-.color-option.wrong{
- border-color:var(--red);
- background:rgba(255,49,85,.12);
- color:#ff8297;
+.btn{
+  border:0;
+  border-radius:11px;
+  padding:12px 18px;
+  cursor:pointer;
+  font-weight:700;
+  font-size:12px;
+  transition:.2s;
 }
-.color-dot{
- width:17px;height:17px;
- border-radius:50%;
- display:inline-block;
- border:2px solid rgba(255,255,255,.5);
- box-shadow:0 0 10px currentColor;
- flex-shrink:0;
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{
+  background:linear-gradient(100deg,var(--cyan),#6c9dff);
+  color:#08070d;
+  flex:1;
+}
+.btn-secondary{
+  color:white;
+  background:rgba(255,255,255,.07);
+  border:1px solid var(--line);
+}
+.btn-danger{
+  color:#ff8296;
+  background:rgba(255,49,85,.09);
+  border:1px solid rgba(255,49,85,.22);
 }
 .feedback{
- min-height:27px;
- text-align:center;
- margin-top:13px;
- font-size:13px;
- font-weight:700;
+  min-height:27px;
+  text-align:center;
+  font-size:13px;
+  margin-top:13px;
+  color:var(--muted);
 }
 .feedback.good{color:var(--green)}
-.feedback.bad{color:#ff8297}
-.controls{
- display:flex;
- gap:9px;
- margin-top:12px;
-}
-.primary{
- flex:1;
- border:0;
- border-radius:13px;
- padding:14px 17px;
- background:linear-gradient(100deg,var(--red),#a33cff);
- color:white;
- font-size:13px;
- font-weight:800;
- cursor:pointer;
- transition:.2s;
-}
-.primary:hover{transform:translateY(-2px);filter:brightness(1.1)}
-.secondary{
- border:1px solid var(--border);
- border-radius:12px;
- padding:12px 15px;
- background:rgba(255,255,255,.04);
- color:white;
- font-size:12px;
- font-weight:700;
- cursor:pointer;
-}
-.secondary:hover{border-color:var(--purple)}
-.secondary:disabled{opacity:.4;cursor:not-allowed}
-.side{display:grid;gap:14px}
+.feedback.bad{color:#ff8195}
+.side-card{padding:20px;margin-bottom:17px}
 .side-title{
- font-family:'Outfit',sans-serif;
- font-size:17px;
- font-weight:800;
- margin-bottom:13px;
+  font-family:Orbitron,sans-serif;
+  font-size:13px;
+  margin-bottom:16px;
 }
 .setting-label{
- display:block;
- color:var(--muted);
- font-size:10px;
- font-weight:800;
- letter-spacing:.8px;
- margin:14px 0 8px;
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  margin:15px 0 8px;
 }
-.choices{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:7px;
-}
+.choice-row{display:flex;gap:7px}
 .choice{
- padding:10px 3px;
- border:1px solid var(--border);
- border-radius:10px;
- background:rgba(255,255,255,.04);
- color:#c7bed3;
- font-size:10px;
- font-weight:800;
- cursor:pointer;
+  flex:1;
+  border:1px solid var(--line);
+  color:var(--muted);
+  background:rgba(255,255,255,.035);
+  border-radius:9px;
+  padding:9px 5px;
+  cursor:pointer;
+  font-size:10px;
+  font-weight:700;
 }
-.choice.selected{
- border-color:var(--purple);
- color:white;
- background:rgba(153,92,255,.16);
+.choice.active{
+  color:var(--cyan);
+  border-color:rgba(84,220,255,.5);
+  background:rgba(84,220,255,.1);
 }
-.best-box{
- border:1px solid rgba(255,49,85,.2);
- border-radius:14px;
- padding:15px;
- background:linear-gradient(120deg,rgba(255,49,85,.1),rgba(153,92,255,.1));
+.choice:disabled{opacity:.4;cursor:not-allowed}
+.best-score{
+  font-family:Orbitron,sans-serif;
+  font-size:32px;
+  color:var(--yellow);
+  margin:5px 0;
 }
-.best-box small{color:var(--muted);font-size:10px}
-.best-box strong{
- display:block;
- font-family:'Outfit',sans-serif;
- font-size:32px;
- margin-top:4px;
+.best-caption{font-size:11px;color:var(--muted)}
+.mode-info{
+  margin-top:14px;
+  padding:12px;
+  border-radius:11px;
+  background:rgba(153,92,255,.07);
+  border:1px solid rgba(153,92,255,.16);
+  font-size:11px;
+  line-height:1.7;
+  color:#c9c2dc;
 }
-.best-box p{color:var(--muted);font-size:10px}
-.stat-list{display:grid;gap:12px}
-.stat-line{
- display:flex;
- justify-content:space-between;
- gap:10px;
- font-size:12px;
+.side-stat{
+  display:flex;
+  justify-content:space-between;
+  padding:10px 0;
+  border-bottom:1px solid var(--line);
+  font-size:12px;
 }
-.stat-line span{color:var(--muted)}
-.stat-line strong{font-weight:700}
-.tip{
- color:var(--muted);
- font-size:11px;
- line-height:1.8;
+.side-stat:last-child{border:0}
+.side-stat span{color:var(--muted)}
+.info-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-bottom:45px;
 }
-.key-hint{
- margin-top:12px;
- text-align:center;
- color:var(--muted);
- font-size:10px;
+.info-card{padding:20px}
+.info-card h3{font-size:14px;margin-bottom:9px}
+.info-card p{font-size:12px;color:var(--muted);line-height:1.8}
+footer{
+  text-align:center;
+  padding:25px 0;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  font-size:11px;
 }
-.result-overlay{
- position:fixed;
- inset:0;
- z-index:10;
- display:flex;
- align-items:center;
- justify-content:center;
- padding:15px;
- background:rgba(5,4,10,.85);
- backdrop-filter:blur(9px);
+footer a{color:var(--cyan)}
+.overlay{
+  position:fixed;
+  inset:0;
+  z-index:20;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  background:rgba(0,0,0,.78);
+  backdrop-filter:blur(9px);
 }
-.result-card{
- width:min(430px,100%);
- max-height:90vh;
- overflow:auto;
- text-align:center;
- padding:25px;
- border:1px solid var(--border);
- border-radius:22px;
- background:#171321;
- box-shadow:0 25px 80px rgba(0,0,0,.5);
+.overlay.show{display:flex}
+.modal{
+  width:min(420px,100%);
+  padding:28px;
+  text-align:center;
+  background:#151321;
+  border:1px solid rgba(153,92,255,.35);
+  border-radius:22px;
+  box-shadow:0 20px 80px rgba(0,0,0,.55);
 }
-.result-icon{font-size:52px}
-.result-card h2{
- font-family:'Outfit',sans-serif;
- font-size:29px;
- margin:8px 0;
-}
-.result-card p{color:var(--muted);font-size:12px}
+.modal h2{font-family:Orbitron,sans-serif;font-size:22px;margin-bottom:8px}
+.modal p{font-size:12px;color:var(--muted);line-height:1.7}
 .result-score{
- font-family:'Outfit',sans-serif;
- font-size:55px;
- font-weight:900;
- color:#c9a2ff;
- margin:12px 0;
+  font-family:Orbitron,sans-serif;
+  font-size:48px;
+  color:var(--cyan);
+  margin:17px 0 5px;
 }
 .result-grid{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:9px;
- margin:15px 0 20px;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:9px;
+  margin:20px 0;
 }
-.result-item{
- padding:12px;
- border:1px solid var(--border);
- border-radius:12px;
- background:rgba(255,255,255,.04);
+.result-box{
+  padding:12px 7px;
+  background:rgba(255,255,255,.045);
+  border:1px solid var(--line);
+  border-radius:11px;
 }
-.result-item small{display:block;color:var(--muted);font-size:9px}
-.result-item strong{font-size:19px}
-.info{
- margin-top:25px;
- padding:22px;
- border:1px solid var(--border);
- border-radius:18px;
- background:rgba(255,255,255,.025);
+.result-box small{display:block;color:var(--muted);font-size:10px}
+.result-box strong{display:block;font-size:17px;margin-top:5px}
+.modal .btn{width:100%;margin-top:8px}
+@media(max-width:800px){
+  .game-layout{grid-template-columns:1fr}
+  .side-area{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .side-card{margin:0}
 }
-.info h2{
- font-family:'Outfit',sans-serif;
- font-size:21px;
- margin-bottom:9px;
-}
-.info h3{font-size:14px;margin:16px 0 6px}
-.info p,.info li{
- color:var(--muted);
- font-size:12px;
- line-height:1.9;
-}
-.info ul{padding-left:19px}
-.footer{
- text-align:center;
- color:#766e82;
- font-size:11px;
- padding:25px 5px;
-}
-.footer a{color:#c5a0ff;text-decoration:none}
-@media(max-width:850px){
- .layout{grid-template-columns:1fr}
- .side{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:540px){
- body{padding:12px}
- .topbar{margin-bottom:18px}
- .brand{font-size:21px}
- .panel{padding:14px;border-radius:17px}
- .layout{gap:12px}
- .stats{gap:6px}
- .stat{padding:9px 3px}
- .stat small{font-size:8px}
- .stat strong{font-size:19px}
- .color-stage{min-height:205px;padding:12px}
- .options{gap:8px}
- .color-option{min-height:58px;font-size:12px}
- .side{grid-template-columns:1fr}
- .info{padding:17px}
+@media(max-width:560px){
+  header{height:65px}
+  .logo{font-size:17px}
+  .nav{gap:12px;font-size:11px}
+  .hero{padding:34px 0 16px}
+  .game-card{padding:14px}
+  .top-stats{gap:6px}
+  .stat{padding:10px 4px}
+  .stat strong{font-size:17px}
+  .stat small{font-size:8px}
+  .challenge{min-height:190px}
+  .answers{grid-template-columns:repeat(2,1fr)}
+  .answer-btn{min-height:53px}
+  .side-area{grid-template-columns:1fr}
+  .info-grid{grid-template-columns:1fr}
+  .controls{flex-wrap:wrap}
+  .controls .btn{flex:1}
 }
 @media(prefers-reduced-motion:reduce){
- *,*::before,*::after{
-  scroll-behavior:auto!important;
-  animation-duration:.01ms!important;
-  transition-duration:.01ms!important;
- }
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
 }
 </style>
 </head>
 
 <body>
-
-<header class="topbar">
- <div class="brand">TOOLORA<span> AI</span></div>
- <a class="back" href="index.html">← Home</a>
+<header class="container">
+  <a href="index.html" class="logo">TOOLORA<span> AI</span></a>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="aim-trainer.html">Aim Trainer</a>
+    <a href="speed-click-test.html">Speed Test</a>
+  </nav>
 </header>
 
-<main class="wrapper">
+<main class="container">
+  <section class="hero">
+    <span class="tag">NEON BRAIN ARENA • GAME 02</span>
+    <h1>COLOR <span class="gradient">REFLEX</span></h1>
+    <p>Train your focus. Challenge your brain. Beat your best score.</p>
+  </section>
 
-<section class="hero">
- <div class="eyebrow">🧠 BRAIN & REFLEX CHALLENGE</div>
- <h1>COLOR <span>REFLEX</span></h1>
- <p>Think fast, focus carefully and test how quickly you recognize colors.</p>
-</section>
+  <section class="game-layout">
+    <div class="game-card">
+      <div class="top-stats">
+        <div class="stat"><small>Score</small><strong id="score">0</strong></div>
+        <div class="stat"><small>Time</small><strong id="time">30</strong></div>
+        <div class="stat"><small>Streak</small><strong id="streak">0</strong></div>
+        <div class="stat"><small>Accuracy</small><strong id="accuracy">0%</strong></div>
+      </div>
 
-<div class="layout">
+      <div class="timer-track" aria-label="Time remaining">
+        <div class="timer-fill" id="timerFill"></div>
+      </div>
 
-<!-- GAME AREA -->
-<section class="panel">
+      <div class="game-status">
+        <span class="pill" id="status">READY TO PLAY</span>
+        <span class="pill" id="round">ROUND 0</span>
+      </div>
 
- <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-  <h2 class="panel-title">🧪 Reflex Arena</h2>
-  <span class="muted" id="gameStatus">READY TO PLAY</span>
- </div>
+      <div class="challenge" aria-live="polite">
+        <div class="challenge-label">Identify the ink colour</div>
+        <div class="color-word" id="colorWord">READY?</div>
+        <div class="instruction" id="instruction">
+          Select the <b>colour of the letters</b>, not the word itself.
+        </div>
+      </div>
 
- <div class="stats">
-  <div class="stat time"><small>TIME LEFT</small><strong id="time">30</strong></div>
-  <div class="stat score"><small>SCORE</small><strong id="score">0</strong></div>
-  <div class="stat"><small>STREAK</small><strong id="streak">0</strong></div>
-  <div class="stat"><small>ACCURACY</small><strong id="accuracy">0%</strong></div>
- </div>
+      <div class="answers" id="answers">
+        <button class="answer-btn" disabled><span class="answer-name">RED</span><span class="answer-key">1</span></button>
+        <button class="answer-btn" disabled><span class="answer-name">BLUE</span><span class="answer-key">2</span></button>
+        <button class="answer-btn" disabled><span class="answer-name">GREEN</span><span class="answer-key">3</span></button>
+        <button class="answer-btn" disabled><span class="answer-name">YELLOW</span><span class="answer-key">4</span></button>
+      </div>
 
- <div class="progress-head">
-  <span id="roundLabel">ROUND 0</span>
-  <span id="levelLabel">EASY MODE</span>
- </div>
- <div class="progress">
-  <div class="progress-fill" id="timeProgress"></div>
- </div>
+      <div class="feedback" id="feedback" aria-live="polite">Press Start to begin your challenge.</div>
 
- <div class="challenge">
-  <div class="challenge-label" id="instruction">GET READY</div>
-  <h2 id="challengeTitle">Press Start to Play</h2>
- </div>
+      <div class="controls">
+        <button class="btn btn-primary" id="startBtn">START GAME</button>
+        <button class="btn btn-secondary" id="pauseBtn" disabled>PAUSE</button>
+        <button class="btn btn-danger" id="resetBtn">RESET</button>
+      </div>
+    </div>
 
- <div class="color-stage" id="colorStage">
-  <div class="color-word" id="colorWord">START</div>
- </div>
+    <aside class="side-area">
+      <div class="side-card">
+        <div class="side-title">GAME SETTINGS</div>
 
- <div class="color-caption" id="caption">Choose your settings and begin the challenge.</div>
+        <span class="setting-label">DIFFICULTY</span>
+        <div class="choice-row" id="difficultyChoices">
+          <button class="choice active" data-value="easy">EASY</button>
+          <button class="choice" data-value="medium">MEDIUM</button>
+          <button class="choice" data-value="hard">HARD</button>
+        </div>
 
- <div class="options" id="options">
-  <button class="color-option" disabled>🔴 RED</button>
-  <button class="color-option" disabled>🔵 BLUE</button>
-  <button class="color-option" disabled>🟢 GREEN</button>
-  <button class="color-option" disabled>🟡 YELLOW</button>
- </div>
+        <span class="setting-label">DURATION</span>
+        <div class="choice-row" id="durationChoices">
+          <button class="choice" data-value="15">15s</button>
+          <button class="choice active" data-value="30">30s</button>
+          <button class="choice" data-value="60">60s</button>
+        </div>
 
- <div class="feedback" id="feedback" aria-live="polite"></div>
+        <div class="mode-info" id="modeInfo">
+          EASY: Match the ink colour. Words and ink may match or differ.
+        </div>
+      </div>
 
- <div class="controls">
-  <button class="primary" id="startBtn">▶ START GAME</button>
-  <button class="secondary" id="pauseBtn" disabled>Ⅱ PAUSE</button>
-  <button class="secondary" id="resetBtn">↻ RESET</button>
- </div>
+      <div class="side-card">
+        <div class="side-title">YOUR RECORD</div>
+        <div class="best-score" id="bestScore">0</div>
+        <div class="best-caption">PERSONAL BEST • CURRENT MODE</div>
+        <div style="height:14px"></div>
+        <div class="side-stat"><span>Correct answers</span><b id="correctCount">0</b></div>
+        <div class="side-stat"><span>Wrong answers</span><b id="wrongCount">0</b></div>
+        <div class="side-stat"><span>Avg. reaction</span><b id="avgReaction">—</b></div>
+        <div class="side-stat"><span>Best reaction</span><b id="bestReaction">—</b></div>
+        <div class="side-stat"><span>Multiplier</span><b id="multiplier">x1</b></div>
+      </div>
+    </aside>
+  </section>
 
- <div class="key-hint">Desktop keyboard shortcuts: 1 = Red · 2 = Blue · 3 = Green · 4 = Yellow</div>
-
-</section>
-
-<!-- SIDE PANEL -->
-<aside class="side">
-
- <section class="panel">
-  <h2 class="side-title">⚙️ Game Settings</h2>
-
-  <span class="setting-label">DURATION</span>
-  <div class="choices" id="durationChoices">
-   <button class="choice" data-value="15">15 SEC</button>
-   <button class="choice selected" data-value="30">30 SEC</button>
-   <button class="choice" data-value="60">60 SEC</button>
-  </div>
-
-  <span class="setting-label">DIFFICULTY</span>
-  <div class="choices" id="difficultyChoices">
-   <button class="choice selected" data-value="easy">EASY</button>
-   <button class="choice" data-value="medium">MEDIUM</button>
-   <button class="choice" data-value="hard">HARD</button>
-  </div>
-
-  <span class="setting-label">SOUND</span>
-  <button class="secondary" id="soundBtn" style="width:100%">🔊 Sound: ON</button>
-
-  <p class="tip" style="margin-top:13px">
-   Easy: Match the word and its ink color.<br>
-   Medium: Sometimes they don't match.<br>
-   Hard: They differ, with a distracting background.
-  </p>
- </section>
-
- <section class="panel">
-  <h2 class="side-title">🏆 Personal Best</h2>
-  <div class="best-box">
-   <small>HIGHEST SCORE</small>
-   <strong id="best">0</strong>
-   <p>Saved in this browser</p>
-  </div>
- </section>
-
- <section class="panel">
-  <h2 class="side-title">📊 Session Stats</h2>
-  <div class="stat-list">
-   <div class="stat-line"><span>Total Attempts</span><strong id="attempts">0</strong></div>
-   <div class="stat-line"><span>Correct Answers</span><strong id="correct">0</strong></div>
-   <div class="stat-line"><span>Wrong Answers</span><strong id="wrong">0</strong></div>
-   <div class="stat-line"><span>Avg. Reaction</span><strong id="avgReaction">--</strong></div>
-   <div class="stat-line"><span>Best Reaction</span><strong id="bestReaction">--</strong></div>
-  </div>
- </section>
-
- <section class="panel">
-  <h2 class="side-title">💡 Quick Tip</h2>
-  <p class="tip">In Hard mode, focus on the color of the letters, not the word's meaning or the background. Accuracy matters more than speed!</p>
- </section>
-
-</aside>
-</div>
-
-<section class="info">
- <h2>About Color Reflex Game</h2>
- <p>Color Reflex is a free browser-based brain and reaction game. It challenges you to identify colors quickly while paying attention to the instructions. Different difficulty levels add extra visual distractions to make the challenge more interesting.</p>
-
- <h3>How to Play</h3>
- <ul>
-  <li>Select a game duration and difficulty.</li>
-  <li>Read the instruction displayed above the color word.</li>
-  <li>Select the correct answer from the four color buttons.</li>
-  <li>Try to build a streak by answering correctly.</li>
-  <li>Complete the timer and review your results.</li>
- </ul>
-
- <h3>Frequently Asked Questions</h3>
- <h3>Is Color Reflex free?</h3>
- <p>Yes. You can play this game for free without creating an account.</p>
-
- <h3>Does it work on mobile phones?</h3>
- <p>Yes. The layout and answer buttons adapt to mobile, tablet and desktop screens. Touch and mouse input are supported.</p>
-
- <h3>What is Hard mode?</h3>
- <p>Hard mode uses mismatched word and ink colors along with a changing background. Follow the instruction carefully to choose the correct answer.</p>
-
- <h3>Is my best score saved?</h3>
- <p>Your best score is saved locally in your browser. It does not automatically sync between different devices.</p>
-</section>
-
-<footer class="footer">
- © 2026 Toolora AI · Free Online Games
-<br><br>
-<a href="index.html">Home</a> ·
-<a href="aim-trainer.html">Aim Trainer</a> ·
-<a href="speed-click-test.html">Speed Click Test</a> ·
-<a href="privacy.html">Privacy</a>
-</footer>
-
+  <section class="info-grid">
+    <article class="info-card">
+      <h3>01. How to Play</h3>
+      <p>Look at the colour used to print the word. Select that ink colour from the four answer buttons. Ignore what the word says.</p>
+    </article>
+    <article class="info-card">
+      <h3>02. Build Your Streak</h3>
+      <p>Correct answers increase your streak and score. Longer streaks build a score multiplier. Incorrect answers reset your streak.</p>
+    </article>
+    <article class="info-card">
+      <h3>03. Beat Your Record</h3>
+      <p>Try different difficulty levels and durations. Your best score is saved locally in this browser for each mode.</p>
+    </article>
+  </section>
 </main>
 
-<!-- RESULT POPUP -->
-<div class="result-overlay hidden" id="resultOverlay">
- <div class="result-card">
-  <div class="result-icon" id="resultIcon">🏆</div>
-  <h2 id="resultTitle">Challenge Complete!</h2>
-  <p>Your color reflex session has ended.</p>
-  <div class="result-score" id="finalScore">0</div>
-  <div class="result-grid">
-   <div class="result-item"><small>✅ CORRECT</small><strong id="finalCorrect">0</strong></div>
-   <div class="result-item"><small>❌ WRONG</small><strong id="finalWrong">0</strong></div>
-   <div class="result-item"><small>🎯 ACCURACY</small><strong id="finalAccuracy">0%</strong></div>
-   <div class="result-item"><small>🔥 BEST STREAK</small><strong id="finalStreak">0</strong></div>
-   <div class="result-item"><small>⚡ AVG. REACTION</small><strong id="finalReaction">--</strong></div>
-   <div class="result-item"><small>🏆 BEST SCORE</small><strong id="finalBest">0</strong></div>
+<footer>
+  © 2026 Toolora AI • Play, Focus, Improve •
+  <a href="privacy.html">Privacy Policy</a>
+</footer>
+
+<div class="overlay" id="resultOverlay" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+  <div class="modal">
+    <h2 id="resultTitle">CHALLENGE COMPLETE</h2>
+    <p id="resultMessage">Your round has ended.</p>
+    <div class="result-score" id="finalScore">0</div>
+    <p>FINAL SCORE</p>
+    <div class="result-grid">
+      <div class="result-box"><small>ACCURACY</small><strong id="finalAccuracy">0%</strong></div>
+      <div class="result-box"><small>BEST STREAK</small><strong id="finalStreak">0</strong></div>
+      <div class="result-box"><small>AVG. REACTION</small><strong id="finalAverage">—</strong></div>
+      <div class="result-box"><small>BEST REACTION</small><strong id="finalBest">—</strong></div>
+    </div>
+    <button class="btn btn-primary" id="playAgainBtn">PLAY AGAIN</button>
+    <button class="btn btn-secondary" id="closeResultBtn">CLOSE</button>
   </div>
-  <button class="primary" id="againBtn">PLAY AGAIN ↻</button>
-  <button class="secondary" id="closeResultBtn" style="width:100%;margin-top:9px">CLOSE RESULTS</button>
- </div>
 </div>
 
 <script>
+(() => {
 "use strict";
 
 const $ = id => document.getElementById(id);
 
-const colorData = [
- {name:"RED",value:"#ff3155",dot:"🔴"},
- {name:"BLUE",value:"#318bff",dot:"🔵"},
- {name:"GREEN",value:"#22c982",dot:"🟢"},
- {name:"YELLOW",value:"#f4c542",dot:"🟡"}
+const COLORS = [
+  {name:"RED", hex:"#ff3155"},
+  {name:"BLUE", hex:"#54dcff"},
+  {name:"GREEN", hex:"#39e2a0"},
+  {name:"YELLOW", hex:"#ffd45c"}
 ];
 
-const settings = {
- duration:30,
- difficulty:"easy",
- sound:true
-};
+const WORDS = ["RED","BLUE","GREEN","YELLOW"];
+const STORAGE_KEY = "toolora_color_reflex_v2";
 
-let state="ready";
-let score=0;
-let timeLeft=30;
-let deadline=0;
-let timerInterval=null;
-let currentAnswer=null;
-let round=0;
-let correct=0;
-let wrong=0;
-let streak=0;
-let bestStreak=0;
-let reactions=[];
-let questionStarted=0;
-let questionLocked=false;
-let audioContext=null;
-let bestScore=0;
-let bestReaction=null;
-let roundTimeout=null;
+let difficulty = "easy";
+let duration = 30;
+let state = "ready";
 
-try{
- bestScore=Number(localStorage.getItem("toolora_color_best")||0);
- const saved=localStorage.getItem("toolora_color_reaction");
- if(saved!==null) bestReaction=Number(saved);
-}catch(e){}
+let score = 0;
+let streak = 0;
+let bestStreak = 0;
+let correct = 0;
+let wrong = 0;
+let total = 0;
+let reactionTimes = [];
+let bestReactionTime = null;
 
-$("best").textContent=bestScore;
-renderStats();
+let currentQuestion = null;
+let questionStartedAt = 0;
+let remainingMs = duration * 1000;
+let deadline = 0;
+let timerId = null;
+let pausedQuestionElapsed = 0;
+let questionLocked = false;
+let roundNumber = 0;
+let lastWord = "";
+
+let audioContext = null;
+let previousFocus = null;
+
+function safeRead(){
+  try{
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    return data && typeof data === "object" ? data : {};
+  }catch(e){
+    return {};
+  }
+}
+
+function safeWrite(data){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  }catch(e){}
+}
+
+function modeKey(){
+  return difficulty + "_" + duration;
+}
+
+function getRecords(){
+  return safeRead();
+}
+
+function getRecord(){
+  const records = getRecords();
+  return records[modeKey()] || {score:0,bestReaction:null};
+}
+
+function updateRecord(){
+  const records = getRecords();
+  const key = modeKey();
+  const old = records[key] || {score:0,bestReaction:null};
+
+  if(score > old.score) old.score = score;
+
+  if(bestReactionTime !== null){
+    if(old.bestReaction === null || bestReactionTime < old.bestReaction){
+      old.bestReaction = bestReactionTime;
+    }
+  }
+
+  records[key] = old;
+  safeWrite(records);
+  updateBestDisplay();
+}
+
+function updateBestDisplay(){
+  $("bestScore").textContent = getRecord().score || 0;
+}
+
+function setFeedback(message,type=""){
+  $("feedback").textContent = message;
+  $("feedback").className = "feedback " + type;
+}
+
+function setStatus(value){
+  $("status").textContent = value;
+}
+
+function getMultiplier(){
+  return Math.min(5,1 + Math.floor(streak / 3));
+}
+
+function accuracy(){
+  return total ? Math.round((correct / total) * 100) : 0;
+}
+
+function averageReaction(){
+  if(!reactionTimes.length) return null;
+  return reactionTimes.reduce((a,b)=>a+b,0) / reactionTimes.length;
+}
+
+function formatMs(value){
+  return value === null || !Number.isFinite(value) ? "—" : Math.round(value) + " ms";
+}
+
+function updateStats(){
+  $("score").textContent = score;
+  $("streak").textContent = streak;
+  $("accuracy").textContent = accuracy() + "%";
+  $("round").textContent = "ROUND " + roundNumber;
+  $("correctCount").textContent = correct;
+  $("wrongCount").textContent = wrong;
+  $("avgReaction").textContent = formatMs(averageReaction());
+  $("bestReaction").textContent = formatMs(bestReactionTime);
+  $("multiplier").textContent = "x" + getMultiplier();
+}
+
+function updateTimerDisplay(){
+  const seconds = Math.max(0,Math.ceil(remainingMs/1000));
+  $("time").textContent = seconds;
+  const percentage = Math.max(0,Math.min(100,(remainingMs/(duration*1000))*100));
+  $("timerFill").style.width = percentage + "%";
+}
 
 function shuffle(array){
- const copy=[...array];
- for(let i=copy.length-1;i>0;i--){
-  const j=Math.floor(Math.random()*(i+1));
-  [copy[i],copy[j]]=[copy[j],copy[i]];
- }
- return copy;
-}
-
-function playTone(frequency=650){
- if(!settings.sound)return;
- try{
-  audioContext=audioContext||(new (window.AudioContext||window.webkitAudioContext)());
-  if(audioContext.state==="suspended")audioContext.resume();
-  const osc=audioContext.createOscillator();
-  const gain=audioContext.createGain();
-  osc.connect(gain);
-  gain.connect(audioContext.destination);
-  osc.frequency.value=frequency;
-  gain.gain.setValueAtTime(.06,audioContext.currentTime);
-  gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+.14);
-  osc.start();
-  osc.stop(audioContext.currentTime+.15);
- }catch(e){}
-}
-
-function getAccuracy(){
- const total=correct+wrong;
- return total?Math.round(correct/total*100):0;
-}
-
-function getAverageReaction(){
- if(!reactions.length)return null;
- return reactions.reduce((a,b)=>a+b,0)/reactions.length;
-}
-
-function renderStats(){
- $("score").textContent=score;
- $("streak").textContent=streak;
- $("accuracy").textContent=getAccuracy()+"%";
- $("correct").textContent=correct;
- $("wrong").textContent=wrong;
- $("attempts").textContent=correct+wrong;
-
- const avg=getAverageReaction();
- $("avgReaction").textContent=avg===null?"--":Math.round(avg)+" ms";
- $("bestReaction").textContent=bestReaction===null?"--":bestReaction+" ms";
-}
-
-function clearTimers(){
- clearInterval(timerInterval);
- clearTimeout(roundTimeout);
- timerInterval=null;
- roundTimeout=null;
-}
-
-function setChoices(group,value){
- document.querySelectorAll("#"+group+" .choice").forEach(button=>{
-  button.classList.toggle("selected",button.dataset.value===String(value));
- });
-}
-
-$("durationChoices").addEventListener("click",event=>{
- const button=event.target.closest(".choice");
- if(!button || state==="running" || state==="paused")return;
- settings.duration=Number(button.dataset.value);
- timeLeft=settings.duration;
- $("time").textContent=timeLeft;
- setChoices("durationChoices",settings.duration);
- updateProgress();
-});
-
-$("difficultyChoices").addEventListener("click",event=>{
- const button=event.target.closest(".choice");
- if(!button || state==="running" || state==="paused")return;
- settings.difficulty=button.dataset.value;
- setChoices("difficultyChoices",settings.difficulty);
- $("levelLabel").textContent=settings.difficulty.toUpperCase()+" MODE";
-});
-
-$("soundBtn").addEventListener("click",()=>{
- settings.sound=!settings.sound;
- $("soundBtn").textContent=settings.sound?"🔊 Sound: ON":"🔇 Sound: OFF";
-});
-
-function updateProgress(){
- const ratio=Math.max(0,timeLeft/settings.duration);
- $("timeProgress").style.transform=`scaleX(${ratio})`;
- $("time").textContent=Math.max(0,Math.ceil(timeLeft));
-}
-
-function resetSession(){
- clearTimers();
- state="ready";
- score=0;
- correct=0;
- wrong=0;
- streak=0;
- bestStreak=0;
- round=0;
- reactions=[];
- timeLeft=settings.duration;
- questionLocked=true;
-
- $("gameStatus").textContent="READY TO PLAY";
- $("instruction").textContent="GET READY";
- $("challengeTitle").textContent="Press Start to Play";
- $("colorWord").textContent="START";
- $("colorWord").style.color="white";
- $("colorStage").style.background="";
- $("caption").textContent="Choose your settings and begin the challenge.";
- $("roundLabel").textContent="ROUND 0";
- $("feedback").textContent="";
- $("feedback").className="feedback";
- $("startBtn").textContent="▶ START GAME";
- $("pauseBtn").disabled=true;
- $("pauseBtn").textContent="Ⅱ PAUSE";
- $("resultOverlay").classList.add("hidden");
-
- renderOptions(false);
- updateProgress();
- renderStats();
-}
-
-function startGame(){
- if(state==="running")return;
-
- if(state==="paused"){
-  resumeGame();
-  return;
- }
-
- resetSession();
- state="running";
- questionLocked=false;
- deadline=Date.now()+settings.duration*1000;
- questionStarted=performance.now();
-
- $("gameStatus").textContent="GAME LIVE";
- $("startBtn").textContent="▶ GAME RUNNING";
- $("pauseBtn").disabled=false;
-
- nextRound();
- startTimer();
-}
-
-function startTimer(){
- clearInterval(timerInterval);
- timerInterval=setInterval(()=>{
-  if(state!=="running")return;
-  timeLeft=Math.max(0,(deadline-Date.now())/1000);
-  updateProgress();
-  if(timeLeft<=0)finishGame();
- },80);
+  const copy = [...array];
+  for(let i=copy.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [copy[i],copy[j]] = [copy[j],copy[i]];
+  }
+  return copy;
 }
 
 function makeQuestion(){
- const wordColor=colorData[Math.floor(Math.random()*colorData.length)];
- let inkColor=wordColor;
- let backgroundColor="#0c0a13";
+  const inkIndex = Math.floor(Math.random()*COLORS.length);
+  let wordIndex = Math.floor(Math.random()*WORDS.length);
 
- if(settings.difficulty==="medium"){
-  if(Math.random()<.55){
-   inkColor=colorData.filter(c=>c.name!==wordColor.name)[
-    Math.floor(Math.random()*3)
-   ];
+  if(difficulty === "easy"){
+    // Mostly direct recognition, with occasional word/ink mismatch.
+    if(Math.random() < .35){
+      wordIndex = (inkIndex + 1 + Math.floor(Math.random()*3)) % 4;
+    }else{
+      wordIndex = inkIndex;
+    }
+  }else if(difficulty === "medium"){
+    // A mixture of matching and conflicting word/ink pairs.
+    if(Math.random() < .72){
+      wordIndex = (inkIndex + 1 + Math.floor(Math.random()*3)) % 4;
+    }else{
+      wordIndex = inkIndex;
+    }
+  }else{
+    // Hard mode always uses a mismatch.
+    wordIndex = (inkIndex + 1 + Math.floor(Math.random()*3)) % 4;
   }
- }
 
- if(settings.difficulty==="hard"){
-  inkColor=colorData.filter(c=>c.name!==wordColor.name)[
-   Math.floor(Math.random()*3)
-  ];
-  backgroundColor=colorData.filter(c=>
-   c.name!==wordColor.name && c.name!==inkColor.name
-  )[Math.floor(Math.random()*2)].value+"22";
- }
-
- return {wordColor,inkColor,backgroundColor};
-}
-
-function nextRound(){
- if(state!=="running")return;
-
- questionLocked=false;
- round++;
-
- const question=makeQuestion();
- currentAnswer=question.inkColor;
-
- $("roundLabel").textContent="ROUND "+round;
- $("levelLabel").textContent=settings.difficulty.toUpperCase()+" MODE";
- $("feedback").textContent="";
- $("feedback").className="feedback";
- $("instruction").textContent="SELECT THE INK COLOR";
- $("challengeTitle").textContent="What color are the letters?";
- $("colorWord").textContent=question.wordColor.name;
- $("colorWord").style.color=question.inkColor.value;
- $("colorStage").style.background=
-  `radial-gradient(ellipse at center,${question.backgroundColor},#0c0a13 80%)`;
- $("caption").textContent=
-  settings.difficulty==="hard"
-   ?"Ignore the word and background. Focus on the letter color."
-   :"Look at the letters and select their color.";
-
- renderOptions(true);
- questionStarted=performance.now();
-}
-
-function renderOptions(enabled){
- $("options").innerHTML="";
-
- shuffle(colorData).forEach((color,index)=>{
-  const button=document.createElement("button");
-  button.className="color-option";
-  button.disabled=!enabled;
-  button.dataset.color=color.name;
-
-  const dot=document.createElement("span");
-  dot.className="color-dot";
-  dot.style.background=color.value;
-  dot.style.color=color.value;
-
-  const label=document.createElement("span");
-  label.textContent=color.name;
-
-  button.append(dot,label);
-  button.addEventListener("click",()=>pick(color.name,button));
-  $("options").appendChild(button);
- });
-}
-
-function pick(selected,button){
- if(state!=="running"||questionLocked)return;
- questionLocked=true;
-
- const reaction=Math.round(performance.now()-questionStarted);
- reactions.push(reaction);
-
- document.querySelectorAll(".color-option").forEach(btn=>{
-  btn.disabled=true;
-  if(btn.dataset.color===currentAnswer.name){
-   btn.classList.add("correct");
+  if(WORDS[wordIndex] === lastWord){
+    wordIndex = (wordIndex + 1) % 4;
   }
- });
+  lastWord = WORDS[wordIndex];
 
- if(selected===currentAnswer.name){
-  correct++;
-  streak++;
-  bestStreak=Math.max(bestStreak,streak);
+  return {
+    inkIndex,
+    word:WORDS[wordIndex],
+    ink:COLORS[inkIndex]
+  };
+}
 
-  const speedBonus=Math.max(0,Math.round((1500-reaction)/100));
-  const streakBonus=streak>1 && streak%5===0?10:0;
-  const earned=10+speedBonus+streakBonus;
+function renderAnswers(){
+  const buttons = $("answers");
+  buttons.innerHTML = "";
 
-  score+=earned;
-  button.classList.add("correct");
-  $("feedback").textContent="✓ Correct! +"+earned+" points";
-  $("feedback").className="feedback good";
-  playTone(850);
- }else{
-  wrong++;
-  streak=0;
-  button.classList.add("wrong");
-  $("feedback").textContent="✕ Wrong! The ink color was "+currentAnswer.name;
-  $("feedback").className="feedback bad";
-  playTone(220);
- }
+  shuffle(COLORS).forEach(color=>{
+    const originalIndex = COLORS.findIndex(c=>c.name===color.name);
+    const button = document.createElement("button");
+    button.className = "answer-btn";
+    button.type = "button";
+    button.dataset.index = originalIndex;
+    button.innerHTML =
+      '<span class="answer-name"><span class="color-dot" style="background:'+color.hex+'"></span>'+
+      color.name+'</span><span class="answer-key">KEY '+(originalIndex+1)+'</span>';
+    button.disabled = state !== "playing";
+    button.addEventListener("click",()=>answer(originalIndex,button));
+    buttons.appendChild(button);
+  });
+}
 
- renderStats();
+function renderQuestion(){
+  currentQuestion = makeQuestion();
+  questionLocked = false;
+  questionStartedAt = performance.now();
 
- // Brief pause after each answer
- roundTimeout=setTimeout(()=>{
-  if(state==="running")nextRound();
- },260);
+  $("colorWord").textContent = currentQuestion.word;
+  $("colorWord").style.color = currentQuestion.ink.hex;
+
+  let message = "Choose the colour of the letters.";
+  if(difficulty === "medium") message = "Ignore the word. Identify its ink colour.";
+  if(difficulty === "hard") message = "HARD MODE: The word and ink always disagree.";
+
+  $("instruction").textContent = message;
+  renderAnswers();
+}
+
+function playTone(frequency, durationMs=90){
+  try{
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if(!AudioCtx) return;
+    if(!audioContext) audioContext = new AudioCtx();
+    if(audioContext.state === "suspended") audioContext.resume();
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    oscillator.frequency.value = frequency;
+    oscillator.type = "sine";
+    gain.gain.setValueAtTime(.07,audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+durationMs/1000);
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime+durationMs/1000);
+  }catch(e){}
+}
+
+function startTimer(){
+  clearInterval(timerId);
+  deadline = performance.now() + remainingMs;
+
+  timerId = setInterval(()=>{
+    if(state !== "playing") return;
+
+    remainingMs = Math.max(0,deadline-performance.now());
+    updateTimerDisplay();
+
+    if(remainingMs <= 0){
+      finishGame();
+    }
+  },50);
+}
+
+function startGame(){
+  clearInterval(timerId);
+  $("resultOverlay").classList.remove("show");
+
+  score = 0;
+  streak = 0;
+  bestStreak = 0;
+  correct = 0;
+  wrong = 0;
+  total = 0;
+  reactionTimes = [];
+  bestReactionTime = null;
+  roundNumber = 0;
+  lastWord = "";
+  currentQuestion = null;
+  questionLocked = false;
+  remainingMs = duration*1000;
+  pausedQuestionElapsed = 0;
+
+  state = "playing";
+  setStatus("GAME IN PROGRESS");
+  $("startBtn").textContent = "NEW GAME";
+  $("pauseBtn").disabled = false;
+  $("pauseBtn").textContent = "PAUSE";
+  setFeedback("Focus on the ink colour. Good luck!");
+  updateStats();
+  updateTimerDisplay();
+
+  nextQuestion();
+  startTimer();
+}
+
+function nextQuestion(){
+  if(state !== "playing") return;
+  roundNumber++;
+  renderQuestion();
+  updateStats();
+}
+
+function answer(index,button){
+  if(state !== "playing" || questionLocked || !currentQuestion) return;
+
+  // Prevent answers submitted after the timer deadline.
+  remainingMs = Math.max(0,deadline-performance.now());
+  if(remainingMs <= 0){
+    updateTimerDisplay();
+    finishGame();
+    return;
+  }
+
+  questionLocked = true;
+  const elapsed = Math.max(0,performance.now()-questionStartedAt);
+  total++;
+
+  const buttons = [...$("answers").querySelectorAll("button")];
+  buttons.forEach(btn=>btn.disabled=true);
+
+  if(index === currentQuestion.inkIndex){
+    correct++;
+    streak++;
+    bestStreak = Math.max(bestStreak,streak);
+
+    const multiplier = getMultiplier();
+    const speedBonus = elapsed < 500 ? 3 : elapsed < 900 ? 2 : 1;
+    const points = 10 * multiplier + speedBonus;
+    score += points;
+
+    reactionTimes.push(elapsed);
+    if(bestReactionTime === null || elapsed < bestReactionTime){
+      bestReactionTime = elapsed;
+    }
+
+    button.classList.add("correct");
+    setFeedback("CORRECT! +" + points + " points • x" + multiplier + " multiplier","good");
+    playTone(680,90);
+  }else{
+    wrong++;
+    streak = 0;
+    button.classList.add("wrong");
+
+    const correctButton = buttons.find(btn=>Number(btn.dataset.index)===currentQuestion.inkIndex);
+    if(correctButton) correctButton.classList.add("correct");
+
+    setFeedback("Not quite! The ink colour was " + currentQuestion.ink.name + ".","bad");
+    playTone(190,130);
+  }
+
+  updateStats();
+
+  // Allow the player to see the feedback briefly before the next round.
+  setTimeout(()=>{
+    if(state === "playing"){
+      if(performance.now() >= deadline){
+        remainingMs = Math.max(0,deadline-performance.now());
+        updateTimerDisplay();
+        finishGame();
+      }else{
+        nextQuestion();
+      }
+    }
+  },420);
 }
 
 function pauseGame(){
- if(state!=="running")return;
+  if(state !== "playing") return;
 
- timeLeft=Math.max(0,(deadline-Date.now())/1000);
- clearTimers();
- state="paused";
- questionLocked=true;
+  remainingMs = Math.max(0,deadline-performance.now());
+  if(remainingMs <= 0){
+    finishGame();
+    return;
+  }
 
- $("gameStatus").textContent="PAUSED";
- $("startBtn").textContent="▶ RESUME";
- $("pauseBtn").textContent="▶ RESUME";
- $("instruction").textContent="GAME PAUSED";
- $("challengeTitle").textContent="Take a short break";
- $("colorWord").textContent="PAUSED";
- $("colorWord").style.color="white";
- $("colorStage").style.background="";
- $("caption").textContent="Press Resume when you're ready.";
- renderOptions(false);
- updateProgress();
+  clearInterval(timerId);
+  state = "paused";
+  pausedQuestionElapsed = Math.max(0,performance.now()-questionStartedAt);
+
+  setStatus("PAUSED");
+  $("pauseBtn").textContent = "RESUME";
+  $("startBtn").textContent = "NEW GAME";
+  $("answers").querySelectorAll("button").forEach(btn=>btn.disabled=true);
+  setFeedback("Game paused. Resume when you're ready.");
+  updateTimerDisplay();
 }
 
 function resumeGame(){
- if(state!=="paused")return;
+  if(state !== "paused") return;
 
- state="running";
- questionLocked=false;
- deadline=Date.now()+timeLeft*1000;
+  state = "playing";
+  questionStartedAt = performance.now() - pausedQuestionElapsed;
 
- $("gameStatus").textContent="GAME LIVE";
- $("startBtn").textContent="▶ GAME RUNNING";
- $("pauseBtn").textContent="Ⅱ PAUSE";
+  setStatus("GAME IN PROGRESS");
+  $("pauseBtn").textContent = "PAUSE";
+  $("answers").querySelectorAll("button").forEach(btn=>{
+    btn.disabled = questionLocked;
+  });
 
- nextRound();
- startTimer();
+  startTimer();
+  setFeedback("Back in the game. Stay focused!");
+}
+
+function togglePause(){
+  if(state === "playing") pauseGame();
+  else if(state === "paused") resumeGame();
 }
 
 function finishGame(){
- if(state==="finished")return;
+  if(state !== "playing" && state !== "paused") return;
 
- clearTimers();
- state="finished";
- questionLocked=true;
- timeLeft=0;
- updateProgress();
+  clearInterval(timerId);
+  state = "finished";
+  remainingMs = 0;
+  updateTimerDisplay();
 
- $("gameStatus").textContent="SESSION COMPLETE";
- $("startBtn").textContent="▶ START AGAIN";
- $("pauseBtn").disabled=true;
- $("pauseBtn").textContent="Ⅱ PAUSE";
+  setStatus("ROUND COMPLETE");
+  $("pauseBtn").disabled = true;
+  $("pauseBtn").textContent = "PAUSE";
+  $("startBtn").textContent = "PLAY AGAIN";
+  $("answers").querySelectorAll("button").forEach(btn=>btn.disabled=true);
 
- renderOptions(false);
+  updateRecord();
+  updateStats();
 
- const oldBest=bestScore;
- if(score>bestScore){
-  bestScore=score;
-  try{localStorage.setItem("toolora_color_best",String(bestScore));}catch(e){}
- }
+  $("finalScore").textContent = score;
+  $("finalAccuracy").textContent = accuracy() + "%";
+  $("finalStreak").textContent = bestStreak;
+  $("finalAverage").textContent = formatMs(averageReaction());
+  $("finalBest").textContent = formatMs(bestReactionTime);
 
- const avg=getAverageReaction();
- if(avg!==null && (bestReaction===null || avg<bestReaction)){
-  bestReaction=Math.round(avg);
-  try{localStorage.setItem("toolora_color_reaction",String(bestReaction));}catch(e){}
- }
+  const record = getRecord();
+  $("resultMessage").textContent =
+    score >= record.score && score > 0
+      ? "Great work! You achieved your personal best."
+      : "Challenge complete. Try again and beat your record.";
 
- $("best").textContent=bestScore;
- $("resultIcon").textContent=score>oldBest && score>0?"🏆":"🧠";
- $("resultTitle").textContent=score>oldBest && score>0?"New Personal Best!":"Challenge Complete!";
- $("finalScore").textContent=score;
- $("finalCorrect").textContent=correct;
- $("finalWrong").textContent=wrong;
- $("finalAccuracy").textContent=getAccuracy()+"%";
- $("finalStreak").textContent=bestStreak;
- $("finalReaction").textContent=avg===null?"--":Math.round(avg)+" ms";
- $("finalBest").textContent=bestScore;
-
- $("resultOverlay").classList.remove("hidden");
- playTone(700);
+  previousFocus = document.activeElement;
+  $("resultOverlay").classList.add("show");
+  $("playAgainBtn").focus();
 }
 
-$("startBtn").addEventListener("click",()=>{
- if(state==="paused")resumeGame();
- else if(state!=="running")startGame();
-});
+function resetGame(){
+  clearInterval(timerId);
+  state = "ready";
+  score = 0;
+  streak = 0;
+  bestStreak = 0;
+  correct = 0;
+  wrong = 0;
+  total = 0;
+  reactionTimes = [];
+  bestReactionTime = null;
+  roundNumber = 0;
+  currentQuestion = null;
+  questionLocked = false;
+  remainingMs = duration*1000;
+  pausedQuestionElapsed = 0;
 
-$("pauseBtn").addEventListener("click",()=>{
- if(state==="running")pauseGame();
- else if(state==="paused")resumeGame();
-});
+  $("resultOverlay").classList.remove("show");
+  $("colorWord").textContent = "READY?";
+  $("colorWord").style.color = "white";
+  $("instruction").textContent = "Select the colour of the letters, not the word itself.";
+  $("answers").innerHTML = "";
+  COLORS.forEach((color,i)=>{
+    const btn = document.createElement("button");
+    btn.className = "answer-btn";
+    btn.disabled = true;
+    btn.innerHTML = '<span class="answer-name">'+color.name+'</span><span class="answer-key">KEY '+(i+1)+'</span>';
+    $("answers").appendChild(btn);
+  });
 
-$("resetBtn").addEventListener("click",resetSession);
-$("againBtn").addEventListener("click",()=>{
- $("resultOverlay").classList.add("hidden");
- startGame();
-});
+  $("startBtn").textContent = "START GAME";
+  $("pauseBtn").disabled = true;
+  $("pauseBtn").textContent = "PAUSE";
+  setStatus("READY TO PLAY");
+  setFeedback("Press Start to begin your challenge.");
+  updateStats();
+  updateTimerDisplay();
+  updateBestDisplay();
+}
+
+function updateModeInfo(){
+  const descriptions = {
+    easy:"EASY: A relaxed warm-up. The word and ink may match or differ.",
+    medium:"MEDIUM: More mismatches. Ignore the word and focus on the ink.",
+    hard:"HARD: The word and ink always disagree. Stay sharp!"
+  };
+  $("modeInfo").textContent = descriptions[difficulty];
+}
+
+function setDifficulty(value){
+  if(state === "playing" || state === "paused") return;
+  difficulty = value;
+  document.querySelectorAll("#difficultyChoices .choice").forEach(btn=>{
+    btn.classList.toggle("active",btn.dataset.value===value);
+  });
+  updateModeInfo();
+  updateBestDisplay();
+  resetGame();
+}
+
+function setDuration(value){
+  if(state === "playing" || state === "paused") return;
+  duration = Number(value);
+  document.querySelectorAll("#durationChoices .choice").forEach(btn=>{
+    btn.classList.toggle("active",Number(btn.dataset.value)===duration);
+  });
+  updateBestDisplay();
+  resetGame();
+}
+
+$("startBtn").addEventListener("click",startGame);
+$("pauseBtn").addEventListener("click",togglePause);
+$("resetBtn").addEventListener("click",resetGame);
+$("playAgainBtn").addEventListener("click",startGame);
+
 $("closeResultBtn").addEventListener("click",()=>{
- $("resultOverlay").classList.add("hidden");
+  $("resultOverlay").classList.remove("show");
+  resetGame();
+  if(previousFocus && typeof previousFocus.focus === "function"){
+    previousFocus.focus();
+  }
+});
+
+$("difficultyChoices").addEventListener("click",event=>{
+  const button = event.target.closest("button[data-value]");
+  if(button) setDifficulty(button.dataset.value);
+});
+
+$("durationChoices").addEventListener("click",event=>{
+  const button = event.target.closest("button[data-value]");
+  if(button) setDuration(button.dataset.value);
 });
 
 document.addEventListener("keydown",event=>{
- if(state!=="running")return;
+  if(event.key === "Escape" && $("resultOverlay").classList.contains("show")){
+    $("closeResultBtn").click();
+    return;
+  }
 
- const keys={"1":"RED","2":"BLUE","3":"GREEN","4":"YELLOW"};
- const answer=keys[event.key];
- if(!answer)return;
+  if(event.target.matches("input,textarea,select")) return;
 
- const button=[...document.querySelectorAll(".color-option")]
-  .find(btn=>btn.dataset.color===answer);
+  if(event.code === "Space"){
+    event.preventDefault();
+    if(state === "ready" || state === "finished") startGame();
+    else togglePause();
+    return;
+  }
 
- if(button && !button.disabled)button.click();
+  if(state !== "playing" || questionLocked) return;
+
+  const keyMap = {"1":0,"2":1,"3":2,"4":3};
+  if(Object.prototype.hasOwnProperty.call(keyMap,event.key)){
+    const targetIndex = keyMap[event.key];
+    const button = [...$("answers").querySelectorAll("button")]
+      .find(btn=>Number(btn.dataset.index)===targetIndex);
+    if(button && !button.disabled) answer(targetIndex,button);
+  }
 });
 
 document.addEventListener("visibilitychange",()=>{
- if(document.hidden && state==="running")pauseGame();
+  if(document.hidden && state === "playing"){
+    pauseGame();
+  }
 });
 
-updateProgress();
-renderOptions(false);
-</script>
+updateModeInfo();
+updateBestDisplay();
+resetGame();
 
+})();
+</script>
 </body>
 </html>
