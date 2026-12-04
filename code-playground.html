@@ -1,443 +1,609 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080810">
-<title>Code Playground | Toolora AI</title>
-<meta name="description" content="Free online HTML, CSS and JavaScript code editor with live preview. Write, test and download web projects.">
 
+<title>Free Online Code Playground | HTML CSS JavaScript Editor - Toolora AI</title>
+<meta name="description" content="Write, edit and test HTML, CSS and JavaScript online with Toolora AI Code Playground. Get live preview, console output, code formatting and free ZIP downloads.">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="Toolora AI Code Playground">
+<meta property="og:description" content="Write HTML, CSS and JavaScript with instant live preview.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Toolora AI Code Playground">
+<meta name="twitter:description" content="Free online HTML, CSS and JavaScript editor with live preview.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css">
 
 <style>
 :root{
- --bg:#080810;
- --panel:#11111d;
- --panel2:#191927;
- --line:#ffffff12;
- --muted:#9292a8;
- --blue:#587aff;
- --purple:#985cff;
- --green:#42d6a4;
- --red:#ff5878;
+  --bg:#080810;
+  --panel:#11111d;
+  --panel2:#191927;
+  --line:#ffffff12;
+  --muted:#9292a8;
+  --blue:#587aff;
+  --purple:#985cff;
+  --green:#42d6a4;
+  --red:#ff5878;
+  --text:#f6f6ff;
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
- margin:0;
- background:var(--bg);
- color:#fff;
- font-family:Outfit,Arial,sans-serif;
- min-height:100vh;
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 12% 0%,#536cff18,transparent 30%),
+    radial-gradient(circle at 90% 30%,#985cff12,transparent 30%),
+    var(--bg);
+  color:var(--text);
+  font-family:Outfit,Arial,sans-serif;
+  overflow-x:hidden;
 }
-button,select{font:inherit}
+button,a,select{font:inherit}
 button{cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+a{color:inherit}
+:focus-visible{
+  outline:2px solid #8ba0ff;
+  outline-offset:3px;
+}
 .nav{
- height:65px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- padding:0 4%;
- border-bottom:1px solid var(--line);
- background:#0c0c16;
+  min-height:66px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 4%;
+  border-bottom:1px solid var(--line);
+  background:#0c0c16ed;
+  position:sticky;
+  top:0;
+  z-index:10;
+  backdrop-filter:blur(16px);
 }
 .logo{
- font-size:23px;
- font-weight:800;
- text-decoration:none;
- color:#fff;
- letter-spacing:-1px;
+  font-size:23px;
+  font-weight:800;
+  text-decoration:none;
+  letter-spacing:-1px;
 }
 .logo span{color:#8094ff}
 .nav-right{display:flex;align-items:center;gap:12px}
 .badge{
- background:#17352d;
- color:#78e5ba;
- border:1px solid #27654d;
- padding:6px 11px;
- border-radius:30px;
- font-size:10px;
+  background:#17352d;
+  color:#78e5ba;
+  border:1px solid #27654d;
+  padding:6px 11px;
+  border-radius:30px;
+  font-size:10px;
 }
 .small-btn{
- background:#202033;
- border:1px solid var(--line);
- color:#eee;
- border-radius:8px;
- padding:8px 12px;
- font-size:11px;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  background:#202033;
+  border:1px solid var(--line);
+  color:#eee;
+  border-radius:8px;
+  padding:9px 12px;
+  font-size:11px;
+  text-decoration:none;
 }
-main{max-width:1450px;margin:auto;padding:27px 22px 60px}
-.hero{margin-bottom:22px}
+main{max-width:1500px;margin:auto;padding:30px 22px 60px}
+.hero{margin-bottom:23px}
 .hero h1{
- font-size:clamp(28px,4vw,40px);
- margin:0 0 7px;
- font-weight:800;
- letter-spacing:-1px;
+  font-size:clamp(29px,4vw,43px);
+  margin:0 0 7px;
+  font-weight:800;
+  letter-spacing:-1.3px;
 }
 .hero h1 span{
- background:linear-gradient(90deg,#7191ff,#b77bff);
- background-clip:text;
- color:transparent;
+  background:linear-gradient(90deg,#7191ff,#b77bff);
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
 }
-.hero p{color:var(--muted);font-size:12px;margin:0}
+.hero p{color:var(--muted);font-size:13px;margin:0;line-height:1.6}
 .toolbar{
- display:flex;
- align-items:center;
- justify-content:space-between;
- flex-wrap:wrap;
- gap:12px;
- padding:12px;
- background:var(--panel);
- border:1px solid var(--line);
- border-radius:13px 13px 0 0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  padding:12px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:13px 13px 0 0;
 }
 .tool-group{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .btn{
- border:1px solid var(--line);
- border-radius:8px;
- padding:9px 13px;
- background:#222235;
- color:#eee;
- font-size:11px;
- font-weight:600;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:10px 13px;
+  background:#222235;
+  color:#eee;
+  font-size:11px;
+  font-weight:600;
+  transition:.2s;
 }
-.btn:hover{filter:brightness(1.2)}
+.btn:hover:not(:disabled){filter:brightness(1.2);transform:translateY(-1px)}
 .btn-run{
- background:linear-gradient(100deg,#5379ff,#8d5cff);
- border:0;
- color:white;
+  background:linear-gradient(100deg,#5379ff,#8d5cff);
+  border:0;
+  color:white;
 }
 .btn-download{background:#173b32;color:#83efbd;border-color:#28654f}
 .btn-danger{color:#ff8da2}
-select{
- background:#202033;
- color:#eee;
- border:1px solid var(--line);
- padding:9px 10px;
- border-radius:8px;
- font-size:11px;
- outline:none;
-}
+.btn.active{border-color:#8296ff;background:#303456}
 .workspace{
- display:grid;
- grid-template-columns:1fr 1fr;
- border:1px solid var(--line);
- border-top:0;
- border-radius:0 0 13px 13px;
- overflow:hidden;
- min-height:570px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  border:1px solid var(--line);
+  border-top:0;
+  border-radius:0 0 13px 13px;
+  overflow:hidden;
+  min-height:600px;
 }
-.left-side{
- background:#101019;
- border-right:1px solid var(--line);
- min-width:0;
-}
-.right-side{
- background:#101019;
- min-width:0;
- display:flex;
- flex-direction:column;
-}
+.left-side,.right-side{min-width:0;background:#101019}
+.left-side{border-right:1px solid var(--line)}
+.right-side{display:flex;flex-direction:column}
 .editor-tabs{
- display:flex;
- background:#171724;
- border-bottom:1px solid var(--line);
+  display:flex;
+  background:#171724;
+  border-bottom:1px solid var(--line);
 }
 .tab{
- flex:1;
- border:0;
- background:transparent;
- color:#88889e;
- padding:14px 8px;
- font-size:11px;
- border-bottom:2px solid transparent;
+  flex:1;
+  border:0;
+  background:transparent;
+  color:#88889e;
+  padding:14px 8px;
+  font-size:11px;
+  border-bottom:2px solid transparent;
 }
 .tab.active{
- color:#fff;
- background:#202033;
- border-bottom-color:#8296ff;
+  color:#fff;
+  background:#202033;
+  border-bottom-color:#8296ff;
 }
 .tab i{margin-right:5px}
-.editor{
- display:none;
- height:510px;
-}
+.editor{display:none;height:520px}
 .editor.active{display:block}
 .CodeMirror{
- height:100%;
- font-family:'Fira Code',monospace;
- font-size:12px;
- line-height:1.7;
+  height:100%;
+  font-family:'Fira Code',monospace;
+  font-size:12px;
+  line-height:1.75;
 }
-.CodeMirror-gutters{background:#11111d!important;border-right:1px solid #ffffff12!important}
+.CodeMirror-gutters{
+  background:#11111d!important;
+  border-right:1px solid #ffffff12!important;
+}
 .CodeMirror-linenumber{color:#64647b!important}
 .editor-bottom{
- display:flex;
- justify-content:space-between;
- padding:9px 12px;
- background:#171724;
- border-top:1px solid var(--line);
- font-size:10px;
- color:#88889e;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:10px 12px;
+  background:#171724;
+  border-top:1px solid var(--line);
+  font-size:10px;
+  color:#88889e;
 }
 .preview-head{
- display:flex;
- justify-content:space-between;
- align-items:center;
- padding:12px;
- background:#171724;
- border-bottom:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:12px;
+  background:#171724;
+  border-bottom:1px solid var(--line);
 }
 .preview-head strong{font-size:12px}
 .preview-head span{font-size:10px;color:var(--muted)}
 .preview-controls{display:flex;gap:6px}
 .preview-controls button{
- background:#29293d;
- color:#ddd;
- border:1px solid var(--line);
- border-radius:7px;
- padding:7px 9px;
- font-size:10px;
+  background:#29293d;
+  color:#ddd;
+  border:1px solid var(--line);
+  border-radius:7px;
+  padding:8px 10px;
+  font-size:11px;
+}
+.preview-controls button.active{
+  background:#3b426f;
+  border-color:#8296ff;
 }
 .preview-wrap{
- flex:1;
- min-height:450px;
- background:white;
- position:relative;
+  flex:1;
+  min-height:480px;
+  background:#fff;
+  position:relative;
+  overflow:auto;
+  display:flex;
+  justify-content:center;
 }
 #preview{
- width:100%;
- height:100%;
- min-height:450px;
- border:0;
- background:white;
- display:block;
+  width:100%;
+  height:100%;
+  min-height:480px;
+  border:0;
+  background:#fff;
+  display:block;
+  flex-shrink:0;
 }
+.preview-wrap.mobile-mode #preview{width:375px;max-width:100%}
 .console{
- height:115px;
- background:#0b0b13;
- border-top:1px solid var(--line);
- overflow:auto;
+  height:145px;
+  background:#0b0b13;
+  border-top:1px solid var(--line);
+  overflow:auto;
 }
 .console-head{
- display:flex;
- justify-content:space-between;
- align-items:center;
- padding:9px 12px;
- border-bottom:1px solid var(--line);
- color:#aaaac0;
- font-size:10px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:9px 12px;
+  border-bottom:1px solid var(--line);
+  color:#aaaac0;
+  font-size:10px;
+  position:sticky;
+  top:0;
+  background:#0b0b13;
 }
 .console-body{
- padding:8px 12px;
- font:11px 'Fira Code',monospace;
- color:#83e6b6;
- white-space:pre-wrap;
- overflow-wrap:anywhere;
+  padding:8px 12px;
+  font:11px 'Fira Code',monospace;
+  color:#83e6b6;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
 }
 .console-error{color:#ff8296}
+.console-warn{color:#ffd37a}
+.console-info{color:#91b5ff}
 .status{
- margin-top:14px;
- padding:12px 14px;
- background:#131321;
- border:1px solid var(--line);
- border-radius:10px;
- color:#aaaac0;
- font-size:11px;
- display:flex;
- justify-content:space-between;
- gap:10px;
+  margin-top:14px;
+  padding:12px 14px;
+  background:#131321;
+  border:1px solid var(--line);
+  border-radius:10px;
+  color:#aaaac0;
+  font-size:11px;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
 }
 .status strong{color:#80e5b8}
 .info-grid{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:13px;
- margin-top:20px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+  margin-top:20px;
 }
 .info{
- background:#131321;
- border:1px solid var(--line);
- padding:17px;
- border-radius:12px;
+  background:#131321;
+  border:1px solid var(--line);
+  padding:18px;
+  border-radius:12px;
 }
-.info i{font-size:19px;color:#91a4ff}
-.info h3{font-size:13px;margin:10px 0 5px}
-.info p{font-size:10px;color:var(--muted);line-height:1.6;margin:0}
+.info i{font-size:20px;color:#91a4ff}
+.info h3{font-size:14px;margin:10px 0 5px}
+.info p{font-size:11px;color:var(--muted);line-height:1.7;margin:0}
+.content-section{
+  margin-top:24px;
+  padding:23px;
+  background:#131321;
+  border:1px solid var(--line);
+  border-radius:14px;
+}
+.content-section h2{font-size:20px;margin:0 0 12px}
+.content-section h3{font-size:14px;margin:18px 0 6px}
+.content-section p,.content-section li{
+  font-size:12px;
+  line-height:1.8;
+  color:#b4b4c7;
+}
+.content-section ul{padding-left:20px}
+.faq-item{border-top:1px solid var(--line);padding:13px 0}
+.faq-item h3{margin:0 0 6px}
+.faq-item p{margin:0}
+.related-links{display:flex;gap:10px;flex-wrap:wrap}
+.related-links a{
+  padding:9px 12px;
+  border:1px solid var(--line);
+  background:#202033;
+  border-radius:8px;
+  font-size:11px;
+  text-decoration:none;
+}
+.related-links a:hover{border-color:#8296ff}
 .modal{
- display:none;
- position:fixed;
- inset:0;
- background:#000b;
- z-index:20;
- align-items:center;
- justify-content:center;
- padding:15px;
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#000c;
+  z-index:30;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
 }
 .modal.show{display:flex}
 .modal-box{
- width:min(450px,100%);
- background:#171725;
- border:1px solid var(--line);
- border-radius:16px;
- padding:22px;
+  width:min(480px,100%);
+  max-height:85vh;
+  overflow:auto;
+  background:#171725;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:22px;
 }
 .modal-box h2{font-size:19px;margin:0 0 15px}
 .template-list{display:grid;gap:9px}
 .template{
- text-align:left;
- padding:13px;
- border:1px solid var(--line);
- background:#222235;
- color:white;
- border-radius:9px;
+  text-align:left;
+  padding:13px;
+  border:1px solid var(--line);
+  background:#222235;
+  color:white;
+  border-radius:9px;
 }
+.template:hover{border-color:#8296ff}
 .template b{display:block;font-size:12px}
 .template small{color:var(--muted);font-size:10px}
-.modal-close{
- margin-top:15px;
- width:100%;
+.modal-close{margin-top:15px;width:100%}
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:22px;
+  transform:translate(-50%,20px);
+  opacity:0;
+  pointer-events:none;
+  background:#202033;
+  color:#fff;
+  border:1px solid #ffffff25;
+  border-radius:10px;
+  padding:11px 16px;
+  font-size:12px;
+  z-index:60;
+  transition:.25s;
+  box-shadow:0 10px 30px #0008;
 }
-.fullscreen{
- position:fixed!important;
- inset:0!important;
- z-index:50;
- background:white;
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.preview-wrap:fullscreen{
+  background:#fff;
+  width:100%;
+  height:100%;
 }
-.fullscreen #preview{height:100vh}
-@media(max-width:850px){
- .workspace{grid-template-columns:1fr}
- .left-side{border-right:0;border-bottom:1px solid var(--line)}
- .editor{height:400px}
- .preview-wrap,#preview{min-height:380px}
- .info-grid{grid-template-columns:1fr}
+.preview-wrap:fullscreen #preview{
+  height:100%;
+  min-height:100%;
+}
+footer{
+  border-top:1px solid var(--line);
+  text-align:center;
+  padding:22px 12px;
+  color:var(--muted);
+  font-size:11px;
+}
+@media(max-width:900px){
+  .workspace{grid-template-columns:1fr}
+  .left-side{border-right:0;border-bottom:1px solid var(--line)}
+  .editor{height:410px}
+  .preview-wrap,#preview{min-height:390px}
+  .info-grid{grid-template-columns:1fr}
 }
 @media(max-width:520px){
- main{padding:22px 10px 45px}
- .nav{padding:0 12px}
- .badge{display:none}
- .toolbar{align-items:stretch}
- .tool-group{width:100%}
- .tool-group .btn{flex:1}
- .hero h1{font-size:29px}
+  main{padding:22px 10px 45px}
+  .nav{padding:0 12px}
+  .badge{display:none}
+  .toolbar{align-items:stretch}
+  .tool-group{width:100%}
+  .tool-group .btn{flex:1}
+  .hero h1{font-size:30px}
+  .editor{height:360px}
+  .preview-head{align-items:flex-start}
+  .preview-controls button{padding:8px}
+  .content-section{padding:17px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
 }
 </style>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Toolora AI Code Playground",
+  "applicationCategory":"DeveloperApplication",
+  "operatingSystem":"Any",
+  "browserRequirements":"Requires a modern web browser with JavaScript enabled",
+  "description":"A free online HTML, CSS and JavaScript editor with live preview, console output and project ZIP download.",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
+}
+</script>
 </head>
 
 <body>
 <header class="nav">
-<a href="index.html" class="logo">Toolora<span>AI</span></a>
-<div class="nav-right">
-<span class="badge"><i class="fa-solid fa-circle-check"></i> Free Playground</span>
-<a href="index.html" class="small-btn" style="text-decoration:none"> <i class="fa-solid fa-house"></i> Home</a>
-</div>
+  <a href="index.html" class="logo">Toolora<span>AI</span></a>
+  <div class="nav-right">
+    <span class="badge"><i class="fa-solid fa-circle-check"></i> Free Playground</span>
+    <a href="index.html" class="small-btn"><i class="fa-solid fa-house"></i> Home</a>
+  </div>
 </header>
 
 <main>
 <section class="hero">
-<h1>Code <span>Playground.</span></h1>
-<p>Write HTML, CSS and JavaScript. Run your code and see your website come alive instantly.</p>
+  <h1>Code <span>Playground.</span></h1>
+  <p>Write HTML, CSS and JavaScript. Run your code and see your website come alive instantly.</p>
 </section>
 
 <div class="toolbar">
-<div class="tool-group">
-<button class="btn btn-run" id="runBtn"><i class="fa-solid fa-play"></i> Run Code</button>
-<button class="btn" id="templatesBtn"><i class="fa-solid fa-layer-group"></i> Templates</button>
-<button class="btn" id="formatBtn"><i class="fa-solid fa-align-left"></i> Format</button>
-</div>
-<div class="tool-group">
-<button class="btn" id="copyBtn"><i class="fa-regular fa-copy"></i> Copy</button>
-<button class="btn btn-download" id="downloadBtn"><i class="fa-solid fa-download"></i> Download ZIP</button>
-<button class="btn btn-danger" id="resetBtn"><i class="fa-solid fa-rotate-left"></i> Reset</button>
-</div>
-</div>
-
-<section class="workspace">
-<div class="left-side">
-<div class="editor-tabs">
-<button class="tab active" data-editor="html"><i class="fa-brands fa-html5"></i> HTML</button>
-<button class="tab" data-editor="css"><i class="fa-brands fa-css3-alt"></i> CSS</button>
-<button class="tab" data-editor="js"><i class="fa-brands fa-js"></i> JS</button>
+  <div class="tool-group">
+    <button class="btn btn-run" id="runBtn" type="button"><i class="fa-solid fa-play"></i> Run Code</button>
+    <button class="btn" id="templatesBtn" type="button"><i class="fa-solid fa-layer-group"></i> Templates</button>
+    <button class="btn" id="formatBtn" type="button"><i class="fa-solid fa-align-left"></i> Format</button>
+  </div>
+  <div class="tool-group">
+    <button class="btn" id="copyBtn" type="button"><i class="fa-regular fa-copy"></i> Copy Tab</button>
+    <button class="btn btn-download" id="downloadBtn" type="button"><i class="fa-solid fa-download"></i> Download ZIP</button>
+    <button class="btn btn-danger" id="resetBtn" type="button"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+  </div>
 </div>
 
-<div class="editor active" id="htmlPanel"><textarea id="htmlCode"></textarea></div>
-<div class="editor" id="cssPanel"><textarea id="cssCode"></textarea></div>
-<div class="editor" id="jsPanel"><textarea id="jsCode"></textarea></div>
+<section class="workspace" aria-label="Code editor and live preview">
+  <div class="left-side">
+    <div class="editor-tabs" role="tablist" aria-label="Code languages">
+      <button class="tab active" type="button" role="tab" aria-selected="true" data-editor="html"><i class="fa-brands fa-html5"></i> HTML</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-editor="css"><i class="fa-brands fa-css3-alt"></i> CSS</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-editor="js"><i class="fa-brands fa-js"></i> JS</button>
+    </div>
 
-<div class="editor-bottom">
-<span id="languageLabel">HTML · Code Editor</span>
-<span id="lineCount">Lines: 1</span>
-</div>
-</div>
+    <div class="editor active" id="htmlPanel"><textarea id="htmlCode" aria-label="HTML code"></textarea></div>
+    <div class="editor" id="cssPanel"><textarea id="cssCode" aria-label="CSS code"></textarea></div>
+    <div class="editor" id="jsPanel"><textarea id="jsCode" aria-label="JavaScript code"></textarea></div>
 
-<div class="right-side">
-<div class="preview-head">
-<div>
-<strong><i class="fa-solid fa-display"></i> Live Preview</strong>
-<br><span id="previewStatus">Ready to run</span>
-</div>
-<div class="preview-controls">
-<button id="desktopBtn" title="Desktop preview"><i class="fa-solid fa-desktop"></i></button>
-<button id="mobileBtn" title="Mobile preview"><i class="fa-solid fa-mobile-screen"></i></button>
-<button id="fullscreenBtn" title="Fullscreen"><i class="fa-solid fa-expand"></i></button>
-</div>
-</div>
+    <div class="editor-bottom">
+      <span id="languageLabel">HTML · Code Editor</span>
+      <span id="lineCount">Lines: 1</span>
+    </div>
+  </div>
 
-<div class="preview-wrap" id="previewWrap">
-<iframe id="preview" title="Code output" sandbox="allow-scripts allow-forms allow-modals allow-popups"></iframe>
-</div>
+  <div class="right-side">
+    <div class="preview-head">
+      <div>
+        <strong><i class="fa-solid fa-display"></i> Live Preview</strong>
+        <br><span id="previewStatus" aria-live="polite">Ready to run</span>
+      </div>
+      <div class="preview-controls">
+        <button id="desktopBtn" class="active" type="button" title="Desktop preview" aria-label="Desktop preview"><i class="fa-solid fa-desktop"></i></button>
+        <button id="mobileBtn" type="button" title="Mobile preview" aria-label="Mobile preview"><i class="fa-solid fa-mobile-screen"></i></button>
+        <button id="fullscreenBtn" type="button" title="Fullscreen preview" aria-label="Fullscreen preview"><i class="fa-solid fa-expand"></i></button>
+      </div>
+    </div>
 
-<div class="console">
-<div class="console-head">
-<span><i class="fa-solid fa-terminal"></i> Console Output</span>
-<button id="clearConsole" class="small-btn">Clear</button>
-</div>
-<div class="console-body" id="consoleBody">Console is ready...</div>
-</div>
-</div>
+    <div class="preview-wrap" id="previewWrap">
+      <iframe id="preview" title="Code output preview" sandbox="allow-scripts allow-forms"></iframe>
+    </div>
+
+    <div class="console">
+      <div class="console-head">
+        <span><i class="fa-solid fa-terminal"></i> Console Output</span>
+        <button id="clearConsole" class="small-btn" type="button">Clear</button>
+      </div>
+      <div class="console-body" id="consoleBody" aria-live="polite">Console is ready...</div>
+    </div>
+  </div>
 </section>
 
 <div class="status">
-<span><i class="fa-solid fa-circle-info"></i> Changes appear when you click Run Code.</span>
-<span><strong><i class="fa-solid fa-bolt"></i> Browser powered</strong></span>
+  <span><i class="fa-solid fa-circle-info"></i> Changes appear when you click Run Code.</span>
+  <span><strong><i class="fa-solid fa-bolt"></i> Runs in your browser</strong></span>
 </div>
 
 <div class="info-grid">
-<div class="info">
-<i class="fa-brands fa-html5"></i>
-<h3>HTML Editor</h3>
-<p>Build page structure, headings, forms, buttons, images and website content.</p>
+  <div class="info">
+    <i class="fa-brands fa-html5"></i>
+    <h3>HTML Editor</h3>
+    <p>Build page structure, headings, forms, buttons, images and website content.</p>
+  </div>
+  <div class="info">
+    <i class="fa-brands fa-css3-alt"></i>
+    <h3>CSS Editor</h3>
+    <p>Design your page with colors, layouts, animations, responsive styles and more.</p>
+  </div>
+  <div class="info">
+    <i class="fa-brands fa-js"></i>
+    <h3>JavaScript Editor</h3>
+    <p>Add interactions, events, functions and dynamic website features.</p>
+  </div>
 </div>
-<div class="info">
-<i class="fa-brands fa-css3-alt"></i>
-<h3>CSS Editor</h3>
-<p>Design your page with colors, layouts, animations, responsive styles and more.</p>
-</div>
-<div class="info">
-<i class="fa-brands fa-js"></i>
-<h3>JavaScript Editor</h3>
-<p>Add interactions, events, functions and dynamic website features.</p>
-</div>
-</div>
+
+<section class="content-section">
+  <h2>Free Online HTML, CSS and JavaScript Editor</h2>
+  <p>Toolora AI Code Playground is a browser-based workspace for writing and testing front-end code. Use separate HTML, CSS and JavaScript editors, run your project, and view the result in the preview panel.</p>
+
+  <h3>How to use the Code Playground</h3>
+  <ul>
+    <li>Write your page structure in the HTML tab.</li>
+    <li>Add colors, layouts and responsive styles in the CSS tab.</li>
+    <li>Write interactive features in the JavaScript tab.</li>
+    <li>Click Run Code to refresh the preview.</li>
+    <li>Use the console to inspect messages and runtime errors.</li>
+    <li>Download your project as a ZIP containing separate source files.</li>
+  </ul>
+
+  <h3>Frequently Asked Questions</h3>
+  <div class="faq-item">
+    <h3>Is Toolora AI Code Playground free?</h3>
+    <p>Yes. You can use the editor, preview and project download features without creating an account.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Which programming languages are supported?</h3>
+    <p>This playground is designed for front-end web development using HTML, CSS and JavaScript.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Can I preview my website on mobile?</h3>
+    <p>Yes. Use the mobile preview button to view your project in a narrow mobile-sized frame.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Can I download my code?</h3>
+    <p>Yes. Download ZIP creates a project folder containing index.html, style.css and script.js.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Does the playground save my project?</h3>
+    <p>Your work is automatically saved in this browser when local storage is available. Download a ZIP to keep a separate copy.</p>
+  </div>
+</section>
+
+<section class="content-section">
+  <h2>Explore More Toolora AI Tools</h2>
+  <div class="related-links">
+    <a href="index.html">All Tools</a>
+    <a href="code-generator.html">AI Code Generator</a>
+    <a href="formula-hub.html">Formula Hub</a>
+    <a href="unit-converter.html">Unit Converter</a>
+    <a href="calculator.html">Online Calculator</a>
+  </div>
+</section>
 </main>
 
-<div class="modal" id="templatesModal">
-<div class="modal-box">
-<h2><i class="fa-solid fa-wand-magic-sparkles"></i> Choose a Template</h2>
-<div class="template-list">
-<button class="template" data-template="starter"><b>01 · Starter Website</b><small>Simple responsive landing page</small></button>
-<button class="template" data-template="portfolio"><b>02 · Portfolio Website</b><small>Personal portfolio with project cards</small></button>
-<button class="template" data-template="calculator"><b>03 · Calculator</b><small>Interactive calculator project</small></button>
-<button class="template" data-template="login"><b>04 · Login Page</b><small>Modern login form design</small></button>
-<button class="template" data-template="game"><b>05 · Click Game</b><small>Simple interactive click counter</small></button>
+<footer>
+  © <span id="year"></span> Toolora AI. Built for learning and creating.
+</footer>
+
+<div class="modal" id="templatesModal" role="dialog" aria-modal="true" aria-labelledby="templateTitle">
+  <div class="modal-box">
+    <h2 id="templateTitle"><i class="fa-solid fa-wand-magic-sparkles"></i> Choose a Template</h2>
+    <div class="template-list">
+      <button class="template" type="button" data-template="starter"><b>01 · Starter Website</b><small>Simple responsive landing page</small></button>
+      <button class="template" type="button" data-template="portfolio"><b>02 · Portfolio Website</b><small>Personal portfolio with project cards</small></button>
+      <button class="template" type="button" data-template="calculator"><b>03 · Calculator</b><small>Interactive calculator project</small></button>
+      <button class="template" type="button" data-template="login"><b>04 · Login Page</b><small>Modern login form design</small></button>
+      <button class="template" type="button" data-template="game"><b>05 · Click Game</b><small>Simple interactive click counter</small></button>
+    </div>
+    <button class="btn modal-close" id="closeModal" type="button">Close</button>
+  </div>
 </div>
-<button class="btn modal-close" id="closeModal">Close</button>
-</div>
-</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/xml/xml.min.js"></script>
@@ -446,14 +612,32 @@ select{
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/htmlmixed/htmlmixed.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 
+<!-- Prettier browser build and language plugins -->
+<script src="https://unpkg.com/prettier@3.3.3/standalone.js"></script>
+<script src="https://unpkg.com/prettier@3.3.3/plugins/html.js"></script>
+<script src="https://unpkg.com/prettier@3.3.3/plugins/babel.js"></script>
+<script src="https://unpkg.com/prettier@3.3.3/plugins/postcss.js"></script>
+
 <script>
+"use strict";
+
+// ======================================
+// TOOLORA AI CODE PLAYGROUND
+// ======================================
+
+const $ = id => document.getElementById(id);
+
+const STORAGE_KEY = "toolora_playground_project_v2";
+
 const starterHTML = `<div class="hero">
+  <span class="tag">MY FIRST WEBSITE</span>
   <h1>Hello, World! 👋</h1>
   <p>Welcome to my first website.</p>
   <button id="helloBtn">Click Me</button>
-  <p id="message"></p>
+  <p id="message" aria-live="polite"></p>
 </div>`;
 
 const starterCSS = `* {
@@ -471,6 +655,11 @@ body {
 .hero {
   text-align: center;
   padding: 35px;
+}
+.tag {
+  color: #a5b4fc;
+  letter-spacing: 2px;
+  font-size: 12px;
 }
 h1 {
   font-size: 42px;
@@ -493,246 +682,699 @@ const starterJS = `document.getElementById("helloBtn").addEventListener("click",
 });`;
 
 const editors = {};
+let hasEditors = false;
+let activeEditor = "html";
+let runToken = "";
+let saveTimer = null;
+let toastTimer = null;
 
-function createEditors(){
- if(typeof CodeMirror==="undefined"){
-  document.querySelectorAll(".CodeMirror").forEach(el=>el.remove());
-  return false;
- }
- editors.html=CodeMirror.fromTextArea(document.getElementById("htmlCode"),{
-  mode:"htmlmixed",theme:"material-darker",lineNumbers:true,
-  autoCloseBrackets:true,matchBrackets:true,lineWrapping:true,tabSize:2
- });
- editors.css=CodeMirror.fromTextArea(document.getElementById("cssCode"),{
-  mode:"css",theme:"material-darker",lineNumbers:true,
-  autoCloseBrackets:true,matchBrackets:true,lineWrapping:true,tabSize:2
- });
- editors.js=CodeMirror.fromTextArea(document.getElementById("jsCode"),{
-  mode:"javascript",theme:"material-darker",lineNumbers:true,
-  autoCloseBrackets:true,matchBrackets:true,lineWrapping:true,tabSize:2
- });
- return true;
+function notify(message) {
+  const toast = $("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
 }
 
-document.getElementById("htmlCode").value=starterHTML;
-document.getElementById("cssCode").value=starterCSS;
-document.getElementById("jsCode").value=starterJS;
+// ======================================
+// EDITORS
+// ======================================
 
-const hasEditors=createEditors();
+function createEditors() {
+  if (typeof CodeMirror === "undefined") {
+    notify("Editor library could not load. Basic text fields are available.");
+    return false;
+  }
 
-function getCode(type){
- if(hasEditors && editors[type])return editors[type].getValue();
- return document.getElementById(type==="html"?"htmlCode":type==="css"?"cssCode":"jsCode").value;
+  const common = {
+    theme: "material-darker",
+    lineNumbers: true,
+    autoCloseBrackets: true,
+    matchBrackets: true,
+    lineWrapping: true,
+    tabSize: 2,
+    indentUnit: 2,
+    viewportMargin: Infinity
+  };
+
+  editors.html = CodeMirror.fromTextArea($("htmlCode"), {
+    ...common,
+    mode: "htmlmixed"
+  });
+
+  editors.css = CodeMirror.fromTextArea($("cssCode"), {
+    ...common,
+    mode: "css"
+  });
+
+  editors.js = CodeMirror.fromTextArea($("jsCode"), {
+    ...common,
+    mode: "javascript"
+  });
+
+  Object.values(editors).forEach(editor => {
+    editor.on("change", () => {
+      updateCounts();
+      scheduleSave();
+    });
+  });
+
+  return true;
 }
-function setCode(type,value){
- if(hasEditors && editors[type])editors[type].setValue(value);
- else document.getElementById(type==="html"?"htmlCode":type==="css"?"cssCode":"jsCode").value=value;
+
+function getCode(type) {
+  if (hasEditors && editors[type]) {
+    return editors[type].getValue();
+  }
+
+  const map = {
+    html: "htmlCode",
+    css: "cssCode",
+    js: "jsCode"
+  };
+
+  return $(map[type]).value;
 }
 
-function getAll(){
- return {html:getCode("html"),css:getCode("css"),js:getCode("js")};
+function setCode(type, value) {
+  const safeValue = String(value ?? "");
+
+  if (hasEditors && editors[type]) {
+    editors[type].setValue(safeValue);
+  } else {
+    const map = {
+      html: "htmlCode",
+      css: "cssCode",
+      js: "jsCode"
+    };
+    $(map[type]).value = safeValue;
+  }
 }
 
-function updateCounts(){
- const active=document.querySelector(".tab.active").dataset.editor;
- const code=getCode(active);
- document.getElementById("lineCount").textContent="Lines: "+code.split("\n").length;
- document.getElementById("languageLabel").textContent=active.toUpperCase()+" · Code Editor";
+function getAll() {
+  return {
+    html: getCode("html"),
+    css: getCode("css"),
+    js: getCode("js")
+  };
 }
 
-document.querySelectorAll(".tab").forEach(tab=>{
- tab.addEventListener("click",()=>{
-  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
-  document.querySelectorAll(".editor").forEach(p=>p.classList.remove("active"));
-  tab.classList.add("active");
-  document.getElementById(tab.dataset.editor+"Panel").classList.add("active");
-  if(hasEditors && editors[tab.dataset.editor])editors[tab.dataset.editor].refresh();
+function updateCounts() {
+  const code = getCode(activeEditor);
+  $("lineCount").textContent = "Lines: " + code.split("\n").length;
+  $("languageLabel").textContent = activeEditor.toUpperCase() + " · Code Editor";
+}
+
+function activateTab(type) {
+  activeEditor = type;
+
+  document.querySelectorAll(".tab").forEach(tab => {
+    const selected = tab.dataset.editor === type;
+    tab.classList.toggle("active", selected);
+    tab.setAttribute("aria-selected", String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+  });
+
+  document.querySelectorAll(".editor").forEach(panel => {
+    panel.classList.toggle("active", panel.id === type + "Panel");
+  });
+
+  if (hasEditors && editors[type]) {
+    requestAnimationFrame(() => editors[type].refresh());
+  }
+
   updateCounts();
- });
+}
+
+document.querySelectorAll(".tab").forEach(tab => {
+  tab.addEventListener("click", () => activateTab(tab.dataset.editor));
 });
 
-Object.values(editors).forEach(editor=>editor.on("change",updateCounts));
+document.querySelector(".editor-tabs").addEventListener("keydown", event => {
+  if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
 
-function escapeScript(text){
- return text.replace(/<\/script/gi,"<\\/script");
+  event.preventDefault();
+
+  const order = ["html", "css", "js"];
+  let index = order.indexOf(activeEditor);
+  index = (index + (event.key === "ArrowRight" ? 1 : 2)) % 3;
+
+  activateTab(order[index]);
+  document.querySelector(`[data-editor="${order[index]}"]`).focus();
+});
+
+// ======================================
+// LOCAL PROJECT SAVE
+// ======================================
+
+function scheduleSave() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveProject, 450);
 }
 
-function runCode(){
- const {html,css,js}=getAll();
- const doc=`<!DOCTYPE html>
-<html>
+function saveProject() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(getAll()));
+  } catch (error) {
+    console.warn("Project could not be saved:", error);
+  }
+}
+
+function restoreProject() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+
+    if (
+      saved &&
+      typeof saved.html === "string" &&
+      typeof saved.css === "string" &&
+      typeof saved.js === "string"
+    ) {
+      setCode("html", saved.html);
+      setCode("css", saved.css);
+      setCode("js", saved.js);
+      return true;
+    }
+  } catch (error) {
+    console.warn("Saved project could not be restored:", error);
+  }
+
+  return false;
+}
+
+// ======================================
+// CONSOLE
+// ======================================
+
+function clearConsole(message = "Console cleared.") {
+  $("consoleBody").textContent = message;
+}
+
+function addConsole(type, message) {
+  const box = $("consoleBody");
+  const line = document.createElement("div");
+
+  line.textContent = "[" + type.toUpperCase() + "] " + message;
+
+  if (type === "error") line.className = "console-error";
+  if (type === "warn") line.className = "console-warn";
+  if (type === "info") line.className = "console-info";
+
+  box.appendChild(line);
+  box.scrollTop = box.scrollHeight;
+}
+
+function stringifyConsoleValue(value) {
+  try {
+    if (typeof value === "string") return value;
+
+    if (value instanceof Error) {
+      return value.stack || value.message;
+    }
+
+    if (typeof value === "undefined") return "undefined";
+
+    const result = JSON.stringify(value);
+    return result === undefined ? String(value) : result;
+  } catch {
+    return String(value);
+  }
+}
+
+// ======================================
+// PREVIEW RUNNER
+// ======================================
+
+function escapeClosingTag(source, tagName) {
+  const pattern = new RegExp("</" + tagName, "gi");
+  return source.replace(pattern, "<\\/" + tagName);
+}
+
+function createPreviewDocument(html, css, js, token) {
+  const safeCSS = escapeClosingTag(css, "style");
+  const safeJS = escapeClosingTag(js, "script");
+
+  const bridge = `
+(function(){
+  const TOKEN = ${JSON.stringify(token)};
+
+  function send(type, args){
+    try {
+      const message = Array.from(args)
+        .map(value => {
+          try {
+            if (value instanceof Error) return value.stack || value.message;
+            if (typeof value === "string") return value;
+            const result = JSON.stringify(value);
+            return result === undefined ? String(value) : result;
+          } catch {
+            return String(value);
+          }
+        }).join(" ");
+
+      parent.postMessage({
+        tooloraConsole: true,
+        token: TOKEN,
+        type: type,
+        message: message
+      }, "*");
+    } catch {}
+  }
+
+  const originalLog = console.log.bind(console);
+  const originalWarn = console.warn.bind(console);
+  const originalError = console.error.bind(console);
+  const originalInfo = console.info.bind(console);
+
+  console.log = (...args) => { originalLog(...args); send("log", args); };
+  console.warn = (...args) => { originalWarn(...args); send("warn", args); };
+  console.error = (...args) => { originalError(...args); send("error", args); };
+  console.info = (...args) => { originalInfo(...args); send("info", args); };
+
+  window.addEventListener("error", event => {
+    send("error", [
+      event.message || "Script error",
+      event.lineno ? "(line " + event.lineno + ")" : ""
+    ]);
+  });
+
+  window.addEventListener("unhandledrejection", event => {
+    send("error", [
+      event.reason && event.reason.message
+        ? event.reason.message
+        : event.reason || "Unhandled promise rejection"
+    ]);
+  });
+})();
+`;
+
+  return `<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<style>${css.replace(/<\/style/gi,"<\\/style")}</style>
+<style>${safeCSS}</style>
 </head>
 <body>
 ${html}
-<script>
-(function(){
- const send=(type,args)=>{
-  parent.postMessage({
-   tooloraConsole:true,
-   type,
-   message:Array.from(args).map(v=>{
-    try{return typeof v==="object"?JSON.stringify(v):String(v)}
-    catch(e){return String(v)}
-   }).join(" ")
-  },"*");
- };
- console.log=(...a)=>send("log",a);
- console.warn=(...a)=>send("warn",a);
- console.error=(...a)=>send("error",a);
- window.onerror=(msg,src,line,col,error)=>{
-  send("error",[msg+" (line "+line+")"]);
- };
- window.addEventListener("unhandledrejection",e=>{
-  send("error",[e.reason?.message||e.reason||"Unhandled promise rejection"]);
- });
-})();
-<\/script>
-<script>${escapeScript(js)}<\/script>
+<script>${bridge}<\/script>
+<script>${safeJS}<\/script>
 </body>
 </html>`;
- document.getElementById("preview").srcdoc=doc;
- document.getElementById("previewStatus").textContent="Preview updated";
- document.getElementById("consoleBody").textContent="Code executed. Console output will appear here.";
 }
 
-document.getElementById("runBtn").addEventListener("click",runCode);
+function runCode() {
+  const { html, css, js } = getAll();
 
-window.addEventListener("message",event=>{
- if(event.source!==document.getElementById("preview").contentWindow)return;
- const data=event.data;
- if(!data || !data.tooloraConsole)return;
- const box=document.getElementById("consoleBody");
- const line=document.createElement("div");
- line.textContent="["+data.type.toUpperCase()+"] "+data.message;
- if(data.type==="error")line.className="console-error";
- box.appendChild(line);
- box.scrollTop=box.scrollHeight;
+  runToken = (
+    window.crypto && crypto.randomUUID
+      ? crypto.randomUUID()
+      : String(Date.now()) + Math.random().toString(36).slice(2)
+  );
+
+  clearConsole("Running project...");
+
+  const frame = $("preview");
+  frame.srcdoc = createPreviewDocument(html, css, js, runToken);
+
+  $("previewStatus").textContent = "Preview updated";
+  notify("Preview refreshed.");
+  scheduleSave();
+}
+
+$("runBtn").addEventListener("click", runCode);
+
+window.addEventListener("message", event => {
+  const frame = $("preview");
+
+  // Accept messages only from the current preview frame.
+  if (event.source !== frame.contentWindow) return;
+
+  const data = event.data;
+
+  if (
+    !data ||
+    data.tooloraConsole !== true ||
+    typeof data.token !== "string" ||
+    data.token !== runToken ||
+    typeof data.message !== "string"
+  ) return;
+
+  const allowedTypes = ["log", "warn", "error", "info"];
+
+  if (!allowedTypes.includes(data.type)) return;
+
+  addConsole(data.type, data.message);
 });
 
-document.getElementById("clearConsole").onclick=()=>{
- document.getElementById("consoleBody").textContent="Console cleared.";
-};
+$("clearConsole").addEventListener("click", () => clearConsole());
 
-document.getElementById("copyBtn").onclick=async()=>{
- const active=document.querySelector(".tab.active").dataset.editor;
- try{
-  await navigator.clipboard.writeText(getCode(active));
-  document.getElementById("copyBtn").innerHTML='<i class="fa-solid fa-check"></i> Copied';
-  setTimeout(()=>document.getElementById("copyBtn").innerHTML='<i class="fa-regular fa-copy"></i> Copy',1300);
- }catch(e){
-  alert("Copy is unavailable. Select and copy the code manually.");
- }
-};
+// ======================================
+// COPY
+// ======================================
 
-document.getElementById("formatBtn").onclick=()=>{
- if(hasEditors){
-  Object.values(editors).forEach(editor=>editor.execCommand("selectAll"));
-  Object.values(editors).forEach(editor=>editor.execCommand("indentAuto"));
-  Object.values(editors).forEach(editor=>editor.setCursor({line:0,ch:0}));
- }else{
-  alert("Formatting requires the editor library to load.");
- }
-};
-
-document.getElementById("resetBtn").onclick=()=>{
- if(!confirm("Reset all editors to the starter code?"))return;
- setCode("html",starterHTML);
- setCode("css",starterCSS);
- setCode("js",starterJS);
- runCode();
- updateCounts();
-};
-
-document.getElementById("templatesBtn").onclick=()=>{
- document.getElementById("templatesModal").classList.add("show");
-};
-document.getElementById("closeModal").onclick=()=>{
- document.getElementById("templatesModal").classList.remove("show");
-};
-
-const templates={
- starter:{
-  html:starterHTML,css:starterCSS,js:starterJS
- },
- portfolio:{
-  html:`<header><h1>Alex Morgan</h1><p>Creative Developer & Designer</p></header>
-<main><h2>My Work</h2><div class="cards">
-<div class="card"><h3>Project One</h3><p>Creative website design.</p></div>
-<div class="card"><h3>Project Two</h3><p>Interactive web application.</p></div>
-<div class="card"><h3>Project Three</h3><p>Modern digital experience.</p></div>
-</div></main>`,
-  css:`*{box-sizing:border-box}body{margin:0;background:#101827;color:white;font-family:Arial}header{text-align:center;padding:75px 15px;background:linear-gradient(120deg,#4338ca,#7c3aed)}header h1{font-size:45px;margin:0}main{padding:30px;max-width:900px;margin:auto}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}.card{background:#1e293b;border:1px solid #475569;padding:22px;border-radius:14px}`,
-  js:`console.log("Portfolio loaded!");`
- },
- calculator:{
-  html:`<div class="calculator"><h2>Calculator</h2><input id="display" readonly value="0"><div class="keys">
-${["7","8","9","/","4","5","6","*","1","2","3","-","0",".","=","+"].map(x=>`<button class="key" data-key="${x}">${x}</button>`).join("")}
-<button class="key clear" data-key="C">Clear</button></div></div>`,
-  css:`body{background:#111827;color:white;font-family:Arial;display:grid;place-items:center;min-height:100vh}.calculator{background:#202d42;padding:24px;border-radius:18px;width:min(330px,95vw)}h2{text-align:center}input{width:100%;padding:17px;box-sizing:border-box;font-size:25px;text-align:right;margin-bottom:14px;border:0;border-radius:8px}.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.key{padding:15px;border:0;border-radius:8px;background:#384b69;color:white;font-size:17px}.key:hover{background:#526c96}.clear{grid-column:span 4;background:#a13e56}`,
-  js:`let expression="";
-document.querySelectorAll(".key").forEach(btn=>{
- btn.onclick=()=>{
-  const value=btn.dataset.key;
-  const display=document.getElementById("display");
-  if(value==="C"){expression="";display.value="0";return;}
-  if(value==="="){
-   try{
-    if(!/^[0-9+*/.() -]+$/.test(expression))throw Error();
-    expression=String(Function('"use strict";return ('+expression+')')());
-    display.value=expression;
-   }catch(e){display.value="Error";expression="";}
-   return;
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    await navigator.clipboard.writeText(text);
+    return;
   }
-  expression+=value;display.value=expression;
- };
-});`
- },
- login:{
-  html:`<div class="login"><h2>Welcome Back</h2><p>Sign in to your account</p><input placeholder="Email address"><input type="password" placeholder="Password"><button id="loginBtn">Sign In</button><p id="message"></p></div>`,
-  css:`body{min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#111827,#312e81);font-family:Arial;color:white}.login{width:min(350px,90vw);padding:30px;background:#ffffff13;border:1px solid #ffffff25;border-radius:17px;text-align:center;backdrop-filter:blur(10px)}input{width:100%;padding:13px;margin:8px 0;box-sizing:border-box;border-radius:8px;border:0}button{width:100%;padding:13px;background:#7164ff;color:white;border:0;border-radius:8px;margin-top:12px;cursor:pointer}`,
-  js:`document.getElementById("loginBtn").onclick=()=>{
- document.getElementById("message").textContent="Demo form submitted!";
-};`
- },
- game:{
-  html:`<div class="game"><h1>Click Challenge</h1><p>Click the button as many times as you can!</p><div id="score">0</div><button id="clickBtn">CLICK ME!</button><button id="resetGame">Reset</button></div>`,
-  css:`body{min-height:100vh;display:grid;place-items:center;background:#101827;color:white;font-family:Arial}.game{text-align:center;padding:25px}.game h1{font-size:35px}.game p{color:#aab6cc}#score{font-size:75px;font-weight:bold;color:#8c9cff;margin:20px}button{padding:14px 24px;border:0;border-radius:10px;background:#5b6cff;color:white;font-weight:bold;cursor:pointer;margin:5px}`,
-  js:`let score=0;
-document.getElementById("clickBtn").onclick=()=>{
- score++;
- document.getElementById("score").textContent=score;
-};
-document.getElementById("resetGame").onclick=()=>{
- score=0;document.getElementById("score").textContent=score;
-};`
- }
-};
 
-document.querySelectorAll(".template").forEach(btn=>{
- btn.onclick=()=>{
-  const data=templates[btn.dataset.template];
-  if(!data)return;
-  setCode("html",data.html);
-  setCode("css",data.css);
-  setCode("js",data.js);
-  document.getElementById("templatesModal").classList.remove("show");
-  updateCounts();
-  runCode();
- };
+  const textarea = document.createElement("textarea");
+  textarea.value = text;
+  textarea.style.position = "fixed";
+  textarea.style.opacity = "0";
+
+  document.body.appendChild(textarea);
+  textarea.select();
+
+  const success = document.execCommand("copy");
+  textarea.remove();
+
+  if (!success) throw new Error("Copy unavailable");
+}
+
+$("copyBtn").addEventListener("click", async () => {
+  try {
+    await copyText(getCode(activeEditor));
+    notify(activeEditor.toUpperCase() + " code copied.");
+  } catch {
+    notify("Copy unavailable. Select and copy manually.");
+  }
 });
 
-document.getElementById("downloadBtn").onclick=async()=>{
- if(typeof JSZip==="undefined"){
-  alert("ZIP library could not load. Please check your internet connection.");
-  return;
- }
- const zip=new JSZip();
- const {html,css,js}=getAll();
- const page=`<!DOCTYPE html>
+// ======================================
+// REAL FORMATTING WITH PRETTIER
+// ======================================
+
+$("formatBtn").addEventListener("click", async () => {
+  if (
+    typeof prettier === "undefined" ||
+    typeof prettierPlugins === "undefined"
+  ) {
+    notify("Formatter could not load. Check your connection.");
+    return;
+  }
+
+  const parsers = {
+    html: {
+      parser: "html",
+      plugin: prettierPlugins.html
+    },
+    css: {
+      parser: "css",
+      plugin: prettierPlugins.postcss
+    },
+    js: {
+      parser: "babel",
+      plugin: prettierPlugins.babel
+    }
+  };
+
+  const selected = parsers[activeEditor];
+  const original = getCode(activeEditor);
+  const button = $("formatBtn");
+
+  button.disabled = true;
+  button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Formatting';
+
+  try {
+    const formatted = await prettier.format(original, {
+      parser: selected.parser,
+      plugins: [selected.plugin],
+      tabWidth: 2,
+      semi: true,
+      singleQuote: false
+    });
+
+    setCode(activeEditor, formatted);
+    updateCounts();
+    scheduleSave();
+    notify("Code formatted successfully.");
+  } catch (error) {
+    notify("Formatting error: " + error.message);
+  } finally {
+    button.disabled = false;
+    button.innerHTML = '<i class="fa-solid fa-align-left"></i> Format';
+  }
+});
+
+// ======================================
+// RESPONSIVE PREVIEW
+// ======================================
+
+function setPreviewMode(mode) {
+  const wrap = $("previewWrap");
+  const desktop = $("desktopBtn");
+  const mobile = $("mobileBtn");
+
+  const isMobile = mode === "mobile";
+
+  wrap.classList.toggle("mobile-mode", isMobile);
+  desktop.classList.toggle("active", !isMobile);
+  mobile.classList.toggle("active", isMobile);
+
+  $("previewStatus").textContent =
+    isMobile ? "Mobile preview · 375px" : "Desktop preview";
+}
+
+$("desktopBtn").addEventListener("click", () => setPreviewMode("desktop"));
+$("mobileBtn").addEventListener("click", () => setPreviewMode("mobile"));
+
+$("fullscreenBtn").addEventListener("click", async () => {
+  const wrap = $("previewWrap");
+
+  try {
+    if (!document.fullscreenElement) {
+      await wrap.requestFullscreen();
+    } else {
+      await document.exitFullscreen();
+    }
+  } catch {
+    notify("Fullscreen is not available in this browser.");
+  }
+});
+
+// ======================================
+// TEMPLATES
+// ======================================
+
+const templates = {
+  starter: {
+    html: starterHTML,
+    css: starterCSS,
+    js: starterJS
+  },
+
+  portfolio: {
+    html: `<header class="hero">
+  <span>PORTFOLIO</span>
+  <h1>Alex Morgan</h1>
+  <p>Creative Developer & Designer</p>
+  <a href="#work">Explore my work ↓</a>
+</header>
+<main id="work">
+  <h2>Selected Projects</h2>
+  <div class="cards">
+    <article class="card"><h3>Project One</h3><p>Creative website design.</p></article>
+    <article class="card"><h3>Project Two</h3><p>Interactive web application.</p></article>
+    <article class="card"><h3>Project Three</h3><p>Modern digital experience.</p></article>
+  </div>
+</main>`,
+    css: `*{box-sizing:border-box}
+body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif}
+.hero{text-align:center;padding:75px 15px;background:linear-gradient(120deg,#4338ca,#7c3aed)}
+.hero h1{font-size:clamp(35px,7vw,60px);margin:12px 0}
+.hero p{color:#e0e7ff}
+.hero a{color:white}
+main{padding:30px;max-width:950px;margin:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}
+.card{background:#1e293b;border:1px solid #475569;padding:22px;border-radius:14px}`,
+    js: `console.log("Portfolio loaded successfully.");`
+  },
+
+  calculator: {
+    html: `<div class="calculator">
+  <h2>Calculator</h2>
+  <input id="display" readonly value="0" aria-label="Calculator display">
+  <div class="keys">
+    <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button><button data-key="/">÷</button>
+    <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button><button data-key="*">×</button>
+    <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button><button data-key="-">−</button>
+    <button data-key="0">0</button><button data-key=".">.</button><button data-key="=">=</button><button data-key="+">+</button>
+    <button class="clear" data-key="C">Clear</button>
+  </div>
+</div>`,
+    css: `*{box-sizing:border-box}
+body{background:#111827;color:white;font-family:Arial;display:grid;place-items:center;min-height:100vh;margin:0}
+.calculator{background:#202d42;padding:24px;border-radius:18px;width:min(330px,95vw)}
+h2{text-align:center}
+input{width:100%;padding:17px;box-sizing:border-box;font-size:25px;text-align:right;margin-bottom:14px;border:0;border-radius:8px}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+button{padding:15px;border:0;border-radius:8px;background:#384b69;color:white;font-size:17px;cursor:pointer}
+button:hover{background:#526c96}
+.clear{grid-column:span 4;background:#a13e56}`,
+    js: `let expression = "";
+const display = document.getElementById("display");
+
+document.querySelectorAll("[data-key]").forEach(button => {
+  button.addEventListener("click", () => {
+    const value = button.dataset.key;
+
+    if (value === "C") {
+      expression = "";
+      display.value = "0";
+      return;
+    }
+
+    if (value === "=") {
+      try {
+        if (!/^[0-9+*/.() -]+$/.test(expression)) throw new Error("Invalid input");
+        const result = Function('"use strict";return (' + expression + ')')();
+
+        if (!Number.isFinite(result)) throw new Error("Invalid result");
+
+        expression = String(result);
+        display.value = expression;
+      } catch {
+        display.value = "Error";
+        expression = "";
+      }
+      return;
+    }
+
+    expression += value;
+    display.value = expression;
+  });
+});`
+  },
+
+  login: {
+    html: `<div class="login">
+  <h2>Welcome Back</h2>
+  <p>Sign in to your demo account</p>
+  <form id="loginForm">
+    <input type="email" placeholder="Email address" required>
+    <input type="password" placeholder="Password" required>
+    <button type="submit">Sign In</button>
+  </form>
+  <p id="message" aria-live="polite"></p>
+</div>`,
+    css: `body{min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#111827,#312e81);font-family:Arial;color:white;margin:0}
+.login{width:min(350px,90vw);padding:30px;background:#ffffff13;border:1px solid #ffffff25;border-radius:17px;text-align:center}
+input{width:100%;padding:13px;margin:8px 0;box-sizing:border-box;border-radius:8px;border:0}
+button{width:100%;padding:13px;background:#7164ff;color:white;border:0;border-radius:8px;margin-top:12px;cursor:pointer}`,
+    js: `document.getElementById("loginForm").addEventListener("submit", event => {
+  event.preventDefault();
+  document.getElementById("message").textContent =
+    "Demo form submitted. No account was created.";
+});`
+  },
+
+  game: {
+    html: `<div class="game">
+  <h1>Click Challenge</h1>
+  <p>Click the button as many times as you can!</p>
+  <div id="score">0</div>
+  <button id="clickBtn">CLICK ME!</button>
+  <button id="resetGame">Reset</button>
+</div>`,
+    css: `body{min-height:100vh;display:grid;place-items:center;background:#101827;color:white;font-family:Arial;margin:0}
+.game{text-align:center;padding:25px}
+.game h1{font-size:35px}
+.game p{color:#aab6cc}
+#score{font-size:75px;font-weight:bold;color:#8c9cff;margin:20px}
+button{padding:14px 24px;border:0;border-radius:10px;background:#5b6cff;color:white;font-weight:bold;cursor:pointer;margin:5px}`,
+    js: `let score = 0;
+
+document.getElementById("clickBtn").addEventListener("click", () => {
+  score++;
+  document.getElementById("score").textContent = score;
+});
+
+document.getElementById("resetGame").addEventListener("click", () => {
+  score = 0;
+  document.getElementById("score").textContent = score;
+});`
+  }
+};
+
+$("templatesBtn").addEventListener("click", () => {
+  $("templatesModal").classList.add("show");
+});
+
+$("closeModal").addEventListener("click", () => {
+  $("templatesModal").classList.remove("show");
+});
+
+$("templatesModal").addEventListener("click", event => {
+  if (event.target === $("templatesModal")) {
+    $("templatesModal").classList.remove("show");
+  }
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    $("templatesModal").classList.remove("show");
+  }
+});
+
+document.querySelectorAll(".template").forEach(button => {
+  button.addEventListener("click", () => {
+    const template = templates[button.dataset.template];
+    if (!template) return;
+
+    setCode("html", template.html);
+    setCode("css", template.css);
+    setCode("js", template.js);
+
+    $("templatesModal").classList.remove("show");
+    activateTab("html");
+    updateCounts();
+    runCode();
+    saveProject();
+
+    notify("Template loaded.");
+  });
+});
+
+// ======================================
+// RESET
+// ======================================
+
+$("resetBtn").addEventListener("click", () => {
+  if (!confirm("Reset all editors to the starter project?")) return;
+
+  setCode("html", starterHTML);
+  setCode("css", starterCSS);
+  setCode("js", starterJS);
+
+  activateTab("html");
+  runCode();
+  saveProject();
+
+  notify("Starter project restored.");
+});
+
+// ======================================
+// DOWNLOAD ZIP
+// ======================================
+
+$("downloadBtn").addEventListener("click", async () => {
+  if (typeof JSZip === "undefined") {
+    notify("ZIP library could not load. Check your internet connection.");
+    return;
+  }
+
+  const button = $("downloadBtn");
+  const originalHTML = button.innerHTML;
+
+  button.disabled = true;
+  button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Preparing ZIP';
+
+  try {
+    const { html, css, js } = getAll();
+
+    const page = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -745,53 +1387,74 @@ ${html}
 <script src="script.js"><\/script>
 </body>
 </html>`;
- zip.file("index.html",page);
- zip.file("style.css",css);
- zip.file("script.js",js);
- zip.file("README.txt","Toolora AI Code Playground project\n\nOpen index.html in your browser to preview your project.");
- const btn=document.getElementById("downloadBtn");
- btn.disabled=true;
- btn.textContent="Preparing ZIP...";
- try{
-  const blob=await zip.generateAsync({type:"blob"});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-  a.href=url;a.download="toolora-code-project.zip";
-  a.click();
-  URL.revokeObjectURL(url);
- }catch(e){
-  alert("Could not create ZIP file.");
- }finally{
-  btn.disabled=false;
-  btn.innerHTML='<i class="fa-solid fa-download"></i> Download ZIP';
- }
-};
 
-function setPreviewWidth(width){
- const preview=document.getElementById("preview");
- preview.style.width=width;
- preview.style.margin="0 auto";
-}
-document.getElementById("desktopBtn").onclick=()=>setPreviewWidth("100%");
-document.getElementById("mobileBtn").onclick=()=>setPreviewWidth("375px");
-document.getElementById("fullscreenBtn").onclick=()=>{
- const wrap=document.getElementById("previewWrap");
- wrap.classList.toggle("fullscreen");
- if(wrap.classList.contains("fullscreen")){
-  wrap.requestFullscreen?.();
- }else if(document.fullscreenElement){
-  document.exitFullscreen?.();
- }
-};
+    const zip = new JSZip();
 
-document.addEventListener("keydown",e=>{
- if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){
-  e.preventDefault();runCode();
- }
+    zip.file("index.html", page);
+    zip.file("style.css", css);
+    zip.file("script.js", js);
+
+    zip.file(
+      "README.txt",
+      "Toolora AI Code Playground project\n\nOpen index.html in a modern browser to preview your project.\n\nYour HTML, CSS and JavaScript are stored in separate files."
+    );
+
+    const blob = await zip.generateAsync({ type: "blob" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "toolora-code-project.zip";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+    notify("Project ZIP downloaded.");
+  } catch (error) {
+    console.error(error);
+    notify("Could not create ZIP file.");
+  } finally {
+    button.disabled = false;
+    button.innerHTML = originalHTML;
+  }
 });
+
+// ======================================
+// KEYBOARD SHORTCUTS
+// ======================================
+
+document.addEventListener("keydown", event => {
+  if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+    event.preventDefault();
+    runCode();
+  }
+});
+
+// ======================================
+// INITIALIZE
+// ======================================
+
+$("htmlCode").value = starterHTML;
+$("cssCode").value = starterCSS;
+$("jsCode").value = starterJS;
+
+hasEditors = createEditors();
+
+if (hasEditors) {
+  restoreProject();
+} else {
+  restoreProject();
+}
+
+$("year").textContent = new Date().getFullYear();
 
 updateCounts();
 runCode();
+
+console.log("Toolora AI Code Playground ready.");
 </script>
 </body>
 </html>
