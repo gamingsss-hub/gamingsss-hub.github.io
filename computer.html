@@ -1,865 +1,1050 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090d0b">
+<meta name="theme-color" content="#06120d">
 
-<title>Computer Quiz 2026 | Computer GK • Technology | QuizEmpire</title>
-<meta name="description" content="Play Computer Quiz 2026 with computer GK, hardware, software, internet and technology MCQs for free on QuizEmpire.">
-<meta name="keywords" content="Computer Quiz, Computer GK Quiz, Computer MCQ, Technology Quiz">
-
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9899839569140080" crossorigin="anonymous"></script>
-
-<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Computer Quiz 2026 | Computer GK & Technology Quiz - QuizEmpire</title>
+<meta name="description" content="Test your computer knowledge with 25 interactive Computer GK questions. Practice hardware, software, internet, networking and technology with QuizEmpire.">
+<meta name="keywords" content="computer quiz 2026, computer gk quiz, computer awareness, technology quiz, online computer test">
+<meta name="robots" content="index, follow">
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+
 :root{
---green:#7CFF6B;
---green2:#31D158;
---amber:#FFBF5E;
---bg:#080d0a;
---panel:#101813;
---muted:#91a398;
---border:rgba(124,255,107,.17);
+  --bg:#050b08;
+  --panel:#0a1711;
+  --panel2:#0d2117;
+  --green:#00ff88;
+  --green2:#00c96b;
+  --muted:#8ca99a;
+  --text:#e7fff0;
+  --red:#ff5268;
+  --yellow:#ffd166;
+  --border:rgba(0,255,136,.17);
 }
 
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 
 body{
-margin:0;
-min-height:100vh;
-padding:25px 14px;
-display:flex;
-align-items:center;
-justify-content:center;
-font-family:Poppins,sans-serif;
-color:#f1f8f2;
-background:
-radial-gradient(ellipse at 15% 10%,#18351f 0%,transparent 38%),
-radial-gradient(ellipse at 90% 90%,#27200e 0%,transparent 35%),
-#080d0a;
-overflow-x:hidden;
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(0,255,136,.10),transparent 48%),
+    linear-gradient(145deg,#030906,#07140d 55%,#030906);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  padding:20px;
 }
 
 body:before{
-content:"";
-position:fixed;
-inset:0;
-pointer-events:none;
-background:repeating-linear-gradient(
-0deg,
-transparent,
-transparent 3px,
-rgba(124,255,107,.018) 4px
-);
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.12;
+  background-image:linear-gradient(rgba(0,255,136,.08) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(0,255,136,.08) 1px,transparent 1px);
+  background-size:40px 40px;
 }
+
+button{font:inherit}
 
 .container{
-width:100%;
-max-width:790px;
-position:relative;
-z-index:1;
+  position:relative;
+  z-index:1;
+  max-width:1000px;
+  margin:auto;
 }
 
-.header{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:15px;
-margin-bottom:18px;
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  padding:14px 0 25px;
+  border-bottom:1px solid var(--border);
+  margin-bottom:25px;
 }
 
-.brand{
-display:flex;
-align-items:center;
-gap:12px;
+.logo{
+  font-family:Orbitron,sans-serif;
+  font-size:21px;
+  font-weight:800;
+  letter-spacing:1px;
+  color:var(--green);
+  text-shadow:0 0 18px rgba(0,255,136,.35);
 }
 
-.brand-icon{
-width:48px;
-height:48px;
-display:grid;
-place-items:center;
-border:1px solid var(--border);
-border-radius:14px;
-background:#142319;
-color:var(--green);
-font-size:25px;
-box-shadow:0 0 22px #7cff6b18;
+.logo span{color:white}
+
+.status{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:var(--green);
+  font-size:11px;
+  letter-spacing:1.5px;
+  font-weight:700;
 }
 
-.brand-name{
-font-family:Orbitron,sans-serif;
-font-size:17px;
-font-weight:800;
-letter-spacing:1px;
+.dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 12px var(--green);
 }
 
-.brand-sub{
-font-family:"Share Tech Mono",monospace;
-font-size:11px;
-color:var(--green);
-margin-top:4px;
-letter-spacing:2px;
+.hero{text-align:center;margin:28px 0 25px}
+
+.eyebrow{
+  color:var(--green);
+  font-size:11px;
+  letter-spacing:3px;
+  font-weight:800;
+  margin-bottom:13px;
 }
 
-.live{
-font-family:"Share Tech Mono",monospace;
-font-size:12px;
-color:var(--green);
-border:1px solid var(--border);
-padding:9px 13px;
-border-radius:30px;
-background:#142018;
+h1{
+  font-family:Orbitron,sans-serif;
+  font-size:clamp(25px,5vw,42px);
+  line-height:1.25;
+  margin-bottom:12px;
 }
 
-.live:before{
-content:"●";
-margin-right:7px;
-animation:blink 1s infinite;
+h1 span{color:var(--green)}
+
+.subtitle{
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.7;
 }
 
-@keyframes blink{
-50%{opacity:.25}
-}
-
-.card{
-background:linear-gradient(145deg,#131d16,#0c130f);
-border:1px solid var(--border);
-border-radius:25px;
-padding:25px;
-box-shadow:0 20px 70px #0008,0 0 35px #7cff6b0b;
-position:relative;
-overflow:hidden;
-}
-
-.card:before{
-content:"";
-position:absolute;
-width:200px;
-height:200px;
-right:-100px;
-top:-110px;
-background:#7cff6b;
-filter:blur(100px);
-opacity:.08;
-pointer-events:none;
-}
-
-.topline{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:12px;
-margin-bottom:20px;
-}
-
-.label{
-font-family:"Share Tech Mono",monospace;
-font-size:12px;
-letter-spacing:1.5px;
-color:var(--green);
+.panel{
+  background:linear-gradient(145deg,rgba(12,31,20,.96),rgba(5,15,10,.98));
+  border:1px solid var(--border);
+  border-radius:18px;
+  box-shadow:0 15px 50px rgba(0,0,0,.35),inset 0 1px rgba(255,255,255,.025);
 }
 
 .stats{
-display:flex;
-gap:9px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-bottom:18px;
 }
 
 .stat{
-padding:9px 13px;
-border:1px solid #ffffff12;
-border-radius:12px;
-background:#ffffff06;
-font-size:12px;
-color:#b5c6b8;
-white-space:nowrap;
+  padding:16px 10px;
+  text-align:center;
 }
 
-.stat span{
-color:var(--amber);
-font-weight:700;
-margin-left:4px;
+.stat small{
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:1.4px;
+  display:block;
+  margin-bottom:8px;
 }
 
-.progress-info{
-display:flex;
-justify-content:space-between;
-font-size:11px;
-color:var(--muted);
-margin-bottom:8px;
+.stat strong{
+  color:var(--green);
+  font-family:Orbitron,sans-serif;
+  font-size:23px;
 }
 
-.progress{
-height:7px;
-border-radius:20px;
-background:#26332a;
-overflow:hidden;
-margin-bottom:25px;
+.quiz-panel{padding:clamp(17px,4vw,30px)}
+
+.quiz-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:17px;
 }
 
-.progress-fill{
-height:100%;
-width:0%;
-border-radius:20px;
-background:linear-gradient(90deg,var(--green2),var(--amber));
-transition:width .35s;
-box-shadow:0 0 15px #7cff6b66;
-}
-
-.question-number{
-font-family:"Share Tech Mono",monospace;
-color:var(--amber);
-font-size:12px;
-letter-spacing:2px;
-margin-bottom:12px;
-}
-
-#q{
-font-size:25px;
-line-height:1.5;
-font-weight:700;
-margin:0 0 23px;
-color:#f4fff4;
-}
-
-.options{
-display:grid;
-gap:12px;
-}
-
-.option{
-width:100%;
-text-align:left;
-display:flex;
-align-items:center;
-gap:13px;
-padding:15px 17px;
-border:1px solid #ffffff12;
-border-radius:14px;
-background:linear-gradient(110deg,#17221a,#111a14);
-color:#dce9df;
-font-family:Poppins,sans-serif;
-font-size:15px;
-cursor:pointer;
-transition:.2s;
-}
-
-.option:hover:not(:disabled){
-border-color:var(--green);
-background:#1b2b1e;
-transform:translateX(4px);
-}
-
-.option .letter{
-width:29px;
-height:29px;
-min-width:29px;
-display:grid;
-place-items:center;
-border-radius:8px;
-background:#26362a;
-color:var(--green);
-font-family:"Share Tech Mono",monospace;
-font-size:13px;
-}
-
-.option.correct{
-background:#153d22!important;
-border-color:#4be477!important;
-color:#c9ffd5!important;
-}
-
-.option.correct .letter{
-background:#31b95a;
-color:#06140a;
-}
-
-.option.wrong{
-background:#421b19!important;
-border-color:#ff655c!important;
-color:#ffd4d1!important;
-}
-
-.option.wrong .letter{
-background:#e34c43;
-color:white;
-}
-
-.option:disabled{
-cursor:default;
-}
-
-.answer-box{
-min-height:25px;
-margin-top:16px;
-font-size:14px;
-font-weight:600;
-color:var(--green);
-}
-
-.bottom{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:12px;
-margin-top:16px;
-flex-wrap:wrap;
-}
-
-button{
-font-family:Poppins,sans-serif;
-}
-
-.action{
-border:1px solid var(--border);
-background:#19271d;
-color:var(--green);
-padding:11px 16px;
-border-radius:11px;
-font-weight:600;
-font-size:12px;
-cursor:pointer;
-transition:.2s;
-}
-
-.action:hover{
-background:#263c2b;
-transform:translateY(-2px);
-}
-
-.primary{
-border:0;
-background:linear-gradient(100deg,#49d96c,#a3e85c);
-color:#08130a;
-padding:12px 23px;
-border-radius:11px;
-font-weight:800;
-font-size:13px;
-cursor:pointer;
-}
-
-.primary:hover{
-box-shadow:0 0 22px #7cff6b55;
-transform:translateY(-2px);
+.question-count{
+  color:var(--green);
+  font-family:Orbitron,sans-serif;
+  font-size:12px;
 }
 
 .timer{
-font-family:"Share Tech Mono",monospace;
-font-size:17px;
-color:var(--amber);
-border:1px solid #ffbf5e33;
-background:#2b2114;
-border-radius:11px;
-padding:9px 14px;
+  padding:9px 13px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  color:var(--green);
+  font-family:Orbitron,sans-serif;
+  font-size:13px;
+  min-width:90px;
+  text-align:center;
 }
 
-.timer.danger{
-color:#ff7168;
-border-color:#ff716866;
-animation:pulse .5s infinite alternate;
+.timer.warning{
+  color:var(--red);
+  border-color:rgba(255,82,104,.5);
 }
 
-@keyframes pulse{
-to{opacity:.5}
+.progress-track{
+  height:7px;
+  border-radius:20px;
+  background:#14251b;
+  overflow:hidden;
+  margin-bottom:27px;
 }
 
-.preview{
-display:none;
-position:absolute;
-top:115px;
-left:20px;
-right:20px;
-max-height:360px;
-overflow:auto;
-z-index:10;
-padding:15px;
-border:1px solid #7cff6b55;
-border-radius:17px;
-background:#0a120d;
-box-shadow:0 15px 50px #000b;
+.progress-fill{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#00a85a,var(--green));
+  box-shadow:0 0 12px rgba(0,255,136,.5);
+  transition:width .3s;
 }
 
-.preview-title{
-font-family:Orbitron,sans-serif;
-font-size:13px;
-color:var(--green);
-margin:3px 5px 12px;
+.category{
+  display:inline-block;
+  color:var(--green);
+  background:rgba(0,255,136,.08);
+  border:1px solid var(--border);
+  padding:6px 10px;
+  border-radius:6px;
+  font-size:10px;
+  letter-spacing:1px;
+  font-weight:800;
+  margin-bottom:15px;
 }
 
-.preview-item{
-padding:11px 12px;
-margin:7px 0;
-border:1px solid #ffffff10;
-border-radius:10px;
-background:#142019;
-font-size:12px;
-cursor:pointer;
-color:#d8e8db;
+.question{
+  font-size:clamp(18px,3vw,24px);
+  line-height:1.5;
+  font-weight:700;
+  margin-bottom:23px;
 }
 
-.preview-item:hover{
-border-color:var(--green);
+.options{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
 }
 
-.preview-item.current{
-border-color:var(--amber);
-color:var(--amber);
+.option{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-align:left;
+  padding:15px;
+  min-height:65px;
+  background:rgba(255,255,255,.025);
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:11px;
+  color:var(--text);
+  cursor:pointer;
+  transition:.2s;
 }
 
-.footer{
-text-align:center;
-margin-top:17px;
-color:#6f8174;
-font-family:"Share Tech Mono",monospace;
-font-size:11px;
-letter-spacing:1px;
+.option:hover:not(:disabled){
+  border-color:var(--green);
+  background:rgba(0,255,136,.07);
+  transform:translateY(-2px);
 }
 
-.result{
-text-align:center;
-padding:20px 5px;
+.option:disabled{cursor:default;opacity:1}
+
+.option .letter{
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  width:30px;height:30px;
+  border-radius:8px;
+  background:#14251b;
+  color:var(--green);
+  font-weight:800;
+  font-size:12px;
 }
 
-.result-icon{
-font-size:55px;
-margin-bottom:12px;
+.option.correct{
+  border-color:var(--green);
+  background:rgba(0,255,136,.12);
 }
 
-.result h1{
-font-family:Orbitron,sans-serif;
-font-size:27px;
-color:var(--green);
-margin:10px 0;
+.option.wrong{
+  border-color:var(--red);
+  background:rgba(255,82,104,.10);
 }
 
-.result-sub{
-color:var(--muted);
-font-size:13px;
+.option.correct .letter{background:var(--green);color:#031109}
+.option.wrong .letter{background:var(--red);color:white}
+
+.feedback{
+  min-height:25px;
+  margin-top:17px;
+  font-size:13px;
+  font-weight:700;
 }
 
-.result-score{
-font-family:Orbitron,sans-serif;
-font-size:48px;
-color:var(--amber);
-margin:20px 0;
+.feedback.good{color:var(--green)}
+.feedback.bad{color:var(--red)}
+.feedback.neutral{color:var(--yellow)}
+
+.controls{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:22px;
+  flex-wrap:wrap;
 }
+
+.btn{
+  border:1px solid var(--border);
+  padding:12px 18px;
+  border-radius:9px;
+  background:rgba(0,255,136,.07);
+  color:var(--green);
+  font-weight:800;
+  font-size:12px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.btn:hover:not(:disabled){
+  background:var(--green);
+  color:#031109;
+  box-shadow:0 0 18px rgba(0,255,136,.2);
+}
+
+.btn:disabled{opacity:.35;cursor:not-allowed}
+
+.btn.primary{
+  background:var(--green);
+  color:#031109;
+  border-color:var(--green);
+}
+
+.btn.primary:hover{background:#a0ffc9}
+
+.btn.skip{
+  background:transparent;
+  color:var(--muted);
+  border-color:rgba(255,255,255,.13);
+}
+
+.hidden{display:none!important}
+
+.start-screen,.result-screen{
+  padding:35px 22px;
+  text-align:center;
+}
+
+.big-icon{
+  font-size:45px;
+  margin-bottom:17px;
+  filter:drop-shadow(0 0 15px rgba(0,255,136,.3));
+}
+
+.start-screen h2,.result-screen h2{
+  font-family:Orbitron,sans-serif;
+  font-size:clamp(21px,4vw,30px);
+  margin-bottom:13px;
+}
+
+.start-screen p,.result-screen p{
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.8;
+  max-width:600px;
+  margin:0 auto 23px;
+}
+
+.start-details{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:20px 0 25px;
+}
+
+.start-details span{
+  border:1px solid var(--border);
+  background:rgba(0,255,136,.05);
+  padding:10px 13px;
+  border-radius:8px;
+  color:#b7d7c4;
+  font-size:12px;
+}
+
+.score-circle{
+  width:145px;height:145px;
+  border:5px solid var(--green);
+  border-radius:50%;
+  display:grid;
+  place-content:center;
+  margin:22px auto;
+  box-shadow:0 0 30px rgba(0,255,136,.13),inset 0 0 25px rgba(0,255,136,.07);
+}
+
+.score-circle strong{
+  font-family:Orbitron,sans-serif;
+  font-size:35px;
+  color:var(--green);
+}
+
+.score-circle small{color:var(--muted);font-size:11px}
 
 .result-grid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:10px;
-margin:25px 0;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin:23px 0;
 }
 
-.result-stat{
-padding:17px 8px;
-border:1px solid var(--border);
-border-radius:14px;
-background:#ffffff05;
+.result-item{padding:14px 8px}
+.result-item small{display:block;color:var(--muted);font-size:10px;margin-bottom:8px}
+.result-item strong{font-family:Orbitron,sans-serif;font-size:21px;color:var(--green)}
+
+.review{
+  text-align:left;
+  margin-top:25px;
+  border-top:1px solid var(--border);
+  padding-top:20px;
 }
 
-.result-stat strong{
-display:block;
-font-family:Orbitron,sans-serif;
-font-size:23px;
-color:var(--green);
+.review h3{
+  color:var(--green);
+  font-family:Orbitron,sans-serif;
+  font-size:15px;
+  margin-bottom:15px;
 }
 
-.result-stat small{
-font-size:11px;
-color:var(--muted);
+.review-item{
+  padding:14px;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:10px;
+  margin-bottom:10px;
+  background:rgba(255,255,255,.02);
 }
 
-.pop{
-position:fixed;
-top:20px;
-right:20px;
-z-index:100;
-padding:12px 17px;
-border-radius:10px;
-background:#1b3823;
-color:#baffc1;
-font-size:13px;
-font-weight:700;
-box-shadow:0 8px 30px #0008;
-animation:popout 1.2s forwards;
+.review-item h4{font-size:13px;line-height:1.6;margin-bottom:9px}
+.review-item p{font-size:12px;margin:4px 0;line-height:1.6}
+.review-item .right{color:var(--green)}
+.review-item .incorrect{color:var(--red)}
+.review-item .skipped{color:var(--yellow)}
+
+footer{
+  text-align:center;
+  color:#607969;
+  font-size:11px;
+  padding:25px 0 10px;
 }
 
-@keyframes popout{
-0%{opacity:0;transform:translateY(-12px)}
-20%{opacity:1;transform:translateY(0)}
-80%{opacity:1}
-100%{opacity:0;transform:translateY(-10px)}
+footer span{color:var(--green)}
+
+@media(max-width:650px){
+  body{padding:13px}
+  header{padding:10px 0 18px}
+  .logo{font-size:17px}
+  .status{font-size:9px}
+  .stats{gap:7px}
+  .stat{padding:13px 5px}
+  .stat strong{font-size:19px}
+  .stat small{font-size:9px}
+  .options{grid-template-columns:1fr}
+  .option{min-height:58px;padding:12px}
+  .controls .btn{flex:1;padding:12px 9px}
+  .result-grid{gap:6px}
+  .result-item{padding:12px 4px}
+  .result-item strong{font-size:18px}
 }
 
-@media(max-width:600px){
-body{padding:14px 10px;align-items:flex-start}
-.container{margin-top:10px}
-.card{padding:17px;border-radius:19px}
-.brand-name{font-size:14px}
-.brand-icon{width:42px;height:42px}
-.live{font-size:10px;padding:8px}
-.topline{align-items:flex-start;flex-direction:column}
-.stats{width:100%;justify-content:space-between}
-.stat{padding:8px 10px}
-#q{font-size:19px;line-height:1.5}
-.option{font-size:13px;padding:13px 12px}
-.bottom{gap:8px}
-.action{padding:10px 12px}
-.timer{font-size:14px}
-.preview{top:145px;left:10px;right:10px}
-.result h1{font-size:21px}
-.result-score{font-size:40px}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important}
 }
 </style>
 </head>
 
 <body>
-
 <div class="container">
 
-<header class="header">
-<div class="brand">
-<div class="brand-icon">⌘</div>
-<div>
-<div class="brand-name">COMPUTER LAB</div>
-<div class="brand-sub">QUIZEMPIRE // SYSTEM</div>
-</div>
-</div>
-<div class="live">SYSTEM ONLINE</div>
+<header>
+  <div class="logo">QUIZ<span>EMPIRE</span></div>
+  <div class="status"><span class="dot"></span> SYSTEM ONLINE</div>
 </header>
 
-<main class="card" id="mainCard">
+<section class="hero">
+  <div class="eyebrow">CYBER KNOWLEDGE SERIES / 2026</div>
+  <h1>COMPUTER <span>QUIZ</span></h1>
+  <p class="subtitle">Test your knowledge. Challenge your brain. Upgrade your skills.</p>
+</section>
 
-<div class="topline">
-<div class="label">▸ COMPUTER KNOWLEDGE TEST</div>
 <div class="stats">
-<div class="stat">SCORE <span id="score">0</span></div>
-<div class="stat">QUESTION <span id="count">1/25</span></div>
-</div>
-</div>
-
-<div class="progress-info">
-<span>TEST PROGRESS</span>
-<span id="progressText">0% COMPLETE</span>
-</div>
-
-<div class="progress">
-<div class="progress-fill" id="progressFill"></div>
-</div>
-
-<div class="question-number" id="qNumber">QUESTION 01</div>
-<h2 id="q">Loading question...</h2>
-
-<div class="options" id="opt"></div>
-
-<div class="answer-box" id="ansBox"></div>
-
-<div class="bottom">
-<div style="display:flex;gap:8px;flex-wrap:wrap">
-<button class="action" onclick="togglePreview()">☷ Preview</button>
-<button class="action" onclick="skipQuestion()">Skip →</button>
-</div>
-<div class="timer" id="timer">⏳ 15s</div>
+  <div class="stat panel">
+    <small>QUESTIONS</small>
+    <strong>25</strong>
+  </div>
+  <div class="stat panel">
+    <small>TIME / QUESTION</small>
+    <strong>15s</strong>
+  </div>
+  <div class="stat panel">
+    <small>MAX SCORE</small>
+    <strong>25</strong>
+  </div>
 </div>
 
-<div class="preview" id="preview">
-<div class="preview-title">QUESTION NAVIGATION</div>
-<div id="previewList"></div>
+<section id="startScreen" class="panel start-screen">
+  <div class="big-icon">⌨️</div>
+  <h2>READY TO CONNECT?</h2>
+  <p>Enter the Cyber Terminal and test your Computer GK knowledge. Answer 25 questions and check your final performance.</p>
+
+  <div class="start-details">
+    <span>◈ 25 Questions</span>
+    <span>◈ 15 Seconds Each</span>
+    <span>◈ No Negative Marking</span>
+  </div>
+
+  <button class="btn primary" id="startBtn">INITIALIZE QUIZ →</button>
+  <p style="font-size:11px;margin-top:18px">Your best score is saved on this device.</p>
+</section>
+
+<section id="quizScreen" class="panel quiz-panel hidden">
+  <div class="quiz-top">
+    <div class="question-count" id="questionCount">QUESTION 01 / 25</div>
+    <div class="timer" id="timer">⏱ 15s</div>
+  </div>
+
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <div class="category" id="category">COMPUTER BASICS</div>
+  <h2 class="question" id="questionText"></h2>
+
+  <div class="options" id="options"></div>
+  <div class="feedback" id="feedback" aria-live="polite"></div>
+
+  <div class="controls">
+    <button class="btn" id="prevBtn">← PREVIOUS</button>
+    <button class="btn skip" id="skipBtn">SKIP</button>
+    <button class="btn primary" id="nextBtn">NEXT →</button>
+  </div>
+</section>
+
+<section id="resultScreen" class="panel result-screen hidden">
+  <div class="big-icon">🏆</div>
+  <h2>MISSION COMPLETED</h2>
+  <p id="resultMessage">Your quiz results are ready.</p>
+
+  <div class="score-circle">
+    <strong id="finalScore">0/25</strong>
+    <small>FINAL SCORE</small>
+  </div>
+
+  <div class="result-grid">
+    <div class="result-item panel">
+      <small>CORRECT</small>
+      <strong id="correctCount">0</strong>
+    </div>
+    <div class="result-item panel">
+      <small>INCORRECT</small>
+      <strong id="wrongCount">0</strong>
+    </div>
+    <div class="result-item panel">
+      <small>SKIPPED</small>
+      <strong id="skippedCount">0</strong>
+    </div>
+  </div>
+
+  <div class="result-grid">
+    <div class="result-item panel">
+      <small>ACCURACY</small>
+      <strong id="accuracy">0%</strong>
+    </div>
+    <div class="result-item panel">
+      <small>BEST SCORE</small>
+      <strong id="bestScore">0</strong>
+    </div>
+    <div class="result-item panel">
+      <small>ATTEMPTS</small>
+      <strong id="attempts">0</strong>
+    </div>
+  </div>
+
+  <div class="controls" style="justify-content:center">
+    <button class="btn primary" id="reviewBtn">REVIEW ANSWERS</button>
+    <button class="btn" id="restartBtn">↻ PLAY AGAIN</button>
+  </div>
+
+  <div id="reviewSection" class="review hidden">
+    <h3>ANSWER ANALYSIS</h3>
+    <div id="reviewList"></div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <span>QuizEmpire</span> • Learn. Practice. Improve.</p>
+</footer>
+
 </div>
-
-</main>
-
-<div class="footer">QUIZEMPIRE • DIGITAL KNOWLEDGE TERMINAL • 2026</div>
-
-</div>
-
-<audio id="ok" src="https://assets.mixkit.co/active_storage/sfx/2018/2018-preview.mp3"></audio>
-<audio id="no" src="https://assets.mixkit.co/active_storage/sfx/2955/2955-preview.mp3"></audio>
 
 <script>
-let quiz=[];
+"use strict";
 
-function add(sec,arr){
-arr.forEach(q=>{
-quiz.push({sec,q:q.q,o:[...q.o],c:q.c});
-});
+const questions = [
+  {
+    category:"COMPUTER BASICS",
+    q:"What is the full form of CPU?",
+    options:["Central Processing Unit","Computer Personal Unit","Central Program Utility","Control Processing User"],
+    answer:0
+  },
+  {
+    category:"COMPUTER BASICS",
+    q:"Which part is known as the brain of a computer?",
+    options:["Monitor","CPU","Keyboard","Mouse"],
+    answer:1
+  },
+  {
+    category:"HARDWARE",
+    q:"Which of the following is an input device?",
+    options:["Monitor","Printer","Keyboard","Speaker"],
+    answer:2
+  },
+  {
+    category:"HARDWARE",
+    q:"Which device is used to display computer output?",
+    options:["Monitor","Scanner","Mouse","Microphone"],
+    answer:0
+  },
+  {
+    category:"SOFTWARE",
+    q:"Which of these is an operating system?",
+    options:["Google Chrome","Windows","MS Word","Photoshop"],
+    answer:1
+  },
+  {
+    category:"INTERNET",
+    q:"What does WWW stand for?",
+    options:["World Wide Web","World Web Window","Wide World Wire","Web World Work"],
+    answer:0
+  },
+  {
+    category:"INTERNET",
+    q:"Which protocol is commonly used for secure websites?",
+    options:["HTTP","FTP","HTTPS","SMTP"],
+    answer:2
+  },
+  {
+    category:"HARDWARE",
+    q:"Which memory is volatile?",
+    options:["ROM","RAM","DVD","Hard Disk"],
+    answer:1
+  },
+  {
+    category:"SOFTWARE",
+    q:"What is the full form of URL?",
+    options:["Uniform Resource Locator","Universal Record Link","Unified Resource Line","Uniform Read Location"],
+    answer:0
+  },
+  {
+    category:"NETWORKING",
+    q:"Which device connects multiple computers in a network?",
+    options:["Scanner","Switch","Printer","Plotter"],
+    answer:1
+  },
+  {
+    category:"COMPUTER BASICS",
+    q:"Which number system does a computer primarily use?",
+    options:["Decimal","Octal","Binary","Roman"],
+    answer:2
+  },
+  {
+    category:"SOFTWARE",
+    q:"Which shortcut is commonly used to copy selected text?",
+    options:["Ctrl + X","Ctrl + C","Ctrl + V","Ctrl + Z"],
+    answer:1
+  },
+  {
+    category:"SOFTWARE",
+    q:"Which shortcut is commonly used to undo an action?",
+    options:["Ctrl + P","Ctrl + S","Ctrl + Z","Ctrl + A"],
+    answer:2
+  },
+  {
+    category:"HARDWARE",
+    q:"Which of these is an output device?",
+    options:["Mouse","Keyboard","Scanner","Printer"],
+    answer:3
+  },
+  {
+    category:"STORAGE",
+    q:"Which unit is commonly used to measure computer storage?",
+    options:["Byte","Volt","Watt","Hertz"],
+    answer:0
+  },
+  {
+    category:"INTERNET",
+    q:"What does HTML stand for?",
+    options:["HyperText Markup Language","HighText Machine Language","HyperTool Multi Language","HomeText Markup Link"],
+    answer:0
+  },
+  {
+    category:"NETWORKING",
+    q:"What does IP stand for in IP address?",
+    options:["Internet Protocol","Internal Program","Information Process","Internet Provider"],
+    answer:0
+  },
+  {
+    category:"SOFTWARE",
+    q:"Which company developed the Windows operating system?",
+    options:["Apple","Microsoft","IBM","Intel"],
+    answer:1
+  },
+  {
+    category:"COMPUTER BASICS",
+    q:"Which component performs arithmetic and logical operations?",
+    options:["ALU","CU","RAM","ROM"],
+    answer:0
+  },
+  {
+    category:"STORAGE",
+    q:"Which storage device generally has no moving mechanical parts?",
+    options:["HDD","SSD","Floppy Disk","CD-ROM"],
+    answer:1
+  },
+  {
+    category:"INTERNET",
+    q:"Which of these is a web browser?",
+    options:["Linux","Google Chrome","Windows","MS Excel"],
+    answer:1
+  },
+  {
+    category:"CYBER SECURITY",
+    q:"What is phishing?",
+    options:["A type of printer","An online trick to steal sensitive information","A programming language","A storage method"],
+    answer:1
+  },
+  {
+    category:"SOFTWARE",
+    q:"Which application is primarily used for spreadsheets?",
+    options:["MS Excel","MS Paint","Notepad","PowerPoint"],
+    answer:0
+  },
+  {
+    category:"COMPUTER BASICS",
+    q:"What is the full form of USB?",
+    options:["Universal Serial Bus","United System Board","Universal Storage Box","User Service Backup"],
+    answer:0
+  },
+  {
+    category:"TECHNOLOGY",
+    q:"Which technology enables devices to communicate wirelessly over short distances?",
+    options:["Bluetooth","HDMI","VGA","Ethernet cable"],
+    answer:0
+  }
+];
+
+const $ = id => document.getElementById(id);
+
+let current = 0;
+let timeLeft = 15;
+let timerId = null;
+let quizStarted = false;
+let quizFinished = false;
+let answers = [];
+let shuffledQuestions = [];
+
+const STORAGE_BEST = "quizempire_computer_best";
+const STORAGE_ATTEMPTS = "quizempire_computer_attempts";
+
+function shuffle(array){
+  const copy = [...array];
+  for(let i=copy.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [copy[i],copy[j]] = [copy[j],copy[i]];
+  }
+  return copy;
 }
 
-/* ORIGINAL 25 QUESTIONS */
-add("COMPUTER",[
-{q:"CPU full form?",o:["Central Process Unit","Central Processing Unit","Computer Process Unit","Core Processing Unit"],c:1},
-{q:"Brain of computer?",o:["RAM","CPU","SSD","Monitor"],c:1},
-{q:"Which device shows output?",o:["Keyboard","Mouse","Monitor","Scanner"],c:2},
-{q:"Shortcut to copy?",o:["Ctrl+X","Ctrl+C","Ctrl+V","Ctrl+Z"],c:1},
-{q:"Shortcut to paste?",o:["Ctrl+C","Ctrl+X","Ctrl+V","Ctrl+A"],c:2},
-{q:"Which is an input device?",o:["Monitor","Printer","Keyboard","Speaker"],c:2},
-{q:"Binary system uses?",o:["0,1","1,2","0–9","A,B"],c:0},
-{q:"RAM stands for?",o:["Random Access Memory","Read Access Memory","Rapid Access Memory","Run Access Memory"],c:0},
-{q:"Storage device?",o:["SSD","Monitor","Mouse","Keyboard"],c:0},
-{q:"Which is an operating system?",o:["Windows","Chrome","Google","Intel"],c:0},
-{q:"Shortcut to undo?",o:["Ctrl+Y","Ctrl+Z","Ctrl+S","Ctrl+P"],c:1},
-{q:"WWW means?",o:["World Wide Web","Wide Web World","Web World Wide","World Web Work"],c:0},
-{q:"Which company created Windows?",o:["Apple","Google","Microsoft","Intel"],c:2},
-{q:"Which is browser?",o:["Chrome","RAM","CPU","SSD"],c:0},
-{q:"Keyboard has how many function keys?",o:["10","12","14","15"],c:1},
-{q:"File extension for HTML?",o:[".css",".html",".exe",".js"],c:1},
-{q:"Mouse is used for?",o:["Input","Output","Storage","Power"],c:0},
-{q:"Which memory is temporary?",o:["ROM","RAM","SSD","DVD"],c:1},
-{q:"Full form of USB?",o:["Universal Serial Bus","United System Bus","Universal Storage Board","Ultra Serial Base"],c:0},
-{q:"Which stores data permanently?",o:["RAM","ROM","Cache","Register"],c:1},
-{q:"HTML stands for?",o:["Hyper Text Markup Language","High Text Machine Language","Home Tool Markup Language","Hyper Tool Machine"],c:0},
-{q:"Internet shortcut refresh?",o:["F5","F2","F8","F12"],c:0},
-{q:"1 KB equals?",o:["1000 bytes","1024 bytes","2048 bytes","512 bytes"],c:1},
-{q:"Which one is programming language?",o:["HTML","Python","SSD","CPU"],c:1},
-{q:"Computer virus affects?",o:["Hardware","Software","Monitor","Mouse"],c:1}
-]);
+function prepareQuestions(){
+  shuffledQuestions = questions.map((q,index)=>{
+    const order = shuffle(q.options.map((option,i)=>({
+      text:option,
+      originalIndex:i
+    })));
 
-/* SHUFFLE OPTIONS WITHOUT CHANGING ANSWERS */
-quiz.forEach(q=>{
-let correct=q.o[q.c];
-for(let j=q.o.length-1;j>0;j--){
-let k=Math.floor(Math.random()*(j+1));
-[q.o[j],q.o[k]]=[q.o[k],q.o[j]];
-}
-q.c=q.o.indexOf(correct);
-});
+    return {
+      ...q,
+      originalQuestionIndex:index,
+      options:order.map(x=>x.text),
+      answer:order.findIndex(x=>x.originalIndex===q.answer)
+    };
+  });
 
-let i=0;
-let score=0;
-let correctCount=0;
-let wrongCount=0;
-let skippedCount=0;
-let timer=null;
-let time=15;
-let answered=false;
-
-const $=id=>document.getElementById(id);
-
-function updateProgress(){
-let percent=Math.round((i/quiz.length)*100);
-$("progressFill").style.width=percent+"%";
-$("progressText").innerText=percent+"% COMPLETE";
-$("count").innerText=Math.min(i+1,quiz.length)+"/"+quiz.length;
-$("score").innerText=score;
-$("qNumber").innerText="QUESTION "+String(i+1).padStart(2,"0");
+  answers = shuffledQuestions.map(()=>({
+    selected:null,
+    status:"unanswered"
+  }));
 }
 
-function load(){
-clearInterval(timer);
-if(i>=quiz.length){
-showResult();
-return;
+function startQuiz(){
+  clearInterval(timerId);
+  current = 0;
+  quizStarted = true;
+  quizFinished = false;
+
+  prepareQuestions();
+
+  $("startScreen").classList.add("hidden");
+  $("resultScreen").classList.add("hidden");
+  $("quizScreen").classList.remove("hidden");
+
+  renderQuestion();
 }
 
-answered=false;
-time=15;
-$("ansBox").innerText="";
-$("timer").classList.remove("danger");
-$("timer").innerText="⏳ 15s";
+function renderQuestion(){
+  if(quizFinished)return;
 
-let q=quiz[i];
-$("q").innerText=q.q;
-updateProgress();
+  const q = shuffledQuestions[current];
+  const saved = answers[current];
 
-let box=$("opt");
-box.innerHTML="";
+  $("questionCount").textContent =
+    `QUESTION ${String(current+1).padStart(2,"0")} / ${shuffledQuestions.length}`;
 
-q.o.forEach((op,idx)=>{
-let btn=document.createElement("button");
-btn.className="option";
+  $("progressFill").style.width =
+    `${((current+1)/shuffledQuestions.length)*100}%`;
 
-let letter=document.createElement("span");
-letter.className="letter";
-letter.innerText=String.fromCharCode(65+idx);
+  $("category").textContent = q.category;
+  $("questionText").textContent = q.q;
 
-let text=document.createElement("span");
-text.innerText=op;
+  $("options").innerHTML = "";
 
-btn.append(letter,text);
-btn.onclick=()=>check(idx);
-box.appendChild(btn);
-});
+  q.options.forEach((option,index)=>{
+    const button = document.createElement("button");
+    button.className = "option";
 
-startTimer();
+    const letter = document.createElement("span");
+    letter.className = "letter";
+    letter.textContent = String.fromCharCode(65+index);
+
+    const text = document.createElement("span");
+    text.textContent = option;
+
+    button.append(letter,text);
+
+    if(saved.selected !== null){
+      button.disabled = true;
+
+      if(index===q.answer)button.classList.add("correct");
+      if(index===saved.selected && saved.selected!==q.answer){
+        button.classList.add("wrong");
+      }
+    }else{
+      button.addEventListener("click",()=>selectAnswer(index));
+    }
+
+    $("options").appendChild(button);
+  });
+
+  if(saved.status==="correct"){
+    setFeedback("✓ Correct answer!","good");
+  }else if(saved.status==="wrong"){
+    setFeedback("✕ Incorrect answer.","bad");
+  }else if(saved.status==="skipped"){
+    setFeedback("Question skipped or time expired.","neutral");
+  }else{
+    setFeedback("Choose your answer before time runs out.","");
+  }
+
+  $("prevBtn").disabled = current===0;
+  $("nextBtn").textContent =
+    current===shuffledQuestions.length-1 ? "FINISH →" : "NEXT →";
+
+  $("skipBtn").disabled = saved.status!=="unanswered";
+
+  if(saved.status==="unanswered"){
+    startTimer();
+  }else{
+    clearInterval(timerId);
+    timeLeft = 0;
+    updateTimer();
+  }
+}
+
+function setFeedback(message,type){
+  $("feedback").textContent = message;
+  $("feedback").className = "feedback "+type;
 }
 
 function startTimer(){
-clearInterval(timer);
-time=15;
-$("timer").innerText="⏳ 15s";
+  clearInterval(timerId);
+  timeLeft = 15;
+  updateTimer();
 
-timer=setInterval(()=>{
-time--;
-$("timer").innerText="⏳ "+time+"s";
+  timerId = setInterval(()=>{
+    if(quizFinished){
+      clearInterval(timerId);
+      return;
+    }
 
-if(time<=5)$("timer").classList.add("danger");
+    timeLeft--;
+    updateTimer();
 
-if(time<=0){
-clearInterval(timer);
-skipQuestion(true);
-}
-},1000);
-}
-
-function pop(msg,color){
-let d=document.createElement("div");
-d.className="pop";
-d.style.background=color;
-d.innerText=msg;
-document.body.appendChild(d);
-setTimeout(()=>d.remove(),1200);
+    if(timeLeft<=0){
+      clearInterval(timerId);
+      markSkipped();
+      renderQuestion();
+    }
+  },1000);
 }
 
-function playSound(id){
-let audio=$(id);
-if(!audio)return;
-audio.currentTime=0;
-audio.play().catch(()=>{});
+function updateTimer(){
+  $("timer").textContent = `⏱ ${timeLeft}s`;
+  $("timer").classList.toggle("warning",timeLeft<=5);
 }
 
-function check(ans){
-if(answered)return;
-answered=true;
-clearInterval(timer);
+function selectAnswer(index){
+  if(quizFinished || answers[current].status!=="unanswered")return;
 
-let q=quiz[i];
-let options=document.querySelectorAll(".option");
+  clearInterval(timerId);
 
-options.forEach(o=>o.disabled=true);
+  const q = shuffledQuestions[current];
+  answers[current].selected = index;
+  answers[current].status = index===q.answer ? "correct" : "wrong";
 
-if(ans===q.c){
-score++;
-correctCount++;
-options[ans].classList.add("correct");
-pop("+1 CORRECT ✔","#174c29");
-playSound("ok");
-}else{
-score--;
-wrongCount++;
-options[ans].classList.add("wrong");
-options[q.c].classList.add("correct");
-pop("-1 WRONG ✕","#58211e");
-playSound("no");
+  renderQuestion();
 }
 
-$("score").innerText=score;
-$("ansBox").innerText="✓ Correct Answer: "+q.o[q.c];
-
-setTimeout(()=>{
-i++;
-load();
-},1300);
+function markSkipped(){
+  if(answers[current].status==="unanswered"){
+    answers[current].selected = null;
+    answers[current].status = "skipped";
+  }
 }
 
-function skipQuestion(timeout=false){
-if(answered)return;
-answered=true;
-clearInterval(timer);
+function goNext(){
+  if(current===shuffledQuestions.length-1){
+    finishQuiz();
+    return;
+  }
 
-skippedCount++;
-let q=quiz[i];
+  current++;
+  renderQuestion();
+}
 
-document.querySelectorAll(".option").forEach((o,idx)=>{
-o.disabled=true;
-if(idx===q.c)o.classList.add("correct");
+function goPrevious(){
+  if(current<=0)return;
+  current--;
+  renderQuestion();
+}
+
+function skipQuestion(){
+  if(answers[current].status!=="unanswered")return;
+
+  clearInterval(timerId);
+  markSkipped();
+
+  if(current===shuffledQuestions.length-1){
+    finishQuiz();
+  }else{
+    current++;
+    renderQuestion();
+  }
+}
+
+function finishQuiz(){
+  if(quizFinished)return;
+
+  clearInterval(timerId);
+  quizFinished = true;
+
+  const correct = answers.filter(a=>a.status==="correct").length;
+  const wrong = answers.filter(a=>a.status==="wrong").length;
+  const skipped = answers.filter(a=>a.status==="skipped" || a.status==="unanswered").length;
+  const score = correct;
+  const accuracy = Math.round((correct/questions.length)*100);
+
+  let best = Number(localStorage.getItem(STORAGE_BEST)||0);
+  let attempts = Number(localStorage.getItem(STORAGE_ATTEMPTS)||0)+1;
+
+  best = Math.max(best,score);
+
+  localStorage.setItem(STORAGE_BEST,String(best));
+  localStorage.setItem(STORAGE_ATTEMPTS,String(attempts));
+
+  $("quizScreen").classList.add("hidden");
+  $("resultScreen").classList.remove("hidden");
+
+  $("finalScore").textContent = `${score}/${questions.length}`;
+  $("correctCount").textContent = correct;
+  $("wrongCount").textContent = wrong;
+  $("skippedCount").textContent = skipped;
+  $("accuracy").textContent = `${accuracy}%`;
+  $("bestScore").textContent = best;
+  $("attempts").textContent = attempts;
+
+  if(accuracy>=80){
+    $("resultMessage").textContent = "Excellent work! Your computer knowledge is looking strong.";
+  }else if(accuracy>=50){
+    $("resultMessage").textContent = "Good effort! Review your answers and keep practicing.";
+  }else{
+    $("resultMessage").textContent = "Keep learning! Every attempt is a chance to improve.";
+  }
+
+  $("reviewSection").classList.add("hidden");
+  $("reviewBtn").textContent = "REVIEW ANSWERS";
+
+  buildReview();
+}
+
+function buildReview(){
+  $("reviewList").innerHTML = "";
+
+  shuffledQuestions.forEach((q,index)=>{
+    const a = answers[index];
+    const item = document.createElement("div");
+    item.className = "review-item";
+
+    const heading = document.createElement("h4");
+    heading.textContent = `${index+1}. ${q.q}`;
+
+    const yourAnswer = document.createElement("p");
+    yourAnswer.textContent = "Your answer: "+(
+      a.selected===null ? "Not answered" : q.options[a.selected]
+    );
+
+    if(a.status==="correct")yourAnswer.className="right";
+    else if(a.status==="wrong")yourAnswer.className="incorrect";
+    else yourAnswer.className="skipped";
+
+    const correctAnswer = document.createElement("p");
+    correctAnswer.className="right";
+    correctAnswer.textContent = "Correct answer: "+q.options[q.answer];
+
+    item.append(heading,yourAnswer,correctAnswer);
+    $("reviewList").appendChild(item);
+  });
+}
+
+$("startBtn").addEventListener("click",startQuiz);
+$("prevBtn").addEventListener("click",goPrevious);
+$("nextBtn").addEventListener("click",goNext);
+$("skipBtn").addEventListener("click",skipQuestion);
+
+$("restartBtn").addEventListener("click",()=>{
+  $("reviewSection").classList.add("hidden");
+  startQuiz();
 });
 
-$("ansBox").innerText=(timeout?"⌛ Time up! ":"Skipped. ")+"Correct Answer: "+q.o[q.c];
+$("reviewBtn").addEventListener("click",()=>{
+  const section = $("reviewSection");
+  section.classList.toggle("hidden");
+  $("reviewBtn").textContent =
+    section.classList.contains("hidden") ? "REVIEW ANSWERS" : "HIDE REVIEW";
 
-setTimeout(()=>{
-i++;
-load();
-},timeout?900:1100);
-}
-
-function togglePreview(){
-let p=$("preview");
-if(p.style.display==="block"){
-p.style.display="none";
-return;
-}
-
-$("previewList").innerHTML="";
-
-quiz.forEach((q,idx)=>{
-let d=document.createElement("div");
-d.className="preview-item"+(idx===i?" current":"");
-d.innerText=(idx+1)+". "+q.q;
-d.onclick=()=>{
-if(idx===i){
-p.style.display="none";
-return;
-}
-i=idx;
-p.style.display="none";
-load();
-};
-$("previewList").appendChild(d);
+  if(!section.classList.contains("hidden")){
+    section.scrollIntoView({behavior:"smooth",block:"start"});
+  }
 });
-
-p.style.display="block";
-}
-
-function showResult(){
-clearInterval(timer);
-
-let total=quiz.length;
-let accuracy=Math.round((correctCount/total)*100);
-
-$("mainCard").innerHTML=`
-<div class="result">
-<div class="result-icon">🏆</div>
-<div class="label">SYSTEM TEST COMPLETED</div>
-<h1>MISSION COMPLETE</h1>
-<div class="result-sub">Your Computer Knowledge Test results are ready.</div>
-
-<div class="result-score">${score}</div>
-<div class="result-sub">FINAL SCORE</div>
-
-<div class="result-grid">
-<div class="result-stat">
-<strong>${correctCount}</strong>
-<small>Correct</small>
-</div>
-<div class="result-stat">
-<strong>${wrongCount}</strong>
-<small>Wrong</small>
-</div>
-<div class="result-stat">
-<strong>${skippedCount}</strong>
-<small>Skipped</small>
-</div>
-</div>
-
-<div class="result-stat" style="margin-bottom:20px">
-<strong>${accuracy}%</strong>
-<small>Accuracy</small>
-</div>
-
-<button class="primary" onclick="restartQuiz()">↻ RESTART TEST</button>
-</div>
-`;
-
-$("progressFill").style.width="100%";
-$("progressText").innerText="100% COMPLETE";
-}
-
-function restartQuiz(){
-i=0;
-score=0;
-correctCount=0;
-wrongCount=0;
-skippedCount=0;
-location.reload();
-}
-
-load();
 </script>
-
 </body>
 </html>
-
