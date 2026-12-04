@@ -1,103 +1,302 @@
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050816">
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free AI Code Generator | HTML, CSS, JavaScript & Python - Toolora AI</title>
+  <meta name="description" content="Generate code with Toolora AI's free AI Code Generator. Create HTML, CSS, JavaScript, Python, C++, Java and PHP code with an AI coding assistant.">
+  <meta name="robots" content="index, follow">
 
-<title>Free AI Code Generator | Toolora AI</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free AI Code Generator | Toolora AI">
+  <meta property="og:description" content="Generate HTML, CSS, JavaScript, Python and more with Toolora AI.">
+  <meta property="og:site_name" content="Toolora AI">
 
-<meta name="description" content="Generate HTML, CSS, JavaScript, Python, Java, C++, PHP and more using Toolora AI Code Generator.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Free AI Code Generator | Toolora AI">
+  <meta name="twitter:description" content="Generate code using Toolora AI's AI coding assistant.">
 
-<meta name="keywords" content="AI Code Generator, AI Coding Assistant, HTML Generator, JavaScript AI, Python AI, Toolora AI">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/atom-one-dark.min.css">
+  <link rel="stylesheet" href="code-generator.css">
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js" defer></script>
+  <script src="code-generator.js" defer></script>
 
-<link rel="stylesheet" href="code-generator.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Toolora AI Code Generator",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "description": "An AI-powered code generator for creating code in HTML, CSS, JavaScript, Python, C, C++, Java and PHP.",
+    "browserRequirements": "Requires a modern web browser",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
 
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is Toolora AI Code Generator?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Toolora AI Code Generator is an online tool that helps generate programming code from written prompts."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which programming languages are supported?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The tool provides language options for HTML, CSS, JavaScript, Python, C, C++, Java and PHP."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I download generated code?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. You can copy generated code or download it using the Download button."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I preview generated HTML?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Generated HTML can be opened in the built-in sandboxed live preview."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 
 <body>
+  <div class="bg" aria-hidden="true"></div>
 
-<div class="bg"></div>
+  <div class="page-shell">
+    <nav class="top-nav" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="Toolora AI home">
+        <span class="brand-icon">T</span>
+        <span>TOOLORA<span class="brand-ai"> AI</span></span>
+      </a>
+      <a class="nav-home" href="index.html">← Back to Home</a>
+    </nav>
 
-<div class="container">
+    <main class="container">
+      <header class="hero">
+        <div class="eyebrow"><span class="pulse-dot"></span> AI DEVELOPER WORKSPACE</div>
+        <h1>AI Code <span>Generator</span></h1>
+        <p>Turn your ideas into code. Describe your project, choose a language and let AI help you build.</p>
+      </header>
 
-<header>
+      <section class="workspace" aria-label="AI code generator">
+        <aside class="left-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="section-kicker">YOUR INPUT</span>
+              <h2>Build something</h2>
+            </div>
+            <span class="step-number">01</span>
+          </div>
 
-<h1>💻 Toolora AI Code Generator</h1>
+          <label for="language">Programming language</label>
+          <div class="select-wrap">
+            <select id="language">
+              <option value="HTML">HTML</option>
+              <option value="CSS">CSS</option>
+              <option value="JavaScript">JavaScript</option>
+              <option value="Python">Python</option>
+              <option value="C">C</option>
+              <option value="C++">C++</option>
+              <option value="Java">Java</option>
+              <option value="PHP">PHP</option>
+            </select>
+            <span class="select-arrow">⌄</span>
+          </div>
 
-<p>Generate code instantly using AI.</p>
+          <label for="prompt">Describe what you want to build</label>
+          <textarea id="prompt" maxlength="8000" placeholder="Example: Create a responsive login page with HTML, CSS and JavaScript. Include form validation and a modern dark design." aria-describedby="prompt-hint"></textarea>
 
-</header>
+          <div class="prompt-meta">
+            <span id="prompt-hint">Be clear and specific for better results.</span>
+            <span id="char-count">0 / 8000</span>
+          </div>
 
-<div class="main">
+          <div class="example-label">TRY AN EXAMPLE</div>
+          <div class="example-chips">
+            <button type="button" class="example-chip" data-example="Create a responsive personal portfolio website with a hero section, about section, skills and contact form.">Portfolio website</button>
+            <button type="button" class="example-chip" data-example="Create a simple calculator with a clean responsive interface and working arithmetic operations.">Calculator</button>
+            <button type="button" class="example-chip" data-example="Create a responsive navigation bar with a mobile menu using HTML, CSS and JavaScript.">Navigation bar</button>
+          </div>
 
-<!-- LEFT PANEL -->
+          <button type="button" id="generate" class="generate-btn">
+            <span class="btn-label">✦ Generate Code</span>
+            <span class="btn-arrow">→</span>
+          </button>
+          <p class="shortcut-hint">Keyboard shortcut: <kbd>Ctrl</kbd> + <kbd>Enter</kbd></p>
 
-<div class="left-panel">
+          <div class="privacy-note">
+            <span>🔒</span>
+            <span>Your prompt is sent to the configured AI service to generate code.</span>
+          </div>
+        </aside>
 
-<label>Programming Language</label>
+        <section class="right-panel">
+          <div class="editor-heading">
+            <div>
+              <span class="section-kicker">YOUR WORKSPACE</span>
+              <h2>Code editor</h2>
+            </div>
+            <span class="editor-status" id="editor-status"><span class="status-dot"></span> Ready</span>
+          </div>
 
-<select id="language">
+          <div class="editor-toolbar">
+            <div class="file-tab">
+              <span class="file-icon">⌘</span>
+              <span id="file-name">generated-code.html</span>
+            </div>
+            <div class="toolbar-actions">
+              <button type="button" id="copy" class="tool-btn" title="Copy code">Copy</button>
+              <button type="button" id="download" class="tool-btn" title="Download code">↓ Download</button>
+              <button type="button" id="regenerate" class="tool-btn regenerate-btn" title="Regenerate code" disabled>↻ Retry</button>
+            </div>
+          </div>
 
-<option>HTML</option>
-<option>CSS</option>
-<option>JavaScript</option>
-<option>Python</option>
-<option>C</option>
-<option>C++</option>
-<option>Java</option>
-<option>PHP</option>
+          <div class="editor-tabs">
+            <button type="button" class="view-tab active" id="code-tab" aria-selected="true">Code</button>
+            <button type="button" class="view-tab" id="preview-tab" aria-selected="false" disabled>Live Preview</button>
+            <span class="editor-language" id="language-label">HTML</span>
+          </div>
 
-</select>
+          <div class="code-stage" id="code-stage">
+            <div class="line-gutter" id="line-gutter" aria-hidden="true">1</div>
+            <pre id="output" aria-label="Generated code" tabindex="0"><code id="code-output" class="language-html">Your generated code will appear here.
 
-<label>Describe Your Code</label>
+1. Choose a programming language.
+2. Describe your project.
+3. Click Generate Code.
 
-<textarea
-id="prompt"
-placeholder="Example: Create a responsive login page using HTML, CSS and JavaScript"></textarea>
+Your code will appear in this editor.</code></pre>
+            <div class="loading-overlay" id="loading-overlay" hidden>
+              <div class="loader"></div>
+              <strong>Generating your code...</strong>
+              <span>Working on your request</span>
+            </div>
+          </div>
 
-<button id="generate">
-🚀 Generate Code
-</button>
+          <div class="preview-stage" id="preview-stage" hidden>
+            <div class="preview-topbar">
+              <span><span class="status-dot"></span> Sandboxed preview</span>
+              <button type="button" id="refresh-preview" class="tool-btn">↻ Refresh</button>
+            </div>
+            <iframe id="live-preview" title="Generated HTML live preview" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+          </div>
 
-</div>
+          <div class="editor-footer">
+            <span id="output-info">No code generated yet</span>
+            <span>Toolora AI Workspace</span>
+          </div>
+        </section>
+      </section>
 
-<!-- RIGHT PANEL -->
+      <section class="features-section">
+        <div class="section-title">
+          <span class="section-kicker">MADE FOR BUILDERS</span>
+          <h2>Your coding workflow, simplified.</h2>
+          <p>Go from a written idea to a usable starting point for your next project.</p>
+        </div>
 
-<div class="right-panel">
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon">✦</div>
+            <h3>AI Code Generation</h3>
+            <p>Describe a task in everyday language and request code in your selected programming language.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">⌘</div>
+            <h3>Quick Copy & Download</h3>
+            <p>Copy your generated code or save it as a file with the matching extension.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">◫</div>
+            <h3>HTML Live Preview</h3>
+            <p>Preview generated HTML in an isolated browser frame before using it in your project.</p>
+          </article>
+        </div>
+      </section>
 
-<div class="toolbar">
+      <section class="content-section">
+        <span class="section-kicker">LEARN MORE</span>
+        <h2>Free AI Code Generator</h2>
+        <p>Toolora AI Code Generator helps you create a starting point for programming projects using natural-language prompts. Select a language, explain the task and send your request to the connected AI service. Review the result, make changes where needed, and copy or download the code.</p>
 
-<button id="copy">
-📋 Copy
-</button>
+        <h3>How to use the code generator</h3>
+        <ol>
+          <li>Select a programming language such as HTML, CSS, JavaScript or Python.</li>
+          <li>Write a clear description of the program or feature you need.</li>
+          <li>Select Generate Code and wait for the response.</li>
+          <li>Review the generated code and test it before using it in a real project.</li>
+          <li>Copy the code or download it to your device.</li>
+        </ol>
 
-<button id="download">
-📥 Download
-</button>
+        <h3>Supported programming languages</h3>
+        <p>The language selector includes HTML, CSS, JavaScript, Python, C, C++, Java and PHP. The quality and correctness of generated code can vary by task. Always review and test code before deploying it.</p>
+      </section>
 
-<button id="regenerate">
-🔄 Regenerate
-</button>
+      <section class="faq-section">
+        <span class="section-kicker">COMMON QUESTIONS</span>
+        <h2>Frequently Asked Questions</h2>
 
-</div>
+        <details>
+          <summary>Is Toolora AI Code Generator free?</summary>
+          <p>The page is available to use without a purchase. Actual generation availability may depend on the connected AI service and its usage limits.</p>
+        </details>
+        <details>
+          <summary>Which programming languages are supported?</summary>
+          <p>The language selector includes HTML, CSS, JavaScript, Python, C, C++, Java and PHP.</p>
+        </details>
+        <details>
+          <summary>Can I preview generated HTML?</summary>
+          <p>Yes. Use the Live Preview tab after generating HTML. The preview runs in a sandboxed frame.</p>
+        </details>
+        <details>
+          <summary>Can I download generated code?</summary>
+          <p>Yes. Select Download to save the generated code using the appropriate file extension.</p>
+        </details>
+        <details>
+          <summary>Should I use generated code without checking it?</summary>
+          <p>No. Review, test and adapt generated code before using it in production projects.</p>
+        </details>
+      </section>
 
-<pre id="output">
-Your AI generated code will appear here...
-</pre>
+      <footer class="footer">
+        <a class="brand footer-brand" href="index.html"><span class="brand-icon">T</span><span>TOOLORA<span class="brand-ai"> AI</span></span></a>
+        <p>Build smarter. Create faster.</p>
+        <span>© <span id="year"></span> Toolora AI. All rights reserved.</span>
+      </footer>
+    </main>
+  </div>
 
-</div>
-
-</div>
-
-</div>
-
-<script src="code-generator.js"></script>
-
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
+
