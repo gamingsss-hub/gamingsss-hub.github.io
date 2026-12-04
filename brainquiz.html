@@ -1,952 +1,1419 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>
+<meta name="theme-color" content="#050816">
 
-Brain Quiz 2026 | IQ • Logic • Memory Test | QuizEmpire
+<title>Brain Quiz 2026 – IQ, Logic & Reasoning Test | QuizEmpire</title>
+<meta name="description" content="Play the free Brain Quiz with 50 IQ-style questions, logic puzzles, number series, coding-decoding and reasoning challenges. Test your skills on QuizEmpire.">
+<meta name="keywords" content="Brain Quiz, IQ Quiz, Logic Quiz, Reasoning Quiz, Brain Test, Number Series Quiz, Coding Decoding Quiz, Brain Quiz 2026">
+<meta name="robots" content="index, follow">
+<meta name="author" content="QuizEmpire">
 
-</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Brain Quiz 2026 | QuizEmpire">
+<meta property="og:description" content="Challenge yourself with 50 brain quiz questions covering IQ-style puzzles, logic and reasoning.">
+<meta property="og:site_name" content="QuizEmpire">
 
- <meta
-name="description"
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Brain Quiz 2026 | QuizEmpire">
+<meta name="twitter:description" content="Play 50 free brain teasers, number series and reasoning questions.">
 
-content="Play Brain Quiz 2026 with IQ questions, logic puzzles, memory tests and brain training challenges for free on QuizEmpire.">
+<!-- Add canonical after confirming the exact published page URL. -->
 
-<meta
-name="keywords"
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Quiz",
+  "name": "Brain Quiz 2026",
+  "description": "A free 50-question brain quiz covering number series, logic, coding-decoding and reasoning.",
+  "inLanguage": "en",
+  "educationalLevel": "General",
+  "about": {
+    "@type": "Thing",
+    "name": "Logical reasoning and brain teasers"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "QuizEmpire"
+  }
+}
+</script>
 
-content="Brain Quiz, IQ Quiz, Logic Quiz, Memory Test Quiz, Brain Training Quiz 2026">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9899839569140080"
+crossorigin="anonymous"></script>
 
- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9899839569140080"
-     crossorigin="anonymous"></script> 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
+:root{
+ --bg:#050816;
+ --panel:#111827;
+ --cyan:#22d3ee;
+ --blue:#2563eb;
+ --purple:#8b5cf6;
+ --green:#22c55e;
+ --red:#ef4444;
+ --muted:#94a3b8;
+}
+
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
 
 body{
-margin:0;
-font-family:Poppins,sans-serif;
-
-background:
-radial-gradient(circle at top,#1e3a8a,#050816 55%),
-linear-gradient(135deg,#020617,#0f172a);
-
-display:flex;
-justify-content:center;
-align-items:center;
-
-min-height:100vh;
-
-color:white;
-
-overflow:hidden;
+ min-height:100vh;
+ padding:24px 14px;
+ font-family:Poppins,sans-serif;
+ color:#fff;
+ background:
+ radial-gradient(circle at top,#1e3a8a 0%,transparent 42%),
+ radial-gradient(circle at bottom right,#581c87 0%,transparent 35%),
+ linear-gradient(135deg,#020617,#0f172a);
+ overflow-x:hidden;
 }
 
 body::before{
-content:"";
-position:fixed;
-inset:0;
+ content:"";
+ position:fixed;
+ inset:0;
+ background-image:radial-gradient(#38bdf822 1px,transparent 1px);
+ background-size:35px 35px;
+ opacity:.35;
+ pointer-events:none;
+ z-index:-1;
+}
 
-background:
-radial-gradient(#38bdf822 1px,transparent 1px);
+button{font-family:inherit}
 
-background-size:35px 35px;
+button:focus-visible{
+ outline:3px solid var(--cyan);
+ outline-offset:3px;
+}
 
-opacity:.3;
+.page{
+ width:100%;
+ max-width:850px;
+ margin:auto;
+}
 
-pointer-events:none;
+.brand{
+ text-align:center;
+ margin-bottom:20px;
+}
+
+.brand-name{
+ color:var(--cyan);
+ font-size:12px;
+ font-weight:900;
+ letter-spacing:4px;
+}
+
+.brand h1{
+ font-size:clamp(26px,5vw,39px);
+ font-weight:900;
+ margin:9px 0 5px;
+ text-shadow:0 0 24px #38bdf855;
+}
+
+.brand p{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.7;
 }
 
 .box{
-
-width:95%;
-max-width:820px;
-
-background:
-rgba(17,24,39,.82);
-
-backdrop-filter:
-blur(20px);
-
-border:
-1px solid rgba(255,255,255,.08);
-
-padding:30px;
-
-border-radius:32px;
-
-box-shadow:
-0 0 60px #0ea5e922,
-0 0 120px #1d4ed822;
-
-position:relative;
-
-overflow:hidden;
+ width:100%;
+ background:rgba(17,24,39,.87);
+ backdrop-filter:blur(20px);
+ border:1px solid rgba(255,255,255,.1);
+ padding:27px;
+ border-radius:28px;
+ box-shadow:0 0 60px #0ea5e922,0 0 120px #1d4ed822;
+ position:relative;
+ overflow:hidden;
 }
 
 .box::before{
+ content:"";
+ position:absolute;
+ width:250px;
+ height:250px;
+ background:radial-gradient(#06b6d4,transparent 70%);
+ top:-140px;
+ right:-110px;
+ opacity:.2;
+ pointer-events:none;
+}
 
-content:"";
-
-position:absolute;
-
-width:250px;
-height:250px;
-
-background:
-radial-gradient(
-#06b6d4,
-transparent
-);
-
-top:-120px;
-right:-120px;
-
-opacity:.25;
+.game-content{
+ position:relative;
+ z-index:1;
 }
 
 .top{
-
-display:flex;
-
-justify-content:space-between;
-
-align-items:center;
-
-gap:10px;
-
-margin-bottom:25px;
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
+ margin-bottom:19px;
 }
 
-.top div{
+.stat{
+ background:rgba(255,255,255,.05);
+ padding:12px 14px;
+ border-radius:14px;
+ border:1px solid rgba(255,255,255,.09);
+ text-align:center;
+}
 
-background:
-rgba(255,255,255,.05);
+.stat small{
+ display:block;
+ color:var(--muted);
+ font-size:9px;
+ letter-spacing:1.5px;
+ font-weight:700;
+}
 
-padding:12px 18px;
+.stat strong{
+ display:block;
+ color:#67e8f9;
+ font-size:18px;
+ margin-top:3px;
+}
 
-border-radius:16px;
+.progress-area{margin-bottom:22px}
 
-border:
-1px solid rgba(255,255,255,.08);
+.progress-info{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ font-size:10px;
+ color:var(--muted);
+ margin-bottom:8px;
+}
 
-font-weight:700;
+.progress-track{
+ height:7px;
+ background:#ffffff12;
+ border-radius:20px;
+ overflow:hidden;
+}
 
-color:#67e8f9;
+.progress-fill{
+ width:0%;
+ height:100%;
+ background:linear-gradient(90deg,#06b6d4,#6366f1,#a855f7);
+ border-radius:20px;
+ transition:width .3s;
+}
 
-min-width:100px;
+.question-label{
+ display:inline-block;
+ color:var(--cyan);
+ background:#06b6d418;
+ border:1px solid #22d3ee33;
+ padding:6px 11px;
+ border-radius:30px;
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:1.5px;
+ margin-bottom:14px;
 }
 
 #q{
+ font-size:clamp(19px,3.5vw,27px);
+ line-height:1.55;
+ margin-bottom:20px;
+ color:#fff;
+ text-shadow:0 0 20px #38bdf833;
+ font-weight:700;
+ overflow-wrap:anywhere;
+}
 
-font-size:30px;
-
-line-height:1.5;
-
-margin-bottom:25px;
-
-color:#fff;
-
-text-shadow:
-0 0 20px #38bdf855;
+.options{
+ display:grid;
+ gap:12px;
 }
 
 .option{
-
-background:
-linear-gradient(
-135deg,
-#0f172a,
-#1e293b
-);
-
-padding:18px;
-
-margin-top:14px;
-
-border-radius:18px;
-
-cursor:pointer;
-
-font-size:18px;
-
-border:
-1px solid transparent;
-
-transition:.25s;
+ width:100%;
+ display:flex;
+ align-items:center;
+ gap:13px;
+ text-align:left;
+ background:linear-gradient(135deg,#0f172a,#1e293b);
+ padding:15px 17px;
+ border-radius:15px;
+ cursor:pointer;
+ color:#e2e8f0;
+ font-size:14px;
+ font-weight:500;
+ border:1px solid #ffffff12;
+ transition:transform .2s,border-color .2s,background .2s;
 }
 
-.option:hover{
-
-transform:
-translateX(8px);
-
-border-color:#22d3ee;
-
-background:
-linear-gradient(
-135deg,
-#0ea5e922,
-#1e293b
-);
-
-box-shadow:
-0 0 30px #06b6d433;
+.option:hover:not(:disabled){
+ transform:translateX(5px);
+ border-color:var(--cyan);
+ background:linear-gradient(135deg,#0ea5e922,#1e293b);
+ box-shadow:0 0 25px #06b6d422;
 }
 
-.correct{
-
-background:
-linear-gradient(
-135deg,
-#16a34a,
-#22c55e
-)!important;
-
-color:white;
+.option:disabled{
+ cursor:default;
+ opacity:1;
 }
 
-.wrong{
-
-background:
-linear-gradient(
-135deg,
-#dc2626,
-#ef4444
-)!important;
-
-color:white;
+.option-letter{
+ flex-shrink:0;
+ width:31px;
+ height:31px;
+ display:grid;
+ place-items:center;
+ border-radius:9px;
+ background:#ffffff10;
+ color:var(--cyan);
+ font-size:12px;
+ font-weight:800;
 }
 
-button{
-
-margin-top:20px;
-
-padding:14px 24px;
-
-border:none;
-
-border-radius:16px;
-
-background:
-linear-gradient(
-90deg,
-#06b6d4,
-#2563eb
-);
-
-color:white;
-
-font-weight:900;
-
-cursor:pointer;
-
-transition:.3s;
+.option.correct{
+ background:linear-gradient(135deg,#166534,#15803d)!important;
+ border-color:#4ade80!important;
+ color:white;
 }
 
-button:hover{
-
-transform:
-scale(1.05);
-
-box-shadow:
-0 0 35px #38bdf8;
+.option.wrong{
+ background:linear-gradient(135deg,#991b1b,#dc2626)!important;
+ border-color:#f87171!important;
+ color:white;
 }
 
-.previewBox{
-
-position:absolute;
-
-top:90px;
-
-left:0;
-right:0;
-
-background:
-rgba(2,6,23,.95);
-
-backdrop-filter:
-blur(20px);
-
-border:
-1px solid #38bdf855;
-
-max-height:350px;
-
-overflow:auto;
-
-padding:16px;
-
-border-radius:22px;
-
-display:none;
-
-z-index:999;
-}
-
-.previewItem{
-
-padding:12px;
-
-margin:10px 0;
-
-background:
-linear-gradient(
-90deg,
-#111827,
-#172554
-);
-
-border-radius:14px;
-
-cursor:pointer;
-
-font-size:14px;
-
-transition:.25s;
-}
-
-.previewItem:hover{
-
-transform:translateX(6px);
-
-background:
-linear-gradient(
-90deg,
-#0ea5e922,
-#1e293b
-);
+.option.correct .option-letter,
+.option.wrong .option-letter{
+ color:white;
+ background:#ffffff22;
 }
 
 #ansBox{
+ display:none;
+ margin-top:17px;
+ padding:15px;
+ border-radius:14px;
+ background:#22c55e13;
+ border:1px solid #22c55e55;
+ color:#86efac;
+ font-size:13px;
+ line-height:1.7;
+}
 
-margin-top:18px;
+#ansBox.show{display:block}
 
-font-size:18px;
+#ansBox.wrong-answer{
+ background:#ef444413;
+ border-color:#ef444455;
+ color:#fca5a5;
+}
 
-color:#22c55e;
+.actions{
+ display:flex;
+ flex-wrap:wrap;
+ gap:10px;
+ margin-top:22px;
+}
 
-text-shadow:
-0 0 15px #22c55e;
+.btn{
+ border:0;
+ border-radius:13px;
+ padding:12px 17px;
+ font-size:12px;
+ font-weight:800;
+ cursor:pointer;
+ transition:.2s;
+}
+
+.btn:hover{transform:translateY(-2px)}
+
+.primary{
+ color:#04111c;
+ background:linear-gradient(90deg,#22d3ee,#60a5fa);
+ box-shadow:0 0 24px #38bdf833;
+}
+
+.secondary{
+ color:#e2e8f0;
+ background:#ffffff0c;
+ border:1px solid #ffffff20;
+}
+
+.btn:disabled{
+ opacity:.4;
+ cursor:not-allowed;
+ transform:none;
+}
+
+.next-btn{
+ margin-left:auto;
+ min-width:140px;
+}
+
+.utility-row{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ margin-top:18px;
+}
+
+.utility-row p{
+ font-size:10px;
+ color:var(--muted);
+}
+
+.preview-wrap{position:relative}
+
+.preview-box{
+ position:absolute;
+ bottom:calc(100% + 12px);
+ right:0;
+ width:min(420px,90vw);
+ max-height:300px;
+ overflow-y:auto;
+ padding:12px;
+ border-radius:17px;
+ background:#020617f5;
+ border:1px solid #38bdf855;
+ box-shadow:0 12px 40px #0008;
+ display:none;
+ z-index:10;
+}
+
+.preview-box.show{display:block}
+
+.preview-title{
+ color:var(--cyan);
+ font-size:11px;
+ font-weight:800;
+ padding:8px;
+ letter-spacing:1px;
+}
+
+.preview-item{
+ width:100%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ text-align:left;
+ padding:11px;
+ margin:5px 0;
+ border:1px solid #ffffff12;
+ border-radius:11px;
+ background:#111827;
+ color:#e2e8f0;
+ font-size:11px;
+ cursor:pointer;
+}
+
+.preview-item:hover:not(:disabled){border-color:var(--cyan)}
+
+.preview-item.current{
+ border-color:var(--cyan);
+ background:#0e749022;
+}
+
+.preview-status{
+ flex-shrink:0;
+ color:var(--cyan);
+ font-size:10px;
+ font-weight:800;
 }
 
 .pop{
-
-position:fixed;
-
-top:30px;
-
-right:30px;
-
-padding:14px 20px;
-
-border-radius:14px;
-
-font-weight:900;
-
-box-shadow:
-0 0 30px rgba(0,0,0,.5);
-
-animation:fade .9s;
+ position:fixed;
+ top:20px;
+ right:20px;
+ padding:12px 17px;
+ border-radius:13px;
+ font-size:12px;
+ font-weight:800;
+ color:white;
+ background:#15803d;
+ box-shadow:0 12px 30px #0007;
+ z-index:200;
+ animation:popin .3s ease;
 }
 
-@keyframes fade{
-
-0%{
-opacity:0;
-transform:translateY(-20px);
+@keyframes popin{
+ from{opacity:0;transform:translateY(-12px)}
+ to{opacity:1;transform:translateY(0)}
 }
 
-50%{
-opacity:1;
+.overlay{
+ position:fixed;
+ inset:0;
+ background:#020617d9;
+ backdrop-filter:blur(9px);
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:18px;
+ z-index:100;
 }
 
-100%{
-opacity:0;
-transform:translateY(-40px);
+.overlay.show{display:flex}
+
+.modal{
+ width:100%;
+ max-width:450px;
+ max-height:90vh;
+ overflow-y:auto;
+ padding:28px;
+ text-align:center;
+ border-radius:25px;
+ background:linear-gradient(145deg,#111e35,#080f20);
+ border:1px solid #38bdf855;
+ box-shadow:0 0 70px #278dff25;
 }
 
+.modal-icon{font-size:48px;margin-bottom:12px}
+
+.modal h2{
+ font-size:27px;
+ font-weight:900;
+ margin-bottom:8px;
 }
 
-::-webkit-scrollbar{
-width:8px;
+.modal p{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.8;
 }
 
-::-webkit-scrollbar-thumb{
-background:#06b6d4;
-border-radius:20px;
+.final-score{
+ font-size:54px;
+ font-weight:900;
+ color:var(--cyan);
+ margin:14px 0;
+ text-shadow:0 0 25px #22d3ee55;
 }
 
-/* PHONE OPTIMIZED SIZE */
-
-.box{
-
-width:94%;
-
-max-width:520px;
-
-padding:18px;
-
-border-radius:22px;
-
+.final-stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:9px;
+ margin:20px 0;
 }
 
-.top{
-
-gap:6px;
-
-margin-bottom:16px;
-
+.final-stat{
+ padding:13px 7px;
+ border-radius:12px;
+ background:#ffffff09;
+ border:1px solid #ffffff12;
 }
 
-.top div{
-
-padding:8px 12px;
-
-font-size:13px;
-
-min-width:auto;
-
-border-radius:12px;
-
+.final-stat strong{
+ display:block;
+ font-size:20px;
+ color:#67e8f9;
 }
 
-#q{
-
-font-size:21px;
-
-line-height:1.45;
-
-margin-bottom:18px;
-
+.final-stat small{
+ display:block;
+ color:var(--muted);
+ font-size:9px;
+ margin-top:4px;
 }
 
-.option{
-
-padding:14px;
-
-font-size:15px;
-
-border-radius:14px;
-
-margin-top:10px;
-
+.modal .primary{
+ width:100%;
+ padding:15px;
+ margin-top:12px;
 }
 
-button{
-
-padding:11px 18px;
-
-font-size:14px;
-
-border-radius:12px;
-
+.seo-content{
+ margin:24px 0;
+ padding:22px;
+ border-radius:20px;
+ background:#0b1427d9;
+ border:1px solid #ffffff12;
 }
 
-.previewBox{
-
-top:72px;
-
-max-height:240px;
-
-padding:10px;
-
-border-radius:16px;
-
+.seo-content h2{
+ color:#67e8f9;
+ font-size:18px;
+ margin-bottom:10px;
 }
 
-.previewItem{
-
-padding:10px;
-
-font-size:12px;
-
-margin:6px 0;
-
+.seo-content h3{
+ color:#c4b5fd;
+ font-size:13px;
+ margin:16px 0 6px;
 }
 
-#ansBox{
-
-font-size:15px;
-
-margin-top:12px;
-
+.seo-content p{
+ color:#aab8ce;
+ font-size:12px;
+ line-height:1.9;
+ margin-bottom:9px;
 }
 
-.pop{
-
-top:14px;
-
-right:14px;
-
-padding:10px 14px;
-
-font-size:13px;
-
+.footer{
+ text-align:center;
+ color:#718096;
+ font-size:10px;
+ line-height:1.8;
+ padding:10px;
 }
 
-@media(max-width:480px){
-
-body{
-
-padding:10px;
-
-align-items:flex-start;
-
+.footer a{
+ color:#67e8f9;
+ text-decoration:none;
 }
 
-.box{
+.footer a:hover{text-decoration:underline}
 
-margin-top:12px;
-
+@media(max-width:600px){
+ body{padding:14px 10px}
+ .box{padding:17px;border-radius:21px}
+ .top{gap:6px;margin-bottom:15px}
+ .stat{padding:9px 5px}
+ .stat small{font-size:8px;letter-spacing:.8px}
+ .stat strong{font-size:15px}
+ #q{font-size:19px}
+ .option{padding:12px;font-size:13px}
+ .option-letter{width:28px;height:28px}
+ .actions{gap:8px}
+ .btn{padding:11px 13px;font-size:11px}
+ .next-btn{min-width:110px}
+ .utility-row{align-items:flex-start}
+ .utility-row p{max-width:130px}
+ .seo-content{padding:17px}
+ .modal{padding:22px}
 }
 
-#q{
-
-font-size:18px;
-
-}
-
-.option{
-
-font-size:14px;
-
-padding:12px;
-
-}
-
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  scroll-behavior:auto!important;
+  animation-duration:.01ms!important;
+  transition-duration:.01ms!important;
+ }
 }
 </style>
 </head>
 
 <body>
 
-<div class="box">
+<div class="page">
 
-<div class="top">
-<div id="sec">START</div>
-<div>Score: <span id="score">0</span></div>
-<div id="timer">⏳ 15</div>
+<header class="brand">
+ <div class="brand-name">QUIZEMPIRE / BRAIN ARENA</div>
+ <h1>🧠 Brain Quiz 2026</h1>
+ <p>50 Questions · IQ-Style Puzzles · Logic · Number Series · Reasoning</p>
+</header>
+
+<main class="box">
+<div class="game-content">
+
+ <div class="top">
+  <div class="stat">
+   <small>QUESTION</small>
+   <strong id="sec">1 / 50</strong>
+  </div>
+  <div class="stat">
+   <small>SCORE</small>
+   <strong id="score">0</strong>
+  </div>
+  <div class="stat">
+   <small>TIME LEFT</small>
+   <strong id="timer">⏳ 15</strong>
+  </div>
+ </div>
+
+ <div class="progress-area">
+  <div class="progress-info">
+   <span>QUIZ PROGRESS</span>
+   <span id="progressText">0% completed</span>
+  </div>
+  <div class="progress-track">
+   <div class="progress-fill" id="progressFill"></div>
+  </div>
+ </div>
+
+ <div class="question-label" id="category">BRAIN CHALLENGE</div>
+ <h2 id="q">Loading question...</h2>
+
+ <div class="options" id="opt"></div>
+
+ <div id="ansBox" role="status" aria-live="polite"></div>
+
+ <div class="actions">
+  <button class="btn secondary" id="skipBtn" type="button">SKIP →</button>
+  <button class="btn primary next-btn" id="nextBtn" type="button" disabled>NEXT QUESTION →</button>
+ </div>
+
+ <div class="utility-row">
+  <p>15 seconds per question. Correct answer = +1 point.</p>
+
+  <div class="preview-wrap">
+   <button class="btn secondary" id="previewBtn" type="button" aria-expanded="false">👁 PREVIEW</button>
+   <div class="preview-box" id="previewBox">
+    <div class="preview-title">QUESTION NAVIGATION</div>
+    <div id="previewList"></div>
+   </div>
+  </div>
+ </div>
+
+</div>
+</main>
+
+<section class="seo-content">
+ <h2>Play the Free Brain Quiz 2026</h2>
+
+ <p>
+  Welcome to the QuizEmpire Brain Quiz. Challenge yourself with
+  50 questions covering number series, logical reasoning,
+  coding-decoding, word relationships, patterns and basic maths.
+  Each question gives you 15 seconds to select an answer.
+ </p>
+
+ <h3>What is included in this brain quiz?</h3>
+ <p>
+  Test your reasoning skills with number sequences, alphabet
+  patterns, odd-one-out questions, clock problems, coding-decoding
+  puzzles and everyday logical questions.
+ </p>
+
+ <h3>How to play</h3>
+ <p>
+  Select one of the four available options before the timer ends.
+  Each correct answer earns one point. Incorrect answers and
+  unanswered questions earn zero points. Use Preview to navigate
+  through the questions.
+ </p>
+
+ <h3>Is this an official IQ test?</h3>
+ <p>
+  No. This is an informal entertainment and reasoning practice quiz.
+  Its score is not a scientifically validated IQ measurement or
+  a professional intelligence assessment.
+ </p>
+</section>
+
+<footer class="footer">
+ QUIZEMPIRE • BRAIN QUIZ 2026
+ <br>
+ <a href="index.html">Home</a>
+</footer>
+
 </div>
 
-<h2 id="q"></h2>
-<div id="opt"></div>
+<div class="overlay" id="resultOverlay">
+ <div class="modal">
+  <div class="modal-icon">🏆</div>
+  <h2 id="resultTitle">Quiz Completed!</h2>
+  <p id="resultDescription">You completed the Brain Quiz.</p>
 
-<div id="ansBox" style="margin-top:10px;color:#22c55e;font-weight:bold;"></div>
+  <div class="final-score" id="finalScore">0 / 50</div>
 
-<button onclick="togglePreview()">👁 Preview</button>
-<div class="previewBox" id="preview"></div>
+  <div class="final-stats">
+   <div class="final-stat">
+    <strong id="correctCount">0</strong>
+    <small>CORRECT</small>
+   </div>
+   <div class="final-stat">
+    <strong id="wrongCount">0</strong>
+    <small>INCORRECT</small>
+   </div>
+   <div class="final-stat">
+    <strong id="skippedCount">0</strong>
+    <small>SKIPPED</small>
+   </div>
+  </div>
 
+  <p id="percentageText">0% correct answers</p>
+  <button class="btn primary" id="restartBtn" type="button">↻ PLAY AGAIN</button>
+ </div>
 </div>
-
-<audio id="ok" src="https://assets.mixkit.co/active_storage/sfx/2018/2018-preview.mp3"></audio>
-<audio id="no" src="https://assets.mixkit.co/active_storage/sfx/2955/2955-preview.mp3"></audio>
 
 <script>
+"use strict";
 
-let quiz=[];
+/* ================= QUESTION BANK ================= */
 
-function add(sec,arr){
-arr.forEach(q=>{
-quiz.push({sec,q:q.q,o:q.o,c:q.c});
-});
+const rawQuiz = [
+
+{q:"Series: 2 4 8 16 ?",o:["32","24","20","36"],c:0},
+{q:"Odd one out?",o:["Apple","Banana","Mango","Car"],c:3},
+{q:"CAT = DBU then DOG = ?",o:["EPH","EOH","FPH","DPH"],c:0},
+{q:"Mirror time of 7:20?",o:["4:40","5:40","6:40","3:40"],c:0},
+{q:"A is taller than B, B taller than C. Who is shortest?",o:["C","A","B","None"],c:0},
+{q:"Series: 1 4 9 16 ?",o:["25","20","30","36"],c:0},
+{q:"Book : Read :: Food : ?",o:["Eat","Cook","Draw","Write"],c:0},
+{q:"Find the odd one out.",o:["Triangle","Circle","Square","Potato"],c:3},
+{q:"Series: A C E G ?",o:["I","J","H","K"],c:0},
+{q:"What is your father's brother called?",o:["Uncle","Cousin","Grandfather","Nephew"],c:0},
+{q:"3 6 12 24 ?",o:["48","42","54","36"],c:0},
+{q:"Coding: BAT = CBU. CAT = ?",o:["DBU","CAU","DAU","CBU"],c:0},
+{q:"What is the smaller clock angle at 3:00?",o:["90°","45°","60°","120°"],c:0},
+{q:"Pen : Write :: Knife : ?",o:["Cut","Eat","Draw","Read"],c:0},
+{q:"Series: Z X V T ?",o:["R","Q","S","P"],c:0},
+{q:"What is your brother's son called?",o:["Nephew","Uncle","Cousin","Brother"],c:0},
+{q:"Write LEFT in reverse order.",o:["TFEL","FELT","TLEF","LFET"],c:0},
+{q:"2 5 10 17 26 ?",o:["37","35","39","40"],c:0},
+{q:"Odd one out?",o:["Tiger","Lion","Cow","Leopard"],c:2},
+{q:"Series: 5 10 20 40 ?",o:["80","70","90","100"],c:0},
+{q:"Dog : Puppy :: Cat : ?",o:["Kitten","Cub","Kid","Baby"],c:0},
+{q:"Series: 64 32 16 8 ?",o:["4","2","6","3"],c:0},
+{q:"A person faces North and turns right. Which direction now?",o:["East","West","South","North"],c:0},
+{q:"Series: 7 14 28 ?",o:["56","42","70","48"],c:0},
+{q:"If A = 1, then Z = ?",o:["26","25","24","27"],c:0},
+{q:"Odd one out?",o:["Car","Bus","Train","Orange"],c:3},
+{q:"Series: 11 22 44 ?",o:["88","66","99","77"],c:0},
+{q:"What is the opposite of Morning?",o:["Night","Evening","Noon","Day"],c:0},
+{q:"Series: 100 90 80 ?",o:["70","60","75","85"],c:0},
+{q:"Series: B D F H ?",o:["J","K","L","I"],c:0},
+{q:"A boy's mother is his?",o:["Mother","Father","Brother","Uncle"],c:0},
+{q:"Series: 1 8 27 64 ?",o:["125","100","144","216"],c:0},
+{q:"Chair : Sit :: Bed : ?",o:["Sleep","Eat","Run","Read"],c:0},
+{q:"Series: 20 18 16 ?",o:["14","12","15","10"],c:0},
+{q:"Odd one out?",o:["Rose","Lily","Lotus","Chair"],c:3},
+{q:"Series: 4 12 36 ?",o:["108","72","144","84"],c:0},
+{q:"What is the opposite direction of East?",o:["West","North","South","Right"],c:0},
+{q:"Series: 6 12 24 ?",o:["48","36","42","54"],c:0},
+{q:"What is your father's father called?",o:["Grandfather","Brother","Uncle","Son"],c:0},
+{q:"Series: M O Q S ?",o:["U","V","T","W"],c:0},
+{q:"Coding: SUN = TVO. CAT = ?",o:["DBU","CBU","DAU","CAU"],c:0},
+{q:"Odd one out?",o:["Table","Chair","Bed","Apple"],c:3},
+{q:"Series: 81 27 9 ?",o:["3","6","1","12"],c:0},
+{q:"What day comes after Monday?",o:["Tuesday","Wednesday","Sunday","Friday"],c:0},
+{q:"Series: 13 26 52 ?",o:["104","78","96","110"],c:0},
+{q:"Series: A B D G ?",o:["K","J","I","L"],c:0},
+{q:"Doctor : Hospital :: Teacher : ?",o:["School","Book","Class","Exam"],c:0},
+{q:"Series: 9 18 36 ?",o:["72","54","81","63"],c:0},
+{q:"Series: 5 15 45 ?",o:["135","125","105","95"],c:0}
+];
+
+const quiz=rawQuiz.map((item,index)=>({
+ ...item,
+ category:getCategory(index)
+}));
+
+function getCategory(index){
+ if([0,5,10,17,19,21,23,26,28,31,33,35,37,39,42,44,47,48].includes(index)){
+  return "NUMBER SERIES";
+ }
+ if([2,11,40].includes(index))return "CODING & DECODING";
+ if([3,12].includes(index))return "CLOCK REASONING";
+ if([1,7,18,25,34,41].includes(index))return "ODD ONE OUT";
+ if([8,14,29,38,45].includes(index))return "LETTER SERIES";
+ if([6,13,20,32,46].includes(index))return "WORD RELATIONSHIP";
+ if([4,9,15,22,30,36,43].includes(index))return "LOGICAL REASONING";
+ return "BRAIN CHALLENGE";
 }
 
+/* ================= SHUFFLE OPTIONS ================= */
 
-/* ================= BRAIN QUIZ 25 REAL ================= */
-add("BRAIN QUIZ",[
-{
-q:"Series: 2 4 8 16 ?",
-o:["32","24","20","36"],
-c:0
-},
-{
-q:"Odd one out?",
-o:["Apple","Banana","Mango","Car"],
-c:3
-},
-{
-q:"CAT = DBU then DOG=?",
-o:["EPH","EOH","FPH","DPH"],
-c:0
-},
-{
-q:"Mirror time of 7:20?",
-o:["4:40","5:40","6:40","3:40"],
-c:0
-},
-{
-q:"A is taller than B, B taller than C. Shortest?",
-o:["C","A","B","None"],
-c:0
-},
-{
-q:"Series: 1 4 9 16 ?",
-o:["25","20","30","36"],
-c:0
-},
-{
-q:"Book:Read :: Food:?",
-o:["Eat","Cook","Draw","Write"],
-c:0
-},
-{
-q:"Find odd",
-o:["Triangle","Circle","Square","Potato"],
-c:3
-},
-{
-q:"Series: A C E G ?",
-o:["I","J","H","K"],
-c:0
-},
-{
-q:"Father's brother?",
-o:["Uncle","Cousin","Grandfather","Nephew"],
-c:0
-},
-{
-q:"3 6 12 24 ?",
-o:["48","42","54","36"],
-c:0
-},
-{
-q:"Coding: BAT=CBU CAT=?",
-o:["DBU","CAU","DAU","CBU"],
-c:0
-},
-{
-q:"Clock angle at 3?",
-o:["90°","45°","60°","120°"],
-c:0
-},
-{
-q:"Pen:Write :: Knife:?",
-o:["Cut","Eat","Draw","Read"],
-c:0
-},
-{
-q:"Series: Z X V T ?",
-o:["R","Q","S","P"],
-c:0
-},
-{
-q:"Brother's son?",
-o:["Nephew","Uncle","Cousin","Brother"],
-c:0
-},
-{
-q:"Mirror of LEFT?",
-o:["TFEL","FELT","TLEF","LFET"],
-c:0
-},
-{
-q:"2 5 10 17 26 ?",
-o:["37","35","39","40"],
-c:0
-},
-{
-q:"Odd one?",
-o:["Tiger","Lion","Cow","Leopard"],
-c:2
-},
-{
-q:"Series: 5 10 20 40 ?",
-o:["80","70","90","100"],
-c:0
-},
-{
-q:"Dog:Puppy :: Cat:?",
-o:["Kitten","Cub","Kid","Baby"],
-c:0
-},
-{
-q:"Series: 64 32 16 8 ?",
-o:["4","2","6","3"],
-c:0
-},
-{
-q:"A man faces North then right?",
-o:["East","West","South","North"],
-c:0
-},
-{
-q:"Series: 7 14 28 ?",
-o:["56","42","70","48"],
-c:0
-},
-{
-q:"If A=1 then Z=?",
-o:["26","25","24","27"],
-c:0
-},
-{
-q:"Odd one",
-o:["Car","Bus","Train","Orange"],
-c:3
-},
-{
-q:"Series: 11 22 44 ?",
-o:["88","66","99","77"],
-c:0
-},
-{
-q:"Morning opposite?",
-o:["Night","Evening","Noon","Day"],
-c:0
-},
-{
-q:"Series: 100 90 80 ?",
-o:["70","60","75","85"],
-c:0
-},
-{
-q:"Series: B D F H ?",
-o:["J","K","L","I"],
-c:0
-},
-{
-q:"Boy's mother?",
-o:["Female","Male","Brother","Father"],
-c:0
-},
-{
-q:"Series: 1 8 27 64 ?",
-o:["125","100","144","216"],
-c:0
-},
-{
-q:"Chair:Sit :: Bed:?",
-o:["Sleep","Eat","Run","Read"],
-c:0
-},
-{
-q:"Series: 20 18 16 ?",
-o:["14","12","15","10"],
-c:0
-},
-{
-q:"Odd one?",
-o:["Rose","Lily","Lotus","Chair"],
-c:3
-},
-{
-q:"Series: 4 12 36 ?",
-o:["108","72","144","84"],
-c:0
-},
-{
-q:"East opposite?",
-o:["West","North","South","Right"],
-c:0
-},
-{
-q:"Series: 6 12 24 ?",
-o:["48","36","42","54"],
-c:0
-},
-{
-q:"Father's father?",
-o:["Grandfather","Brother","Uncle","Son"],
-c:0
-},
-{
-q:"Series: M O Q S ?",
-o:["U","V","T","W"],
-c:0
-},
-{
-q:"Coding SUN=TVO CAT=?",
-o:["DBU","CBU","DAU","CAU"],
-c:0
-},
-{
-q:"Odd one?",
-o:["Table","Chair","Bed","Apple"],
-c:3
-},
-{
-q:"Series: 81 27 9 ?",
-o:["3","6","1","12"],
-c:0
-},
-{
-q:"Day after Monday?",
-o:["Tuesday","Wednesday","Sunday","Friday"],
-c:0
-},
-{
-q:"Series: 13 26 52 ?",
-o:["104","78","96","110"],
-c:0
-},
-{
-q:"Series: A B D G ?",
-o:["K","J","I","L"],
-c:0
-},
-{
-q:"Doctor:Hospital :: Teacher:?",
-o:["School","Book","Class","Exam"],
-c:0
-},
-{
-q:"Series: 9 18 36 ?",
-o:["72","54","81","63"],
-c:0
-},
-{
-q:"Series: 5 15 45 ?",
-o:["135","125","105","95"],
-c:0
-}
-]);
+function shuffleOptions(question){
+ const options=question.o.map((text,index)=>({
+  text,
+  correct:index===question.c
+ }));
 
+ for(let i=options.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [options[i],options[j]]=[options[j],options[i]];
+ }
 
-/* SHUFFLE */
-quiz.forEach(q=>{
-let correct=q.o[q.c];
-for(let i=q.o.length-1;i>0;i--){
-let j=Math.floor(Math.random()*i);
-[q.o[i],q.o[j]]=[q.o[j],q.o[i]];
-}
-q.c=q.o.indexOf(correct);
-});
-
-let i=0,score=0,timer,time=15;
-
-function load(){
-if(i>=quiz.length){
-document.body.innerHTML=`<h1>Finished</h1><h2>Score: ${score}</h2>`;
-return;
+ return {
+  ...question,
+  o:options.map(x=>x.text),
+  c:options.findIndex(x=>x.correct)
+ };
 }
 
-let q=quiz[i];
-document.getElementById("sec").innerText=q.sec;
-document.getElementById("q").innerText=q.q;
-document.getElementById("score").innerText=score;
+let questions=quiz.map(shuffleOptions);
 
-let box=document.getElementById("opt");
-box.innerHTML="";
+/* ================= GAME STATE ================= */
 
-q.o.forEach((op,idx)=>{
-let d=document.createElement("div");
-d.className="option";
-d.innerText=op;
-d.onclick=()=>check(idx);
-box.appendChild(d);
-});
+const TOTAL=questions.length;
+const TIME_LIMIT=15;
 
-startTimer();
+let current=0;
+let score=0;
+let correct=0;
+let wrong=0;
+let skipped=0;
+
+let timerId=null;
+let timeLeft=TIME_LIMIT;
+let locked=false;
+let completed=false;
+let autoAdvanceId=null;
+
+let answers=[];
+
+/*
+Status:
+unanswered | correct | wrong | skipped
+
+Each question can affect the score only once.
+*/
+
+function resetAnswers(){
+ answers=questions.map(()=>({
+  status:"unanswered",
+  selected:null
+ }));
+}
+
+/* ================= ELEMENTS ================= */
+
+const $=id=>document.getElementById(id);
+
+const questionEl=$("q");
+const optionsEl=$("opt");
+const answerEl=$("ansBox");
+const previewBox=$("previewBox");
+const previewList=$("previewList");
+
+/* ================= SOUND ================= */
+
+let soundOn=true;
+let audioContext=null;
+
+function playTone(frequency,duration=.1,type="sine"){
+ if(!soundOn)return;
+
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return;
+
+  audioContext=audioContext||new AC();
+
+  if(audioContext.state==="suspended"){
+   audioContext.resume();
+  }
+
+  const oscillator=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+
+  oscillator.type=type;
+  oscillator.frequency.value=frequency;
+
+  gain.gain.setValueAtTime(.07,audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+   .001,
+   audioContext.currentTime+duration
+  );
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime+duration);
+ }catch(error){}
+}
+
+function playCorrectSound(){
+ playTone(650,.12);
+ setTimeout(()=>playTone(900,.13),90);
+}
+
+function playWrongSound(){
+ playTone(180,.2,"triangle");
+}
+
+/* ================= HUD ================= */
+
+function updateHUD(){
+ $("score").textContent=score;
+ $("sec").textContent=(current+1)+" / "+TOTAL;
+
+ const answered=answers.filter(a=>a.status!=="unanswered").length;
+ const percentage=Math.round(answered/TOTAL*100);
+
+ $("progressFill").style.width=percentage+"%";
+ $("progressText").textContent=percentage+"% completed";
+}
+
+/* ================= TIMER ================= */
+
+function stopTimer(){
+ clearInterval(timerId);
+ timerId=null;
+}
+
+function updateTimer(){
+ $("timer").textContent="⏳ "+timeLeft;
+ $("timer").style.color=timeLeft<=5?"#f87171":"#67e8f9";
 }
 
 function startTimer(){
-clearInterval(timer);
-time=15;
-timer=setInterval(()=>{
-time--;
-document.getElementById("timer").innerText="⏳ "+time;
-if(time<=0) next();
-},1000);
+ stopTimer();
+ clearTimeout(autoAdvanceId);
+
+ timeLeft=TIME_LIMIT;
+ updateTimer();
+
+ if(answers[current].status!=="unanswered")return;
+
+ timerId=setInterval(()=>{
+  if(locked||completed)return;
+
+  timeLeft--;
+  updateTimer();
+
+  if(timeLeft<=0){
+   stopTimer();
+   handleTimeout();
+  }
+ },1000);
 }
 
-function pop(msg,color){
-let d=document.createElement("div");
-d.className="pop";
-d.style.background=color;
-d.innerText=msg;
-document.body.appendChild(d);
-setTimeout(()=>d.remove(),800);
+/* ================= LOAD QUESTION ================= */
+
+function loadQuestion(index){
+ if(completed)return;
+
+ stopTimer();
+ clearTimeout(autoAdvanceId);
+
+ current=Math.max(0,Math.min(index,TOTAL-1));
+ locked=false;
+
+ const q=questions[current];
+ const saved=answers[current];
+
+ $("category").textContent=q.category;
+ questionEl.textContent=q.q;
+
+ optionsEl.innerHTML="";
+ answerEl.textContent="";
+ answerEl.className="";
+
+ q.o.forEach((option,index)=>{
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="option";
+
+  const letter=document.createElement("span");
+  letter.className="option-letter";
+  letter.textContent=String.fromCharCode(65+index);
+
+  const text=document.createElement("span");
+  text.textContent=option;
+
+  button.append(letter,text);
+
+  button.addEventListener("click",()=>{
+   selectAnswer(index);
+  });
+
+  optionsEl.appendChild(button);
+ });
+
+ $("nextBtn").disabled=true;
+ $("nextBtn").textContent=
+  current===TOTAL-1?"VIEW RESULTS →":"NEXT QUESTION →";
+
+ $("skipBtn").disabled=false;
+
+ if(saved.status==="unanswered"){
+  startTimer();
+ }else{
+  locked=true;
+  timeLeft=0;
+  updateTimer();
+  showSavedAnswer(saved);
+ }
+
+ updateHUD();
+ renderPreview();
 }
 
-function check(ans){
+/* ================= SHOW SAVED ANSWER ================= */
 
-clearInterval(timer);
+function showSavedAnswer(saved){
+ const q=questions[current];
+ const buttons=optionsEl.querySelectorAll(".option");
 
-let q=quiz[i];
-let correctText=q.o[q.c];
+ buttons.forEach((button,index)=>{
+  button.disabled=true;
 
-let opt=document.querySelectorAll(".option");
+  if(index===q.c){
+   button.classList.add("correct");
+  }
 
-opt.forEach(o=>o.style.pointerEvents="none");
+  if(saved.selected===index&&saved.status==="wrong"){
+   button.classList.add("wrong");
+  }
+ });
 
-if(ans===q.c){
+ if(saved.status==="correct"){
+  answerEl.textContent="✓ Correct answer! "+q.o[q.c];
+  answerEl.className="show";
+ }else if(saved.status==="wrong"){
+  answerEl.textContent="Correct answer: "+q.o[q.c];
+  answerEl.className="show wrong-answer";
+ }else if(saved.status==="skipped"){
+  answerEl.textContent="Question skipped. Correct answer: "+q.o[q.c];
+  answerEl.className="show wrong-answer";
+ }
 
-score++;
-
-document.getElementById("ok").play();
-
-pop("+1 Correct ✔","green");
-
-opt[ans].classList.add("correct");
-
-}else{
-
-score--;
-
-document.getElementById("no").play();
-
-pop("-1 Wrong ❌","red");
-
-opt[ans].classList.add("wrong");
-
-opt[q.c].classList.add("correct");
-
+ $("nextBtn").disabled=false;
+ $("skipBtn").disabled=true;
 }
 
-document.getElementById("score").innerText=score;
+/* ================= ANSWER HANDLING ================= */
 
-/* show answer */
+function selectAnswer(selected){
+ if(locked||completed)return;
+ if(answers[current].status!=="unanswered")return;
 
-document.getElementById("ansBox").innerHTML=
-"✅ Correct Answer: "+correctText;
+ locked=true;
+ stopTimer();
 
-setTimeout(()=>{
+ const q=questions[current];
+ const buttons=optionsEl.querySelectorAll(".option");
 
-document.getElementById("ansBox").innerHTML="";
+ buttons.forEach(button=>button.disabled=true);
 
-i++;
+ if(selected===q.c){
+  score++;
+  correct++;
 
-load();
+  answers[current]={
+   status:"correct",
+   selected
+  };
 
-},1500);
+  buttons[selected].classList.add("correct");
 
+  answerEl.textContent="✓ Correct! Well done.";
+  answerEl.className="show";
+
+  playCorrectSound();
+  showToast("+1 CORRECT ✔","#15803d");
+
+ }else{
+  wrong++;
+
+  answers[current]={
+   status:"wrong",
+   selected
+  };
+
+  buttons[selected].classList.add("wrong");
+  buttons[q.c].classList.add("correct");
+
+  answerEl.textContent="Incorrect. Correct answer: "+q.o[q.c];
+  answerEl.className="show wrong-answer";
+
+  playWrongSound();
+  showToast("INCORRECT ANSWER","#b91c1c");
+ }
+
+ updateHUD();
+ renderPreview();
+
+ $("nextBtn").disabled=false;
+ $("skipBtn").disabled=true;
+
+ autoAdvanceId=setTimeout(()=>{
+  if(completed)return;
+
+  if(current<TOTAL-1){
+   loadQuestion(current+1);
+  }else{
+   finishQuiz();
+  }
+ },1400);
 }
 
-function togglePreview(){
+/* ================= SKIP / TIMEOUT ================= */
 
-let p=document.getElementById("preview");
+function skipQuestion(){
+ if(locked||completed)return;
+ if(answers[current].status!=="unanswered")return;
 
-if(p.style.display==="block"){
-p.style.display="none";
-return;
+ stopTimer();
+ locked=true;
+ skipped++;
+
+ answers[current]={
+  status:"skipped",
+  selected:null
+ };
+
+ showSavedAnswer(answers[current]);
+ updateHUD();
+ renderPreview();
 }
 
-p.style.display="block";
-p.innerHTML="";
+function handleTimeout(){
+ if(locked||completed)return;
 
-quiz.forEach((q,idx)=>{
+ locked=true;
+ skipped++;
 
-let d=document.createElement("div");
+ answers[current]={
+  status:"skipped",
+  selected:null
+ };
 
-d.className="previewItem";
+ showSavedAnswer(answers[current]);
 
-d.innerText=(idx+1)+". "+q.q;
+ answerEl.textContent=
+  "⏰ Time is up! Correct answer: "+questions[current].o[questions[current].c];
 
-d.onclick=()=>{
-i=idx;
-load();
-p.style.display="none";
-};
+ answerEl.className="show wrong-answer";
 
-p.appendChild(d);
+ updateHUD();
+ renderPreview();
+ showToast("TIME'S UP!","#b45309");
 
+ autoAdvanceId=setTimeout(()=>{
+  if(completed)return;
+
+  if(current<TOTAL-1){
+   loadQuestion(current+1);
+  }else{
+   finishQuiz();
+  }
+ },1400);
+}
+
+/* ================= NEXT QUESTION ================= */
+
+function nextQuestion(){
+ if(completed)return;
+ if(answers[current].status==="unanswered")return;
+
+ clearTimeout(autoAdvanceId);
+
+ if(current===TOTAL-1){
+  finishQuiz();
+ }else{
+  loadQuestion(current+1);
+ }
+}
+
+function skipToNext(){
+ if(completed)return;
+
+ if(answers[current].status==="unanswered"){
+  skipQuestion();
+ }
+
+ clearTimeout(autoAdvanceId);
+
+ if(current===TOTAL-1){
+  finishQuiz();
+ }else{
+  loadQuestion(current+1);
+ }
+}
+
+/* ================= PREVIEW ================= */
+
+function renderPreview(){
+ previewList.innerHTML="";
+
+ questions.forEach((q,index)=>{
+  const item=document.createElement("button");
+  item.type="button";
+  item.className="preview-item";
+
+  if(index===current)item.classList.add("current");
+
+  const title=document.createElement("span");
+  title.textContent=(index+1)+". "+q.q;
+
+  const status=document.createElement("span");
+  status.className="preview-status";
+
+  const answer=answers[index];
+
+  if(answer.status==="correct"){
+   status.textContent="✓";
+  }else if(answer.status==="wrong"){
+   status.textContent="✕";
+  }else if(answer.status==="skipped"){
+   status.textContent="SKIP";
+  }else{
+   status.textContent="OPEN";
+  }
+
+  item.append(title,status);
+
+  item.addEventListener("click",()=>{
+   closePreview();
+   loadQuestion(index);
+  });
+
+  previewList.appendChild(item);
+ });
+}
+
+function openPreview(){
+ previewBox.classList.add("show");
+ $("previewBtn").setAttribute("aria-expanded","true");
+ renderPreview();
+}
+
+function closePreview(){
+ previewBox.classList.remove("show");
+ $("previewBtn").setAttribute("aria-expanded","false");
+}
+
+$("previewBtn").addEventListener("click",()=>{
+ if(previewBox.classList.contains("show")){
+  closePreview();
+ }else{
+  openPreview();
+ }
 });
 
+document.addEventListener("click",e=>{
+ if(!e.target.closest(".preview-wrap")){
+  closePreview();
+ }
+});
+
+/* ================= FINAL RESULT ================= */
+
+function finishQuiz(){
+ if(completed)return;
+
+ completed=true;
+ stopTimer();
+ clearTimeout(autoAdvanceId);
+ closePreview();
+
+ // Any questions left unanswered are counted as skipped.
+ answers.forEach(answer=>{
+  if(answer.status==="unanswered"){
+   answer.status="skipped";
+   skipped++;
+  }
+ });
+
+ updateHUD();
+
+ const percentage=Math.round((correct/TOTAL)*100);
+
+ $("finalScore").textContent=score+" / "+TOTAL;
+ $("correctCount").textContent=correct;
+ $("wrongCount").textContent=wrong;
+ $("skippedCount").textContent=skipped;
+
+ $("percentageText").textContent=
+  percentage+"% correct answers";
+
+ let title="Challenge Complete!";
+ let description="You completed the Brain Quiz.";
+
+ if(percentage>=80){
+  title="Outstanding Performance!";
+  description="Excellent work! You solved most of the challenges.";
+ }else if(percentage>=60){
+  title="Great Effort!";
+  description="Nice work! Keep building your reasoning skills.";
+ }else if(percentage>=40){
+  title="Good Try!";
+  description="Keep practising your logic and number patterns.";
+ }else{
+  title="Keep Challenging Yourself!";
+  description="Every attempt is a chance to practise and learn.";
+ }
+
+ $("resultTitle").textContent=title;
+ $("resultDescription").textContent=description;
+
+ $("resultOverlay").classList.add("show");
+ $("resultOverlay").setAttribute("aria-hidden","false");
+
+ playTone(750,.25);
 }
-  
-load();
+
+/* ================= RESTART ================= */
+
+function restartQuiz(){
+ stopTimer();
+ clearTimeout(autoAdvanceId);
+
+ current=0;
+ score=0;
+ correct=0;
+ wrong=0;
+ skipped=0;
+ completed=false;
+ locked=false;
+
+ questions=quiz.map(shuffleOptions);
+
+ resetAnswers();
+
+ $("resultOverlay").classList.remove("show");
+ $("resultOverlay").setAttribute("aria-hidden","true");
+
+ loadQuestion(0);
+}
+
+/* ================= TOAST ================= */
+
+function showToast(message,color){
+ const old=document.querySelector(".pop");
+ if(old)old.remove();
+
+ const toast=document.createElement("div");
+ toast.className="pop";
+ toast.textContent=message;
+ toast.style.background=color;
+
+ document.body.appendChild(toast);
+
+ setTimeout(()=>toast.remove(),1100);
+}
+
+/* ================= KEYBOARD SHORTCUTS ================= */
+
+document.addEventListener("keydown",e=>{
+ if(completed)return;
+
+ if(e.key==="Escape"){
+  closePreview();
+  return;
+ }
+
+ if(previewBox.classList.contains("show"))return;
+ if(locked)return;
+
+ const key=e.key.toLowerCase();
+
+ if(["1","2","3","4"].includes(key)){
+  selectAnswer(Number(key)-1);
+ }
+});
+
+/* ================= BUTTON EVENTS ================= */
+
+$("nextBtn").addEventListener("click",nextQuestion);
+$("skipBtn").addEventListener("click",skipToNext);
+$("restartBtn").addEventListener("click",restartQuiz);
+
+/* ================= START ================= */
+
+resetAnswers();
+loadQuestion(0);
 
 </script>
 
