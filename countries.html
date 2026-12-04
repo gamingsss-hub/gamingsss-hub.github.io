@@ -1,577 +1,568 @@
+
 <!DOCTYPE html>
-
-<html>
-
+<html lang="en">
 <head>
-
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10051e">
 
-<meta
-name="viewport"
-content="width=device-width,initial-scale=1">
+<title>CountryVerse | Explore the World Through Quizzes - QuizEmpire</title>
+<meta name="description" content="Explore the world with CountryVerse by QuizEmpire. Play country quizzes, test your geography knowledge and take on the Daily Challenge.">
+<meta name="keywords" content="CountryVerse, country quiz, geography quiz, world quiz, India quiz, USA quiz, Japan quiz, QuizEmpire">
+<meta name="robots" content="index, follow">
 
-<title>
-
-CountryVerse | QuizEmpire
-
-</title>
-
-<link
-href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;900&display=swap"
-rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-
-*{
-
-margin:0;
-
-padding:0;
-
-box-sizing:border-box;
-
-font-family:Poppins,sans-serif;
-
+:root{
+  --bg:#0b0615;
+  --panel:rgba(255,255,255,.055);
+  --border:rgba(255,255,255,.10);
+  --pink:#ff43d0;
+  --cyan:#00e5ff;
+  --purple:#9b5cff;
+  --muted:#aaa3b8;
 }
 
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+html{scroll-behavior:smooth}
+
 body{
+  min-height:100vh;
+  overflow-x:hidden;
+  color:#fff;
+  background:
+    radial-gradient(ellipse at 15% 5%,rgba(151,40,255,.20),transparent 35%),
+    radial-gradient(ellipse at 90% 35%,rgba(0,210,255,.10),transparent 30%),
+    linear-gradient(135deg,#10051e,#170728 50%,#080411);
+}
 
-background:
-
-linear-gradient(
-135deg,
-#120022,
-#190033,
-#23003f,
-#060014
-);
-
-color:white;
-
-overflow-x:hidden;
-
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.16;
+  background-image:radial-gradient(rgba(255,255,255,.35) .7px,transparent .7px);
+  background-size:28px 28px;
+  z-index:-1;
 }
 
 .container{
+  width:min(1400px,92%);
+  margin:auto;
+}
 
-width:90%;
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:24px 0;
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
 
-max-width:1500px;
+.brand{
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:1px;
+  background:linear-gradient(90deg,var(--pink),var(--cyan));
+  -webkit-background-clip:text;
+  color:transparent;
+}
 
-margin:auto;
+.nav-tag{
+  color:#d4c8e5;
+  font-size:12px;
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.04);
+  padding:9px 15px;
+  border-radius:30px;
+}
 
-padding:40px;
+.hero{
+  text-align:center;
+  padding:75px 15px 45px;
+}
 
+.hero-icon{
+  font-size:55px;
+  display:block;
+  margin-bottom:12px;
+  filter:drop-shadow(0 0 22px rgba(0,229,255,.35));
 }
 
 .logo{
-
-font-size:85px;
-
-font-weight:900;
-
-text-align:center;
-
-background:
-
-linear-gradient(
-90deg,
-#ff4dff,
-#00e6ff
-);
-
--webkit-background-clip:text;
-
-color:transparent;
-
+  font-size:clamp(42px,8vw,85px);
+  line-height:1.15;
+  font-weight:900;
+  letter-spacing:-3px;
+  background:linear-gradient(90deg,#ff4bd8,#b46aff,#00e5ff);
+  -webkit-background-clip:text;
+  color:transparent;
 }
 
 .sub{
+  color:#c9bfd5;
+  font-size:clamp(14px,2vw,18px);
+  margin-top:17px;
+  font-weight:400;
+}
 
-text-align:center;
+.hero-label{
+  display:inline-block;
+  margin-top:25px;
+  padding:9px 17px;
+  border:1px solid rgba(0,229,255,.22);
+  background:rgba(0,229,255,.06);
+  color:#9af4ff;
+  border-radius:30px;
+  font-size:11px;
+  letter-spacing:2px;
+  font-weight:600;
+}
 
-margin-top:10px;
+.stats{
+  display:flex;
+  justify-content:center;
+  gap:14px;
+  flex-wrap:wrap;
+  margin:10px auto 35px;
+}
 
-color:#ddd;
+.stat{
+  padding:13px 22px;
+  background:rgba(255,255,255,.045);
+  border:1px solid var(--border);
+  border-radius:16px;
+  min-width:135px;
+}
 
-font-size:18px;
+.stat strong{
+  display:block;
+  font-size:22px;
+  color:var(--cyan);
+}
 
+.stat span{
+  color:var(--muted);
+  font-size:11px;
+}
+
+.search-wrap{
+  max-width:650px;
+  margin:0 auto;
+  position:relative;
+}
+
+.search-icon{
+  position:absolute;
+  left:21px;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:19px;
+  pointer-events:none;
 }
 
 .search{
+  width:100%;
+  padding:19px 22px 19px 57px;
+  background:rgba(255,255,255,.075);
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:18px;
+  color:white;
+  font-size:15px;
+  outline:none;
+  transition:.3s;
+  backdrop-filter:blur(15px);
+}
 
-width:100%;
+.search:focus{
+  border-color:var(--cyan);
+  box-shadow:0 0 25px rgba(0,229,255,.12);
+}
 
-max-width:850px;
+.search::placeholder{color:#958ba5}
 
-display:block;
+.section-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin:45px 0 22px;
+}
 
-margin:35px auto;
+.section-title{
+  font-size:25px;
+  font-weight:800;
+}
 
-padding:22px;
+.section-title span{
+  color:var(--cyan);
+}
 
-border:none;
-
-outline:none;
-
-border-radius:60px;
-
-background:
-
-rgba(255,255,255,.08);
-
-color:white;
-
-font-size:18px;
-
-backdrop-filter:
-
-blur(20px);
-
+.section-note{
+  color:var(--muted);
+  font-size:12px;
 }
 
 .cards{
-
-display:grid;
-
-grid-template-columns:
-
-repeat(
-auto-fit,
-minmax(290px,1fr)
-);
-
-gap:30px;
-
-margin-top:40px;
-
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(245px,1fr));
+  gap:22px;
 }
 
 .card{
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+  padding:30px 22px 26px;
+  border-radius:25px;
+  border:1px solid var(--border);
+  background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.025));
+  backdrop-filter:blur(16px);
+  transition:transform .3s,border-color .3s,box-shadow .3s;
+}
 
-background:
-
-rgba(255,255,255,.07);
-
-backdrop-filter:
-
-blur(20px);
-
-padding:45px;
-
-border-radius:35px;
-
-text-align:center;
-
-transition:.4s;
-
+.card::before{
+  content:"";
+  position:absolute;
+  width:180px;
+  height:180px;
+  top:-115px;
+  right:-90px;
+  background:var(--glow,rgba(0,229,255,.18));
+  filter:blur(65px);
+  border-radius:50%;
+  pointer-events:none;
 }
 
 .card:hover{
-
-transform:
-
-translateY(-10px);
-
-box-shadow:
-
-0 0 70px
-
-rgba(255,0,255,.35);
-
+  transform:translateY(-8px);
+  border-color:rgba(0,229,255,.42);
+  box-shadow:0 15px 45px rgba(0,0,0,.28),0 0 25px rgba(0,229,255,.08);
 }
 
 .flag{
-
-font-size:90px;
-
+  font-size:66px;
+  line-height:1.3;
+  margin-bottom:9px;
+  transition:transform .3s;
 }
 
+.card:hover .flag{transform:scale(1.12)}
+
 .code{
-
-font-size:55px;
-
-font-weight:900;
-
-color:#00e5ff;
-
+  font-size:37px;
+  line-height:1.2;
+  font-weight:900;
+  color:var(--cyan);
+  letter-spacing:3px;
 }
 
 .country{
+  font-size:19px;
+  font-weight:600;
+  margin-top:7px;
+}
 
-font-size:30px;
-
-margin-top:10px;
-
+.card-desc{
+  color:var(--muted);
+  font-size:11px;
+  margin-top:5px;
 }
 
 .play{
-
-display:inline-block;
-
-margin-top:22px;
-
-padding:14px 36px;
-
-border-radius:999px;
-
-background:
-
-linear-gradient(
-90deg,
-#ff00aa,
-#00e5ff
-);
-
-color:white;
-
-text-decoration:none;
-
-font-weight:700;
-
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  margin-top:20px;
+  padding:12px 32px;
+  border-radius:50px;
+  background:linear-gradient(100deg,#ff28b9,#a34dff,#00cfea);
+  color:white;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:1px;
+  transition:.25s;
+  box-shadow:0 5px 22px rgba(190,50,255,.17);
 }
 
-</style>
+.play:hover{
+  transform:scale(1.05);
+  box-shadow:0 7px 27px rgba(0,229,255,.23);
+}
 
+.empty{
+  display:none;
+  text-align:center;
+  padding:50px 15px;
+  color:var(--muted);
+  border:1px dashed var(--border);
+  border-radius:20px;
+  margin-top:20px;
+}
+
+.empty strong{
+  display:block;
+  font-size:20px;
+  color:white;
+  margin-bottom:7px;
+}
+
+.challenge{
+  position:relative;
+  overflow:hidden;
+  margin:65px 0 35px;
+  padding:50px 25px;
+  text-align:center;
+  border:1px solid rgba(255,75,216,.20);
+  border-radius:30px;
+  background:
+    radial-gradient(ellipse at 10% 50%,rgba(255,0,170,.16),transparent 40%),
+    radial-gradient(ellipse at 90% 50%,rgba(0,229,255,.15),transparent 40%),
+    rgba(255,255,255,.045);
+}
+
+.challenge-icon{
+  font-size:45px;
+  margin-bottom:10px;
+}
+
+.challenge h2{
+  font-size:clamp(25px,4vw,35px);
+  font-weight:900;
+}
+
+.challenge p{
+  color:#c4b8d2;
+  margin-top:12px;
+  font-size:14px;
+}
+
+.challenge .play{margin-top:24px}
+
+.footer{
+  text-align:center;
+  padding:30px 10px 35px;
+  color:#80768f;
+  font-size:12px;
+  border-top:1px solid rgba(255,255,255,.07);
+}
+
+.footer span{color:var(--cyan)}
+
+@media(max-width:600px){
+  .container{width:92%}
+  .navbar{padding:18px 0}
+  .brand{font-size:19px}
+  .nav-tag{font-size:10px;padding:7px 10px}
+  .hero{padding:55px 5px 30px}
+  .logo{letter-spacing:-2px}
+  .hero-icon{font-size:43px}
+  .stats{gap:8px}
+  .stat{min-width:105px;padding:11px 13px}
+  .stat strong{font-size:19px}
+  .section-head{align-items:flex-start;flex-direction:column}
+  .section-title{font-size:22px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .card{padding:22px 10px;border-radius:19px}
+  .flag{font-size:48px}
+  .code{font-size:29px}
+  .country{font-size:14px;min-height:42px}
+  .card-desc{font-size:10px}
+  .play{padding:10px 20px;font-size:11px;margin-top:14px}
+  .challenge{padding:38px 17px;margin-top:45px}
+  .challenge p{font-size:12px}
+}
+
+@media(max-width:350px){
+  .cards{grid-template-columns:1fr}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
+}
+</style>
 </head>
 
 <body>
-
 <div class="container">
 
-<div class="logo">
-
-🌍 COUNTRYVERSE
-
-</div>
-
-<div class="sub">
-
-Travel The World Through Quizzes
-
-</div>
-
-<input
-
-class="search"
-
-placeholder="🔍 Search Country">
-
-<div class="cards">
-
-<div class="card">
-
-<div class="flag">🇮🇳</div>
-
-<div class="code">IN</div>
-
-<div class="country">
-
-India
-
-</div>
-
-<a
-href="indiaquiz.html"
-class="play">
-
-PLAY
-
-</a>
-
-</div>
-
-<div class="card">
-
-<div class="flag">🇺🇸</div>
-
-<div class="code">US</div>
-
-<div class="country">
-
-USA
-
-</div>
-
-<a
-href="usaquiz.html"
-class="play">
-
-PLAY
-
-</a>
-
-</div>
-
-<div class="card">
-
-<div class="flag">🇯🇵</div>
-
-<div class="code">JP</div>
-
-<div class="country">
-
-Japan
-
-</div>
-
-<a
-href="japanquiz.html"
-class="play">
-
-PLAY
-
-</a>
-
-</div>
-
-<div class="card">
-
-<div class="flag">🇫🇷</div>
-
-<div class="code">FR</div>
-
-<div class="country">
-
-France
-
-</div>
-
-<a
-href="francequiz.html"
-class="play">
-
-PLAY
-
-</a>
-
-</div>
-
-<div class="card">
-
-<div class="flag">🇩🇪</div>
-
-<div class="code">DE</div>
-
-<div class="country">
-
-Germany
-
-</div>
-
-<a
-href="germanyquiz.html"
-class="play">
-
-PLAY
-
-</a>
-
-</div>
-
-<div class="card">
-
-<div class="flag">🇬🇧</div>
-
-<div class="code">UK</div>
-
-<div class="country">
-
-United Kingdom
-
-</div>
-
-<a
-href="ukquiz.html"
-class="play">
-
-PLAY
-
-</a>
-
-</div>
-
-<div class="card">
-
-<div class="flag">🇰🇷</div>
-
-<div class="code">KR</div>
-
-<div class="country">
-
-South Korea
-
-</div>
-
-<a
-href="koreaquiz.html"
-class="play">
-
-PLAY
-
-</a>
-
-</div>
-
-<div class="card">
-
-<div class="flag">🇧🇷</div>
-
-<div class="code">BR</div>
-
-<div class="country">
-
-Brazil
-
-</div>
-
-<a
-href="brazilquiz.html"
-class="play">
-
-PLAY
-
-</a>
-
-</div>
-
+  <nav class="navbar">
+    <div class="brand">QUIZEMPIRE</div>
+    <div class="nav-tag">🌍 WORLD QUIZ EXPERIENCE</div>
+  </nav>
+
+  <header class="hero">
+    <span class="hero-icon">🌍</span>
+    <h1 class="logo">COUNTRYVERSE</h1>
+    <p class="sub">Travel The World Through Quizzes</p>
+    <div class="hero-label">EXPLORE • LEARN • CHALLENGE YOURSELF</div>
+  </header>
+
+  <div class="stats">
+    <div class="stat">
+      <strong id="countryCount">08</strong>
+      <span>COUNTRIES</span>
+    </div>
+    <div class="stat">
+      <strong>01</strong>
+      <span>DAILY CHALLENGE</span>
+    </div>
+    <div class="stat">
+      <strong>∞</strong>
+      <span>KNOWLEDGE</span>
+    </div>
   </div>
 
-<br><br>
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input
+      type="search"
+      class="search"
+      id="countrySearch"
+      placeholder="Search your country..."
+      aria-label="Search countries"
+      autocomplete="off"
+    >
+  </div>
 
-<div
-style="
+  <div class="section-head">
+    <h2 class="section-title">Explore <span>Countries</span></h2>
+    <p class="section-note" id="resultCount">Showing 8 countries</p>
+  </div>
 
-background:
-rgba(255,255,255,.06);
+  <main class="cards" id="countryCards">
 
-padding:50px;
+    <article class="card" data-country="india in">
+      <div class="flag">🇮🇳</div>
+      <div class="code">IN</div>
+      <h3 class="country">India</h3>
+      <p class="card-desc">Discover the land of diversity</p>
+      <a href="indiaquiz.html" class="play">PLAY NOW →</a>
+    </article>
 
-border-radius:35px;
+    <article class="card" data-country="usa united states america us">
+      <div class="flag">🇺🇸</div>
+      <div class="code">US</div>
+      <h3 class="country">USA</h3>
+      <p class="card-desc">Explore the United States</p>
+      <a href="usaquiz.html" class="play">PLAY NOW →</a>
+    </article>
 
-text-align:center;
+    <article class="card" data-country="japan jp">
+      <div class="flag">🇯🇵</div>
+      <div class="code">JP</div>
+      <h3 class="country">Japan</h3>
+      <p class="card-desc">Discover the land of the rising sun</p>
+      <a href="japanquiz.html" class="play">PLAY NOW →</a>
+    </article>
 
-">
+    <article class="card" data-country="france fr">
+      <div class="flag">🇫🇷</div>
+      <div class="code">FR</div>
+      <h3 class="country">France</h3>
+      <p class="card-desc">Explore art, history and culture</p>
+      <a href="francequiz.html" class="play">PLAY NOW →</a>
+    </article>
 
-<h1>
+    <article class="card" data-country="germany de">
+      <div class="flag">🇩🇪</div>
+      <div class="code">DE</div>
+      <h3 class="country">Germany</h3>
+      <p class="card-desc">Discover the heart of Europe</p>
+      <a href="germanyquiz.html" class="play">PLAY NOW →</a>
+    </article>
 
-🔥 Daily Challenge
+    <article class="card" data-country="united kingdom uk great britain england">
+      <div class="flag">🇬🇧</div>
+      <div class="code">UK</div>
+      <h3 class="country">United Kingdom</h3>
+      <p class="card-desc">Explore British history and culture</p>
+      <a href="ukquiz.html" class="play">PLAY NOW →</a>
+    </article>
 
-</h1>
+    <article class="card" data-country="south korea korea kr">
+      <div class="flag">🇰🇷</div>
+      <div class="code">KR</div>
+      <h3 class="country">South Korea</h3>
+      <p class="card-desc">Discover the world of Korea</p>
+      <a href="koreaquiz.html" class="play">PLAY NOW →</a>
+    </article>
 
-<br>
+    <article class="card" data-country="brazil br">
+      <div class="flag">🇧🇷</div>
+      <div class="code">BR</div>
+      <h3 class="country">Brazil</h3>
+      <p class="card-desc">Explore the spirit of South America</p>
+      <a href="brazilquiz.html" class="play">PLAY NOW →</a>
+    </article>
 
-<p>
+  </main>
 
-Play 10 random country questions and unlock rewards.
+  <div class="empty" id="emptyState" role="status">
+    <strong>🌎 No country found</strong>
+    Try searching with another country name.
+  </div>
 
-</p>
+  <section class="challenge">
+    <div class="challenge-icon">🔥</div>
+    <h2>Daily Challenge</h2>
+    <p>Play 10 random country questions and unlock rewards.</p>
+    <a href="challenge.html" class="play">START CHALLENGE →</a>
+  </section>
 
-<br>
-
-<a
-
-href="challenge.html"
-
-class="play">
-
-START
-
-</a>
-
-</div>
-
-<br><br>
-
-<div
-style="
-
-text-align:center;
-
-color:#aaa;
-
-font-size:18px;
-
-padding:50px;
-
-">
-
-© 2026 QuizEmpire • Explore The World
-
-</div>
+  <footer class="footer">
+    © 2026 <span>QuizEmpire</span> • CountryVerse
+    <br><br>
+    Explore the world. One quiz at a time.
+  </footer>
 
 </div>
 
 <script>
+const searchInput = document.getElementById("countrySearch");
+const cards = [...document.querySelectorAll(".card")];
+const emptyState = document.getElementById("emptyState");
+const resultCount = document.getElementById("resultCount");
+const countryCount = document.getElementById("countryCount");
 
-const search=
+function filterCountries(){
+  const value = searchInput.value.trim().toLowerCase();
+  let visible = 0;
 
-document.querySelector(
+  cards.forEach(card => {
+    const searchableText = (
+      card.dataset.country + " " + card.innerText
+    ).toLowerCase();
 
-".search"
+    const matched = searchableText.includes(value);
 
-);
+    card.hidden = !matched;
 
-const cards=
+    if(matched) visible++;
+  });
 
-document.querySelectorAll(
-
-".card"
-
-);
-
-search.addEventListener(
-
-"keyup",
-
-()=>{
-
-let value=
-
-search.value
-
-.toLowerCase();
-
-cards.forEach(
-
-card=>{
-
-if(
-
-card.innerText
-
-.toLowerCase()
-
-.includes(
-
-value
-
-)
-
-){
-
-card.style.display=
-
-"block";
-
+  emptyState.style.display = visible === 0 ? "block" : "none";
+  resultCount.textContent = `Showing ${visible} of ${cards.length} countries`;
 }
 
-else{
+searchInput.addEventListener("input", filterCountries);
 
-card.style.display=
-
-"none";
-
-}
-
-});
-
-}
-
-);
-
+countryCount.textContent = String(cards.length).padStart(2,"0");
 </script>
-
 </body>
-
 </html>
