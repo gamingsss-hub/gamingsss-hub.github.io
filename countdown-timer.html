@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,16 +7,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#08050d">
 
-<title>Online Countdown Timer – Free Timer | Toolora AI</title>
-<meta name="description" content="Use Toolora AI's free online countdown timer. Set custom hours, minutes and seconds, create event countdowns, pause, resume and reset your timer.">
-<meta name="keywords" content="countdown timer, online timer, free timer, stopwatch, event countdown, Toolora AI">
+<title>Online Countdown Timer – Free Focus Timer | Toolora AI</title>
+<meta name="description" content="Use Toolora AI's premium free countdown timer. Set custom hours, minutes and seconds, track event countdowns, use focus presets, pause, resume and reset.">
+<meta name="keywords" content="countdown timer, online timer, free timer, focus timer, study timer, event countdown, Toolora AI">
 <meta name="author" content="Toolora AI">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://gamingsss-hub.github.io/countdown-timer.html">
 <link rel="icon" href="favicon.png">
 
-<meta property="og:title" content="Free Countdown Timer | Toolora AI">
-<meta property="og:description" content="Set a countdown timer with hours, minutes and seconds.">
+<meta property="og:title" content="Premium Countdown Timer | Toolora AI">
+<meta property="og:description" content="A free premium countdown and focus timer with custom time, event countdown and progress tracking.">
 <meta property="og:url" content="https://gamingsss-hub.github.io/countdown-timer.html">
 <meta property="og:type" content="website">
 
@@ -23,808 +24,1207 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Toolora AI Countdown Timer",
+  "url":"https://gamingsss-hub.github.io/countdown-timer.html",
+  "applicationCategory":"UtilitiesApplication",
+  "operatingSystem":"Any",
+  "description":"Free online countdown timer with custom time, focus presets, event countdown, pause, resume and reset features.",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
+}
+</script>
+
 <style>
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Outfit',sans-serif;
+:root{
+  --bg:#08050d;
+  --card:#15101e;
+  --card2:#1c1428;
+  --red:#ff3155;
+  --purple:#9655ff;
+  --pink:#ff7896;
+  --muted:#a99fb4;
+  --white:#fff;
+  --border:rgba(255,255,255,.09);
+  --success:#65e6ad;
 }
 
-:root{
---bg:#08050d;
---card:#15101e;
---red:#ff3155;
---purple:#9655ff;
---muted:#a99fb4;
---border:rgba(255,255,255,.09);
-}
+*{margin:0;padding:0;box-sizing:border-box}
 
 body{
-min-height:100vh;
-padding:22px 15px 55px;
-color:white;
-background:
-radial-gradient(ellipse at 10% 5%,rgba(255,49,85,.13),transparent 35%),
-radial-gradient(ellipse at 90% 20%,rgba(150,85,255,.15),transparent 35%),
-var(--bg);
+  min-height:100vh;
+  padding:20px 15px 50px;
+  color:var(--white);
+  font-family:'Outfit',sans-serif;
+  background:
+    radial-gradient(ellipse at 8% 5%,rgba(255,49,85,.15),transparent 35%),
+    radial-gradient(ellipse at 92% 15%,rgba(150,85,255,.17),transparent 35%),
+    radial-gradient(ellipse at 50% 100%,rgba(150,85,255,.07),transparent 40%),
+    var(--bg);
 }
 
-.container{
-max-width:850px;
-margin:auto;
-}
+button,input{font:inherit}
+button{touch-action:manipulation}
+
+.container{max-width:920px;margin:auto}
 
 .back{
-display:inline-block;
-color:#c8bbd4;
-text-decoration:none;
-font-size:14px;
-margin:8px 0 22px;
+  display:inline-block;
+  color:#c8bbd4;
+  text-decoration:none;
+  font-size:14px;
+  margin:7px 0 24px;
+  transition:.2s;
 }
+.back:hover{color:white}
 
-.back:hover{color:white;}
-
-.hero{
-text-align:center;
-margin-bottom:28px;
-}
+.hero{text-align:center;margin-bottom:28px}
 
 .tag{
-display:inline-block;
-padding:8px 15px;
-border-radius:30px;
-color:#ff8298;
-background:rgba(255,49,85,.09);
-border:1px solid rgba(255,49,85,.3);
-font-size:12px;
-font-weight:700;
-letter-spacing:1px;
-margin-bottom:14px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 15px;
+  border-radius:30px;
+  color:#ff8298;
+  background:rgba(255,49,85,.09);
+  border:1px solid rgba(255,49,85,.3);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  margin-bottom:15px;
+}
+
+.tag-dot{
+  width:7px;height:7px;
+  border-radius:50%;
+  background:var(--red);
+  box-shadow:0 0 10px var(--red);
 }
 
 h1{
-font-size:clamp(30px,6vw,45px);
-font-weight:800;
-letter-spacing:-1px;
+  font-size:clamp(31px,6vw,49px);
+  font-weight:800;
+  letter-spacing:-1.5px;
 }
 
 h1 span{
-background:linear-gradient(90deg,var(--red),#b16aff);
-background-clip:text;
--webkit-background-clip:text;
-color:transparent;
+  background:linear-gradient(100deg,var(--red),#c17aff);
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
 }
 
 .subtitle{
-color:var(--muted);
-font-size:14px;
-line-height:1.7;
-margin-top:9px;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.7;
+  margin-top:10px;
 }
 
 .timer-card{
-padding:clamp(20px,5vw,35px);
-background:linear-gradient(145deg,rgba(29,18,40,.97),rgba(15,10,23,.98));
-border:1px solid var(--border);
-border-radius:25px;
-box-shadow:0 25px 80px rgba(0,0,0,.35);
+  padding:clamp(19px,5vw,38px);
+  background:linear-gradient(145deg,rgba(29,18,40,.97),rgba(15,10,23,.98));
+  border:1px solid var(--border);
+  border-radius:25px;
+  box-shadow:0 25px 80px rgba(0,0,0,.35);
+  backdrop-filter:blur(15px);
 }
 
-.event-input{
-width:100%;
-padding:15px;
-border:1px solid rgba(255,255,255,.1);
-border-radius:13px;
-background:#0c0913;
-color:white;
-outline:none;
-font-size:15px;
+.section-label{
+  display:block;
+  font-size:13px;
+  color:#d5c9e0;
+  margin:18px 0 9px;
+  font-weight:600;
+}
+
+.event-input,.time-input,.date-input{
+  width:100%;
+  padding:14px;
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:12px;
+  background:#0c0913;
+  color:white;
+  outline:none;
+  transition:.2s;
 }
 
 .event-input:focus,.time-input:focus,.date-input:focus{
-border-color:var(--purple);
-box-shadow:0 0 0 3px rgba(150,85,255,.12);
+  border-color:var(--purple);
+  box-shadow:0 0 0 3px rgba(150,85,255,.12);
 }
 
-.label{
-display:block;
-font-size:13px;
-color:#c8bbd4;
-margin:18px 0 9px;
-font-weight:600;
-}
+.event-input::placeholder{color:#766b80}
 
 .time-inputs{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:12px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
 }
 
 .time-input{
-width:100%;
-padding:16px 8px;
-border:1px solid rgba(255,255,255,.1);
-border-radius:14px;
-background:#0c0913;
-color:white;
-outline:none;
-font-size:21px;
-text-align:center;
+  padding:16px 8px;
+  font-size:23px;
+  font-weight:700;
+  text-align:center;
+  font-variant-numeric:tabular-nums;
 }
 
 .time-caption{
-display:block;
-font-size:11px;
-color:var(--muted);
-text-align:center;
-margin-top:7px;
+  display:block;
+  font-size:10px;
+  color:var(--muted);
+  text-align:center;
+  margin-top:8px;
+  letter-spacing:1.5px;
 }
 
 .presets{
-display:flex;
-flex-wrap:wrap;
-gap:9px;
-margin-top:17px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:17px;
 }
 
 .preset{
-padding:9px 15px;
-border:1px solid var(--border);
-border-radius:30px;
-background:rgba(255,255,255,.04);
-color:#ddd2e7;
-cursor:pointer;
-font-size:12px;
-transition:.2s;
+  padding:9px 14px;
+  border:1px solid var(--border);
+  border-radius:30px;
+  background:rgba(255,255,255,.04);
+  color:#ddd2e7;
+  cursor:pointer;
+  font-size:12px;
+  transition:.2s;
 }
 
-.preset:hover{
-border-color:var(--purple);
-color:white;
+.preset:hover,.preset.active{
+  border-color:var(--purple);
+  color:white;
+  background:rgba(150,85,255,.15);
 }
 
-.timer-display{
-text-align:center;
-padding:32px 10px 25px;
+.timer-area{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:30px 0 20px;
+}
+
+.timer-ring{
+  position:relative;
+  width:min(290px,75vw);
+  aspect-ratio:1;
+  display:grid;
+  place-items:center;
+}
+
+.timer-ring svg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  transform:rotate(-90deg);
+  overflow:visible;
+}
+
+.ring-track{
+  fill:none;
+  stroke:rgba(255,255,255,.075);
+  stroke-width:8;
+}
+
+.ring-progress{
+  fill:none;
+  stroke:url(#ringGradient);
+  stroke-width:8;
+  stroke-linecap:round;
+  stroke-dasharray:565.49;
+  stroke-dashoffset:565.49;
+  transition:stroke-dashoffset .2s linear;
+  filter:drop-shadow(0 0 7px rgba(150,85,255,.4));
+}
+
+.ring-content{
+  text-align:center;
+  width:100%;
+  padding:15px;
 }
 
 .timer{
-font-size:clamp(42px,10vw,75px);
-font-weight:800;
-letter-spacing:2px;
-font-variant-numeric:tabular-nums;
-background:linear-gradient(90deg,#fff,#c7a6ff);
-background-clip:text;
--webkit-background-clip:text;
-color:transparent;
-overflow-wrap:anywhere;
-}
-
-.timer.done{
-background:linear-gradient(90deg,#ff3155,#ff9baf);
-background-clip:text;
--webkit-background-clip:text;
+  font-size:clamp(34px,8vw,51px);
+  font-weight:800;
+  letter-spacing:-1.5px;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+  background:linear-gradient(100deg,#fff,#d1b2ff);
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
 }
 
 .timer-label{
-color:var(--muted);
-font-size:13px;
-margin-top:9px;
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:2px;
+  margin-top:11px;
+  font-weight:600;
 }
 
-.progress-track{
-width:100%;
-height:9px;
-border-radius:20px;
-background:rgba(255,255,255,.08);
-overflow:hidden;
+.timer.done{
+  background:linear-gradient(100deg,var(--red),#ff9baf);
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
 }
 
-.progress-fill{
-height:100%;
-width:0%;
-border-radius:20px;
-background:linear-gradient(90deg,var(--red),var(--purple));
-transition:width .3s linear;
+.event-title{
+  font-size:12px;
+  color:#d7baff;
+  margin-top:7px;
+  max-width:220px;
+  overflow-wrap:anywhere;
+}
+
+.timer-status{
+  font-size:13px;
+  color:var(--muted);
+  text-align:center;
+  line-height:1.7;
+  margin-top:10px;
+  min-height:23px;
 }
 
 .buttons{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:12px;
-margin-top:25px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-top:25px;
 }
 
 .action{
-padding:15px 8px;
-border:0;
-border-radius:13px;
-font-size:15px;
-font-weight:700;
-color:white;
-cursor:pointer;
-transition:.2s;
+  padding:15px 8px;
+  border:1px solid transparent;
+  border-radius:13px;
+  font-size:14px;
+  font-weight:700;
+  color:white;
+  cursor:pointer;
+  transition:.2s;
 }
 
-.action:hover{transform:translateY(-2px);}
+.action:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.action:active{transform:scale(.98)}
 
 .start{
-background:linear-gradient(100deg,var(--red),var(--purple));
+  background:linear-gradient(100deg,var(--red),var(--purple));
+  box-shadow:0 8px 25px rgba(150,85,255,.17);
 }
 
 .pause{
-background:#332747;
-border:1px solid rgba(255,255,255,.1);
+  background:#332747;
+  border-color:rgba(255,255,255,.1);
 }
 
 .reset{
-background:#24131b;
-border:1px solid rgba(255,49,85,.3);
-color:#ff8ca0;
+  background:#24131b;
+  border-color:rgba(255,49,85,.3);
+  color:#ff8ca0;
 }
 
-.status{
-font-size:12px;
-color:var(--muted);
-text-align:center;
-margin-top:17px;
-line-height:1.6;
-}
+.action:disabled{opacity:.4;cursor:not-allowed;transform:none}
 
-.extra-actions{
-display:flex;
-justify-content:center;
-gap:12px;
-flex-wrap:wrap;
-margin-top:18px;
+.utility-actions{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:17px;
 }
 
 .small-btn{
-padding:10px 15px;
-border:1px solid var(--border);
-border-radius:11px;
-background:rgba(255,255,255,.04);
-color:#d8cce2;
-cursor:pointer;
-font-size:12px;
+  padding:10px 14px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:rgba(255,255,255,.04);
+  color:#d8cce2;
+  cursor:pointer;
+  font-size:12px;
+  transition:.2s;
 }
 
-.event-section{
-margin-top:25px;
-padding-top:23px;
-border-top:1px solid var(--border);
+.small-btn:hover{border-color:var(--purple);color:white}
+
+.divider{
+  height:1px;
+  background:var(--border);
+  margin:29px 0;
+}
+
+.event-section h2,.focus-section h2{
+  font-size:20px;
+  margin-bottom:7px;
+}
+
+.section-description{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+  margin-bottom:15px;
 }
 
 .date-input{
-width:100%;
-padding:15px;
-border:1px solid rgba(255,255,255,.1);
-border-radius:13px;
-background:#0c0913;
-color:white;
-outline:none;
-font-size:14px;
-color-scheme:dark;
+  color-scheme:dark;
+  font-size:14px;
 }
 
 .event-btn{
-width:100%;
-padding:15px;
-margin-top:13px;
-border:0;
-border-radius:13px;
-background:linear-gradient(100deg,var(--purple),#6840cc);
-color:white;
-font-weight:700;
-font-size:15px;
-cursor:pointer;
+  width:100%;
+  padding:14px;
+  margin-top:12px;
+  border:0;
+  border-radius:12px;
+  background:linear-gradient(100deg,var(--purple),#6840cc);
+  color:white;
+  font-weight:700;
+  font-size:14px;
+  cursor:pointer;
+  transition:.2s;
 }
 
+.event-btn:hover{filter:brightness(1.15);transform:translateY(-1px)}
+
+.focus-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  margin-top:16px;
+}
+
+.focus-btn{
+  padding:14px 7px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:rgba(255,255,255,.035);
+  color:#e9dff2;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.focus-btn:hover{
+  border-color:var(--purple);
+  background:rgba(150,85,255,.12);
+}
+
+.focus-btn strong{display:block;font-size:13px}
+.focus-btn small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+
 .info{
-display:grid;
-gap:16px;
-margin-top:30px;
+  display:grid;
+  gap:15px;
+  margin-top:28px;
 }
 
 .info-card{
-padding:22px;
-background:rgba(255,255,255,.025);
-border:1px solid var(--border);
-border-radius:18px;
+  padding:23px;
+  background:rgba(255,255,255,.025);
+  border:1px solid var(--border);
+  border-radius:17px;
 }
 
 .info-card h2{
-font-size:19px;
-margin-bottom:12px;
+  font-size:19px;
+  margin-bottom:12px;
 }
 
 .info-card p,.info-card li{
-font-size:14px;
-line-height:1.8;
-color:#b9afc2;
+  font-size:14px;
+  line-height:1.8;
+  color:#b9afc2;
 }
 
-.info-card ul{padding-left:20px;}
+.info-card ul{padding-left:20px}
 
 .faq{
-padding:13px 0;
-border-bottom:1px solid var(--border);
+  padding:13px 0;
+  border-bottom:1px solid var(--border);
 }
 
-.faq:last-child{border:0;}
+.faq:last-child{border:0}
+.faq h3{font-size:14px;margin-bottom:6px}
+.faq p{font-size:13px}
 
-.faq h3{
-font-size:15px;
-margin-bottom:6px;
+.info-card a{
+  color:#c39aff;
+  text-decoration:none;
 }
+.info-card a:hover{text-decoration:underline}
 
 .footer{
-text-align:center;
-margin-top:32px;
-color:#81778b;
-font-size:12px;
-line-height:2;
+  text-align:center;
+  margin-top:32px;
+  color:#81778b;
+  font-size:12px;
+  line-height:2;
 }
 
-.footer a{
-color:#c39aff;
-text-decoration:none;
+.footer a{color:#c39aff;text-decoration:none}
+
+.toast{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translate(-50%,20px);
+  padding:12px 18px;
+  border-radius:10px;
+  background:#261a34;
+  color:white;
+  font-size:13px;
+  border:1px solid rgba(150,85,255,.4);
+  opacity:0;
+  pointer-events:none;
+  transition:.25s;
+  z-index:10;
+  text-align:center;
+  max-width:90%;
 }
 
-body.fullscreen-mode .container{
-max-width:1100px;
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+body.fullscreen-mode{
+  padding:25px;
+  display:grid;
+  place-items:center;
 }
 
-body.fullscreen-mode .timer{
-font-size:clamp(65px,15vw,130px);
+body.fullscreen-mode .container{max-width:1100px;width:100%}
+body.fullscreen-mode .timer-ring{width:min(390px,65vw)}
+body.fullscreen-mode .timer{font-size:clamp(45px,9vw,75px)}
+
+@media(max-width:600px){
+  body{padding:13px 11px 40px}
+  .timer-card{border-radius:19px}
+  .time-inputs{gap:7px}
+  .time-input{font-size:20px;padding:14px 5px}
+  .buttons{gap:7px}
+  .action{font-size:12px;padding:14px 5px}
+  .focus-grid{grid-template-columns:repeat(2,1fr)}
+  .info-card{padding:19px}
 }
 
-@media(max-width:500px){
-.time-inputs{gap:7px;}
-.time-input{font-size:18px;padding:14px 5px;}
-.buttons{gap:7px;}
-.action{font-size:13px;padding:14px 5px;}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{transition:none!important;scroll-behavior:auto!important}
 }
 </style>
-
-<script type="application/ld+json">
-{
- "@context":"https://schema.org",
- "@type":"WebApplication",
- "name":"Toolora AI Countdown Timer",
- "url":"https://gamingsss-hub.github.io/countdown-timer.html",
- "applicationCategory":"UtilitiesApplication",
- "operatingSystem":"Any",
- "description":"Free online countdown timer with custom time, event countdown and pause and reset features."
-}
-</script>
 </head>
 
 <body>
-
 <main class="container">
 
 <a href="index.html" class="back">← Back to Toolora Home</a>
 
 <header class="hero">
-<div class="tag">TOOLORA AI • FREE TOOL</div>
-<h1>Countdown <span>Timer</span></h1>
-<p class="subtitle">Set your time, stay focused and make every second count.</p>
+  <div class="tag"><span class="tag-dot"></span> TOOLORA AI • FREE TOOL</div>
+  <h1>Countdown <span>Timer</span></h1>
+  <p class="subtitle">Focus deeper. Manage your time. Make every second count.</p>
 </header>
 
 <section class="timer-card">
 
-<label class="label" for="eventName">Timer Name (Optional)</label>
-<input class="event-input" id="eventName" type="text" placeholder="e.g. Study Session, Workout">
+  <label class="section-label" for="eventName">Timer Name (Optional)</label>
+  <input class="event-input" id="eventName" type="text" maxlength="45" placeholder="e.g. Study Session, Workout">
 
-<span class="label">Set Countdown Time</span>
+  <span class="section-label">Set Countdown Time</span>
 
-<div class="time-inputs">
-<div>
-<input class="time-input" id="h" type="number" min="0" max="999" placeholder="00" inputmode="numeric" aria-label="Hours">
-<span class="time-caption">HOURS</span>
-</div>
-<div>
-<input class="time-input" id="m" type="number" min="0" max="59" placeholder="00" inputmode="numeric" aria-label="Minutes">
-<span class="time-caption">MINUTES</span>
-</div>
-<div>
-<input class="time-input" id="s" type="number" min="0" max="59" placeholder="00" inputmode="numeric" aria-label="Seconds">
-<span class="time-caption">SECONDS</span>
-</div>
-</div>
+  <div class="time-inputs">
+    <div>
+      <input class="time-input" id="h" type="number" min="0" max="999" placeholder="00" inputmode="numeric" aria-label="Hours">
+      <span class="time-caption">HOURS</span>
+    </div>
+    <div>
+      <input class="time-input" id="m" type="number" min="0" max="59" placeholder="00" inputmode="numeric" aria-label="Minutes">
+      <span class="time-caption">MINUTES</span>
+    </div>
+    <div>
+      <input class="time-input" id="s" type="number" min="0" max="59" placeholder="00" inputmode="numeric" aria-label="Seconds">
+      <span class="time-caption">SECONDS</span>
+    </div>
+  </div>
 
-<div class="presets">
-<button class="preset" data-seconds="60">1 Minute</button>
-<button class="preset" data-seconds="300">5 Minutes</button>
-<button class="preset" data-seconds="600">10 Minutes</button>
-<button class="preset" data-seconds="900">15 Minutes</button>
-<button class="preset" data-seconds="1800">30 Minutes</button>
-<button class="preset" data-seconds="3600">1 Hour</button>
-</div>
+  <div class="presets" aria-label="Quick timer presets">
+    <button class="preset" data-seconds="60">1 Min</button>
+    <button class="preset" data-seconds="300">5 Min</button>
+    <button class="preset" data-seconds="600">10 Min</button>
+    <button class="preset" data-seconds="900">15 Min</button>
+    <button class="preset" data-seconds="1800">30 Min</button>
+    <button class="preset" data-seconds="3600">1 Hour</button>
+  </div>
 
-<div class="timer-display">
-<div class="timer" id="show">00:00:00</div>
-<div class="timer-label" id="timerLabel">READY TO START</div>
-</div>
+  <div class="timer-area">
+    <div class="timer-ring">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <defs>
+          <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ff3155"/>
+            <stop offset="100%" stop-color="#b16aff"/>
+          </linearGradient>
+        </defs>
+        <circle class="ring-track" cx="100" cy="100" r="90"/>
+        <circle class="ring-progress" id="ringProgress" cx="100" cy="100" r="90"/>
+      </svg>
 
-<div class="progress-track">
-<div class="progress-fill" id="progress"></div>
-</div>
+      <div class="ring-content">
+        <div class="timer" id="show">00:00:00</div>
+        <div class="timer-label" id="timerLabel">READY TO START</div>
+        <div class="event-title" id="eventTitle"></div>
+      </div>
+    </div>
 
-<div class="buttons">
-<button class="action start" id="startBtn">▶ Start</button>
-<button class="action pause" id="pauseBtn">Ⅱ Pause</button>
-<button class="action reset" id="resetBtn">↻ Reset</button>
-</div>
+    <p class="timer-status" id="status" role="status" aria-live="polite">Choose a duration and press Start.</p>
+  </div>
 
-<p class="status" id="status" role="status">Choose a duration and press Start.</p>
+  <div class="buttons">
+    <button class="action start" id="startBtn">▶ Start</button>
+    <button class="action pause" id="pauseBtn">Ⅱ Pause</button>
+    <button class="action reset" id="resetBtn">↻ Reset</button>
+  </div>
 
-<div class="extra-actions">
-<button class="small-btn" id="soundBtn">🔔 Sound: On</button>
-<button class="small-btn" id="fullBtn">⛶ Fullscreen</button>
-</div>
+  <div class="utility-actions">
+    <button class="small-btn" id="soundBtn">🔔 Sound: On</button>
+    <button class="small-btn" id="fullBtn">⛶ Fullscreen</button>
+  </div>
 
-<div class="event-section">
-<h2 style="font-size:19px;margin-bottom:8px;">🎯 Event Countdown</h2>
-<p class="status" style="margin:0 0 14px;text-align:left;">Count down to an upcoming date and time.</p>
+  <div class="divider"></div>
 
-<label class="label" for="eventDate">Select Event Date & Time</label>
-<input class="date-input" type="datetime-local" id="eventDate">
+  <section class="focus-section">
+    <h2>⚡ Focus Presets</h2>
+    <p class="section-description">Choose a ready-made session for your productivity routine.</p>
 
-<button class="event-btn" id="eventBtn">Start Event Countdown →</button>
-</div>
+    <div class="focus-grid">
+      <button class="focus-btn" data-seconds="1500">
+        <strong>🍅 Focus</strong><small>25 minutes</small>
+      </button>
+      <button class="focus-btn" data-seconds="300">
+        <strong>☕ Short Break</strong><small>5 minutes</small>
+      </button>
+      <button class="focus-btn" data-seconds="900">
+        <strong>🌿 Long Break</strong><small>15 minutes</small>
+      </button>
+      <button class="focus-btn" data-seconds="3600">
+        <strong>📚 Deep Work</strong><small>60 minutes</small>
+      </button>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="event-section">
+    <h2>🎯 Event Countdown</h2>
+    <p class="section-description">Count down to a birthday, exam, special occasion or any upcoming event.</p>
+
+    <label class="section-label" for="eventDate">Select Event Date & Time</label>
+    <input class="date-input" type="datetime-local" id="eventDate">
+
+    <button class="event-btn" id="eventBtn">Start Event Countdown →</button>
+    <button class="small-btn" id="clearEventBtn" style="margin-top:10px;width:100%">Clear Event</button>
+  </section>
 
 </section>
 
 <section class="info">
 
-<article class="info-card">
-<h2>⏳ About Countdown Timer</h2>
-<p>Toolora AI Countdown Timer is a free online tool for setting custom countdowns. Use it for study sessions, daily tasks, breaks, cooking reminders, personal events and time management. No account or installation is required.</p>
-</article>
+  <article class="info-card">
+    <h2>⏳ About Countdown Timer</h2>
+    <p>Toolora AI Countdown Timer is a free online timer for study sessions, productivity, breaks, cooking reminders and important events. Set a custom duration, watch your progress and get an alert when your timer finishes. No account or installation is required.</p>
+  </article>
 
-<article class="info-card">
-<h2>✨ How to Use</h2>
-<ul>
-<li>Enter hours, minutes and seconds.</li>
-<li>Optionally add a timer name.</li>
-<li>Choose a quick preset or set your own time.</li>
-<li>Press Start to begin the countdown.</li>
-<li>Use Pause to temporarily stop and Start to resume.</li>
-<li>Press Reset to return to the original duration.</li>
-</ul>
-</article>
+  <article class="info-card">
+    <h2>✨ How to Use</h2>
+    <ul>
+      <li>Enter your hours, minutes and seconds.</li>
+      <li>Choose a quick preset or create a custom duration.</li>
+      <li>Press Start to begin the countdown.</li>
+      <li>Use Pause to stop temporarily and Start to resume.</li>
+      <li>Use Reset to restore the original duration.</li>
+      <li>Set a future date and time for an event countdown.</li>
+    </ul>
+  </article>
 
-<article class="info-card">
-<h2>❓ Frequently Asked Questions</h2>
+  <article class="info-card">
+    <h2>❓ Frequently Asked Questions</h2>
 
-<div class="faq">
-<h3>1. Is this countdown timer free?</h3>
-<p>Yes. You can use all the timer features free of charge.</p>
-</div>
+    <div class="faq">
+      <h3>1. Is this countdown timer free?</h3>
+      <p>Yes. You can use the timer and its available features free of charge.</p>
+    </div>
 
-<div class="faq">
-<h3>2. Can I pause and resume the timer?</h3>
-<p>Yes. Pause stops the countdown and Start resumes it from the remaining time.</p>
-</div>
+    <div class="faq">
+      <h3>2. Can I pause and resume the timer?</h3>
+      <p>Yes. Pause stops the countdown, and Start resumes it from the remaining time.</p>
+    </div>
 
-<div class="faq">
-<h3>3. Can I set an event countdown?</h3>
-<p>Yes. Select a future date and time in the Event Countdown section.</p>
-</div>
+    <div class="faq">
+      <h3>3. Can I set an event countdown?</h3>
+      <p>Yes. Select a future date and time in the Event Countdown section.</p>
+    </div>
 
-<div class="faq">
-<h3>4. Does the timer work on mobile?</h3>
-<p>Yes. The timer is responsive and works on mobile phones, tablets and desktop browsers.</p>
-</div>
-</article>
+    <div class="faq">
+      <h3>4. Does the timer work on mobile?</h3>
+      <p>Yes. The interface is responsive and works on modern mobile and desktop browsers.</p>
+    </div>
 
-<article class="info-card">
-<h2>Explore More Toolora Tools</h2>
-<p>
-<a href="calculator.html">Calculator</a> ·
-<a href="world-clock.html">World Clock</a> ·
-<a href="age-calculator.html">Age Calculator</a> ·
-<a href="unit-converter.html">Unit Converter</a> ·
-<a href="currency.html">Currency Converter</a>
-</p>
-</article>
+    <div class="faq">
+      <h3>5. Will my timer continue after refreshing?</h3>
+      <p>The current timer state is saved locally in your browser and can be restored when you reopen the page on the same device.</p>
+    </div>
+  </article>
+
+  <article class="info-card">
+    <h2>Explore More Toolora Tools</h2>
+    <p>
+      <a href="calculator.html">Calculator</a> ·
+      <a href="world-clock.html">World Clock</a> ·
+      <a href="age-calculator.html">Age Calculator</a> ·
+      <a href="unit-converter.html">Unit Converter</a> ·
+      <a href="currency.html">Currency Converter</a>
+    </p>
+  </article>
 
 </section>
 
 <footer class="footer">
-<p>© 2026 Toolora AI. All Rights Reserved.</p>
-<p>Useful tools, made simple.</p>
-<a href="privacy.html">Privacy Policy</a> ·
-<a href="about.html">About Us</a> ·
-<a href="contact.html">Contact</a>
+  <p>© 2026 Toolora AI. All Rights Reserved.</p>
+  <p>Useful tools, made simple.</p>
+  <a href="privacy.html">Privacy Policy</a> ·
+  <a href="about.html">About Us</a> ·
+  <a href="contact.html">Contact</a>
 </footer>
 
 </main>
 
-<script>
-const hoursInput = document.getElementById("h");
-const minutesInput = document.getElementById("m");
-const secondsInput = document.getElementById("s");
-const show = document.getElementById("show");
-const statusText = document.getElementById("status");
-const timerLabel = document.getElementById("timerLabel");
-const progress = document.getElementById("progress");
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-let remaining = 0;
-let originalDuration = 0;
-let endTime = null;
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+const STORAGE_KEY = "toolora_countdown_v2";
+const CIRCUMFERENCE = 2 * Math.PI * 90;
+
+const hoursInput = $("h");
+const minutesInput = $("m");
+const secondsInput = $("s");
+const show = $("show");
+const statusText = $("status");
+const timerLabel = $("timerLabel");
+const ringProgress = $("ringProgress");
+
+let remainingMs = 0;
+let totalMs = 0;
+let endAt = null;
 let interval = null;
 let running = false;
+let completed = false;
+let mode = "normal";
 let soundEnabled = true;
 let audioContext = null;
+let toastTimeout = null;
+
+ringProgress.style.strokeDasharray = CIRCUMFERENCE;
+ringProgress.style.strokeDashoffset = CIRCUMFERENCE;
+
+function notify(message){
+  const toast = $("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(()=>toast.classList.remove("show"),2600);
+}
+
+function saveState(){
+  try{
+    const data = {
+      remainingMs,
+      totalMs,
+      endAt,
+      running,
+      completed,
+      mode,
+      eventName: $("eventName").value,
+      eventDate: $("eventDate").value,
+      soundEnabled
+    };
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+  }catch(error){
+    // Timer continues even when browser storage is unavailable.
+  }
+}
+
+function clearSavedState(){
+  try{localStorage.removeItem(STORAGE_KEY)}catch(error){}
+}
 
 function getInputDuration(){
-const h = Number(hoursInput.value || 0);
-const m = Number(minutesInput.value || 0);
-const s = Number(secondsInput.value || 0);
+  const h = Number(hoursInput.value || 0);
+  const m = Number(minutesInput.value || 0);
+  const s = Number(secondsInput.value || 0);
 
-if(
-!Number.isInteger(h) ||
-!Number.isInteger(m) ||
-!Number.isInteger(s) ||
-h < 0 || h > 999 ||
-m < 0 || m > 59 ||
-s < 0 || s > 59
-){
-return null;
+  if(
+    !Number.isInteger(h) ||
+    !Number.isInteger(m) ||
+    !Number.isInteger(s) ||
+    h < 0 || h > 999 ||
+    m < 0 || m > 59 ||
+    s < 0 || s > 59
+  ){
+    return null;
+  }
+
+  return (h*3600 + m*60 + s)*1000;
 }
 
-return h*3600 + m*60 + s;
-}
+function formatTime(milliseconds){
+  const totalSeconds = Math.max(0,Math.ceil(milliseconds/1000));
+  const days = Math.floor(totalSeconds/86400);
+  const hours = Math.floor((totalSeconds%86400)/3600);
+  const minutes = Math.floor((totalSeconds%3600)/60);
+  const seconds = totalSeconds%60;
 
-function formatTime(total){
-const h = Math.floor(total/3600);
-const m = Math.floor((total%3600)/60);
-const s = total%60;
+  const clock = [
+    String(hours).padStart(2,"0"),
+    String(minutes).padStart(2,"0"),
+    String(seconds).padStart(2,"0")
+  ].join(":");
 
-return [
-String(h).padStart(2,"0"),
-String(m).padStart(2,"0"),
-String(s).padStart(2,"0")
-].join(":");
+  return days > 0 ? `${days}d ${clock}` : clock;
 }
 
 function updateDisplay(){
-show.textContent = formatTime(remaining);
+  show.textContent = formatTime(remainingMs);
 
-const elapsed = originalDuration - remaining;
-const percent = originalDuration > 0
-? (elapsed/originalDuration)*100
-: 0;
+  const ratio = totalMs > 0
+    ? Math.max(0,Math.min(1,remainingMs/totalMs))
+    : 0;
 
-progress.style.width = Math.min(100,Math.max(0,percent))+"%";
+  ringProgress.style.strokeDashoffset =
+    CIRCUMFERENCE*(1-ratio);
 }
 
 function stopInterval(){
-if(interval){
-clearInterval(interval);
-interval = null;
-}
-running = false;
-endTime = null;
+  if(interval !== null){
+    clearInterval(interval);
+    interval = null;
+  }
 }
 
-function tick(){
-if(!running || endTime === null) return;
+function setInputs(milliseconds){
+  const seconds = Math.floor(milliseconds/1000);
 
-remaining = Math.max(0,Math.ceil((endTime-Date.now())/1000));
-updateDisplay();
-
-if(remaining <= 0){
-stopInterval();
-show.textContent = "00:00:00";
-timerLabel.textContent = "TIME COMPLETED";
-show.classList.add("done");
-statusText.textContent = "⏰ Timer completed!";
-playAlarm();
+  hoursInput.value = Math.floor(seconds/3600);
+  minutesInput.value = Math.floor((seconds%3600)/60);
+  secondsInput.value = seconds%60;
 }
+
+function setModeLabel(){
+  if(mode==="event"){
+    timerLabel.textContent = "EVENT COUNTDOWN";
+  }else{
+    timerLabel.textContent = "COUNTDOWN TIMER";
+  }
 }
 
 function start(){
-if(running) return;
+  if(running)return;
 
-if(remaining <= 0){
-const duration = getInputDuration();
+  if(completed || remainingMs<=0){
+    const duration = getInputDuration();
 
-if(duration === null){
-statusText.textContent = "Please enter valid time values. Minutes and seconds must be between 0 and 59.";
-return;
+    if(duration===null){
+      notify("Please enter valid time values.");
+      statusText.textContent = "Hours: 0–999. Minutes and seconds: 0–59.";
+      return;
+    }
+
+    if(duration<=0){
+      notify("Please enter a duration greater than zero.");
+      return;
+    }
+
+    mode = "normal";
+    remainingMs = duration;
+    totalMs = duration;
+    completed = false;
+    $("eventTitle").textContent = "";
+  }
+
+  running = true;
+  endAt = Date.now()+remainingMs;
+
+  show.classList.remove("done");
+  setModeLabel();
+
+  statusText.textContent = "Your countdown is running.";
+  stopInterval();
+
+  tick();
+  if(running)interval = setInterval(tick,200);
+
+  saveState();
 }
 
-if(duration <= 0){
-statusText.textContent = "Please enter a duration greater than zero.";
-return;
+function tick(){
+  if(!running || endAt===null)return;
+
+  remainingMs = Math.max(0,endAt-Date.now());
+  updateDisplay();
+
+  if(remainingMs<=0){
+    finishTimer();
+  }
 }
 
-remaining = duration;
-originalDuration = duration;
-show.classList.remove("done");
+function finishTimer(){
+  stopInterval();
+
+  running = false;
+  completed = true;
+  remainingMs = 0;
+  endAt = null;
+
+  updateDisplay();
+
+  show.classList.add("done");
+  timerLabel.textContent = "TIME COMPLETED";
+  statusText.textContent = "🎉 Timer completed!";
+
+  saveState();
+  playAlarm();
 }
 
-endTime = Date.now() + remaining*1000;
-running = true;
+function pauseTimer(){
+  if(!running){
+    notify("There is no running timer to pause.");
+    return;
+  }
 
-timerLabel.textContent = "COUNTDOWN RUNNING";
-statusText.textContent = "Timer is running. You can pause or reset it anytime.";
+  tick();
+  if(!running)return;
 
-if(interval) clearInterval(interval);
-tick();
-interval = setInterval(tick,200);
+  stopInterval();
+  running = false;
+  endAt = null;
+
+  timerLabel.textContent = "TIMER PAUSED";
+  statusText.textContent = "Timer paused. Press Start to resume.";
+
+  saveState();
 }
 
-function pauseT(){
-if(!running){
-statusText.textContent = "Timer is already paused or not started.";
-return;
+function resetTimer(){
+  stopInterval();
+
+  running = false;
+  endAt = null;
+  completed = false;
+
+  if(mode==="event"){
+    remainingMs = 0;
+    totalMs = 0;
+    mode = "normal";
+    $("eventTitle").textContent = "";
+    $("eventDate").value = "";
+    hoursInput.value = "";
+    minutesInput.value = "";
+    secondsInput.value = "";
+    statusText.textContent = "Event countdown cleared.";
+  }else{
+    remainingMs = totalMs;
+    statusText.textContent = totalMs>0
+      ? "Timer reset. Press Start to begin again."
+      : "Choose a duration and press Start.";
+    setInputs(totalMs);
+  }
+
+  show.classList.remove("done");
+  timerLabel.textContent = "READY TO START";
+
+  updateDisplay();
+  saveState();
 }
 
-tick();
-if(remaining <= 0) return;
+function setDuration(seconds){
+  stopInterval();
 
-stopInterval();
-timerLabel.textContent = "TIMER PAUSED";
-statusText.textContent = "Timer paused. Press Start to resume.";
+  running = false;
+  completed = false;
+  endAt = null;
+  mode = "normal";
+
+  totalMs = seconds*1000;
+  remainingMs = totalMs;
+
+  setInputs(totalMs);
+
+  $("eventTitle").textContent = "";
+  show.classList.remove("done");
+
+  timerLabel.textContent = "READY TO START";
+  statusText.textContent = "Preset selected. Press Start when ready.";
+
+  updateDisplay();
+  saveState();
+
+  document.querySelectorAll(".preset,.focus-btn").forEach(btn=>{
+    btn.classList.toggle(
+      "active",
+      Number(btn.dataset.seconds)===seconds
+    );
+  });
 }
 
-function resetT(){
-stopInterval();
+function startEventCountdown(){
+  const input = $("eventDate").value;
+  const target = new Date(input).getTime();
 
-remaining = 0;
-originalDuration = 0;
+  if(!input || !Number.isFinite(target)){
+    notify("Please select a valid event date and time.");
+    return;
+  }
 
-hoursInput.value = "";
-minutesInput.value = "";
-secondsInput.value = "";
+  const difference = target-Date.now();
 
-show.textContent = "00:00:00";
-show.classList.remove("done");
-timerLabel.textContent = "READY TO START";
-progress.style.width = "0%";
+  if(difference<=0){
+    notify("Please choose a future date and time.");
+    return;
+  }
 
-statusText.textContent = "Timer reset. Choose a new duration.";
+  stopInterval();
+
+  mode = "event";
+  running = true;
+  completed = false;
+
+  endAt = target;
+  remainingMs = difference;
+  totalMs = difference;
+
+  const name = $("eventName").value.trim();
+  $("eventTitle").textContent = name || "Your upcoming event";
+
+  show.classList.remove("done");
+  timerLabel.textContent = "EVENT COUNTDOWN";
+  statusText.textContent = "Counting down to your event.";
+
+  updateDisplay();
+  tick();
+
+  if(running)interval = setInterval(tick,200);
+
+  saveState();
+  notify("Event countdown started!");
 }
 
-function setDuration(total){
-stopInterval();
+function clearEvent(){
+  if(mode==="event"){
+    stopInterval();
+    running = false;
+    endAt = null;
+    remainingMs = 0;
+    totalMs = 0;
+    completed = false;
+    mode = "normal";
 
-remaining = total;
-originalDuration = total;
+    updateDisplay();
+    timerLabel.textContent = "READY TO START";
+    show.classList.remove("done");
+    statusText.textContent = "Event countdown cleared.";
+  }
 
-hoursInput.value = Math.floor(total/3600);
-minutesInput.value = Math.floor((total%3600)/60);
-secondsInput.value = total%60;
+  $("eventDate").value = "";
+  $("eventTitle").textContent = "";
 
-show.classList.remove("done");
-timerLabel.textContent = "READY TO START";
-updateDisplay();
-
-statusText.textContent = "Preset selected. Press Start when ready.";
+  saveState();
+  notify("Event details cleared.");
 }
 
 function playAlarm(){
-if(!soundEnabled) return;
+  if(!soundEnabled)return;
 
-try{
-const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-if(!AudioContextClass) return;
+  try{
+    const AudioClass = window.AudioContext || window.webkitAudioContext;
+    if(!AudioClass)return;
 
-audioContext = audioContext || new AudioContextClass();
+    audioContext = audioContext || new AudioClass();
 
-if(audioContext.state === "suspended"){
-audioContext.resume();
+    if(audioContext.state==="suspended"){
+      audioContext.resume();
+    }
+
+    [0,0.35,0.7].forEach(delay=>{
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+
+      oscillator.type = "sine";
+      oscillator.frequency.value = 880;
+
+      const startTime = audioContext.currentTime+delay;
+
+      gain.gain.setValueAtTime(0.001,startTime);
+      gain.gain.exponentialRampToValueAtTime(0.18,startTime+0.03);
+      gain.gain.exponentialRampToValueAtTime(0.001,startTime+0.23);
+
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+
+      oscillator.start(startTime);
+      oscillator.stop(startTime+0.24);
+    });
+  }catch(error){
+    console.warn("Audio unavailable.");
+  }
 }
 
-[0,0.35,0.7].forEach(delay=>{
-const oscillator = audioContext.createOscillator();
-const gain = audioContext.createGain();
+function restoreState(){
+  try{
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if(!saved)return;
 
-oscillator.type = "sine";
-oscillator.frequency.value = 880;
-gain.gain.setValueAtTime(0.001,audioContext.currentTime+delay);
-gain.gain.exponentialRampToValueAtTime(0.2,audioContext.currentTime+delay+0.03);
-gain.gain.exponentialRampToValueAtTime(0.001,audioContext.currentTime+delay+0.22);
+    soundEnabled = saved.soundEnabled!==false;
+    $("soundBtn").textContent =
+      soundEnabled ? "🔔 Sound: On" : "🔕 Sound: Off";
 
-oscillator.connect(gain);
-gain.connect(audioContext.destination);
+    $("eventName").value = saved.eventName || "";
+    $("eventDate").value = saved.eventDate || "";
 
-oscillator.start(audioContext.currentTime+delay);
-oscillator.stop(audioContext.currentTime+delay+0.23);
+    mode = saved.mode==="event" ? "event" : "normal";
+    totalMs = Math.max(0,Number(saved.totalMs)||0);
+    remainingMs = Math.max(0,Number(saved.remainingMs)||0);
+    completed = saved.completed===true;
+    running = saved.running===true;
+    endAt = Number(saved.endAt)||null;
+
+    if(mode==="event"){
+      $("eventTitle").textContent =
+        saved.eventName || "Your upcoming event";
+    }
+
+    if(running && endAt){
+      remainingMs = Math.max(0,endAt-Date.now());
+
+      if(remainingMs<=0){
+        running = false;
+        finishTimer();
+      }else{
+        setModeLabel();
+        statusText.textContent = "Restored your running countdown.";
+        tick();
+        if(running)interval = setInterval(tick,200);
+      }
+    }else{
+      running = false;
+      endAt = null;
+      statusText.textContent = completed
+        ? "Your previous timer has completed."
+        : "Previous timer restored.";
+
+      if(completed){
+        timerLabel.textContent = "TIME COMPLETED";
+        show.classList.add("done");
+      }else{
+        timerLabel.textContent = remainingMs>0
+          ? "TIMER PAUSED"
+          : "READY TO START";
+      }
+    }
+
+    if(mode==="normal" && totalMs>0){
+      setInputs(totalMs);
+    }
+
+    updateDisplay();
+  }catch(error){
+    clearSavedState();
+  }
+}
+
+$("startBtn").addEventListener("click",start);
+$("pauseBtn").addEventListener("click",pauseTimer);
+$("resetBtn").addEventListener("click",resetTimer);
+
+document.querySelectorAll(".preset,.focus-btn").forEach(button=>{
+  button.addEventListener("click",()=>{
+    setDuration(Number(button.dataset.seconds));
+  });
 });
-}catch(error){
-console.log("Audio unavailable");
-}
-}
 
-document.getElementById("startBtn").addEventListener("click",start);
-document.getElementById("pauseBtn").addEventListener("click",pauseT);
-document.getElementById("resetBtn").addEventListener("click",resetT);
+$("eventBtn").addEventListener("click",startEventCountdown);
+$("clearEventBtn").addEventListener("click",clearEvent);
 
-document.querySelectorAll(".preset").forEach(button=>{
-button.addEventListener("click",()=>{
-setDuration(Number(button.dataset.seconds));
-});
-});
+$("soundBtn").addEventListener("click",()=>{
+  soundEnabled = !soundEnabled;
 
-document.getElementById("soundBtn").addEventListener("click",()=>{
-soundEnabled = !soundEnabled;
-document.getElementById("soundBtn").textContent =
-soundEnabled ? "🔔 Sound: On" : "🔕 Sound: Off";
+  $("soundBtn").textContent =
+    soundEnabled ? "🔔 Sound: On" : "🔕 Sound: Off";
+
+  saveState();
+  notify(soundEnabled ? "Sound enabled." : "Sound disabled.");
 });
 
-document.getElementById("fullBtn").addEventListener("click",async()=>{
-try{
-if(!document.fullscreenElement){
-await document.documentElement.requestFullscreen();
-document.body.classList.add("fullscreen-mode");
-}else{
-await document.exitFullscreen();
-}
-}catch(error){
-statusText.textContent = "Fullscreen is not available in this browser.";
-}
+$("fullBtn").addEventListener("click",async()=>{
+  try{
+    if(!document.fullscreenElement){
+      await document.documentElement.requestFullscreen();
+    }else{
+      await document.exitFullscreen();
+    }
+  }catch(error){
+    notify("Fullscreen is not available in this browser.");
+  }
 });
 
 document.addEventListener("fullscreenchange",()=>{
-if(!document.fullscreenElement){
-document.body.classList.remove("fullscreen-mode");
-}
-});
-
-document.getElementById("eventBtn").addEventListener("click",()=>{
-const input = document.getElementById("eventDate").value;
-const target = new Date(input).getTime();
-
-if(!input || !Number.isFinite(target)){
-statusText.textContent = "Please select a valid event date and time.";
-return;
-}
-
-const diff = target-Date.now();
-
-if(diff <= 0){
-statusText.textContent = "Please select a future date and time.";
-return;
-}
-
-stopInterval();
-
-remaining = Math.ceil(diff/1000);
-originalDuration = remaining;
-
-show.classList.remove("done");
-timerLabel.textContent =
-(document.getElementById("eventName").value.trim() || "EVENT COUNTDOWN").toUpperCase();
-
-statusText.textContent = "Event countdown started.";
-
-endTime = target;
-running = true;
-
-if(interval) clearInterval(interval);
-tick();
-interval = setInterval(tick,200);
+  const active = Boolean(document.fullscreenElement);
+  document.body.classList.toggle("fullscreen-mode",active);
+  $("fullBtn").textContent = active ? "✕ Exit Fullscreen" : "⛶ Fullscreen";
 });
 
 [hoursInput,minutesInput,secondsInput].forEach(input=>{
-input.addEventListener("input",()=>{
-if(running) return;
-const duration = getInputDuration();
-if(duration !== null && duration >= 0){
-remaining = duration;
-originalDuration = duration;
-show.classList.remove("done");
-updateDisplay();
-}
+  input.addEventListener("input",()=>{
+    if(running || mode==="event")return;
+
+    const duration = getInputDuration();
+
+    if(duration!==null){
+      remainingMs = duration;
+      totalMs = duration;
+      completed = false;
+
+      show.classList.remove("done");
+      timerLabel.textContent = "READY TO START";
+      updateDisplay();
+      saveState();
+
+      document.querySelectorAll(".preset,.focus-btn").forEach(btn=>{
+        btn.classList.remove("active");
+      });
+    }
+  });
 });
+
+document.addEventListener("visibilitychange",()=>{
+  if(!document.hidden && running){
+    tick();
+  }
 });
+
+window.addEventListener("pageshow",()=>{
+  if(running)tick();
+});
+
+restoreState();
 </script>
 
 </body>
