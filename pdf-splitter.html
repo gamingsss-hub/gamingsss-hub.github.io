@@ -1,372 +1,836 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>PDF Splitter | Toolora</title>
+<title>PDF Splitter Online – Extract Pages & Split PDF | Toolora</title>
+<meta name="description" content="Free online PDF Splitter by Toolora. Extract single or multiple pages, split custom page ranges, and download separate PDF files directly in your browser.">
+<meta name="keywords" content="PDF splitter, split PDF online, extract PDF pages, PDF page extractor, separate PDF pages, free PDF tool">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://gamingsss-hub.github.io/pdf-splitter.html">
+<meta name="theme-color" content="#0b0b0a">
+<meta property="og:title" content="PDF Splitter Online | Toolora">
+<meta property="og:description" content="Extract pages and split PDF files online for free with Toolora.">
+<meta property="og:url" content="https://gamingsss-hub.github.io/pdf-splitter.html">
+<meta property="og:type" content="website">
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 
-<script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 
 <style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Poppins,sans-serif;
+:root{
+  --bg:#0b0b0a;
+  --panel:#151512;
+  --panel2:#1c1b17;
+  --gold:#d8ad62;
+  --gold2:#f1d49b;
+  --text:#f5f0e7;
+  --muted:#a7a196;
+  --border:rgba(216,173,98,.19);
+  --green:#6fc49a;
+  --red:#e27c72;
 }
-
+*{margin:0;padding:0;box-sizing:border-box}
 body{
-
-background:linear-gradient(135deg,#050816,#111827,#1e3a8a,#7c3aed);
-
-min-height:100vh;
-
-display:flex;
-justify-content:center;
-align-items:center;
-
-padding:20px;
-
-color:white;
-
+  min-height:100vh;
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  background:
+    linear-gradient(rgba(8,8,7,.91),rgba(8,8,7,.97)),
+    url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1800&q=85') center/cover fixed;
+  padding:32px 18px 60px;
 }
-
-.container{
-
-width:100%;
-max-width:900px;
-
-background:rgba(255,255,255,.08);
-
-backdrop-filter:blur(18px);
-
-padding:35px;
-
-border-radius:30px;
-
-box-shadow:0 20px 60px rgba(0,0,0,.4);
-
+button,input{font:inherit}
+button{cursor:pointer}
+.container{max-width:1050px;margin:auto}
+.topbar{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:48px;gap:15px;
 }
-
+.brand{font-size:21px;font-weight:800;letter-spacing:1px}
+.brand span{color:var(--gold)}
+.tag{
+  color:var(--gold2);border:1px solid var(--border);
+  border-radius:30px;padding:8px 14px;font-size:11px;
+  letter-spacing:1.5px;text-transform:uppercase;
+}
+.hero{text-align:center;margin-bottom:34px}
+.eyebrow{
+  color:var(--gold);font-size:11px;letter-spacing:3px;
+  text-transform:uppercase;font-weight:800;margin-bottom:13px;
+}
 h1{
-
-text-align:center;
-font-size:38px;
-margin-bottom:10px;
-
+  font-family:'Playfair Display',serif;
+  font-size:clamp(36px,6vw,58px);line-height:1.12;
+  margin-bottom:13px;
 }
-
-.sub{
-
-text-align:center;
-color:#d1d5db;
-margin-bottom:30px;
-
+h1 span{color:var(--gold)}
+.subtitle{
+  max-width:650px;margin:auto;color:var(--muted);
+  line-height:1.8;font-size:14px;
 }
-
+.workspace{
+  background:rgba(21,21,18,.96);
+  border:1px solid var(--border);border-radius:25px;
+  padding:clamp(18px,4vw,34px);
+  box-shadow:0 25px 80px rgba(0,0,0,.42);
+}
 .upload{
-
-border:3px dashed #60a5fa;
-
-padding:45px;
-
-border-radius:25px;
-
-text-align:center;
-
-cursor:pointer;
-
-transition:.3s;
-
+  min-height:205px;border:1.5px dashed rgba(216,173,98,.45);
+  border-radius:19px;display:flex;align-items:center;
+  justify-content:center;text-align:center;padding:25px;
+  cursor:pointer;transition:.25s;background:rgba(216,173,98,.025);
 }
-
-.upload:hover{
-
-background:rgba(255,255,255,.05);
-
+.upload:hover,.upload.drag{
+  border-color:var(--gold);background:rgba(216,173,98,.08);
 }
-
-input[type=file]{
-
-display:none;
-
+.upload-icon{
+  width:58px;height:58px;border-radius:17px;
+  display:grid;place-items:center;margin:0 auto 14px;
+  background:rgba(216,173,98,.12);font-size:27px;
 }
-
-#info{
-
-display:none;
-
-margin-top:25px;
-
-background:#111827;
-
-padding:20px;
-
-border-radius:18px;
-
+.upload h2{font-size:18px;margin-bottom:7px}
+.upload p{font-size:12px;color:var(--muted);line-height:1.7}
+.upload strong{color:var(--gold2)}
+#pdfInput{display:none}
+.file-panel{
+  display:none;margin-top:22px;background:var(--panel2);
+  border:1px solid var(--border);border-radius:17px;padding:18px;
 }
-
-#pageNumber{
-
-width:100%;
-
-margin-top:20px;
-
-padding:16px;
-
-border:none;
-
-border-radius:15px;
-
-background:#1f2937;
-
-color:white;
-
-font-size:16px;
-
-outline:none;
-
+.file-row{display:flex;align-items:center;gap:13px}
+.file-icon{
+  width:45px;height:45px;border-radius:12px;
+  background:rgba(216,173,98,.12);display:grid;
+  place-items:center;font-size:21px;flex-shrink:0;
 }
-
-button{
-
-width:100%;
-
-margin-top:25px;
-
-padding:18px;
-
-border:none;
-
-border-radius:18px;
-
-background:linear-gradient(45deg,#2563eb,#7c3aed);
-
-color:white;
-
-font-size:17px;
-
-font-weight:700;
-
-cursor:pointer;
-
+.file-details{min-width:0;flex:1}
+.file-name{font-size:13px;font-weight:700;overflow-wrap:anywhere}
+.file-meta{font-size:11px;color:var(--muted);margin-top:5px}
+.remove-btn{
+  background:transparent;border:1px solid rgba(226,124,114,.3);
+  color:var(--red);border-radius:9px;padding:8px 11px;font-size:11px;
 }
-
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:10px;margin-top:17px;
+}
+.stat{
+  background:#12120f;border:1px solid rgba(255,255,255,.06);
+  border-radius:12px;padding:13px;text-align:center;
+}
+.stat strong{display:block;color:var(--gold2);font-size:20px}
+.stat span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.section-title{
+  font-size:14px;font-weight:800;margin:26px 0 12px;
+  display:flex;align-items:center;gap:9px;
+}
+.section-title:before{
+  content:"";width:4px;height:17px;background:var(--gold);border-radius:4px;
+}
+.mode-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mode{
+  border:1px solid rgba(255,255,255,.09);
+  background:#11110f;border-radius:13px;padding:15px 10px;
+  color:var(--muted);text-align:center;transition:.2s;
+}
+.mode.active{
+  border-color:var(--gold);background:rgba(216,173,98,.09);
+  color:var(--gold2);
+}
+.mode strong{display:block;font-size:13px;margin-bottom:5px}
+.mode small{font-size:10px;line-height:1.5}
+.field-label{display:block;color:#c9c1b3;font-size:12px;margin:17px 0 8px}
+.field{
+  width:100%;padding:14px 15px;border-radius:11px;
+  background:#10100e;border:1px solid rgba(255,255,255,.1);
+  color:white;outline:none;font-size:13px;
+}
+.field:focus{border-color:var(--gold)}
+.hint{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.6}
+.page-preview{
+  display:flex;flex-wrap:wrap;gap:7px;margin-top:13px;
+}
+.page-chip{
+  padding:7px 11px;border-radius:8px;
+  background:#24221c;color:var(--gold2);font-size:11px;
+  border:1px solid var(--border);
+}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:25px}
+.btn{
+  border:0;border-radius:12px;padding:15px 18px;
+  font-size:13px;font-weight:800;transition:.2s;
+}
+.btn-primary{
+  background:linear-gradient(110deg,#b8873e,#e7c47f);
+  color:#17120a;box-shadow:0 8px 25px rgba(216,173,98,.13);
+}
+.btn-primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn-secondary{
+  background:#24221c;color:var(--gold2);
+  border:1px solid var(--border);
+}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.status{
+  display:none;margin-top:20px;padding:14px;
+  border-radius:12px;font-size:12px;line-height:1.6;
+}
+.status.success{display:block;background:rgba(111,196,154,.09);border:1px solid rgba(111,196,154,.25);color:#a8e4c3}
+.status.error{display:block;background:rgba(226,124,114,.09);border:1px solid rgba(226,124,114,.25);color:#f0aaa2}
+.status.info{display:block;background:rgba(216,173,98,.08);border:1px solid var(--border);color:var(--gold2)}
+.progress-wrap{display:none;margin-top:16px}
+.progress-top{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:8px}
+.progress{height:7px;background:#302d26;border-radius:10px;overflow:hidden}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,#b8873e,#f1d49b);transition:width .2s}
+.results{display:none;margin-top:22px}
+.result-card{
+  background:#11110f;border:1px solid var(--border);
+  padding:16px;border-radius:13px;margin-top:10px;
+  display:flex;align-items:center;gap:12px;
+}
+.result-info{flex:1;min-width:0}
+.result-info strong{font-size:12px;display:block;overflow-wrap:anywhere}
+.result-info small{font-size:10px;color:var(--muted)}
+.download-btn{
+  border:1px solid var(--border);background:rgba(216,173,98,.1);
+  color:var(--gold2);padding:9px 12px;border-radius:9px;font-size:11px;
+}
+.content{
+  margin-top:35px;display:grid;grid-template-columns:1fr 1fr;gap:16px;
+}
+.info-card{
+  background:rgba(21,21,18,.9);border:1px solid var(--border);
+  border-radius:17px;padding:22px;
+}
+.info-card h2{
+  font-family:'Playfair Display',serif;font-size:21px;margin-bottom:12px;
+}
+.info-card p,.info-card li{
+  font-size:12px;color:var(--muted);line-height:1.9;
+}
+.info-card ul{padding-left:18px}
+.faq{margin-top:30px}
+.faq h2{
+  font-family:'Playfair Display',serif;font-size:27px;margin-bottom:15px;
+}
+details{
+  background:rgba(21,21,18,.9);border:1px solid var(--border);
+  padding:15px 17px;border-radius:12px;margin-bottom:9px;
+}
+summary{font-size:13px;font-weight:700;cursor:pointer}
+details p{font-size:12px;color:var(--muted);line-height:1.8;margin-top:10px}
+.footer{text-align:center;color:#777166;font-size:11px;margin-top:35px;line-height:1.8}
+@media(max-width:650px){
+  body{padding:20px 12px 40px}
+  .topbar{margin-bottom:35px}
+  .tag{font-size:9px}
+  .mode-grid{grid-template-columns:1fr}
+  .mode{text-align:left}
+  .actions{grid-template-columns:1fr}
+  .content{grid-template-columns:1fr}
+  .stats{gap:6px}
+  .stat{padding:10px 5px}
+  .stat strong{font-size:17px}
+}
 </style>
-
 </head>
 
 <body>
-
 <div class="container">
 
-<h1>✂️ PDF Splitter</h1>
+<header class="topbar">
+  <div class="brand">TOOLORA<span>.</span></div>
+  <div class="tag">Free PDF Tool</div>
+</header>
 
-<p class="sub">
+<section class="hero">
+  <div class="eyebrow">Document tools · Simple · Secure</div>
+  <h1>PDF <span>Splitter</span></h1>
+  <p class="subtitle">Extract individual pages, select custom page ranges, or split your entire PDF into separate files. Simple PDF processing directly in your browser.</p>
+</section>
 
-Extract Any Page from Your PDF
+<main class="workspace">
 
-</p>
+  <label class="upload" id="uploadArea" for="pdfInput">
+    <div>
+      <div class="upload-icon">📄</div>
+      <h2>Choose your PDF file</h2>
+      <p>Drag and drop your PDF here or <strong>browse files</strong></p>
+      <p style="margin-top:8px">PDF only · Maximum 50 MB</p>
+    </div>
+  </label>
+  <input type="file" id="pdfInput" accept=".pdf,application/pdf">
 
-<label class="upload">
+  <section class="file-panel" id="filePanel">
+    <div class="file-row">
+      <div class="file-icon">📕</div>
+      <div class="file-details">
+        <div class="file-name" id="fileName">Document.pdf</div>
+        <div class="file-meta" id="fileMeta">PDF document</div>
+      </div>
+      <button class="remove-btn" id="removeBtn" type="button">Remove</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong id="pageCount">0</strong><span>Total Pages</span></div>
+      <div class="stat"><strong id="fileSize">0 MB</strong><span>File Size</span></div>
+      <div class="stat"><strong id="outputCount">0</strong><span>Output Files</span></div>
+    </div>
+  </section>
 
-<input
-type="file"
-id="pdfInput"
-accept=".pdf">
+  <div id="optionsArea" style="display:none">
 
-<div style="font-size:70px;">📤</div>
+    <div class="section-title">Choose splitting method</div>
+    <div class="mode-grid">
+      <button type="button" class="mode active" data-mode="extract">
+        <strong>Single / Multiple Pages</strong>
+        <small>Extract selected pages into one PDF</small>
+      </button>
+      <button type="button" class="mode" data-mode="ranges">
+        <strong>Custom Page Ranges</strong>
+        <small>Make separate PDFs from ranges</small>
+      </button>
+      <button type="button" class="mode" data-mode="every">
+        <strong>Every Page Separately</strong>
+        <small>Create one PDF for each page</small>
+      </button>
+    </div>
 
-<h2>Select PDF</h2>
+    <div id="extractFields">
+      <label class="field-label" for="pagesInput">Pages to extract</label>
+      <input class="field" id="pagesInput" type="text" placeholder="Example: 1, 3, 5-8">
+      <p class="hint">Use commas for individual pages and hyphens for ranges. Example: 1, 3, 5-8</p>
+      <div class="page-preview" id="pagePreview"></div>
+    </div>
 
-<p>Upload a PDF File</p>
+    <div id="rangeFields" style="display:none">
+      <label class="field-label" for="rangesInput">Separate PDF ranges</label>
+      <input class="field" id="rangesInput" type="text" placeholder="Example: 1-3, 4-7, 8-10">
+      <p class="hint">Each range will become a separate PDF file. Example: 1-3, 4-7 creates two files.</p>
+      <div class="page-preview" id="rangePreview"></div>
+    </div>
 
-</label>
+    <div id="everyFields" style="display:none">
+      <div class="status info" style="display:block">
+        Each page of your PDF will be saved as a separate PDF file. For a large document, this may create many files.
+      </div>
+    </div>
 
-<div id="info">
+    <label class="field-label" for="filenameInput">Output filename</label>
+    <input class="field" id="filenameInput" type="text" value="toolora-split" maxlength="60">
+    <p class="hint">Your downloads will use this name, followed by their page or range number.</p>
 
-<div id="pdfName"></div>
+    <div class="actions">
+      <button class="btn btn-primary" id="splitBtn" type="button">✂ Split PDF</button>
+      <button class="btn btn-secondary" id="resetBtn" type="button">↻ Reset</button>
+    </div>
 
-<input
-type="number"
-id="pageNumber"
-placeholder="Enter Page Number">
+  </div>
+
+  <div class="progress-wrap" id="progressWrap">
+    <div class="progress-top">
+      <span id="progressLabel">Processing PDF...</span>
+      <span id="progressPercent">0%</span>
+    </div>
+    <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+  </div>
+
+  <div class="status" id="status"></div>
+
+  <section class="results" id="results">
+    <div class="section-title">Your PDF files are ready</div>
+    <div id="resultList"></div>
+  </section>
+
+</main>
+
+<section class="content">
+  <article class="info-card">
+    <h2>How to split a PDF</h2>
+    <ul>
+      <li>Upload your PDF document.</li>
+      <li>Choose an extraction or splitting method.</li>
+      <li>Enter page numbers or ranges if needed.</li>
+      <li>Click Split PDF and wait for processing.</li>
+      <li>Download your generated PDF files.</li>
+    </ul>
+  </article>
+  <article class="info-card">
+    <h2>Private browser processing</h2>
+    <p>Your selected PDF is processed locally in your browser using the PDF library. Toolora does not upload your document to its own server. The page does load its processing library from a third-party CDN, so an internet connection is needed to load that library.</p>
+  </article>
+</section>
+
+<section class="faq">
+  <h2>Frequently Asked Questions</h2>
+  <details>
+    <summary>Can I extract more than one page?</summary>
+    <p>Yes. Enter individual page numbers and ranges, such as 1, 3, 5-8. All selected pages are combined into one new PDF in the order you specify.</p>
+  </details>
+  <details>
+    <summary>Can I create separate PDFs from page ranges?</summary>
+    <p>Yes. Select Custom Page Ranges and enter ranges such as 1-3, 4-7, 8-10. Each range is downloaded as its own PDF.</p>
+  </details>
+  <details>
+    <summary>Can I split every page into a separate PDF?</summary>
+    <p>Yes. Choose Every Page Separately. The tool creates one PDF for each page. A ZIP download is not included, so the files are downloaded individually.</p>
+  </details>
+  <details>
+    <summary>Is this PDF Splitter free?</summary>
+    <p>Yes. You can use this browser-based PDF splitter without creating an account.</p>
+  </details>
+  <details>
+    <summary>Are my PDF files uploaded?</summary>
+    <p>No. The PDF is processed in your browser. It is not sent to Toolora's own server by this page.</p>
+  </details>
+</section>
+
+<footer class="footer">
+  © 2026 Toolora AI · Free online PDF tools<br>
+  Always check the downloaded document before sharing or printing.
+</footer>
 
 </div>
-
-<button id="splitBtn">
-
-✂️ Split PDF
-
-</button>
 
 <script>
+const pdfInput = document.getElementById('pdfInput');
+const uploadArea = document.getElementById('uploadArea');
+const filePanel = document.getElementById('filePanel');
+const optionsArea = document.getElementById('optionsArea');
+const fileName = document.getElementById('fileName');
+const fileMeta = document.getElementById('fileMeta');
+const pageCountEl = document.getElementById('pageCount');
+const fileSizeEl = document.getElementById('fileSize');
+const outputCountEl = document.getElementById('outputCount');
+const pagesInput = document.getElementById('pagesInput');
+const rangesInput = document.getElementById('rangesInput');
+const filenameInput = document.getElementById('filenameInput');
+const pagePreview = document.getElementById('pagePreview');
+const rangePreview = document.getElementById('rangePreview');
+const splitBtn = document.getElementById('splitBtn');
+const resetBtn = document.getElementById('resetBtn');
+const removeBtn = document.getElementById('removeBtn');
+const statusBox = document.getElementById('status');
+const progressWrap = document.getElementById('progressWrap');
+const progressBar = document.getElementById('progressBar');
+const progressLabel = document.getElementById('progressLabel');
+const progressPercent = document.getElementById('progressPercent');
+const results = document.getElementById('results');
+const resultList = document.getElementById('resultList');
 
-const pdfInput=document.getElementById("pdfInput");
+let pdfFile = null;
+let totalPages = 0;
+let activeMode = 'extract';
+let sourcePdf = null;
+let outputUrls = [];
 
-const pdfName=document.getElementById("pdfName");
-
-const info=document.getElementById("info");
-
-const pageNumber=document.getElementById("pageNumber");
-
-const splitBtn=document.getElementById("splitBtn");
-
-let pdfFile;
-
-// ========= Upload =========
-
-pdfInput.addEventListener("change",()=>{
-
-pdfFile=pdfInput.files[0];
-
-if(!pdfFile) return;
-
-info.style.display="block";
-
-pdfName.innerHTML="📄 "+pdfFile.name;
-
-});
-
-// ========= Split PDF =========
-
-splitBtn.addEventListener("click",async()=>{
-
-if(!pdfFile){
-
-alert("Please upload a PDF.");
-
-return;
-
+function formatSize(bytes){
+  return bytes < 1024*1024
+    ? (bytes/1024).toFixed(1)+' KB'
+    : (bytes/(1024*1024)).toFixed(2)+' MB';
 }
 
-const page=parseInt(pageNumber.value);
-
-if(isNaN(page)||page<1){
-
-alert("Enter a valid page number.");
-
-return;
-
+function showStatus(message,type='info'){
+  statusBox.className='status '+type;
+  statusBox.textContent=message;
 }
 
-const bytes=await pdfFile.arrayBuffer();
-
-const pdfDoc=await PDFLib.PDFDocument.load(bytes);
-
-const totalPages=pdfDoc.getPageCount();
-
-if(page>totalPages){
-
-alert("PDF has only "+totalPages+" pages.");
-
-return;
-
+function clearStatus(){
+  statusBox.className='status';
+  statusBox.textContent='';
 }
 
-const newPdf=await PDFLib.PDFDocument.create();
-
-const [copiedPage]=await newPdf.copyPages(
-
-pdfDoc,
-
-[page-1]
-
-);
-
-newPdf.addPage(copiedPage);
-
-const pdfBytes=await newPdf.save();
-
-const blob=new Blob(
-
-[pdfBytes],
-
-{type:"application/pdf"}
-
-);
-
-const url=URL.createObjectURL(blob);
-
-const link=document.createElement("a");
-
-link.href=url;
-
-link.download="toolora-page-"+page+".pdf";
-
-link.click();
-
-showToast("✅ Page Extracted Successfully");
-
-});
-
-// ========= Toast =========
-
-function showToast(message){
-
-const toast=document.createElement("div");
-
-toast.innerHTML=message;
-
-toast.style.position="fixed";
-toast.style.bottom="20px";
-toast.style.right="20px";
-toast.style.background="#22c55e";
-toast.style.color="#fff";
-toast.style.padding="15px 22px";
-toast.style.borderRadius="14px";
-toast.style.fontWeight="700";
-toast.style.boxShadow="0 10px 30px rgba(0,0,0,.35)";
-toast.style.zIndex="9999";
-
-document.body.appendChild(toast);
-
-setTimeout(()=>{
-
-toast.remove();
-
-},2000);
-
+function clearOutputs(){
+  outputUrls.forEach(url=>URL.revokeObjectURL(url));
+  outputUrls=[];
+  resultList.innerHTML='';
+  results.style.display='none';
+  outputCountEl.textContent='0';
 }
 
-// ========= Drag & Drop =========
+function setProgress(percent,label='Processing PDF...'){
+  progressWrap.style.display='block';
+  progressBar.style.width=percent+'%';
+  progressPercent.textContent=percent+'%';
+  progressLabel.textContent=label;
+}
 
-const upload=document.querySelector(".upload");
+function hideProgress(){
+  progressWrap.style.display='none';
+  progressBar.style.width='0%';
+}
 
-upload.addEventListener("dragover",(e)=>{
+function parsePageExpression(expression){
+  const pages=[];
+  const parts=expression.split(',').map(x=>x.trim());
 
-e.preventDefault();
+  if(!expression.trim()) throw new Error('Please enter page numbers or ranges.');
 
-upload.style.borderColor="#22c55e";
+  for(const part of parts){
+    if(!part) throw new Error('Please check your page list. There is an empty item.');
 
+    const match=part.match(/^(\d+)(?:\s*-\s*(\d+))?$/);
+    if(!match) throw new Error('Invalid page format: '+part);
+
+    const start=Number(match[1]);
+    const end=match[2] ? Number(match[2]) : start;
+
+    if(start<1 || end<1 || start>end || end>totalPages){
+      throw new Error('Invalid range: '+part+'. This PDF has '+totalPages+' pages.');
+    }
+
+    for(let p=start;p<=end;p++){
+      if(pages.includes(p)) throw new Error('Page '+p+' is listed more than once.');
+      pages.push(p);
+    }
+  }
+  return pages;
+}
+
+function parseRanges(expression){
+  if(!expression.trim()) throw new Error('Please enter at least one page range.');
+
+  const ranges=expression.split(',').map(x=>x.trim());
+  return ranges.map(range=>{
+    const match=range.match(/^(\d+)\s*-\s*(\d+)$/);
+    if(!match) throw new Error('Invalid range: '+range+'. Use a format like 1-3.');
+
+    const start=Number(match[1]);
+    const end=Number(match[2]);
+
+    if(start<1 || end<start || end>totalPages){
+      throw new Error('Invalid range: '+range+'. This PDF has '+totalPages+' pages.');
+    }
+    return {start,end};
+  });
+}
+
+function renderPagePreview(){
+  pagePreview.innerHTML='';
+  try{
+    const pages=parsePageExpression(pagesInput.value);
+    pages.slice(0,30).forEach(page=>{
+      const chip=document.createElement('span');
+      chip.className='page-chip';
+      chip.textContent='Page '+page;
+      pagePreview.appendChild(chip);
+    });
+    if(pages.length>30){
+      const more=document.createElement('span');
+      more.className='page-chip';
+      more.textContent='+'+(pages.length-30)+' more';
+      pagePreview.appendChild(more);
+    }
+  }catch(e){
+    if(pagesInput.value.trim()){
+      const chip=document.createElement('span');
+      chip.className='page-chip';
+      chip.textContent='Check page format';
+      pagePreview.appendChild(chip);
+    }
+  }
+}
+
+function renderRangePreview(){
+  rangePreview.innerHTML='';
+  try{
+    const ranges=parseRanges(rangesInput.value);
+    ranges.forEach((range,index)=>{
+      const chip=document.createElement('span');
+      chip.className='page-chip';
+      chip.textContent='PDF '+(index+1)+': '+range.start+'–'+range.end;
+      rangePreview.appendChild(chip);
+    });
+  }catch(e){
+    if(rangesInput.value.trim()){
+      const chip=document.createElement('span');
+      chip.className='page-chip';
+      chip.textContent='Check range format';
+      rangePreview.appendChild(chip);
+    }
+  }
+}
+
+async function loadPdf(file){
+  clearOutputs();
+  clearStatus();
+  hideProgress();
+
+  if(!file) return;
+
+  if(file.type!=='application/pdf' && !file.name.toLowerCase().endsWith('.pdf')){
+    showStatus('Please select a valid PDF file.','error');
+    return;
+  }
+  if(file.size>50*1024*1024){
+    showStatus('This file is larger than 50 MB. Please choose a smaller PDF.','error');
+    return;
+  }
+  if(file.size===0){
+    showStatus('The selected file is empty.','error');
+    return;
+  }
+
+  splitBtn.disabled=true;
+  showStatus('Reading and checking your PDF...','info');
+
+  try{
+    const bytes=await file.arrayBuffer();
+    const loaded=await PDFLib.PDFDocument.load(bytes);
+    const count=loaded.getPageCount();
+
+    if(count<1) throw new Error('This PDF does not contain any pages.');
+
+    pdfFile=file;
+    sourcePdf=loaded;
+    totalPages=count;
+
+    fileName.textContent=file.name;
+    fileMeta.textContent=formatSize(file.size)+' · PDF document';
+    pageCountEl.textContent=count;
+    fileSizeEl.textContent=formatSize(file.size);
+    filePanel.style.display='block';
+    optionsArea.style.display='block';
+
+    pagesInput.value='1';
+    rangesInput.value='1-'+Math.min(3,count);
+    renderPagePreview();
+    renderRangePreview();
+
+    showStatus('PDF loaded successfully. Choose how you want to split it.','success');
+  }catch(error){
+    pdfFile=null;
+    sourcePdf=null;
+    totalPages=0;
+    filePanel.style.display='none';
+    optionsArea.style.display='none';
+    showStatus('Could not open this PDF. It may be damaged or password-protected. '+error.message,'error');
+  }finally{
+    splitBtn.disabled=false;
+  }
+}
+
+pdfInput.addEventListener('change',()=>{
+  loadPdf(pdfInput.files[0]);
 });
 
-upload.addEventListener("dragleave",()=>{
+removeBtn.addEventListener('click',resetAll);
+resetBtn.addEventListener('click',resetAll);
 
-upload.style.borderColor="#60a5fa";
+function resetAll(){
+  pdfFile=null;
+  sourcePdf=null;
+  totalPages=0;
+  pdfInput.value='';
+  filePanel.style.display='none';
+  optionsArea.style.display='none';
+  pagesInput.value='';
+  rangesInput.value='';
+  pagePreview.innerHTML='';
+  rangePreview.innerHTML='';
+  clearOutputs();
+  clearStatus();
+  hideProgress();
+  splitBtn.disabled=false;
+}
 
+uploadArea.addEventListener('dragover',e=>{
+  e.preventDefault();
+  uploadArea.classList.add('drag');
+});
+uploadArea.addEventListener('dragleave',()=>{
+  uploadArea.classList.remove('drag');
+});
+uploadArea.addEventListener('drop',e=>{
+  e.preventDefault();
+  uploadArea.classList.remove('drag');
+  const file=e.dataTransfer.files[0];
+  if(file){
+    pdfInput.value='';
+    loadPdf(file);
+  }
 });
 
-upload.addEventListener("drop",(e)=>{
+document.querySelectorAll('.mode').forEach(button=>{
+  button.addEventListener('click',()=>{
+    document.querySelectorAll('.mode').forEach(b=>b.classList.remove('active'));
+    button.classList.add('active');
+    activeMode=button.dataset.mode;
 
-e.preventDefault();
+    document.getElementById('extractFields').style.display=activeMode==='extract'?'block':'none';
+    document.getElementById('rangeFields').style.display=activeMode==='ranges'?'block':'none';
+    document.getElementById('everyFields').style.display=activeMode==='every'?'block':'none';
 
-upload.style.borderColor="#60a5fa";
-
-pdfInput.files=e.dataTransfer.files;
-
-pdfInput.dispatchEvent(new Event("change"));
-
+    clearOutputs();
+    clearStatus();
+  });
 });
 
+pagesInput.addEventListener('input',renderPagePreview);
+rangesInput.addEventListener('input',renderRangePreview);
+
+function safeBaseName(){
+  let name=filenameInput.value.trim()||'toolora-split';
+  name=name.replace(/\.pdf$/i,'').replace(/[<>:"/\\|?*\x00-\x1F]/g,'-');
+  return name.slice(0,60)||'toolora-split';
+}
+
+async function makePdf(pageNumbers){
+  const newPdf=await PDFLib.PDFDocument.create();
+  const copied=await newPdf.copyPages(sourcePdf,pageNumbers.map(p=>p-1));
+  copied.forEach(page=>newPdf.addPage(page));
+  return await newPdf.save();
+}
+
+function downloadBlob(blob,name){
+  const url=URL.createObjectURL(blob);
+  outputUrls.push(url);
+
+  const link=document.createElement('a');
+  link.href=url;
+  link.download=name;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+}
+
+function addResult(name,size,label){
+  const card=document.createElement('div');
+  card.className='result-card';
+
+  const icon=document.createElement('div');
+  icon.className='file-icon';
+  icon.textContent='📄';
+
+  const info=document.createElement('div');
+  info.className='result-info';
+
+  const title=document.createElement('strong');
+  title.textContent=name;
+
+  const meta=document.createElement('small');
+  meta.textContent=label+' · '+formatSize(size);
+
+  info.append(title,meta);
+
+  const button=document.createElement('button');
+  button.className='download-btn';
+  button.type='button';
+  button.textContent='Download';
+
+  button.addEventListener('click',()=>{
+    const anchor=document.createElement('a');
+    anchor.href=card.dataset.url;
+    anchor.download=name;
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+  });
+
+  card.dataset.url='';
+  card.append(icon,info,button);
+  resultList.appendChild(card);
+  return card;
+}
+
+async function splitPdf(){
+  if(!pdfFile || !sourcePdf){
+    showStatus('Please upload a PDF first.','error');
+    return;
+  }
+
+  clearOutputs();
+  clearStatus();
+  splitBtn.disabled=true;
+  resetBtn.disabled=true;
+  let outputs=[];
+
+  try{
+    let jobs=[];
+
+    if(activeMode==='extract'){
+      const pages=parsePageExpression(pagesInput.value);
+      jobs=[{pages,label:'Pages '+pages.join(', '),suffix:'pages'}];
+    }else if(activeMode==='ranges'){
+      const ranges=parseRanges(rangesInput.value);
+      jobs=ranges.map((range,index)=>{
+        const pages=[];
+        for(let p=range.start;p<=range.end;p++) pages.push(p);
+        return {pages,label:'Pages '+range.start+'-'+range.end,suffix:'range-'+(index+1)};
+      });
+    }else{
+      jobs=Array.from({length:totalPages},(_,index)=>({
+        pages:[index+1],
+        label:'Page '+(index+1),
+        suffix:'page-'+(index+1)
+      }));
+    }
+
+    if(jobs.length>100){
+      throw new Error('This operation would create more than 100 PDF files. Please use custom page ranges instead.');
+    }
+
+    outputCountEl.textContent=jobs.length;
+    setProgress(0,'Preparing your PDF files...');
+
+    const base=safeBaseName();
+
+    for(let i=0;i<jobs.length;i++){
+      const job=jobs[i];
+      const bytes=await makePdf(job.pages);
+      const blob=new Blob([bytes],{type:'application/pdf'});
+      const filename=base+'-'+job.suffix+'.pdf';
+
+      outputs.push({blob,filename,label:job.label});
+      const percent=Math.round(((i+1)/jobs.length)*100);
+      setProgress(percent,'Creating PDF '+(i+1)+' of '+jobs.length+'...');
+
+      await new Promise(resolve=>setTimeout(resolve,0));
+    }
+
+    results.style.display='block';
+
+    outputs.forEach(output=>{
+      const card=addResult(output.filename,output.blob.size,output.label);
+      const url=URL.createObjectURL(output.blob);
+      outputUrls.push(url);
+      card.dataset.url=url;
+      downloadBlob(output.blob,output.filename);
+    });
+
+    outputCountEl.textContent=outputs.length;
+    showStatus(outputs.length+' PDF file(s) created successfully. Your downloads have started.','success');
+    setProgress(100,'Complete');
+  }catch(error){
+    showStatus(error.message||'Something went wrong while splitting the PDF.','error');
+    if(!outputs.length) outputCountEl.textContent='0';
+  }finally{
+    splitBtn.disabled=false;
+    resetBtn.disabled=false;
+  }
+}
+
+splitBtn.addEventListener('click',splitPdf);
+
+window.addEventListener('beforeunload',()=>{
+  outputUrls.forEach(url=>URL.revokeObjectURL(url));
+});
 </script>
 
-</div>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Toolora PDF Splitter",
+  "url":"https://gamingsss-hub.github.io/pdf-splitter.html",
+  "applicationCategory":"UtilitiesApplication",
+  "operatingSystem":"Any",
+  "description":"Free browser-based PDF splitter to extract pages and create separate PDF files."
+}
+</script>
 
 </body>
 </html>
