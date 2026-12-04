@@ -4,178 +4,514 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080b18">
+<meta name="theme-color" content="#080808">
 
-<title>PDF to Word Converter Free Online – PDF to DOCX | Toolora AI</title>
-<meta name="description" content="Convert PDF to Word online for free with Toolora AI. Extract PDF text and create editable DOCX Word documents directly in your browser.">
-<meta name="keywords" content="PDF to Word, PDF to DOCX, free PDF converter, convert PDF online, PDF to editable Word, online PDF to Word converter">
+<title>PDF to Word Converter Online Free – PDF to DOCX | Toolora AI</title>
+<meta name="description" content="Convert PDF to Word online for free with Toolora AI. Extract selectable PDF text and create editable DOCX documents in your browser. No server upload required.">
+<meta name="keywords" content="PDF to Word converter, PDF to DOCX, convert PDF to Word online, free PDF converter, editable Word document, PDF text extractor">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://gamingsss-hub.github.io/pdf-to-word.html">
 
+<meta property="og:type" content="website">
+<meta property="og:title" content="PDF to Word Converter Online Free | Toolora AI">
+<meta property="og:description" content="Convert PDF documents into editable Word files directly in your browser.">
+<meta property="og:url" content="https://gamingsss-hub.github.io/pdf-to-word.html">
+<meta property="og:site_name" content="Toolora AI">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="PDF to Word Converter | Toolora AI">
+<meta name="twitter:description" content="Free browser-based PDF to Word conversion tool.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
 
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"WebApplication",
+ "name":"Toolora AI PDF to Word Converter",
+ "url":"https://gamingsss-hub.github.io/pdf-to-word.html",
+ "applicationCategory":"UtilitiesApplication",
+ "operatingSystem":"Any",
+ "description":"A browser-based tool that extracts selectable text from PDF files and creates editable DOCX documents.",
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
+}
+</script>
+
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"FAQPage",
+ "mainEntity":[
+  {
+   "@type":"Question",
+   "name":"How can I convert PDF to Word?",
+   "acceptedAnswer":{"@type":"Answer","text":"Upload a PDF, select Convert to Word, and download the generated DOCX document."}
+  },
+  {
+   "@type":"Question",
+   "name":"Is this PDF to Word converter free?",
+   "acceptedAnswer":{"@type":"Answer","text":"Yes. The browser-based converter is available without a conversion fee."}
+  },
+  {
+   "@type":"Question",
+   "name":"Can I convert scanned PDF files?",
+   "acceptedAnswer":{"@type":"Answer","text":"Scanned PDFs require OCR. This version extracts selectable text and does not include OCR."}
+  },
+  {
+   "@type":"Question",
+   "name":"Are my PDF files uploaded?",
+   "acceptedAnswer":{"@type":"Answer","text":"The conversion is performed locally in your browser. The PDF is not intentionally uploaded to Toolora servers."}
+  }
+ ]
+}
+</script>
+
 <style>
 :root{
- --bg:#080b18;
- --panel:#101629;
- --panel2:#151d34;
- --blue:#5877ff;
- --purple:#9664ff;
- --cyan:#00d9ff;
- --text:#f4f6ff;
- --muted:#929bb5;
- --border:rgba(255,255,255,.09);
+ --bg:#080808;
+ --panel:#151515;
+ --panel2:#1d1d1d;
+ --red:#e50914;
+ --red2:#ff2633;
+ --text:#fff;
+ --muted:#aaa;
+ --border:rgba(255,255,255,.10);
+ --green:#36d399;
 }
 *{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
  font-family:Inter,Arial,sans-serif;
- background:radial-gradient(ellipse at 50% 0%,#19234c 0%,#080b18 48%);
+ background:
+ radial-gradient(ellipse at 50% -15%,rgba(229,9,20,.20),transparent 45%),
+ linear-gradient(180deg,#090909,#111 45%,#080808);
  color:var(--text);
  min-height:100vh;
 }
-a{color:inherit;text-decoration:none}
+a{text-decoration:none;color:inherit}
 button,input{font:inherit}
+button{cursor:pointer}
 .nav{
- height:75px;display:flex;align-items:center;justify-content:space-between;
- padding:0 7%;border-bottom:1px solid var(--border);
- background:rgba(8,11,24,.8);backdrop-filter:blur(18px);
- position:sticky;top:0;z-index:10;
+ height:72px;
+ padding:0 7%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+ background:rgba(5,5,5,.88);
+ border-bottom:1px solid var(--border);
+ position:sticky;
+ top:0;
+ z-index:20;
+ backdrop-filter:blur(18px);
 }
-.logo{font-size:24px;font-weight:800;letter-spacing:-1px}
-.logo span{color:#7790ff}
-.navlinks{display:flex;gap:25px;color:var(--muted);font-size:13px}
-.navlinks a:hover{color:white}
-.hero{text-align:center;padding:65px 20px 30px}
-.tag{
- display:inline-flex;align-items:center;gap:8px;
- background:rgba(88,119,255,.12);border:1px solid rgba(88,119,255,.3);
- color:#a8b7ff;border-radius:30px;padding:9px 15px;
- font-size:11px;font-weight:700;letter-spacing:1px;
+.logo{
+ font-size:25px;
+ font-weight:900;
+ letter-spacing:-1.5px;
 }
-.hero h1{font-size:clamp(32px,5vw,53px);margin:22px 0 14px;letter-spacing:-2px}
+.logo span{color:var(--red)}
+.navlinks{
+ display:flex;
+ align-items:center;
+ gap:25px;
+ color:#aaa;
+ font-size:12px;
+ font-weight:600;
+}
+.navlinks a:hover{color:#fff}
+.nav-cta{
+ background:var(--red);
+ color:#fff;
+ padding:10px 15px;
+ border-radius:6px;
+}
+.hero{
+ max-width:1050px;
+ margin:auto;
+ text-align:center;
+ padding:75px 20px 45px;
+}
+.eyebrow{
+ display:inline-flex;
+ align-items:center;
+ gap:8px;
+ background:rgba(229,9,20,.12);
+ border:1px solid rgba(229,9,20,.35);
+ color:#ff737b;
+ border-radius:30px;
+ padding:9px 15px;
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:2px;
+}
+.hero h1{
+ font-size:clamp(34px,6vw,65px);
+ font-weight:900;
+ letter-spacing:-2.8px;
+ line-height:1.12;
+ margin:23px 0 17px;
+}
 .hero h1 span{
- background:linear-gradient(90deg,#7b92ff,#b47aff,#49dfff);
- -webkit-background-clip:text;background-clip:text;color:transparent
+ color:var(--red);
 }
-.hero p{color:var(--muted);font-size:15px;line-height:1.8;max-width:650px;margin:auto}
-.container{max-width:900px;margin:30px auto 70px;padding:0 20px}
+.hero p{
+ max-width:690px;
+ margin:auto;
+ color:#aaa;
+ font-size:14px;
+ line-height:1.9;
+}
+.hero-tags{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:9px;
+ margin-top:24px;
+}
+.hero-tags span{
+ border:1px solid #333;
+ background:#151515;
+ color:#ccc;
+ border-radius:5px;
+ padding:8px 12px;
+ font-size:10px;
+}
+.container{
+ max-width:1050px;
+ margin:auto;
+ padding:0 20px 70px;
+}
 .converter{
- background:linear-gradient(145deg,rgba(22,31,57,.97),rgba(13,19,37,.98));
- border:1px solid var(--border);border-radius:22px;padding:30px;
- box-shadow:0 25px 80px rgba(0,0,0,.3);
+ background:linear-gradient(145deg,#191919,#101010);
+ border:1px solid #303030;
+ border-radius:17px;
+ padding:28px;
+ box-shadow:0 25px 80px #0008;
 }
-.section-title{font-size:18px;font-weight:700;margin-bottom:8px}
-.section-sub{color:var(--muted);font-size:12px;margin-bottom:23px;line-height:1.7}
+.section-heading{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ margin-bottom:8px;
+}
+.heading-icon{
+ width:39px;
+ height:39px;
+ display:grid;
+ place-items:center;
+ background:rgba(229,9,20,.14);
+ border:1px solid rgba(229,9,20,.3);
+ border-radius:9px;
+ font-size:19px;
+}
+.section-heading h2{
+ font-size:19px;
+ font-weight:800;
+}
+.section-sub{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.8;
+ margin-bottom:23px;
+}
 .dropzone{
- border:2px dashed rgba(120,145,255,.35);
- background:rgba(88,119,255,.045);border-radius:17px;
- min-height:240px;display:flex;flex-direction:column;
- justify-content:center;align-items:center;text-align:center;
- padding:25px;cursor:pointer;transition:.25s;
+ border:2px dashed #444;
+ border-radius:13px;
+ min-height:240px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:25px;
+ background:linear-gradient(145deg,#191919,#101010);
+ cursor:pointer;
+ transition:.25s;
 }
 .dropzone:hover,.dropzone.drag{
- border-color:#7792ff;background:rgba(88,119,255,.11);
- transform:translateY(-2px)
+ border-color:var(--red);
+ background:rgba(229,9,20,.07);
+ transform:translateY(-2px);
 }
 .upload-icon{
- width:68px;height:68px;border-radius:20px;
- display:grid;place-items:center;font-size:30px;
- background:linear-gradient(135deg,#536fff,#9b5dff);
- box-shadow:0 10px 35px rgba(92,105,255,.3);margin-bottom:18px
+ width:68px;
+ height:68px;
+ display:grid;
+ place-items:center;
+ border-radius:17px;
+ background:linear-gradient(135deg,#e50914,#8f0008);
+ box-shadow:0 10px 35px rgba(229,9,20,.28);
+ font-size:29px;
+ margin-bottom:17px;
 }
-.dropzone h3{font-size:17px;margin-bottom:9px}
-.dropzone p{color:var(--muted);font-size:12px;line-height:1.7}
-.browse{color:#91a5ff;font-weight:700}
+.dropzone h3{
+ font-size:17px;
+ margin-bottom:9px;
+}
+.dropzone p{
+ color:#999;
+ font-size:12px;
+ line-height:1.8;
+}
+.browse-text{
+ color:#ff5962;
+ font-weight:800;
+}
+.file-limit{
+ margin-top:12px;
+ font-size:10px!important;
+ color:#777!important;
+}
 #fileInput{display:none}
 .file-info{
- display:none;align-items:center;gap:13px;
- padding:15px;margin-top:17px;background:rgba(255,255,255,.04);
- border:1px solid var(--border);border-radius:13px;
+ display:none;
+ align-items:center;
+ gap:13px;
+ padding:15px;
+ margin-top:17px;
+ border:1px solid #333;
+ border-radius:11px;
+ background:#202020;
 }
 .file-icon{font-size:27px}
 .file-details{flex:1;min-width:0}
-.file-name{font-size:13px;font-weight:700;overflow-wrap:anywhere}
-.file-size{font-size:11px;color:var(--muted);margin-top:5px}
-.remove{
- background:rgba(255,80,100,.12);border:0;color:#ff8796;
- padding:9px 12px;border-radius:9px;cursor:pointer
+.file-name{
+ font-size:12px;
+ font-weight:700;
+ overflow-wrap:anywhere;
+}
+.file-size{
+ color:#999;
+ font-size:10px;
+ margin-top:5px;
+}
+.remove-btn{
+ border:1px solid rgba(255,70,80,.3);
+ background:rgba(229,9,20,.12);
+ color:#ff858b;
+ padding:9px 12px;
+ border-radius:7px;
+ font-size:11px;
+ font-weight:700;
 }
 .convert-btn{
- width:100%;border:0;border-radius:12px;padding:16px;
- color:white;font-size:14px;font-weight:800;cursor:pointer;
- background:linear-gradient(100deg,#526fff,#925cff);
- box-shadow:0 8px 28px rgba(87,100,255,.25);
- margin-top:22px;transition:.2s
+ width:100%;
+ border:0;
+ border-radius:8px;
+ padding:16px;
+ margin-top:22px;
+ color:#fff;
+ background:linear-gradient(100deg,#c9000b,#f20d19);
+ box-shadow:0 8px 28px rgba(229,9,20,.2);
+ font-size:13px;
+ font-weight:900;
+ transition:.2s;
 }
-.convert-btn:hover{filter:brightness(1.12);transform:translateY(-2px)}
+.convert-btn:hover{filter:brightness(1.15);transform:translateY(-2px)}
 .convert-btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
 .progress-area{display:none;margin-top:20px}
-.progress-head{display:flex;justify-content:space-between;font-size:12px;margin-bottom:10px}
-.progress-head span:last-child{color:#a9baff}
-.progress-track{height:7px;background:#252e47;border-radius:10px;overflow:hidden}
-.progress-bar{height:100%;width:0%;background:linear-gradient(90deg,#5877ff,#00d9ff);transition:width .25s}
-.status{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.6}
+.progress-head{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ font-size:11px;
+ margin-bottom:10px;
+}
+.progress-head span:last-child{color:#ff737b}
+.progress-track{
+ height:7px;
+ background:#333;
+ border-radius:20px;
+ overflow:hidden;
+}
+.progress-bar{
+ height:100%;
+ width:0;
+ background:linear-gradient(90deg,#e50914,#ff6068);
+ transition:width .2s;
+}
+.status{
+ font-size:11px;
+ color:#aaa;
+ margin-top:10px;
+ line-height:1.7;
+}
+.error{
+ display:none;
+ margin-top:17px;
+ padding:14px;
+ border-radius:9px;
+ background:rgba(229,9,20,.1);
+ border:1px solid rgba(229,9,20,.3);
+ color:#ff9ca2;
+ font-size:11px;
+ line-height:1.8;
+}
 .result{
- display:none;margin-top:22px;padding:22px;border-radius:15px;
- background:rgba(36,190,142,.08);border:1px solid rgba(36,220,170,.2)
+ display:none;
+ margin-top:22px;
+ padding:21px;
+ border-radius:12px;
+ background:rgba(54,211,153,.07);
+ border:1px solid rgba(54,211,153,.23);
 }
-.result h3{color:#6ff0bf;font-size:16px;margin-bottom:8px}
-.result p{color:var(--muted);font-size:12px;line-height:1.7}
+.result h3{
+ color:#61e6b2;
+ font-size:16px;
+ margin-bottom:8px;
+}
+.result p{
+ color:#aaa;
+ font-size:11px;
+ line-height:1.8;
+}
 .download-btn{
- display:inline-flex;align-items:center;justify-content:center;
- padding:13px 19px;background:linear-gradient(100deg,#16ae83,#27c99a);
- color:#061b17;border-radius:10px;font-size:13px;font-weight:800;
- margin-top:15px;border:0;cursor:pointer
+ border:0;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:8px;
+ padding:13px 18px;
+ margin-top:15px;
+ border-radius:7px;
+ background:#35c992;
+ color:#071a12;
+ font-size:12px;
+ font-weight:900;
 }
-.error{display:none;margin-top:18px;padding:14px;border-radius:10px;
- background:rgba(255,70,90,.09);border:1px solid rgba(255,70,90,.2);
- color:#ff9ca9;font-size:12px;line-height:1.7}
 .preview{
- display:none;margin-top:22px;padding:18px;
- background:rgba(255,255,255,.025);border:1px solid var(--border);
- border-radius:13px
+ display:none;
+ margin-top:20px;
+ padding:17px;
+ background:#111;
+ border:1px solid #303030;
+ border-radius:11px;
 }
-.preview h3{font-size:13px;margin-bottom:10px}
+.preview h3{font-size:12px;margin-bottom:10px}
 .preview-text{
- font-size:12px;line-height:1.8;color:#b8c2dc;
- white-space:pre-wrap;overflow-wrap:anywhere;
- max-height:190px;overflow:auto
+ color:#bbb;
+ font-size:11px;
+ line-height:1.9;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+ max-height:220px;
+ overflow:auto;
 }
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:25px}
-.feature{
- background:rgba(255,255,255,.035);border:1px solid var(--border);
- border-radius:14px;padding:19px
+.trust-row{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:12px;
+ margin-top:22px;
 }
-.feature-icon{font-size:23px;margin-bottom:12px}
-.feature h3{font-size:13px;margin-bottom:7px}
-.feature p{font-size:11px;color:var(--muted);line-height:1.7}
-.content{
- margin-top:55px;background:rgba(255,255,255,.025);
- border:1px solid var(--border);padding:28px;border-radius:18px
+.trust-item{
+ background:#141414;
+ border:1px solid #292929;
+ border-radius:10px;
+ padding:16px;
 }
-.content h2{font-size:22px;margin-bottom:15px}
-.content h3{font-size:15px;margin:22px 0 9px}
-.content p,.content li{color:var(--muted);font-size:13px;line-height:1.9}
-.content ul{padding-left:20px}
-.faq-item{padding:16px 0;border-bottom:1px solid var(--border)}
-.faq-item h3{margin:0 0 8px}
+.trust-icon{font-size:22px;margin-bottom:10px}
+.trust-item h3{font-size:11px;margin-bottom:6px}
+.trust-item p{
+ color:#999;
+ font-size:10px;
+ line-height:1.7;
+}
+.content-section{
+ margin-top:55px;
+}
+.content-section h2{
+ font-size:24px;
+ font-weight:900;
+ margin-bottom:16px;
+ letter-spacing:-.5px;
+}
+.content-section h3{
+ font-size:15px;
+ margin:24px 0 9px;
+}
+.content-section p,.content-section li{
+ color:#aaa;
+ font-size:12px;
+ line-height:2;
+}
+.content-section ul,.content-section ol{padding-left:21px}
+.content-card{
+ padding:26px;
+ background:#141414;
+ border:1px solid #292929;
+ border-radius:13px;
+ margin-top:17px;
+}
+.steps{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:12px;
+ margin-top:20px;
+}
+.step{
+ padding:17px;
+ background:#191919;
+ border:1px solid #303030;
+ border-radius:10px;
+}
+.step-number{
+ color:var(--red);
+ font-size:21px;
+ font-weight:900;
+ margin-bottom:9px;
+}
+.step h3{font-size:12px;margin:0 0 7px}
+.step p{font-size:10px;color:#999;line-height:1.7}
+.faq-item{
+ border-bottom:1px solid #303030;
+ padding:17px 0;
+}
+.faq-item:last-child{border-bottom:0}
+.faq-item h3{font-size:13px;margin:0 0 8px}
+.faq-item p{font-size:11px;color:#999;line-height:1.9}
+.disclaimer{
+ color:#777!important;
+ font-size:10px!important;
+ margin-top:17px;
+}
 .footer{
- text-align:center;padding:30px 15px;border-top:1px solid var(--border);
- color:var(--muted);font-size:12px
+ border-top:1px solid #292929;
+ padding:28px 15px;
+ text-align:center;
+ color:#777;
+ font-size:11px;
 }
-.footer a{color:#aabaff;margin:0 8px}
-@media(max-width:650px){
+.footer-links{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:18px;
+ margin-top:13px;
+}
+.footer a:hover{color:#fff}
+@media(max-width:700px){
  .nav{padding:0 5%;height:65px}
- .navlinks{gap:12px;font-size:11px}
  .logo{font-size:21px}
- .hero{padding-top:45px}
- .converter{padding:18px}
- .features{grid-template-columns:1fr}
- .content{padding:20px}
+ .navlinks{gap:12px;font-size:10px}
+ .navlinks a:nth-child(2){display:none}
+ .hero{padding:52px 17px 35px}
+ .hero h1{letter-spacing:-1.5px}
+ .container{padding:0 13px 45px}
+ .converter{padding:17px}
+ .trust-row{grid-template-columns:1fr}
+ .steps{grid-template-columns:repeat(2,1fr)}
+ .content-card{padding:19px}
+}
+@media(max-width:390px){
+ .navlinks{gap:8px}
+ .navlinks a{font-size:9px}
+ .steps{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -183,203 +519,306 @@ button,input{font:inherit}
 <body>
 
 <header class="nav">
- <a href="index.html" class="logo">Toolora<span> AI.</span></a>
+ <a href="index.html" class="logo">TOOLORA<span> AI</span></a>
  <nav class="navlinks">
   <a href="index.html">Home</a>
   <a href="tools.html">All Tools</a>
   <a href="pdf-tools.html">PDF Tools</a>
+  <a href="#converter" class="nav-cta">Convert PDF</a>
  </nav>
 </header>
 
 <section class="hero">
- <div class="tag">✦ FREE ONLINE PDF TOOL</div>
- <h1>PDF to <span>Word Converter</span></h1>
- <p>Convert your PDF documents into editable Word files. Upload a PDF, extract its text and create a DOCX document directly in your browser.</p>
+ <div class="eyebrow">✦ FREE ONLINE PDF TOOL</div>
+
+ <h1>PDF to <span>Word Converter.</span></h1>
+
+ <p>
+  Turn your PDF documents into editable Word files.
+  Extract selectable text, create DOCX documents and
+  download them directly to your device with Toolora AI.
+ </p>
+
+ <div class="hero-tags">
+  <span>✦ Free to use</span>
+  <span>🔒 Browser processing</span>
+  <span>📄 DOCX output</span>
+  <span>⚡ Simple conversion</span>
+ </div>
 </section>
 
 <main class="container">
 
- <section class="converter">
-  <h2 class="section-title">Convert PDF to Word</h2>
-  <p class="section-sub">Select a PDF document from your device. Your file is processed locally in your browser.</p>
+<section class="converter" id="converter">
 
-  <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Choose PDF file">
-   <div class="upload-icon">📄</div>
-   <h3>Drop your PDF file here</h3>
-   <p>or <span class="browse">browse files</span> from your device</p>
-   <p style="margin-top:12px">PDF format only · Maximum 20 MB</p>
+ <div class="section-heading">
+  <div class="heading-icon">📄</div>
+  <h2>Convert PDF to Word</h2>
+ </div>
+
+ <p class="section-sub">
+  Upload your PDF document below. The converter extracts selectable
+  text and builds an editable Microsoft Word DOCX file.
+ </p>
+
+ <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Choose a PDF file">
+  <div class="upload-icon">📤</div>
+  <h3>Drop your PDF file here</h3>
+  <p>or <span class="browse-text">browse files</span> from your device</p>
+  <p class="file-limit">PDF only · Maximum file size 20 MB · Up to 200 pages</p>
+ </div>
+
+ <input type="file" id="fileInput" accept=".pdf,application/pdf">
+
+ <div class="file-info" id="fileInfo">
+  <div class="file-icon">📕</div>
+  <div class="file-details">
+   <div class="file-name" id="fileName"></div>
+   <div class="file-size" id="fileSize"></div>
   </div>
+  <button class="remove-btn" id="removeBtn" type="button">Remove</button>
+ </div>
 
-  <input type="file" id="fileInput" accept=".pdf,application/pdf">
+ <button class="convert-btn" id="convertBtn" disabled>
+  ✦ CONVERT TO WORD
+ </button>
 
-  <div class="file-info" id="fileInfo">
-   <div class="file-icon">📕</div>
-   <div class="file-details">
-    <div class="file-name" id="fileName"></div>
-    <div class="file-size" id="fileSize"></div>
-   </div>
-   <button class="remove" id="removeBtn" type="button">Remove</button>
+ <div class="progress-area" id="progressArea">
+  <div class="progress-head">
+   <span id="progressLabel">Reading PDF...</span>
+   <span id="progressPercent">0%</span>
   </div>
-
-  <button class="convert-btn" id="convertBtn" disabled>✦ Convert to Word</button>
-
-  <div class="progress-area" id="progressArea">
-   <div class="progress-head">
-    <span id="progressLabel">Reading PDF...</span>
-    <span id="progressPercent">0%</span>
-   </div>
-   <div class="progress-track">
-    <div class="progress-bar" id="progressBar"></div>
-   </div>
-   <p class="status" id="statusText">Preparing your document...</p>
+  <div class="progress-track">
+   <div class="progress-bar" id="progressBar"></div>
   </div>
+  <p class="status" id="statusText">Preparing your document...</p>
+ </div>
 
-  <div class="error" id="errorBox"></div>
+ <div class="error" id="errorBox" role="alert"></div>
 
-  <div class="result" id="resultBox">
-   <h3>✓ Your Word document is ready!</h3>
-   <p id="resultText">Your editable DOCX file has been created.</p>
-   <button class="download-btn" id="downloadBtn">⬇ Download Word Document</button>
-  </div>
+ <div class="result" id="resultBox">
+  <h3>✓ Your Word document is ready!</h3>
+  <p id="resultText">Your editable DOCX file has been created.</p>
+  <button class="download-btn" id="downloadBtn" type="button">
+   ⬇ Download Word Document
+  </button>
+ </div>
 
-  <div class="preview" id="previewBox">
-   <h3>Extracted text preview</h3>
-   <div class="preview-text" id="previewText"></div>
-  </div>
- </section>
+ <div class="preview" id="previewBox">
+  <h3>Extracted text preview</h3>
+  <div class="preview-text" id="previewText"></div>
+ </div>
 
- <section class="features">
-  <div class="feature">
-   <div class="feature-icon">⚡</div>
-   <h3>Quick Conversion</h3>
-   <p>Extract text from PDF files and generate editable DOCX documents.</p>
-  </div>
-  <div class="feature">
-   <div class="feature-icon">🔒</div>
-   <h3>Browser Processing</h3>
-   <p>Your selected PDF is processed locally without uploading it to our server.</p>
-  </div>
-  <div class="feature">
-   <div class="feature-icon">📥</div>
-   <h3>Easy Download</h3>
-   <p>Download your converted document and edit it in a compatible word processor.</p>
-  </div>
- </section>
+</section>
 
- <section class="content">
-  <h2>How to Convert PDF to Word Online?</h2>
-  <p>Toolora AI makes it simple to extract text from a PDF document and create an editable Word file. Follow these steps:</p>
-  <ul>
-   <li>Click the upload area and select your PDF file.</li>
-   <li>Wait while the browser reads the PDF pages.</li>
-   <li>Click the Convert to Word button.</li>
-   <li>Download your generated DOCX file.</li>
-  </ul>
+<section class="trust-row">
+ <div class="trust-item">
+  <div class="trust-icon">⚡</div>
+  <h3>Fast conversion</h3>
+  <p>Extract text and create an editable DOCX file in a few steps.</p>
+ </div>
 
-  <h3>What is a PDF to Word Converter?</h3>
-  <p>A PDF to Word converter helps transform document content into an editable Word format. This tool extracts selectable text from PDF pages and organizes it into a DOCX document. You can then edit the resulting document using Microsoft Word or other compatible software.</p>
+ <div class="trust-item">
+  <div class="trust-icon">🔒</div>
+  <h3>Browser processing</h3>
+  <p>Your PDF is processed locally and is not intentionally uploaded to Toolora servers.</p>
+ </div>
 
-  <h3>Does this converter preserve the original PDF formatting?</h3>
-  <p>This browser-based version focuses on extracting text and creating editable paragraphs. Complex layouts, columns, tables, images, fonts and exact page formatting may not be preserved. Scanned PDFs that contain only images require OCR, which is not included in this version.</p>
+ <div class="trust-item">
+  <div class="trust-icon">📥</div>
+  <h3>Easy download</h3>
+  <p>Save your Word document and open it in compatible editing software.</p>
+ </div>
+</section>
 
-  <h3>Is my PDF uploaded to a server?</h3>
-  <p>No. The conversion process runs in your browser using client-side libraries. Your selected file is not intentionally sent to a Toolora AI server. External library scripts are loaded from their respective CDNs.</p>
+<section class="content-section">
+ <h2>How to Convert PDF to Word Online</h2>
+ <p>
+  Converting a PDF document into an editable Word file can make it easier
+  to update text, reuse information and continue editing your document.
+  Toolora AI provides a simple browser-based workflow.
+ </p>
 
-  <h2 style="margin-top:35px">Frequently Asked Questions</h2>
+ <div class="steps">
+  <div class="step">
+   <div class="step-number">01</div>
+   <h3>Upload PDF</h3>
+   <p>Select a PDF document from your computer or phone.</p>
+  </div>
+  <div class="step">
+   <div class="step-number">02</div>
+   <h3>Extract text</h3>
+   <p>The browser reads the selectable text from the PDF pages.</p>
+  </div>
+  <div class="step">
+   <div class="step-number">03</div>
+   <h3>Create DOCX</h3>
+   <p>The extracted text is organized into a Word document.</p>
+  </div>
+  <div class="step">
+   <div class="step-number">04</div>
+   <h3>Download</h3>
+   <p>Download your DOCX file and open it in a compatible editor.</p>
+  </div>
+ </div>
+</section>
 
-  <div class="faq-item">
-   <h3>1. Is the PDF to Word converter free?</h3>
-   <p>Yes. You can use this browser-based conversion tool without paying a conversion fee.</p>
-  </div>
-  <div class="faq-item">
-   <h3>2. Can I convert scanned PDF files?</h3>
-   <p>Scanned PDFs need optical character recognition (OCR). This version extracts selectable PDF text and does not include OCR.</p>
-  </div>
-  <div class="faq-item">
-   <h3>3. Which output format is supported?</h3>
-   <p>The converter creates editable Microsoft Word DOCX documents.</p>
-  </div>
-  <div class="faq-item">
-   <h3>4. Will images and tables be preserved?</h3>
-   <p>This version focuses on text extraction. Images, tables and complex layouts may not be preserved in the converted file.</p>
-  </div>
-  <div class="faq-item">
-   <h3>5. Is there a file size limit?</h3>
-   <p>The upload interface currently accepts PDF files up to 20 MB. Very large or complex documents may need more browser memory.</p>
-  </div>
- </section>
+<section class="content-card content-section">
+ <h2>What is a PDF to Word Converter?</h2>
+ <p>
+  A PDF to Word converter transforms content from a Portable Document
+  Format file into a Microsoft Word-compatible document. A Word document
+  can be edited, updated and reused with compatible word-processing software.
+ </p>
+
+ <h3>Why convert PDF to DOCX?</h3>
+ <ul>
+  <li>Edit selectable text from an existing PDF.</li>
+  <li>Reuse written content in a new document.</li>
+  <li>Update paragraphs and basic text content.</li>
+  <li>Continue working with the extracted content in a word processor.</li>
+ </ul>
+
+ <h3>Does this tool preserve original formatting?</h3>
+ <p>
+  This version focuses on extracting selectable text and organizing it
+  into editable paragraphs. It does not recreate the original PDF layout
+  exactly. Columns, tables, images, fonts, page positioning and complex
+  formatting may change during conversion.
+ </p>
+
+ <h3>Can I convert scanned PDF documents?</h3>
+ <p>
+  Scanned PDFs often contain page images instead of selectable text.
+  Such documents need Optical Character Recognition (OCR) to identify
+  the words inside the images. OCR is not included in this version.
+ </p>
+
+ <h3>Is my PDF uploaded to a server?</h3>
+ <p>
+  The PDF conversion is performed locally in your browser. Your selected
+  file is not intentionally uploaded to a Toolora AI server. External
+  JavaScript libraries are loaded from their respective CDNs, so an
+  internet connection is required for the tool to load.
+ </p>
+</section>
+
+<section class="content-card content-section">
+ <h2>Frequently Asked Questions</h2>
+
+ <div class="faq-item">
+  <h3>1. Is the PDF to Word converter free?</h3>
+  <p>
+   Yes. You can use this browser-based conversion tool without paying
+   a conversion fee.
+  </p>
+ </div>
+
+ <div class="faq-item">
+  <h3>2. Which file format does the tool create?</h3>
+  <p>
+   The tool creates a DOCX document that can be opened in Microsoft Word
+   and other compatible word processors.
+  </p>
+ </div>
+
+ <div class="faq-item">
+  <h3>3. Can I convert scanned PDF files?</h3>
+  <p>
+   This version does not include OCR. Scanned or image-only PDFs need
+   an OCR tool to recognize text.
+  </p>
+ </div>
+
+ <div class="faq-item">
+  <h3>4. Will images and tables be preserved?</h3>
+  <p>
+   No exact preservation is guaranteed. This version extracts selectable
+   text and may not retain images, tables or complex page layouts.
+  </p>
+ </div>
+
+ <div class="faq-item">
+  <h3>5. What is the maximum file size?</h3>
+  <p>
+   The current upload limit is 20 MB and the page limit is 200 pages.
+   Browser memory and device performance may also affect large files.
+  </p>
+ </div>
+
+ <div class="faq-item">
+  <h3>6. Can I edit the downloaded Word document?</h3>
+  <p>
+   Yes. You can edit the generated DOCX file using Microsoft Word
+   or another compatible document editor.
+  </p>
+ </div>
+
+ <p class="disclaimer">
+  Note: Conversion quality depends on the structure and text content
+  of the original PDF. Always review the generated document before
+  using or sharing it.
+ </p>
+</section>
 
 </main>
 
 <footer class="footer">
  <p>© 2026 Toolora AI. All rights reserved.</p>
- <p style="margin-top:12px">
+ <div class="footer-links">
   <a href="index.html">Home</a>
+  <a href="tools.html">All Tools</a>
+  <a href="pdf-tools.html">PDF Tools</a>
   <a href="privacy.html">Privacy Policy</a>
   <a href="contact.html">Contact</a>
-  <a href="pdf-tools.html">PDF Tools</a>
- </p>
+ </div>
 </footer>
 
 <script>
-pdfjsLib.GlobalWorkerOptions.workerSrc =
- "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-
-const fileInput = document.getElementById("fileInput");
-const dropzone = document.getElementById("dropzone");
-const fileInfo = document.getElementById("fileInfo");
-const fileName = document.getElementById("fileName");
-const fileSize = document.getElementById("fileSize");
-const convertBtn = document.getElementById("convertBtn");
-const removeBtn = document.getElementById("removeBtn");
-const progressArea = document.getElementById("progressArea");
-const progressBar = document.getElementById("progressBar");
-const progressPercent = document.getElementById("progressPercent");
-const progressLabel = document.getElementById("progressLabel");
-const statusText = document.getElementById("statusText");
-const resultBox = document.getElementById("resultBox");
-const resultText = document.getElementById("resultText");
-const downloadBtn = document.getElementById("downloadBtn");
-const errorBox = document.getElementById("errorBox");
-const previewBox = document.getElementById("previewBox");
-const previewText = document.getElementById("previewText");
+const $ = id => document.getElementById(id);
 
 let selectedFile = null;
 let generatedBlob = null;
 let generatedName = "converted-document.docx";
+let conversionJob = 0;
 
-dropzone.addEventListener("click", () => fileInput.click());
-dropzone.addEventListener("keydown", e => {
- if(e.key === "Enter" || e.key === " ") {
-  e.preventDefault();
-  fileInput.click();
- }
-});
+if(window.pdfjsLib){
+ pdfjsLib.GlobalWorkerOptions.workerSrc =
+ "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+}
 
-fileInput.addEventListener("change", e => {
- if(e.target.files.length) handleFile(e.target.files[0]);
-});
+const fileInput = $("fileInput");
+const dropzone = $("dropzone");
+const fileInfo = $("fileInfo");
+const convertBtn = $("convertBtn");
 
-["dragenter","dragover"].forEach(event => {
- dropzone.addEventListener(event, e => {
-  e.preventDefault();
-  dropzone.classList.add("drag");
- });
-});
+function formatBytes(bytes){
+ if(bytes < 1024) return bytes + " B";
+ if(bytes < 1024*1024) return (bytes/1024).toFixed(1) + " KB";
+ return (bytes/(1024*1024)).toFixed(2) + " MB";
+}
 
-["dragleave","drop"].forEach(event => {
- dropzone.addEventListener(event, e => {
-  e.preventDefault();
-  dropzone.classList.remove("drag");
- });
-});
+function clearMessages(){
+ $("errorBox").style.display = "none";
+ $("errorBox").textContent = "";
+}
 
-dropzone.addEventListener("drop", e => {
- const file = e.dataTransfer.files[0];
- if(file) handleFile(file);
-});
+function showError(message){
+ $("errorBox").textContent = message;
+ $("errorBox").style.display = "block";
+}
+
+function setProgress(value,label,message){
+ $("progressArea").style.display = "block";
+ $("progressBar").style.width = value + "%";
+ $("progressPercent").textContent = value + "%";
+ $("progressLabel").textContent = label;
+ $("statusText").textContent = message;
+}
 
 function handleFile(file){
+ if(!file) return;
+
  clearMessages();
 
  if(file.type !== "application/pdf" &&
@@ -388,232 +827,330 @@ function handleFile(file){
   return;
  }
 
- if(file.size > 20 * 1024 * 1024){
-  showError("File size exceeds the 20 MB limit. Please select a smaller PDF.");
-  return;
- }
-
  if(file.size === 0){
   showError("This file appears to be empty.");
   return;
  }
 
+ if(file.size > 20*1024*1024){
+  showError("File size exceeds the 20 MB limit. Please select a smaller PDF.");
+  return;
+ }
+
+ conversionJob++;
  selectedFile = file;
  generatedBlob = null;
 
- fileName.textContent = file.name;
- fileSize.textContent = formatBytes(file.size);
+ $("fileName").textContent = file.name;
+ $("fileSize").textContent = formatBytes(file.size);
+
  fileInfo.style.display = "flex";
  convertBtn.disabled = false;
 
- progressArea.style.display = "none";
- resultBox.style.display = "none";
- previewBox.style.display = "none";
+ $("progressArea").style.display = "none";
+ $("resultBox").style.display = "none";
+ $("previewBox").style.display = "none";
 }
 
-removeBtn.addEventListener("click", resetTool);
-
 function resetTool(){
+ conversionJob++;
  selectedFile = null;
  generatedBlob = null;
  fileInput.value = "";
+
  fileInfo.style.display = "none";
  convertBtn.disabled = true;
- progressArea.style.display = "none";
- resultBox.style.display = "none";
- previewBox.style.display = "none";
+
+ $("progressArea").style.display = "none";
+ $("resultBox").style.display = "none";
+ $("previewBox").style.display = "none";
+
  clearMessages();
- setProgress(0,"Reading PDF...","");
+ setProgress(0,"Reading PDF...","Preparing your document.");
+ $("progressArea").style.display = "none";
 }
 
-function clearMessages(){
- errorBox.style.display = "none";
- errorBox.textContent = "";
+dropzone.addEventListener("click",()=>{
+ fileInput.click();
+});
+
+dropzone.addEventListener("keydown",e=>{
+ if(e.key === "Enter" || e.key === " "){
+  e.preventDefault();
+  fileInput.click();
+ }
+});
+
+fileInput.addEventListener("change",e=>{
+ const file = e.target.files[0];
+ if(file) handleFile(file);
+ fileInput.value = "";
+});
+
+["dragenter","dragover"].forEach(event=>{
+ dropzone.addEventListener(event,e=>{
+  e.preventDefault();
+  dropzone.classList.add("drag");
+ });
+});
+
+["dragleave","drop"].forEach(event=>{
+ dropzone.addEventListener(event,e=>{
+  e.preventDefault();
+  dropzone.classList.remove("drag");
+ });
+});
+
+dropzone.addEventListener("drop",e=>{
+ const file = e.dataTransfer.files[0];
+ if(file) handleFile(file);
+});
+
+$("removeBtn").addEventListener("click",resetTool);
+
+function groupTextIntoLines(items){
+ const lines = [];
+
+ for(const item of items){
+  if(!item.str || !item.str.trim()) continue;
+
+  const transform = item.transform || [1,0,0,1,0,0];
+  const y = transform[5];
+
+  let line = lines.find(row=>Math.abs(row.y-y)<3);
+
+  if(!line){
+   line = {y,items:[]};
+   lines.push(line);
+  }
+
+  line.items.push(item);
+ }
+
+ lines.sort((a,b)=>b.y-a.y);
+
+ return lines.map(line=>{
+  line.items.sort((a,b)=>
+   a.transform[4]-b.transform[4]
+  );
+
+  let text = "";
+  let previous = null;
+
+  for(const item of line.items){
+   if(previous){
+    const previousEnd =
+     previous.transform[4] + (previous.width || 0);
+
+    const gap = item.transform[4] - previousEnd;
+
+    if(gap > 2 && !text.endsWith(" ")){
+     text += " ";
+    }
+   }
+
+   text += item.str;
+   previous = item;
+  }
+
+  return text.trim();
+ }).filter(Boolean);
 }
 
-function showError(message){
- errorBox.textContent = message;
- errorBox.style.display = "block";
-}
-
-function formatBytes(bytes){
- if(bytes < 1024) return bytes + " B";
- if(bytes < 1024*1024) return (bytes/1024).toFixed(1) + " KB";
- return (bytes/(1024*1024)).toFixed(2) + " MB";
-}
-
-function setProgress(value,label,status){
- progressArea.style.display = "block";
- progressBar.style.width = value + "%";
- progressPercent.textContent = value + "%";
- progressLabel.textContent = label;
- statusText.textContent = status;
-}
-
-convertBtn.addEventListener("click", convertPDF);
+convertBtn.addEventListener("click",convertPDF);
 
 async function convertPDF(){
  if(!selectedFile) return;
 
+ if(!window.pdfjsLib){
+  showError("PDF reader library did not load. Check your internet connection and reload.");
+  return;
+ }
+
+ if(!window.docx || !window.docx.Document || !window.docx.Packer){
+  showError("Word document library did not load. Check your internet connection and reload.");
+  return;
+ }
+
+ const job = ++conversionJob;
+ const file = selectedFile;
+
  clearMessages();
- resultBox.style.display = "none";
- previewBox.style.display = "none";
+ generatedBlob = null;
+ $("resultBox").style.display = "none";
+ $("previewBox").style.display = "none";
  convertBtn.disabled = true;
 
  try{
-  setProgress(5,"Reading PDF...","Opening your PDF document.");
+  setProgress(3,"Opening PDF...","Reading your selected document.");
 
-  const buffer = await selectedFile.arrayBuffer();
+  const buffer = await file.arrayBuffer();
+
+  if(job !== conversionJob) return;
 
   const pdf = await pdfjsLib.getDocument({
    data:new Uint8Array(buffer)
   }).promise;
 
   if(pdf.numPages > 200){
-   throw new Error("This version supports up to 200 PDF pages.");
+   throw new Error("This tool supports a maximum of 200 pages per PDF.");
   }
 
   const paragraphs = [];
   let preview = "";
 
   for(let pageNumber=1;pageNumber<=pdf.numPages;pageNumber++){
+   if(job !== conversionJob) return;
+
    const page = await pdf.getPage(pageNumber);
    const content = await page.getTextContent();
-
-   // Group PDF text items into lines using their vertical positions.
-   const lines = [];
-   for(const item of content.items){
-    if(!item.str || !item.str.trim()) continue;
-
-    const y = item.transform ? item.transform[5] : 0;
-    let line = lines.find(row => Math.abs(row.y-y) < 3);
-
-    if(!line){
-     line = {y:y,items:[]};
-     lines.push(line);
-    }
-    line.items.push(item);
-   }
-
-   lines.sort((a,b)=>b.y-a.y);
+   const lines = groupTextIntoLines(content.items);
 
    for(const line of lines){
-    line.items.sort((a,b)=>a.transform[4]-b.transform[4]);
+    paragraphs.push({
+     text:line,
+     page:pageNumber
+    });
 
-    let text = "";
-    let previous = null;
-
-    for(const item of line.items){
-     if(previous){
-      const previousEnd = previous.transform[4] +
-       (previous.width || 0);
-      const gap = item.transform[4] - previousEnd;
-
-      if(gap > 2 && !text.endsWith(" ")) text += " ";
-     }
-     text += item.str;
-     previous = item;
-    }
-
-    text = text.trim();
-    if(text){
-     paragraphs.push({text,page:pageNumber});
-     preview += text + "\n";
-    }
+    preview += line + "\n";
    }
 
-   // Preserve page boundaries in the Word document.
    if(pageNumber < pdf.numPages){
     paragraphs.push({pageBreak:true});
+    preview += "\n";
    }
 
-   const percent = 10 + Math.round((pageNumber/pdf.numPages)*65);
-   setProgress(percent,"Extracting text...",
-    "Processing PDF page " + pageNumber + " of " + pdf.numPages + ".");
+   const percent =
+    10 + Math.round((pageNumber/pdf.numPages)*65);
+
+   setProgress(
+    percent,
+    "Extracting text...",
+    "Processing page "+pageNumber+" of "+pdf.numPages+"."
+   );
+
+   await new Promise(resolve=>setTimeout(resolve,0));
   }
 
-  if(!paragraphs.some(p=>p.text)){
-   throw new Error("No selectable text was found. This may be a scanned or image-only PDF. OCR is needed for that type of document.");
+  if(job !== conversionJob) return;
+
+  if(!paragraphs.some(item=>item.text)){
+   throw new Error(
+    "No selectable text was found. This may be a scanned or image-only PDF. OCR is needed for that document."
+   );
   }
 
-  setProgress(82,"Creating Word document...","Building your editable DOCX file.");
+  setProgress(
+   82,
+   "Creating Word document...",
+   "Organizing extracted text into editable paragraphs."
+  );
 
   const docx = window.docx;
-  if(!docx || !docx.Document || !docx.Packer){
-   throw new Error("The Word document library could not load. Check your internet connection and try again.");
-  }
-
   const docParagraphs = [];
 
   for(const item of paragraphs){
    if(item.pageBreak){
-    docParagraphs.push(new docx.Paragraph({
-     children:[],
-     pageBreakBefore:true
-    }));
+    docParagraphs.push(
+     new docx.Paragraph({
+      children:[],
+      pageBreakBefore:true
+     })
+    );
    }else{
-    docParagraphs.push(new docx.Paragraph({
-     children:[
-      new docx.TextRun({
-       text:item.text,
-       font:"Arial",
-       size:22
-      })
-     ],
-     spacing:{after:120,line:300}
-    }));
+    docParagraphs.push(
+     new docx.Paragraph({
+      children:[
+       new docx.TextRun({
+        text:item.text,
+        font:"Arial",
+        size:22
+       })
+      ],
+      spacing:{
+       after:120,
+       line:300
+      }
+     })
+    );
    }
   }
 
   const document = new docx.Document({
    creator:"Toolora AI",
    title:"Converted PDF Document",
-   description:"Text extracted from a PDF using Toolora AI",
+   description:"Text extracted from a PDF document",
    sections:[{
     properties:{},
     children:docParagraphs
    }]
   });
 
-  setProgress(93,"Preparing download...","Generating the final Word document.");
+  setProgress(
+   94,
+   "Preparing download...",
+   "Generating your DOCX document."
+  );
 
-  generatedBlob = await docx.Packer.toBlob(document);
+  const blob = await docx.Packer.toBlob(document);
 
-  const baseName = selectedFile.name.replace(/\.pdf$/i,"");
+  if(job !== conversionJob) return;
+
+  generatedBlob = blob;
+
+  const baseName = file.name.replace(/\.pdf$/i,"");
   generatedName = baseName + ".docx";
 
-  previewText.textContent = preview.slice(0,5000) +
-   (preview.length > 5000 ? "\n\n[Preview shortened. Download the Word document to see all extracted text.]" : "");
+  $("previewText").textContent =
+   preview.slice(0,5000) +
+   (preview.length>5000
+    ? "\n\n[Preview shortened. Download the DOCX to see all extracted text.]"
+    : "");
 
-  resultText.textContent =
-   pdf.numPages + " page(s) processed. Your editable Word document is ready.";
+  $("resultText").textContent =
+   pdf.numPages+" page(s) processed. Your editable Word document is ready.";
 
-  setProgress(100,"Conversion complete","Your DOCX document has been created successfully.");
+  $("resultBox").style.display = "block";
+  $("previewBox").style.display = "block";
 
-  resultBox.style.display = "block";
-  previewBox.style.display = "block";
+  setProgress(
+   100,
+   "Conversion complete",
+   "Your Word document has been created successfully."
+  );
 
  }catch(error){
   console.error(error);
-  showError(error.message || "Something went wrong while converting the PDF. Please try another file.");
-  progressArea.style.display = "none";
+
+  if(job === conversionJob){
+   showError(
+    error.message ||
+    "Something went wrong while converting this PDF. Please try another file."
+   );
+
+   $("progressArea").style.display = "none";
+  }
  }finally{
-  convertBtn.disabled = !selectedFile;
+  if(job === conversionJob){
+   convertBtn.disabled = !selectedFile;
+  }
  }
 }
 
-downloadBtn.addEventListener("click",()=>{
+$("downloadBtn").addEventListener("click",()=>{
  if(!generatedBlob) return;
 
  const url = URL.createObjectURL(generatedBlob);
- const a = document.createElement("a");
- a.href = url;
- a.download = generatedName;
- document.body.appendChild(a);
- a.click();
- a.remove();
+ const link = document.createElement("a");
 
- setTimeout(()=>URL.revokeObjectURL(url),1000);
+ link.href = url;
+ link.download = generatedName;
+
+ document.body.appendChild(link);
+ link.click();
+ link.remove();
+
+ setTimeout(()=>URL.revokeObjectURL(url),30000);
 });
 </script>
 
