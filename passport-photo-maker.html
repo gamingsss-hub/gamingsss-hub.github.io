@@ -2,716 +2,975 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
 
-  <title>Passport Size Photo Maker Online | Toolora AI</title>
-  <meta name="description" content="Create passport size photos online for free. Change photo backgrounds, choose passport photo sizes and make printable A4 photo sheets with Toolora AI.">
-  <meta name="keywords" content="passport size photo maker, passport photo online, 2x2 photo maker, Indian passport photo, photo background changer">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://gamingsss-hub.github.io/passport-photo-maker.html">
+<title>Passport Size Photo Maker Online Free | Toolora AI</title>
+<meta name="description" content="Create passport size photos online. Choose Indian passport photo dimensions, adjust crop and background color, and create a printable A4 photo sheet with Toolora AI.">
+<meta name="keywords" content="passport size photo maker, Indian passport photo maker, 35x45 photo, 2x2 photo maker, passport photo editor, A4 photo sheet">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://gamingsss-hub.github.io/passport-photo-maker.html">
+<meta property="og:title" content="Passport Size Photo Maker | Toolora AI">
+<meta property="og:description" content="Create passport-size photos and printable A4 sheets online.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gamingsss-hub.github.io/passport-photo-maker.html">
 
-  <meta property="og:title" content="Passport Size Photo Maker - Toolora AI">
-  <meta property="og:description" content="Create passport-size photos and printable photo sheets online.">
-  <meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Passport Size Photo Maker",
+  "url": "https://gamingsss-hub.github.io/passport-photo-maker.html",
+  "applicationCategory": "PhotoApplication",
+  "operatingSystem": "Any",
+  "description": "Create passport-size photos, adjust image framing and make printable A4 photo sheets."
+}
+</script>
 
-  <style>
-    :root {
-      --bg: #070711;
-      --panel: #11111f;
-      --panel2: #171729;
-      --border: rgba(255,255,255,.09);
-      --text: #f6f6ff;
-      --muted: #a4a4bb;
-      --blue: #4f7cff;
-      --purple: #9b5cff;
-      --cyan: #00d9ff;
-      --green: #28d99b;
-    }
+<style>
+:root {
+  --bg:#090909;
+  --panel:#151515;
+  --panel2:#1c1c1c;
+  --border:rgba(255,255,255,.09);
+  --text:#f5f2ec;
+  --muted:#a39d91;
+  --gold:#d6ad69;
+  --gold2:#f0cf91;
+  --gold-soft:rgba(214,173,105,.12);
+  --green:#65d6a2;
+  --red:#ff7777;
+}
 
-    * { box-sizing: border-box; }
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  color:var(--text);
+  background:
+    radial-gradient(ellipse at 10% 0%,rgba(214,173,105,.10),transparent 32%),
+    radial-gradient(ellipse at 95% 15%,rgba(145,107,57,.08),transparent 30%),
+    var(--bg);
+  font-family:'DM Sans',sans-serif;
+  min-height:100vh;
+}
+button,input,select {font:inherit}
+button {cursor:pointer}
+a {text-decoration:none;color:inherit}
 
-    body {
-      margin: 0;
-      background:
-        radial-gradient(circle at 10% 0%, rgba(79,124,255,.16), transparent 30%),
-        radial-gradient(circle at 90% 15%, rgba(155,92,255,.14), transparent 28%),
-        var(--bg);
-      color: var(--text);
-      font-family: 'Poppins', sans-serif;
-      min-height: 100vh;
-    }
+.topbar {
+  width:min(1250px,92%);
+  margin:auto;
+  padding:19px 0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+.brand {
+  font-family:'Outfit',sans-serif;
+  font-size:25px;
+  font-weight:800;
+  letter-spacing:-.8px;
+}
+.brand span {color:var(--gold)}
+.home-link {
+  color:var(--muted);
+  border:1px solid var(--border);
+  padding:10px 15px;
+  border-radius:11px;
+  font-size:12px;
+  transition:.2s;
+}
+.home-link:hover {border-color:var(--gold);color:var(--gold2)}
 
-    button, input, select { font: inherit; }
+.hero {
+  width:min(850px,92%);
+  margin:30px auto 32px;
+  text-align:center;
+}
+.eyebrow {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 14px;
+  border:1px solid rgba(214,173,105,.25);
+  background:var(--gold-soft);
+  color:var(--gold2);
+  border-radius:30px;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.2px;
+}
+h1 {
+  font-family:'Outfit',sans-serif;
+  font-size:clamp(34px,6vw,58px);
+  line-height:1.06;
+  letter-spacing:-1.8px;
+  margin:18px 0 12px;
+}
+h1 span {
+  color:var(--gold2);
+}
+.hero p {
+  max-width:680px;
+  margin:auto;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.85;
+}
 
-    a { color: inherit; text-decoration: none; }
+.workspace {
+  width:min(1250px,92%);
+  margin:auto;
+  display:grid;
+  grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);
+  gap:20px;
+  align-items:start;
+}
+.panel {
+  min-width:0;
+  padding:22px;
+  border:1px solid var(--border);
+  border-radius:20px;
+  background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+  box-shadow:0 20px 55px rgba(0,0,0,.24);
+}
+.panel-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:19px;
+}
+.panel-heading h2 {
+  font-family:'Outfit',sans-serif;
+  font-size:19px;
+  margin:0;
+}
+.panel-heading i {color:var(--gold)}
+.step {
+  font-size:9px;
+  color:var(--gold2);
+  border:1px solid rgba(214,173,105,.22);
+  background:var(--gold-soft);
+  padding:6px 9px;
+  border-radius:30px;
+  font-weight:700;
+}
 
-    .topbar {
-      width: min(1150px, 92%);
-      margin: auto;
-      padding: 20px 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 15px;
-    }
+.upload-box {
+  min-height:155px;
+  border:1.5px dashed rgba(214,173,105,.4);
+  background:rgba(214,173,105,.045);
+  border-radius:15px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:18px;
+  cursor:pointer;
+  transition:.2s;
+}
+.upload-box:hover,.upload-box.dragover {
+  background:rgba(214,173,105,.10);
+  border-color:var(--gold2);
+}
+.upload-box i {
+  font-size:30px;
+  color:var(--gold);
+  margin-bottom:11px;
+}
+.upload-box strong {font-size:13px}
+.upload-box small {
+  color:var(--muted);
+  font-size:10px;
+  margin-top:7px;
+}
+#fileInput {display:none}
 
-    .brand {
-      font-family: 'Outfit', sans-serif;
-      font-size: 25px;
-      font-weight: 800;
-      letter-spacing: -.8px;
-    }
+.field {margin-top:19px}
+.field-label {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:9px;
+  color:#e8e1d5;
+  font-size:12px;
+  font-weight:700;
+}
+.field-label small {
+  color:var(--muted);
+  font-size:10px;
+  font-weight:400;
+}
+select {
+  width:100%;
+  padding:12px;
+  color:white;
+  background:#1c1c1c;
+  border:1px solid var(--border);
+  border-radius:11px;
+  outline:none;
+}
+select:focus {border-color:var(--gold)}
 
-    .brand span {
-      background: linear-gradient(90deg, var(--blue), var(--purple), var(--cyan));
-      -webkit-background-clip: text;
-      color: transparent;
-    }
+.color-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+}
+.color-btn {
+  background:#1d1d1d;
+  color:#ddd5c9;
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:10px 5px;
+  font-size:10px;
+  transition:.2s;
+}
+.color-btn.active {
+  border-color:var(--gold);
+  background:var(--gold-soft);
+  color:var(--gold2);
+}
+.swatch {
+  display:block;
+  width:23px;
+  height:23px;
+  margin:0 auto 7px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.35);
+}
+.custom-color {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-top:9px;
+  padding:10px 12px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:#1b1b1b;
+  color:var(--muted);
+  font-size:11px;
+}
+input[type=color] {
+  width:34px;
+  height:29px;
+  padding:0;
+  border:0;
+  background:transparent;
+  cursor:pointer;
+}
 
-    .home-link {
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 10px 15px;
-      border-radius: 12px;
-      font-size: 13px;
-      transition: .2s;
-    }
+.range-row {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+input[type=range] {
+  width:100%;
+  accent-color:var(--gold);
+  cursor:pointer;
+}
+.range-value {
+  min-width:43px;
+  text-align:right;
+  color:var(--gold2);
+  font-size:11px;
+}
+.range-note {
+  color:var(--muted);
+  font-size:9px;
+  line-height:1.6;
+  margin-top:6px;
+}
+.crop-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:13px 16px;
+}
 
-    .home-link:hover {
-      color: white;
-      border-color: var(--blue);
-    }
+.btn {
+  border:1px solid var(--border);
+  background:#222;
+  color:white;
+  padding:12px 14px;
+  border-radius:11px;
+  font-size:11px;
+  font-weight:700;
+  transition:.2s;
+}
+.btn:hover {border-color:var(--gold);color:var(--gold2)}
+.btn-primary {
+  background:linear-gradient(110deg,#b88a48,#e0bd7d);
+  color:#17120a;
+  border:0;
+  box-shadow:0 8px 24px rgba(214,173,105,.15);
+}
+.btn-primary:hover {color:#17120a;filter:brightness(1.08)}
+.btn:disabled {opacity:.4;cursor:not-allowed;filter:none}
+.full-btn {width:100%;margin-top:16px}
+.button-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.status {
+  display:none;
+  margin-top:13px;
+  padding:11px 12px;
+  border:1px solid rgba(214,173,105,.2);
+  background:rgba(214,173,105,.07);
+  color:var(--gold2);
+  border-radius:10px;
+  font-size:11px;
+  line-height:1.6;
+}
+.status.error {
+  color:#ffaaaa;
+  border-color:rgba(255,100,100,.25);
+  background:rgba(255,100,100,.06);
+}
+.status.success {
+  color:#9de6bf;
+  border-color:rgba(101,214,162,.25);
+  background:rgba(101,214,162,.06);
+}
 
-    .hero {
-      text-align: center;
-      width: min(760px, 92%);
-      margin: 30px auto 32px;
-    }
+.preview-area {
+  min-height:380px;
+  padding:20px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  border-radius:14px;
+  background-color:#191919;
+  background-image:
+    linear-gradient(45deg,#292929 25%,transparent 25%),
+    linear-gradient(-45deg,#292929 25%,transparent 25%),
+    linear-gradient(45deg,transparent 75%,#292929 75%),
+    linear-gradient(-45deg,transparent 75%,#292929 75%);
+  background-size:20px 20px;
+  background-position:0 0,0 10px,10px -10px,-10px 0;
+}
+#photoCanvas {
+  display:none;
+  max-width:100%;
+  max-height:350px;
+  object-fit:contain;
+  box-shadow:0 12px 35px rgba(0,0,0,.4);
+}
+.empty-preview {
+  text-align:center;
+  color:#858078;
+  font-size:12px;
+}
+.empty-preview i {
+  display:block;
+  font-size:42px;
+  margin-bottom:13px;
+  color:#777064;
+}
+.photo-meta {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:12px;
+  color:var(--muted);
+  font-size:10px;
+}
+.photo-meta strong {color:var(--gold2);font-weight:600}
 
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(79,124,255,.12);
-      border: 1px solid rgba(79,124,255,.25);
-      color: #a9bdff;
-      padding: 8px 14px;
-      border-radius: 50px;
-      font-size: 12px;
-      font-weight: 600;
-    }
+.preview-tools {
+  display:flex;
+  gap:8px;
+  margin-top:14px;
+}
+.preview-tools button {flex:1}
 
-    h1 {
-      font-family: 'Outfit', sans-serif;
-      font-size: clamp(32px, 6vw, 52px);
-      line-height: 1.08;
-      margin: 19px 0 12px;
-      letter-spacing: -1.5px;
-    }
+.sheet-box {
+  display:none;
+  margin-top:18px;
+  padding:12px;
+  background:#242424;
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+.sheet-box img {
+  display:block;
+  width:100%;
+  height:auto;
+  border-radius:5px;
+  background:white;
+}
+.sheet-meta {
+  color:var(--muted);
+  font-size:10px;
+  margin-top:9px;
+  line-height:1.6;
+}
+.sheet-actions {display:none;gap:10px;margin-top:12px}
+.sheet-actions .btn {flex:1}
 
-    h1 span {
-      background: linear-gradient(90deg, #6c9aff, #b58aff, #4ce4ff);
-      -webkit-background-clip: text;
-      color: transparent;
-    }
+.feature-section {
+  width:min(1250px,92%);
+  margin:35px auto 0;
+}
+.section-title {
+  font-family:'Outfit',sans-serif;
+  font-size:24px;
+  margin:0 0 15px;
+}
+.feature-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+}
+.feature {
+  padding:18px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:rgba(255,255,255,.025);
+}
+.feature i {font-size:19px;color:var(--gold)}
+.feature h3 {
+  font-family:'Outfit',sans-serif;
+  font-size:14px;
+  margin:12px 0 6px;
+}
+.feature p {
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.8;
+  margin:0;
+}
+.content {
+  width:min(1250px,92%);
+  margin:18px auto 45px;
+  padding:22px;
+  border:1px solid var(--border);
+  border-radius:16px;
+  background:rgba(255,255,255,.025);
+}
+.content h2 {
+  font-family:'Outfit',sans-serif;
+  font-size:19px;
+  margin:0 0 10px;
+}
+.content p,.content li {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.9;
+}
+.content ul {padding-left:19px}
+.faq-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:14px;
+}
+details {
+  padding:13px;
+  border:1px solid var(--border);
+  border-radius:11px;
+  background:rgba(255,255,255,.02);
+}
+summary {font-size:11px;font-weight:700;cursor:pointer}
+details p {margin:9px 0 0}
+.notice {
+  width:min(1250px,92%);
+  margin:0 auto 35px;
+  padding:13px 15px;
+  border:1px solid rgba(214,173,105,.2);
+  background:rgba(214,173,105,.055);
+  border-radius:12px;
+  color:#c9b995;
+  font-size:10px;
+  line-height:1.8;
+}
+footer {
+  border-top:1px solid var(--border);
+  padding:24px 15px;
+  text-align:center;
+  color:var(--muted);
+  font-size:10px;
+}
 
-    .hero p {
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.8;
-      margin: 0;
-    }
-
-    .workspace {
-      width: min(1150px, 92%);
-      margin: auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-
-    .panel {
-      background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 22px;
-      box-shadow: 0 18px 55px rgba(0,0,0,.2);
-      min-width: 0;
-    }
-
-    .panel-title {
-      font-family: 'Outfit', sans-serif;
-      font-size: 20px;
-      font-weight: 700;
-      margin: 0 0 18px;
-    }
-
-    .upload-box {
-      border: 1.5px dashed rgba(119,148,255,.45);
-      background: rgba(79,124,255,.055);
-      border-radius: 17px;
-      min-height: 165px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      text-align: center;
-      padding: 20px;
-      cursor: pointer;
-      transition: .2s;
-    }
-
-    .upload-box:hover, .upload-box.dragover {
-      background: rgba(79,124,255,.13);
-      border-color: var(--cyan);
-    }
-
-    .upload-icon {
-      font-size: 32px;
-      color: #8caaff;
-      margin-bottom: 10px;
-    }
-
-    .upload-box strong { font-size: 14px; }
-
-    .upload-box small {
-      color: var(--muted);
-      margin-top: 7px;
-      font-size: 11px;
-    }
-
-    #fileInput { display: none; }
-
-    .field { margin-top: 20px; }
-
-    .field label {
-      display: block;
-      color: #e7e7f5;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 9px;
-    }
-
-    select {
-      width: 100%;
-      background: #19192b;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      color: white;
-      padding: 13px;
-      outline: none;
-    }
-
-    select:focus { border-color: var(--blue); }
-
-    .color-options {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 9px;
-    }
-
-    .color-choice {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: #19192b;
-      color: white;
-      padding: 10px 5px;
-      cursor: pointer;
-      font-size: 11px;
-      transition: .2s;
-    }
-
-    .color-choice.active {
-      border-color: var(--cyan);
-      background: rgba(0,217,255,.1);
-    }
-
-    .swatch {
-      width: 23px;
-      height: 23px;
-      display: block;
-      margin: 0 auto 6px;
-      border-radius: 50%;
-      border: 1px solid rgba(255,255,255,.3);
-    }
-
-    .custom-color {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: #19192b;
-      padding: 11px 13px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      margin-top: 10px;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    input[type="color"] {
-      width: 35px;
-      height: 30px;
-      border: 0;
-      background: transparent;
-      cursor: pointer;
-    }
-
-    .preview-area {
-      background:
-        linear-gradient(45deg, #222234 25%, transparent 25%),
-        linear-gradient(-45deg, #222234 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, #222234 75%),
-        linear-gradient(-45deg, transparent 75%, #222234 75%);
-      background-size: 20px 20px;
-      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
-      background-color: #151525;
-      min-height: 330px;
-      border-radius: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      overflow: hidden;
-    }
-
-    #photoCanvas {
-      display: none;
-      max-width: 100%;
-      max-height: 360px;
-      object-fit: contain;
-      box-shadow: 0 8px 30px rgba(0,0,0,.3);
-    }
-
-    .empty-preview {
-      text-align: center;
-      color: #88889f;
-      font-size: 13px;
-    }
-
-    .empty-preview i {
-      display: block;
-      font-size: 42px;
-      margin-bottom: 12px;
-      opacity: .65;
-    }
-
-    .photo-info {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      color: var(--muted);
-      font-size: 11px;
-      margin-top: 12px;
-    }
-
-    .action-btn {
-      width: 100%;
-      padding: 14px;
-      border: 0;
-      border-radius: 13px;
-      color: white;
-      background: linear-gradient(100deg, var(--blue), var(--purple));
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-      margin-top: 16px;
-      transition: .2s;
-      box-shadow: 0 8px 25px rgba(79,124,255,.18);
-    }
-
-    .action-btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
-    .action-btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
-
-    .secondary-btn {
-      background: #222238;
-      border: 1px solid var(--border);
-      box-shadow: none;
-    }
-
-    .two-buttons {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .status {
-      display: none;
-      color: #9fe9ff;
-      background: rgba(0,217,255,.07);
-      border: 1px solid rgba(0,217,255,.2);
-      padding: 11px;
-      border-radius: 10px;
-      font-size: 12px;
-      margin-top: 13px;
-      line-height: 1.6;
-    }
-
-    .sheet-preview {
-      display: none;
-      width: 100%;
-      margin-top: 20px;
-      background: white;
-      border-radius: 8px;
-      padding: 10px;
-    }
-
-    .sheet-preview img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    .features {
-      width: min(1150px, 92%);
-      margin: 25px auto 60px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-
-    .feature {
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,.025);
-      padding: 17px;
-      border-radius: 15px;
-    }
-
-    .feature i {
-      color: #8daaff;
-      font-size: 19px;
-      margin-bottom: 10px;
-    }
-
-    .feature h3 {
-      font-family: 'Outfit', sans-serif;
-      font-size: 15px;
-      margin: 0 0 7px;
-    }
-
-    .feature p {
-      color: var(--muted);
-      font-size: 11px;
-      line-height: 1.7;
-      margin: 0;
-    }
-
-    .notice {
-      width: min(1150px, 92%);
-      margin: -30px auto 55px;
-      border: 1px solid rgba(255,190,90,.2);
-      background: rgba(255,190,90,.05);
-      border-radius: 13px;
-      padding: 14px 16px;
-      color: #d8c6a4;
-      font-size: 11px;
-      line-height: 1.7;
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      text-align: center;
-      color: var(--muted);
-      padding: 25px 15px;
-      font-size: 11px;
-    }
-
-    @media(max-width: 760px) {
-      .workspace { grid-template-columns: 1fr; }
-      .hero { margin-top: 20px; }
-      .panel { padding: 17px; }
-      .features { grid-template-columns: 1fr; }
-      .preview-area { min-height: 280px; }
-    }
-
-    @media(max-width: 390px) {
-      .color-options { grid-template-columns: repeat(2, 1fr); }
-      .two-buttons { grid-template-columns: 1fr; }
-      .brand { font-size: 21px; }
-    }
-  </style>
+@media(max-width:850px) {
+  .workspace {grid-template-columns:1fr}
+}
+@media(max-width:600px) {
+  .topbar {padding:15px 0}
+  .brand {font-size:22px}
+  .hero {margin:20px auto 25px}
+  .panel {padding:16px}
+  .preview-area {min-height:310px}
+  .feature-grid {grid-template-columns:1fr}
+  .faq-grid {grid-template-columns:1fr}
+  .content {padding:17px}
+}
+@media(max-width:390px) {
+  .color-grid {grid-template-columns:repeat(2,1fr)}
+  .crop-grid {grid-template-columns:1fr}
+  .button-grid {grid-template-columns:1fr}
+}
+</style>
 </head>
 
 <body>
 
 <header class="topbar">
-  <a class="brand" href="index.html">Toolora <span>AI</span></a>
+  <a class="brand" href="index.html">TOOLORA <span>AI.</span></a>
   <a class="home-link" href="index.html"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
 </header>
 
 <section class="hero">
-  <div class="eyebrow"><i class="fa-solid fa-id-card"></i> FREE ONLINE PHOTO TOOL</div>
-  <h1>Passport Size <span>Photo Maker</span></h1>
-  <p>Upload your photo, select a size, choose a background and create a printable photo sheet in seconds.</p>
+  <div class="eyebrow"><i class="fa-solid fa-id-card"></i> SMART PHOTO STUDIO</div>
+  <h1>Passport Photo <span>Maker</span></h1>
+  <p>Create passport-size photos with adjustable framing, background colors and printable A4 sheets. Your selected image is processed locally in your browser.</p>
 </section>
 
 <main class="workspace">
 
+  <!-- LEFT: EDITING CONTROLS -->
   <section class="panel">
-    <h2 class="panel-title"><i class="fa-solid fa-sliders"></i> Photo Settings</h2>
+    <div class="panel-heading">
+      <h2><i class="fa-solid fa-sliders"></i> Photo Editor</h2>
+      <span class="step">STEP 01</span>
+    </div>
 
     <label class="upload-box" id="uploadBox" for="fileInput">
-      <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
-      <strong>Click or drag your photo here</strong>
-      <small>JPG, PNG or WebP · Maximum 15 MB</small>
+      <i class="fa-solid fa-cloud-arrow-up"></i>
+      <strong>Upload your photograph</strong>
+      <small>Click here or drag and drop · JPG, PNG, WebP · Max 15 MB</small>
     </label>
     <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp">
 
     <div class="field">
-      <label for="sizeSelect">Photo Size</label>
+      <label class="field-label" for="sizeSelect">
+        Photo dimensions
+        <small>Choose required format</small>
+      </label>
       <select id="sizeSelect">
-        <option value="35x45">Indian Passport / Visa · 35 × 45 mm</option>
-        <option value="2x2">Square Photo · 2 × 2 inches</option>
-        <option value="35x35">Square Photo · 35 × 35 mm</option>
-        <option value="30x40">Photo · 30 × 40 mm</option>
-        <option value="custom">Custom Ratio · 4:5</option>
+        <option value="35x45">35 × 45 mm · Common passport format</option>
+        <option value="2x2">2 × 2 inches · Square format</option>
+        <option value="35x35">35 × 35 mm · Square format</option>
+        <option value="30x40">30 × 40 mm · Portrait format</option>
+        <option value="40x50">40 × 50 mm · Portrait format</option>
+        <option value="custom">Custom ratio · 4:5</option>
       </select>
     </div>
 
     <div class="field">
-      <label>Background Color</label>
-      <div class="color-options">
-        <button class="color-choice active" data-color="#ffffff">
+      <label class="field-label">Background color</label>
+      <div class="color-grid">
+        <button class="color-btn active" data-color="#ffffff">
           <span class="swatch" style="background:#ffffff"></span>White
         </button>
-        <button class="color-choice" data-color="#dceeff">
-          <span class="swatch" style="background:#dceeff"></span>Light Blue
+        <button class="color-btn" data-color="#dceeff">
+          <span class="swatch" style="background:#dceeff"></span>Light blue
         </button>
-        <button class="color-choice" data-color="#e53935">
-          <span class="swatch" style="background:#e53935"></span>Red
-        </button>
-        <button class="color-choice" data-color="#eeeeee">
+        <button class="color-btn" data-color="#eeeeee">
           <span class="swatch" style="background:#eeeeee"></span>Grey
         </button>
+        <button class="color-btn" data-color="#e8e0d2">
+          <span class="swatch" style="background:#e8e0d2"></span>Cream
+        </button>
       </div>
-
       <div class="custom-color">
-        <span>Custom background</span>
-        <input type="color" id="customColor" value="#ffffff">
+        <span>Choose custom color</span>
+        <input type="color" id="customColor" value="#ffffff" aria-label="Custom background color">
       </div>
     </div>
 
     <div class="field">
-      <label for="countSelect">Photos on A4 Sheet</label>
+      <div class="field-label">
+        Crop adjustment
+        <small>Fine-tune framing</small>
+      </div>
+
+      <div class="crop-grid">
+        <div>
+          <label class="field-label" for="zoomRange">Zoom <span id="zoomValue" class="range-value">1.0×</span></label>
+          <input type="range" id="zoomRange" min="1" max="2.5" step="0.05" value="1">
+        </div>
+        <div>
+          <label class="field-label" for="horizontalRange">Horizontal <span id="horizontalValue" class="range-value">0</span></label>
+          <input type="range" id="horizontalRange" min="-100" max="100" step="1" value="0">
+        </div>
+        <div>
+          <label class="field-label" for="verticalRange">Vertical <span id="verticalValue" class="range-value">0</span></label>
+          <input type="range" id="verticalRange" min="-100" max="100" step="1" value="0">
+        </div>
+      </div>
+      <div class="range-note">Adjust the crop to position the subject. This tool does not automatically detect faces.</div>
+      <button class="btn full-btn" id="resetCrop"><i class="fa-solid fa-rotate-left"></i> Reset crop</button>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="countSelect">Photos on A4 sheet</label>
       <select id="countSelect">
-        <option value="4">4 Photos</option>
-        <option value="6">6 Photos</option>
-        <option value="8" selected>8 Photos</option>
-        <option value="12">12 Photos</option>
-        <option value="16">16 Photos</option>
+        <option value="4">4 photos</option>
+        <option value="6">6 photos</option>
+        <option value="8" selected>8 photos</option>
+        <option value="10">10 photos</option>
+        <option value="12">12 photos</option>
+        <option value="16">16 photos</option>
       </select>
     </div>
 
-    <button class="action-btn" id="createBtn" disabled>
+    <button class="btn btn-primary full-btn" id="createBtn" disabled>
       <i class="fa-solid fa-wand-magic-sparkles"></i> Create Passport Photo
     </button>
 
-    <div class="status" id="status"></div>
+    <div class="status" id="status" role="status" aria-live="polite"></div>
   </section>
 
+  <!-- RIGHT: PREVIEW AND DOWNLOAD -->
   <section class="panel">
-    <h2 class="panel-title"><i class="fa-solid fa-image"></i> Photo Preview</h2>
+    <div class="panel-heading">
+      <h2><i class="fa-regular fa-image"></i> Live Preview</h2>
+      <span class="step">STEP 02</span>
+    </div>
 
     <div class="preview-area">
       <div class="empty-preview" id="emptyPreview">
         <i class="fa-regular fa-image"></i>
-        Your photo preview will appear here
+        Upload a photo to see your preview
       </div>
       <canvas id="photoCanvas"></canvas>
     </div>
 
-    <div class="photo-info">
-      <span id="photoDimensions">No photo selected</span>
-      <span id="photoSizeLabel">Passport format</span>
+    <div class="photo-meta">
+      <span id="photoDimensions">No image selected</span>
+      <strong id="photoSizeLabel">35 × 45 mm</strong>
     </div>
 
-    <div class="two-buttons">
-      <button class="action-btn" id="downloadBtn" disabled>
+    <div class="preview-tools">
+      <button class="btn btn-primary" id="downloadBtn" disabled>
         <i class="fa-solid fa-download"></i> Download Photo
       </button>
-      <button class="action-btn secondary-btn" id="sheetBtn" disabled>
-        <i class="fa-solid fa-file-image"></i> Make A4 Sheet
+      <button class="btn" id="sheetBtn" disabled>
+        <i class="fa-solid fa-file-image"></i> Create A4 Sheet
       </button>
     </div>
 
-    <div class="sheet-preview" id="sheetPreview">
-      <img id="sheetImage" alt="A4 passport photo sheet preview">
+    <div class="sheet-box" id="sheetBox">
+      <img id="sheetImage" alt="Printable A4 passport photo sheet preview">
+      <div class="sheet-meta" id="sheetMeta"></div>
     </div>
 
-    <button class="action-btn secondary-btn" id="downloadSheetBtn" style="display:none">
-      <i class="fa-solid fa-download"></i> Download A4 Sheet
-    </button>
+    <div class="sheet-actions" id="sheetActions">
+      <button class="btn btn-primary" id="downloadSheetBtn">
+        <i class="fa-solid fa-download"></i> Download A4
+      </button>
+      <button class="btn" id="hideSheetBtn">
+        <i class="fa-solid fa-eye-slash"></i> Hide preview
+      </button>
+    </div>
   </section>
-
 </main>
 
-<section class="features">
-  <article class="feature">
-    <i class="fa-solid fa-ruler-combined"></i>
-    <h3>Multiple Photo Sizes</h3>
-    <p>Choose common passport and square photo dimensions.</p>
-  </article>
-  <article class="feature">
-    <i class="fa-solid fa-palette"></i>
-    <h3>Background Colors</h3>
-    <p>Choose white, light blue, red, grey or a custom color.</p>
-  </article>
-  <article class="feature">
-    <i class="fa-solid fa-print"></i>
-    <h3>Printable A4 Sheet</h3>
-    <p>Arrange multiple copies of your photo on one sheet.</p>
-  </article>
+<section class="feature-section">
+  <h2 class="section-title">A simple photo studio</h2>
+  <div class="feature-grid">
+    <article class="feature">
+      <i class="fa-solid fa-ruler-combined"></i>
+      <h3>Multiple photo dimensions</h3>
+      <p>Choose common portrait, square and passport photo ratios. Always verify the exact size required by your application.</p>
+    </article>
+    <article class="feature">
+      <i class="fa-solid fa-palette"></i>
+      <h3>Background color options</h3>
+      <p>Choose from preset colors or select a custom color for transparent images.</p>
+    </article>
+    <article class="feature">
+      <i class="fa-solid fa-print"></i>
+      <h3>Printable A4 sheet</h3>
+      <p>Arrange multiple copies on an A4-sized image for printing.</p>
+    </article>
+  </div>
+</section>
+
+<section class="content">
+  <h2>How to make a passport-size photo</h2>
+  <ol>
+    <li>Upload a clear photograph in JPG, PNG or WebP format.</li>
+    <li>Select the dimensions required by your application.</li>
+    <li>Choose a background color. For transparent PNG images, the selected color appears behind the transparent areas.</li>
+    <li>Adjust zoom and framing using the crop controls.</li>
+    <li>Download an individual photo or create an A4 sheet with multiple copies.</li>
+    <li>When printing, check the print scale and make sure the final physical dimensions are correct.</li>
+  </ol>
+</section>
+
+<section class="content">
+  <h2>Frequently asked questions</h2>
+  <div class="faq-grid">
+    <details>
+      <summary>What is the common Indian passport photo size?</summary>
+      <p>A 35 × 45 mm format is commonly requested for some passport and visa applications, but requirements can vary. Check the official instructions for your application before submitting.</p>
+    </details>
+    <details>
+      <summary>Does this tool automatically remove the background?</summary>
+      <p>No. It adds a selected color behind transparent areas. It does not detect a person or remove an existing background from an ordinary photograph.</p>
+    </details>
+    <details>
+      <summary>Can I create a 2 × 2 inch photo?</summary>
+      <p>Yes. Select the 2 × 2 inches option to create a square photo canvas.</p>
+    </details>
+    <details>
+      <summary>Can I print multiple photos on one page?</summary>
+      <p>Yes. Choose the number of copies and create an A4 sheet. The tool checks whether the selected layout fits on the page.</p>
+    </details>
+    <details>
+      <summary>Are my photos uploaded to a server?</summary>
+      <p>This page processes the selected image in your browser. It does not send your photo to a Toolora server.</p>
+    </details>
+    <details>
+      <summary>Will this guarantee official photo acceptance?</summary>
+      <p>No. Official photo rules may include face positioning, expression, lighting, background, file size and other requirements that this tool cannot verify.</p>
+    </details>
+  </div>
 </section>
 
 <div class="notice">
   <i class="fa-solid fa-circle-info"></i>
-  This tool changes the background color behind your photo; it does not automatically remove the original background or detect a person. For official applications, always check the required photo dimensions, background and other rules of the relevant authority.
+  <strong>Important:</strong> This is a photo resizing and layout tool, not an official passport photo certification service. It does not automatically remove backgrounds, detect faces or verify government photo requirements. Check the relevant authority's instructions before using the result.
 </div>
 
-<footer>
-  © 2026 Toolora AI · Free Online Photo Tools
-</footer>
+<footer>© 2026 Toolora AI · Simple tools for everyday work.</footer>
 
 <script>
 (() => {
-  const fileInput = document.getElementById("fileInput");
-  const uploadBox = document.getElementById("uploadBox");
-  const sizeSelect = document.getElementById("sizeSelect");
-  const countSelect = document.getElementById("countSelect");
-  const customColor = document.getElementById("customColor");
-  const canvas = document.getElementById("photoCanvas");
-  const ctx = canvas.getContext("2d");
-  const emptyPreview = document.getElementById("emptyPreview");
-  const createBtn = document.getElementById("createBtn");
-  const downloadBtn = document.getElementById("downloadBtn");
-  const sheetBtn = document.getElementById("sheetBtn");
-  const downloadSheetBtn = document.getElementById("downloadSheetBtn");
-  const sheetPreview = document.getElementById("sheetPreview");
-  const sheetImage = document.getElementById("sheetImage");
-  const statusBox = document.getElementById("status");
-  const photoDimensions = document.getElementById("photoDimensions");
-  const photoSizeLabel = document.getElementById("photoSizeLabel");
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+
+  const fileInput = $("fileInput");
+  const uploadBox = $("uploadBox");
+  const sizeSelect = $("sizeSelect");
+  const countSelect = $("countSelect");
+  const customColor = $("customColor");
+  const canvas = $("photoCanvas");
+  const ctx = canvas.getContext("2d", { alpha: false });
+
+  const createBtn = $("createBtn");
+  const downloadBtn = $("downloadBtn");
+  const sheetBtn = $("sheetBtn");
+  const downloadSheetBtn = $("downloadSheetBtn");
 
   let sourceImage = null;
+  let sourceURL = null;
   let background = "#ffffff";
-  let currentSheetURL = null;
+  let sheetURL = null;
+  let renderTimer = null;
 
-  const photoSizes = {
-    "35x45": { width: 35, height: 45, label: "35 × 45 mm" },
-    "2x2": { width: 2, height: 2, label: "2 × 2 inches" },
-    "35x35": { width: 35, height: 35, label: "35 × 35 mm" },
-    "30x40": { width: 30, height: 40, label: "30 × 40 mm" },
-    "custom": { width: 4, height: 5, label: "4:5 ratio" }
+  const DPI = 300;
+  const MM_PER_INCH = 25.4;
+
+  const formats = {
+    "35x45": { w: 35, h: 45, unit: "mm", label: "35 × 45 mm" },
+    "2x2": { w: 2, h: 2, unit: "inch", label: "2 × 2 inches" },
+    "35x35": { w: 35, h: 35, unit: "mm", label: "35 × 35 mm" },
+    "30x40": { w: 30, h: 40, unit: "mm", label: "30 × 40 mm" },
+    "40x50": { w: 40, h: 50, unit: "mm", label: "40 × 50 mm" },
+    "custom": { w: 4, h: 5, unit: "ratio", label: "4:5 ratio" }
   };
 
-  function showStatus(message, isError = false) {
-    statusBox.style.display = "block";
-    statusBox.textContent = message;
-    statusBox.style.color = isError ? "#ffaaaa" : "#9fe9ff";
+  function status(message, type = "normal") {
+    const box = $("status");
+    box.style.display = "block";
+    box.className = "status" + (type === "error" ? " error" : type === "success" ? " success" : "");
+    box.textContent = message;
   }
 
-  function getSize() {
-    return photoSizes[sizeSelect.value];
+  function getFormat() {
+    return formats[sizeSelect.value] || formats["35x45"];
   }
 
   function getRatio() {
-    const size = getSize();
-    return size.width / size.height;
+    const f = getFormat();
+    return f.w / f.h;
   }
 
-  function loadPhoto(file) {
+  function getOutputDimensions() {
+    const f = getFormat();
+
+    if (f.unit === "mm") {
+      return {
+        width: Math.round(f.w / MM_PER_INCH * DPI),
+        height: Math.round(f.h / MM_PER_INCH * DPI)
+      };
+    }
+
+    if (f.unit === "inch") {
+      return {
+        width: Math.round(f.w * DPI),
+        height: Math.round(f.h * DPI)
+      };
+    }
+
+    // Custom 4:5 is rendered at a 35 mm wide reference size.
+    return {
+      width: Math.round(35 / MM_PER_INCH * DPI),
+      height: Math.round((35 / MM_PER_INCH * DPI) / getRatio())
+    };
+  }
+
+  function resetCropValues() {
+    $("zoomRange").value = "1";
+    $("horizontalRange").value = "0";
+    $("verticalRange").value = "0";
+    updateRangeLabels();
+  }
+
+  function updateRangeLabels() {
+    $("zoomValue").textContent = Number($("zoomRange").value).toFixed(2) + "×";
+    $("horizontalValue").textContent = $("horizontalRange").value;
+    $("verticalValue").textContent = $("verticalRange").value;
+  }
+
+  function clearSheet() {
+    if (sheetURL) {
+      URL.revokeObjectURL(sheetURL);
+      sheetURL = null;
+    }
+
+    $("sheetBox").style.display = "none";
+    $("sheetActions").style.display = "none";
+    $("sheetImage").removeAttribute("src");
+  }
+
+  function loadFile(file) {
     if (!file) return;
 
     const validTypes = ["image/jpeg", "image/png", "image/webp"];
 
     if (!validTypes.includes(file.type)) {
-      showStatus("Please select a JPG, PNG or WebP image.", true);
+      status("Please choose a JPG, PNG or WebP image.", "error");
       return;
     }
 
     if (file.size > 15 * 1024 * 1024) {
-      showStatus("Image is too large. Please choose an image under 15 MB.", true);
+      status("The image is larger than 15 MB. Choose a smaller file.", "error");
       return;
     }
 
-    const objectURL = URL.createObjectURL(file);
+    const newURL = URL.createObjectURL(file);
     const img = new Image();
 
     img.onload = () => {
-      if (sourceImage) URL.revokeObjectURL(sourceImage.src);
+      if (img.naturalWidth > 12000 || img.naturalHeight > 12000) {
+        URL.revokeObjectURL(newURL);
+        status("This image has very large dimensions. Please use a smaller image.", "error");
+        return;
+      }
 
+      if (sourceURL) URL.revokeObjectURL(sourceURL);
+
+      sourceURL = newURL;
       sourceImage = img;
-      emptyPreview.style.display = "none";
-      canvas.style.display = "block";
-      createBtn.disabled = false;
 
-      photoDimensions.textContent = `${img.naturalWidth} × ${img.naturalHeight} px`;
-      showStatus("Photo loaded. Choose your settings and create your photo.");
+      $("emptyPreview").style.display = "none";
+      canvas.style.display = "block";
+
+      $("photoDimensions").textContent =
+        img.naturalWidth + " × " + img.naturalHeight + " px";
+
+      createBtn.disabled = false;
+      downloadBtn.disabled = false;
+      sheetBtn.disabled = false;
+
+      resetCropValues();
       renderPhoto();
-      URL.revokeObjectURL(objectURL);
+      status("Photo loaded successfully. Adjust the framing if needed.", "success");
     };
 
     img.onerror = () => {
-      URL.revokeObjectURL(objectURL);
-      showStatus("Could not open this image. Please try another photo.", true);
+      URL.revokeObjectURL(newURL);
+      status("Could not open this image. Please choose another file.", "error");
     };
 
-    img.src = objectURL;
+    img.src = newURL;
   }
 
   function renderPhoto() {
     if (!sourceImage) return;
 
-    const ratio = getRatio();
-    const outputWidth = 700;
-    const outputHeight = Math.round(outputWidth / ratio);
+    const dimensions = getOutputDimensions();
+    const width = dimensions.width;
+    const height = dimensions.height;
 
-    canvas.width = outputWidth;
-    canvas.height = outputHeight;
+    // Limit canvas size to prevent excessive memory use.
+    if (width * height > 16_000_000) {
+      status("Selected dimensions are too large to render safely.", "error");
+      return;
+    }
+
+    canvas.width = width;
+    canvas.height = height;
 
     ctx.fillStyle = background;
-    ctx.fillRect(0, 0, outputWidth, outputHeight);
+    ctx.fillRect(0, 0, width, height);
 
-    // Center-crop the image to the selected photo ratio.
+    const ratio = width / height;
     const imageRatio = sourceImage.naturalWidth / sourceImage.naturalHeight;
-    let sx = 0, sy = 0, sw = sourceImage.naturalWidth, sh = sourceImage.naturalHeight;
+
+    let cropW, cropH;
 
     if (imageRatio > ratio) {
-      sw = sourceImage.naturalHeight * ratio;
-      sx = (sourceImage.naturalWidth - sw) / 2;
+      cropH = sourceImage.naturalHeight;
+      cropW = cropH * ratio;
     } else {
-      sh = sourceImage.naturalWidth / ratio;
-      sy = (sourceImage.naturalHeight - sh) / 2;
+      cropW = sourceImage.naturalWidth;
+      cropH = cropW / ratio;
     }
+
+    const zoom = Number($("zoomRange").value);
+    cropW /= zoom;
+    cropH /= zoom;
+
+    const maxX = Math.max(0, sourceImage.naturalWidth - cropW);
+    const maxY = Math.max(0, sourceImage.naturalHeight - cropH);
+
+    const xPosition = Number($("horizontalRange").value) / 100;
+    const yPosition = Number($("verticalRange").value) / 100;
+
+    const sx = maxX * (xPosition + 1) / 2;
+    const sy = maxY * (yPosition + 1) / 2;
 
     ctx.drawImage(
       sourceImage,
-      sx, sy, sw, sh,
-      0, 0, outputWidth, outputHeight
+      sx, sy, cropW, cropH,
+      0, 0, width, height
     );
 
-    photoSizeLabel.textContent = getSize().label;
-    downloadBtn.disabled = false;
-    sheetBtn.disabled = false;
-    sheetPreview.style.display = "none";
-    downloadSheetBtn.style.display = "none";
+    $("photoSizeLabel").textContent = getFormat().label;
+    updateRangeLabels();
+    clearSheet();
+  }
 
-    if (currentSheetURL) {
-      URL.revokeObjectURL(currentSheetURL);
-      currentSheetURL = null;
-    }
+  function scheduleRender() {
+    clearTimeout(renderTimer);
+    renderTimer = setTimeout(renderPhoto, 35);
   }
 
   function downloadCanvas(targetCanvas, filename) {
     targetCanvas.toBlob(blob => {
       if (!blob) {
-        showStatus("Could not create image. Please try again.", true);
+        status("Could not generate the image. Please try again.", "error");
         return;
       }
 
@@ -722,75 +981,114 @@
       document.body.appendChild(link);
       link.click();
       link.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+      status("Your image download has started.", "success");
     }, "image/png");
+  }
+
+  function findSheetLayout(count, photoW, photoH, pageW, pageH, margin, gap) {
+    let best = null;
+
+    for (let columns = 1; columns <= count; columns++) {
+      const rows = Math.ceil(count / columns);
+
+      const totalW = columns * photoW + (columns - 1) * gap;
+      const totalH = rows * photoH + (rows - 1) * gap;
+
+      if (totalW > pageW - 2 * margin || totalH > pageH - 2 * margin) {
+        continue;
+      }
+
+      const unused = (pageW - totalW) * (pageH - totalH);
+
+      if (!best || unused < best.unused) {
+        best = { columns, rows, totalW, totalH, unused };
+      }
+    }
+
+    return best;
   }
 
   function makeSheet() {
     if (!sourceImage) return;
 
-    const a4Width = 2480;
-    const a4Height = 3508;
-    const margin = 120;
-    const gap = 55;
+    renderPhoto();
+
+    const pageW = Math.round(210 / MM_PER_INCH * DPI);
+    const pageH = Math.round(297 / MM_PER_INCH * DPI);
+
+    const margin = 100;
+    const gap = 45;
     const count = Number(countSelect.value);
 
-    const photoWidth = 430;
-    const photoHeight = Math.round(photoWidth / getRatio());
+    const photoW = canvas.width;
+    const photoH = canvas.height;
 
-    const columns = Math.min(4, Math.ceil(Math.sqrt(count)));
-    const rows = Math.ceil(count / columns);
+    const layout = findSheetLayout(
+      count, photoW, photoH, pageW, pageH, margin, gap
+    );
 
-    const totalWidth = columns * photoWidth + (columns - 1) * gap;
-    const totalHeight = rows * photoHeight + (rows - 1) * gap;
-
-    if (totalWidth > a4Width - margin * 2 || totalHeight > a4Height - margin * 2) {
-      showStatus("These settings do not fit on an A4 sheet. Choose fewer photos or another size.", true);
+    if (!layout) {
+      status(
+        "The selected number of photos does not fit on an A4 sheet at this size. Choose fewer copies or a smaller photo format.",
+        "error"
+      );
       return;
     }
 
     const sheet = document.createElement("canvas");
-    sheet.width = a4Width;
-    sheet.height = a4Height;
+    sheet.width = pageW;
+    sheet.height = pageH;
 
-    const sctx = sheet.getContext("2d");
+    const sctx = sheet.getContext("2d", { alpha: false });
     sctx.fillStyle = "#ffffff";
-    sctx.fillRect(0, 0, a4Width, a4Height);
+    sctx.fillRect(0, 0, pageW, pageH);
 
-    const startX = (a4Width - totalWidth) / 2;
-    const startY = (a4Height - totalHeight) / 2;
+    const startX = (pageW - layout.totalW) / 2;
+    const startY = (pageH - layout.totalH) / 2;
 
     for (let i = 0; i < count; i++) {
-      const col = i % columns;
-      const row = Math.floor(i / columns);
-      const x = startX + col * (photoWidth + gap);
-      const y = startY + row * (photoHeight + gap);
+      const col = i % layout.columns;
+      const row = Math.floor(i / layout.columns);
 
-      sctx.drawImage(canvas, x, y, photoWidth, photoHeight);
+      const x = startX + col * (photoW + gap);
+      const y = startY + row * (photoH + gap);
 
-      sctx.strokeStyle = "#cccccc";
-      sctx.lineWidth = 3;
-      sctx.strokeRect(x, y, photoWidth, photoHeight);
+      sctx.drawImage(canvas, x, y, photoW, photoH);
+
+      // Thin cutting guide.
+      sctx.strokeStyle = "#c8c8c8";
+      sctx.lineWidth = 2;
+      sctx.strokeRect(x, y, photoW, photoH);
     }
 
     sheet.toBlob(blob => {
       if (!blob) {
-        showStatus("Could not create the A4 sheet.", true);
+        status("Could not create the A4 sheet. Please try again.", "error");
         return;
       }
 
-      if (currentSheetURL) URL.revokeObjectURL(currentSheetURL);
-      currentSheetURL = URL.createObjectURL(blob);
+      if (sheetURL) URL.revokeObjectURL(sheetURL);
+      sheetURL = URL.createObjectURL(blob);
 
-      sheetImage.src = currentSheetURL;
-      sheetPreview.style.display = "block";
-      downloadSheetBtn.style.display = "block";
-      showStatus(`A4 sheet created with ${count} photos. Download it below.`);
+      $("sheetImage").src = sheetURL;
+      $("sheetBox").style.display = "block";
+      $("sheetActions").style.display = "flex";
+
+      $("sheetMeta").textContent =
+        count + " photos · A4 portrait · 300-pixel-per-inch canvas dimensions · " +
+        layout.columns + " columns × " + layout.rows + " rows. " +
+        "When printing, use actual size / 100% scale.";
+
+      status("Your A4 sheet is ready. Check the preview before downloading.", "success");
     }, "image/png");
   }
 
+  // Upload
   fileInput.addEventListener("change", event => {
-    loadPhoto(event.target.files[0]);
+    loadFile(event.target.files[0]);
+    fileInput.value = "";
   });
 
   uploadBox.addEventListener("dragover", event => {
@@ -805,12 +1103,13 @@
   uploadBox.addEventListener("drop", event => {
     event.preventDefault();
     uploadBox.classList.remove("dragover");
-    loadPhoto(event.dataTransfer.files[0]);
+    loadFile(event.dataTransfer.files[0]);
   });
 
-  document.querySelectorAll(".color-choice").forEach(button => {
+  // Preset colors
+  document.querySelectorAll(".color-btn").forEach(button => {
     button.addEventListener("click", () => {
-      document.querySelectorAll(".color-choice").forEach(item => item.classList.remove("active"));
+      document.querySelectorAll(".color-btn").forEach(item => item.classList.remove("active"));
       button.classList.add("active");
       background = button.dataset.color;
       customColor.value = background;
@@ -818,37 +1117,64 @@
     });
   });
 
+  // Custom color
   customColor.addEventListener("input", () => {
     background = customColor.value;
-    document.querySelectorAll(".color-choice").forEach(item => item.classList.remove("active"));
+    document.querySelectorAll(".color-btn").forEach(item => item.classList.remove("active"));
     renderPhoto();
   });
 
-  sizeSelect.addEventListener("change", renderPhoto);
+  // Crop settings
+  ["zoomRange", "horizontalRange", "verticalRange"].forEach(id => {
+    $(id).addEventListener("input", () => {
+      updateRangeLabels();
+      scheduleRender();
+    });
+  });
 
-  createBtn.addEventListener("click", () => {
+  $("resetCrop").addEventListener("click", () => {
+    resetCropValues();
+    renderPhoto();
+    status("Crop framing has been reset.");
+  });
+
+  // Format changes
+  sizeSelect.addEventListener("change", () => {
+    renderPhoto();
+    $("photoSizeLabel").textContent = getFormat().label;
+  });
+
+  $("createBtn").addEventListener("click", () => {
     if (!sourceImage) return;
     renderPhoto();
-    showStatus("Your passport-size photo is ready to download.");
+    status("Your passport photo is ready.", "success");
   });
 
-  downloadBtn.addEventListener("click", () => {
+  $("downloadBtn").addEventListener("click", () => {
     if (!sourceImage) return;
     downloadCanvas(canvas, "toolora-passport-photo.png");
   });
 
-  sheetBtn.addEventListener("click", makeSheet);
+  $("sheetBtn").addEventListener("click", makeSheet);
 
-  downloadSheetBtn.addEventListener("click", () => {
-    if (!currentSheetURL) return;
+  $("downloadSheetBtn").addEventListener("click", () => {
+    if (!sheetURL) return;
 
     const link = document.createElement("a");
-    link.href = currentSheetURL;
-    link.download = "toolora-passport-photo-a4-sheet.png";
+    link.href = sheetURL;
+    link.download = "toolora-passport-photo-A4.png";
     document.body.appendChild(link);
     link.click();
     link.remove();
   });
+
+  $("hideSheetBtn").addEventListener("click", () => {
+    $("sheetBox").style.display = "none";
+    $("sheetActions").style.display = "none";
+  });
+
+  // Initial labels
+  updateRangeLabels();
 })();
 </script>
 
