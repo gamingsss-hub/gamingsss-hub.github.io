@@ -4,677 +4,774 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08050d">
+<meta name="theme-color" content="#090711">
 
 <title>Currency Converter – Live Exchange Rates | Toolora AI</title>
-<meta name="description" content="Convert 20+ world currencies with updated exchange rates using Toolora AI's free online currency converter.">
-<meta name="keywords" content="currency converter, live exchange rates, USD to INR, INR to USD, money converter, EUR converter, Toolora AI">
+<meta name="description" content="Convert currencies instantly with Toolora AI's free currency converter. Check live exchange rates, compare popular currencies and view recent conversions.">
+<meta name="keywords" content="currency converter, live exchange rates, USD to INR, money converter, foreign exchange calculator, Toolora AI">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://gamingsss-hub.github.io/currency.html">
-<link rel="icon" href="favicon.png">
-<meta property="og:title" content="Currency Converter | Toolora AI">
-<meta property="og:description" content="Convert currencies using updated exchange rates with Toolora AI.">
-<meta property="og:url" content="https://gamingsss-hub.github.io/currency.html">
-<meta property="og:type" content="website">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Outfit','Poppins',sans-serif;
-}
-
 :root{
---bg:#08050d;
---card:#130d1b;
---border:rgba(255,255,255,.09);
---red:#ff3155;
---purple:#9655ff;
---muted:#a49bad;
+  --bg:#090711;
+  --panel:#13101e;
+  --panel2:#1b1628;
+  --red:#ff426d;
+  --purple:#9b5cff;
+  --cyan:#00e5ff;
+  --text:#f7f4ff;
+  --muted:#a49bb7;
+  --border:rgba(255,255,255,.09);
+  --gradient:linear-gradient(120deg,#ff426d,#9b5cff);
 }
-
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
-min-height:100vh;
-background:
-radial-gradient(ellipse at 10% 5%,rgba(255,49,85,.13),transparent 35%),
-radial-gradient(ellipse at 90% 20%,rgba(150,85,255,.15),transparent 35%),
-var(--bg);
-color:white;
-padding:24px 16px 60px;
+  font-family:'Outfit',sans-serif;
+  background:
+    radial-gradient(ellipse at 10% 0%,rgba(255,66,109,.13),transparent 35%),
+    radial-gradient(ellipse at 90% 15%,rgba(155,92,255,.13),transparent 35%),
+    var(--bg);
+  color:var(--text);
+  min-height:100vh;
+}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.container{width:min(1120px,92%);margin:auto}
+
+/* NAVBAR */
+.navbar{
+  position:sticky;top:0;z-index:100;
+  background:rgba(9,7,17,.82);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+.nav-inner{
+  height:72px;display:flex;align-items:center;
+  justify-content:space-between;gap:20px;
+}
+.logo{font-size:25px;font-weight:800;letter-spacing:-1px}
+.logo span{background:var(--gradient);background-clip:text;-webkit-background-clip:text;color:transparent}
+.nav-links{display:flex;align-items:center;gap:25px;color:#c9c1d7;font-size:14px}
+.nav-links a:hover{color:#fff}
+.nav-cta{
+  padding:10px 18px;border-radius:10px;
+  background:var(--gradient);font-weight:700;font-size:13px;
 }
 
-.container{
-width:100%;
-max-width:850px;
-margin:auto;
+/* HERO */
+.hero{text-align:center;padding:65px 0 35px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  color:#ff9bb3;background:rgba(255,66,109,.09);
+  border:1px solid rgba(255,66,109,.22);
+  border-radius:30px;padding:8px 15px;font-size:12px;font-weight:700;
+  letter-spacing:1px;text-transform:uppercase;
 }
-
-.back{
-display:inline-flex;
-align-items:center;
-gap:8px;
-color:#c9bdd6;
-text-decoration:none;
-margin:8px 0 22px;
-font-size:14px;
-transition:.2s;
+.hero h1{
+  font-family:'Poppins',sans-serif;
+  font-size:clamp(34px,6vw,57px);
+  line-height:1.15;margin:20px 0 13px;
+  letter-spacing:-2px;
 }
-
-.back:hover{color:white;}
-
-.hero{text-align:center;margin-bottom:30px;}
-
-.logo{
-display:inline-block;
-padding:8px 15px;
-border:1px solid rgba(255,49,85,.3);
-background:rgba(255,49,85,.08);
-border-radius:30px;
-color:#ff7890;
-font-size:12px;
-font-weight:700;
-letter-spacing:1px;
-margin-bottom:15px;
+.hero h1 span{
+  background:var(--gradient);background-clip:text;
+  -webkit-background-clip:text;color:transparent;
 }
+.hero p{max-width:610px;margin:auto;color:var(--muted);line-height:1.7;font-size:15px}
 
-h1{
-font-size:clamp(30px,6vw,46px);
-font-weight:800;
-letter-spacing:-1.5px;
+/* MAIN */
+.converter-wrap{max-width:790px;margin:20px auto 65px}
+.converter-card{
+  background:linear-gradient(145deg,rgba(29,23,43,.97),rgba(17,14,27,.97));
+  border:1px solid rgba(255,255,255,.11);
+  border-radius:24px;padding:30px;
+  box-shadow:0 25px 80px rgba(0,0,0,.35),0 0 45px rgba(155,92,255,.07);
 }
-
-h1 span{
-background:linear-gradient(90deg,#ff3155,#b16aff);
--webkit-background-clip:text;
-background-clip:text;
-color:transparent;
-}
-
-.subtitle{
-color:var(--muted);
-font-size:14px;
-margin-top:10px;
-line-height:1.7;
-}
-
-.converter{
-background:linear-gradient(145deg,rgba(29,18,40,.96),rgba(15,10,23,.98));
-border:1px solid var(--border);
-border-radius:26px;
-padding:clamp(20px,5vw,35px);
-box-shadow:0 25px 80px rgba(0,0,0,.35);
-}
-
-.field-label{
-display:block;
-font-size:13px;
-color:#c9bdd6;
-margin:18px 0 8px;
-font-weight:600;
-}
-
+.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;gap:15px}
+.card-top h2{font-size:19px}
+.live-status{font-size:12px;color:#8fe9b4;display:flex;align-items:center;gap:7px}
+.dot{width:7px;height:7px;border-radius:50%;background:#43df91;box-shadow:0 0 10px #43df91}
+.conversion-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px;align-items:end}
+.field label{display:block;color:#b9b0ca;font-size:13px;margin-bottom:10px}
 .amount-input,.currency-select{
-width:100%;
-padding:16px;
-border:1px solid rgba(255,255,255,.1);
-border-radius:14px;
-background:#0c0913;
-color:white;
-outline:none;
-font-size:16px;
-transition:.2s;
+  width:100%;height:58px;border:1px solid var(--border);
+  border-radius:13px;background:#0d0a16;color:#fff;
+  outline:none;padding:0 15px;transition:.2s;
 }
-
-.amount-input:focus,.currency-select:focus{
-border-color:var(--purple);
-box-shadow:0 0 0 3px rgba(150,85,255,.12);
-}
-
-.currency-select option{
-background:#130d1b;
-color:white;
-}
-
-.currency-row{
-display:grid;
-grid-template-columns:1fr 55px 1fr;
-gap:12px;
-align-items:end;
-}
-
-.swap-wrap{
-display:flex;
-justify-content:center;
-align-items:center;
-padding-bottom:2px;
-}
-
+.amount-input{font-size:21px;font-weight:700}
+.currency-select{font-size:15px;font-weight:600;cursor:pointer}
+.amount-input:focus,.currency-select:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(155,92,255,.12)}
+.currency-select option{background:#171322;color:#fff}
+.swap-row{display:flex;justify-content:center;align-items:center;margin:15px 0}
 .swap-btn{
-width:48px;
-height:48px;
-border-radius:14px;
-border:1px solid rgba(150,85,255,.35);
-background:rgba(150,85,255,.12);
-color:#c49aff;
-font-size:23px;
-cursor:pointer;
-transition:.25s;
+  width:43px;height:43px;border-radius:13px;border:1px solid rgba(155,92,255,.35);
+  background:rgba(155,92,255,.13);color:#d6baff;font-size:20px;
+  transition:.25s;
 }
-
-.swap-btn:hover{
-transform:rotate(180deg);
-background:rgba(150,85,255,.25);
-}
-
-.convert-btn{
-width:100%;
-padding:17px;
-border:0;
-border-radius:15px;
-margin-top:25px;
-background:linear-gradient(100deg,var(--red),var(--purple));
-color:white;
-font-size:17px;
-font-weight:700;
-cursor:pointer;
-box-shadow:0 8px 25px rgba(255,49,85,.18);
-transition:.25s;
-}
-
-.convert-btn:hover{
-transform:translateY(-2px);
-filter:brightness(1.1);
-}
-
-.convert-btn:disabled{
-opacity:.6;
-cursor:wait;
-transform:none;
-}
-
+.swap-btn:hover{transform:rotate(180deg);background:var(--purple);color:white}
 .result-box{
-display:none;
-margin-top:25px;
-padding:23px;
-border-radius:18px;
-background:linear-gradient(120deg,rgba(255,49,85,.11),rgba(150,85,255,.14));
-border:1px solid rgba(150,85,255,.22);
-text-align:center;
+  margin-top:23px;padding:23px;border-radius:17px;
+  background:linear-gradient(110deg,rgba(255,66,109,.12),rgba(155,92,255,.13));
+  border:1px solid rgba(155,92,255,.2);
 }
-
-.result-small{
-font-size:13px;
-color:#c4b8ce;
+.result-label{font-size:13px;color:#bcb2ce;margin-bottom:8px}
+.result-amount{
+  font-family:'Poppins',sans-serif;font-size:clamp(27px,5vw,39px);
+  font-weight:800;overflow-wrap:anywhere;line-height:1.3;
 }
-
-.result-value{
-font-size:clamp(30px,7vw,43px);
-font-weight:800;
-margin:10px 0;
-overflow-wrap:anywhere;
+.result-amount span{color:#d5a9ff}
+.rate-line{font-size:13px;color:#b7adc7;margin-top:10px;line-height:1.6}
+.action-row{display:flex;gap:12px;margin-top:19px}
+.primary-btn,.secondary-btn{
+  min-height:48px;border-radius:12px;padding:0 18px;
+  font-weight:700;border:0;transition:.2s;
 }
+.primary-btn{flex:1;background:var(--gradient);color:white}
+.primary-btn:hover{filter:brightness(1.12);transform:translateY(-2px)}
+.secondary-btn{background:#252033;color:#e7def5;border:1px solid var(--border)}
+.secondary-btn:hover{background:#342945}
+.updated{text-align:center;color:#847b96;font-size:11px;margin-top:17px}
 
-.result-rate{
-font-size:13px;
-color:#c4b8ce;
-line-height:1.7;
+/* QUICK CURRENCIES */
+.section{margin:55px 0}
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:20px}
+.section-heading h2{font-size:24px}
+.section-heading p{color:var(--muted);font-size:13px;margin-top:5px}
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.quick-card{
+  text-align:left;padding:17px;border:1px solid var(--border);
+  background:rgba(255,255,255,.035);border-radius:15px;
+  color:white;transition:.2s;
 }
+.quick-card:hover{transform:translateY(-4px);border-color:rgba(155,92,255,.5);background:rgba(155,92,255,.08)}
+.quick-card strong{display:block;font-size:15px;margin-bottom:6px}
+.quick-card span{font-size:12px;color:var(--muted)}
+.quick-card .flag{font-size:23px;display:block;margin-bottom:10px}
 
-.status{
-font-size:12px;
-color:var(--muted);
-margin-top:17px;
-text-align:center;
-line-height:1.6;
+/* HISTORY */
+.history-card{
+  background:rgba(255,255,255,.035);border:1px solid var(--border);
+  border-radius:17px;overflow:hidden;
 }
-
-.status.error{color:#ff8298;}
-.status.success{color:#a6e8be;}
-
-.history{
-margin-top:25px;
-padding-top:22px;
-border-top:1px solid var(--border);
+.history-row{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:16px 19px;border-bottom:1px solid var(--border);
 }
+.history-row:last-child{border-bottom:0}
+.history-pair{font-weight:700;font-size:14px}
+.history-date{font-size:11px;color:var(--muted);margin-top:5px}
+.history-value{text-align:right;font-size:14px;font-weight:700;overflow-wrap:anywhere}
+.empty-history{text-align:center;padding:27px;color:var(--muted);font-size:14px}
 
-.history-heading{
-display:flex;
-justify-content:space-between;
-align-items:center;
-margin-bottom:14px;
-}
-
-.history-heading h3{font-size:16px;}
-
-.clear-btn{
-background:transparent;
-border:0;
-color:#ff8298;
-cursor:pointer;
-font-size:12px;
-}
-
-.history-item{
-display:flex;
-justify-content:space-between;
-gap:10px;
-padding:12px 0;
-border-bottom:1px solid rgba(255,255,255,.06);
-font-size:13px;
-color:#d4cbdc;
-}
-
-.history-item strong{color:white;text-align:right;}
-
-.info-section{
-margin-top:35px;
-display:grid;
-gap:18px;
-}
-
+/* CONTENT */
+.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:17px}
 .info-card{
-padding:23px;
-border:1px solid var(--border);
-border-radius:20px;
-background:rgba(255,255,255,.025);
+  padding:23px;border:1px solid var(--border);
+  border-radius:17px;background:rgba(255,255,255,.035);
 }
+.info-icon{font-size:25px;margin-bottom:13px}
+.info-card h3{font-size:17px;margin-bottom:9px}
+.info-card p{font-size:13px;line-height:1.8;color:var(--muted)}
+.faq-list{display:grid;gap:12px}
+.faq-item{padding:19px;border:1px solid var(--border);border-radius:14px;background:rgba(255,255,255,.025)}
+.faq-item h3{font-size:15px;margin-bottom:8px}
+.faq-item p{color:var(--muted);font-size:13px;line-height:1.7}
 
-.info-card h2{
-font-size:19px;
-margin-bottom:12px;
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:35px 0;margin-top:65px}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.footer-copy{color:#8e849f;font-size:12px;line-height:1.8}
+.footer-links{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:#b8aec8}
+.footer-links a:hover{color:#fff}
+.toast{
+  position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);
+  padding:12px 20px;border-radius:12px;background:#292238;
+  border:1px solid var(--border);color:white;font-size:13px;
+  opacity:0;pointer-events:none;transition:.25s;z-index:200;
+  max-width:90%;text-align:center;
 }
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.loading{opacity:.55;pointer-events:none}
 
-.info-card p,.info-card li{
-font-size:14px;
-line-height:1.8;
-color:#b9afc2;
+@media(max-width:700px){
+  .nav-inner{height:63px}
+  .nav-links{display:none}
+  .hero{padding:48px 0 25px}
+  .converter-card{padding:20px;border-radius:19px}
+  .conversion-grid{grid-template-columns:1fr;gap:14px}
+  .swap-row{margin:0;transform:rotate(90deg);height:12px}
+  .result-box{padding:19px}
+  .quick-grid{grid-template-columns:repeat(2,1fr)}
+  .info-grid{grid-template-columns:1fr}
+  .section-heading h2{font-size:21px}
+  .action-row{flex-direction:column}
 }
-
-.info-card ul{padding-left:20px;}
-
-.faq-item{
-padding:14px 0;
-border-bottom:1px solid var(--border);
-}
-
-.faq-item:last-child{border:0;}
-
-.faq-item h3{
-font-size:15px;
-margin-bottom:7px;
-}
-
-.footer{
-text-align:center;
-margin-top:35px;
-color:#81778b;
-font-size:12px;
-line-height:2;
-}
-
-.footer a{
-color:#c39aff;
-text-decoration:none;
-}
-
-@media(max-width:520px){
-body{padding:15px 12px 40px;}
-.currency-row{grid-template-columns:1fr 44px 1fr;gap:7px;}
-.currency-select,.amount-input{padding:14px 9px;font-size:14px;}
-.swap-btn{width:40px;height:44px;}
-.converter{border-radius:20px;}
+@media(max-width:380px){
+  .container{width:94%}
+  .converter-card{padding:15px}
+  .quick-card{padding:13px}
+  .hero h1{letter-spacing:-1px}
 }
 </style>
-
-<script type="application/ld+json">
-{
- "@context":"https://schema.org",
- "@type":"WebApplication",
- "name":"Toolora AI Currency Converter",
- "url":"https://gamingsss-hub.github.io/currency.html",
- "applicationCategory":"UtilitiesApplication",
- "operatingSystem":"Any",
- "description":"Free online currency converter using updated exchange rates."
-}
-</script>
 </head>
 
 <body>
-<main class="container">
 
-<a href="index.html" class="back">← Back to Toolora Home</a>
-
-<header class="hero">
-<div class="logo">TOOLORA AI • FREE TOOL</div>
-<h1>Currency <span>Converter</span></h1>
-<p class="subtitle">Convert world currencies with updated exchange rates.</p>
+<header class="navbar">
+  <div class="container nav-inner">
+    <a class="logo" href="index.html">Toolora<span>AI.</span></a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="calculator.html">Calculator</a>
+      <a href="unit-converter.html">Unit Converter</a>
+      <a href="age-calculator.html">Age Calculator</a>
+    </nav>
+    <a class="nav-cta" href="index.html">Explore Tools ↗</a>
+  </div>
 </header>
 
-<section class="converter" aria-label="Currency converter">
+<main class="container">
 
-<label class="field-label" for="amount">Enter Amount</label>
-<input
-class="amount-input"
-type="number"
-id="amount"
-placeholder="Enter amount"
-min="0"
-step="any"
-value="1"
-inputmode="decimal"
->
+  <section class="hero">
+    <div class="eyebrow">✦ Smart Finance Utility</div>
+    <h1>Global Currency <span>Converter</span></h1>
+    <p>Convert currencies in seconds with the latest available exchange rates. Simple, fast and completely free.</p>
+  </section>
 
-<div class="currency-row">
+  <section class="converter-wrap" aria-label="Currency converter">
+    <div class="converter-card" id="converterCard">
+      <div class="card-top">
+        <h2>💱 Convert Currency</h2>
+        <div class="live-status"><span class="dot"></span> Rates available</div>
+      </div>
 
-<div>
-<label class="field-label" for="from">From Currency</label>
-<select class="currency-select" id="from"></select>
-</div>
+      <div class="conversion-grid">
+        <div class="field">
+          <label for="amount">Amount</label>
+          <input class="amount-input" id="amount" type="number" min="0" step="any" value="1" placeholder="Enter amount">
+        </div>
+        <div class="field">
+          <label for="fromCurrency">From currency</label>
+          <select class="currency-select" id="fromCurrency">
+            <option value="USD">🇺🇸 USD – US Dollar</option>
+            <option value="INR">🇮🇳 INR – Indian Rupee</option>
+            <option value="EUR">🇪🇺 EUR – Euro</option>
+            <option value="GBP">🇬🇧 GBP – British Pound</option>
+          </select>
+        </div>
+      </div>
 
-<div class="swap-wrap">
-<button class="swap-btn" id="swap" type="button" aria-label="Swap currencies">⇄</button>
-</div>
+      <div class="swap-row">
+        <button class="swap-btn" id="swapBtn" type="button" aria-label="Swap currencies">⇅</button>
+      </div>
 
-<div>
-<label class="field-label" for="to">To Currency</label>
-<select class="currency-select" id="to"></select>
-</div>
+      <div class="field">
+        <label for="toCurrency">To currency</label>
+        <select class="currency-select" id="toCurrency">
+          <option value="INR">🇮🇳 INR – Indian Rupee</option>
+          <option value="USD">🇺🇸 USD – US Dollar</option>
+          <option value="EUR">🇪🇺 EUR – Euro</option>
+          <option value="GBP">🇬🇧 GBP – British Pound</option>
+        </select>
+      </div>
 
-</div>
+      <div class="result-box" aria-live="polite">
+        <div class="result-label">Converted Amount</div>
+        <div class="result-amount" id="resultAmount">—</div>
+        <div class="rate-line" id="rateLine">Fetching exchange rates...</div>
+      </div>
 
-<button class="convert-btn" id="convert" type="button">
-Convert Currency →
-</button>
+      <div class="action-row">
+        <button class="primary-btn" id="convertBtn" type="button">Convert Now ↗</button>
+        <button class="secondary-btn" id="refreshBtn" type="button">↻ Refresh Rates</button>
+      </div>
+      <div class="updated" id="updatedText">Connecting to exchange rate service...</div>
+    </div>
+  </section>
 
-<div class="result-box" id="resultBox" aria-live="polite">
-<div class="result-small">Converted Amount</div>
-<div class="result-value" id="resultValue">—</div>
-<div class="result-rate" id="resultRate"></div>
-</div>
+  <section class="section">
+    <div class="section-heading">
+      <div>
+        <h2>Popular Currencies</h2>
+        <p>Choose a popular currency pair to get started.</p>
+      </div>
+    </div>
+    <div class="quick-grid">
+      <button class="quick-card" data-from="USD" data-to="INR">
+        <span class="flag">🇺🇸 → 🇮🇳</span>
+        <strong>USD to INR</strong><span>US Dollar to Indian Rupee</span>
+      </button>
+      <button class="quick-card" data-from="EUR" data-to="USD">
+        <span class="flag">🇪🇺 → 🇺🇸</span>
+        <strong>EUR to USD</strong><span>Euro to US Dollar</span>
+      </button>
+      <button class="quick-card" data-from="GBP" data-to="INR">
+        <span class="flag">🇬🇧 → 🇮🇳</span>
+        <strong>GBP to INR</strong><span>Pound to Indian Rupee</span>
+      </button>
+      <button class="quick-card" data-from="AED" data-to="INR">
+        <span class="flag">🇦🇪 → 🇮🇳</span>
+        <strong>AED to INR</strong><span>UAE Dirham to Indian Rupee</span>
+      </button>
+    </div>
+  </section>
 
-<p class="status" id="status" role="status">Exchange rates will load automatically.</p>
+  <section class="section">
+    <div class="section-heading">
+      <div>
+        <h2>Recent Conversions</h2>
+        <p>Your latest conversions are saved on this device.</p>
+      </div>
+      <button class="secondary-btn" id="clearHistory" type="button">Clear History</button>
+    </div>
+    <div class="history-card" id="historyList">
+      <div class="empty-history">Your recent conversions will appear here.</div>
+    </div>
+  </section>
 
-<div class="history">
-<div class="history-heading">
-<h3>Recent Conversions</h3>
-<button class="clear-btn" id="clearHistory" type="button">Clear History</button>
-</div>
-<div id="historyList">
-<p class="status">Your recent conversions will appear here.</p>
-</div>
-</div>
+  <section class="section">
+    <div class="section-heading">
+      <div>
+        <h2>Why Use Toolora AI?</h2>
+        <p>A simple currency conversion experience.</p>
+      </div>
+    </div>
+    <div class="info-grid">
+      <article class="info-card">
+        <div class="info-icon">⚡</div>
+        <h3>Quick Conversion</h3>
+        <p>Convert between supported currencies with a simple interface and instant calculations using the latest rates fetched by the page.</p>
+      </article>
+      <article class="info-card">
+        <div class="info-icon">🌍</div>
+        <h3>Global Currencies</h3>
+        <p>Choose from the currencies supported by the exchange rate service, including major international currencies.</p>
+      </article>
+      <article class="info-card">
+        <div class="info-icon">🔒</div>
+        <h3>Local History</h3>
+        <p>Your recent conversion history is stored in your browser. It is not uploaded to a Toolora account.</p>
+      </article>
+      <article class="info-card">
+        <div class="info-icon">📱</div>
+        <h3>Mobile Friendly</h3>
+        <p>Use the converter on desktop, tablet or mobile with a responsive layout.</p>
+      </article>
+    </div>
+  </section>
 
-</section>
+  <section class="section">
+    <div class="section-heading">
+      <div>
+        <h2>Frequently Asked Questions</h2>
+        <p>Helpful information about currency conversion.</p>
+      </div>
+    </div>
+    <div class="faq-list">
+      <article class="faq-item">
+        <h3>What is a currency converter?</h3>
+        <p>A currency converter calculates the value of one currency in another using an exchange rate.</p>
+      </article>
+      <article class="faq-item">
+        <h3>Are these exchange rates guaranteed for payments?</h3>
+        <p>No. Displayed rates are informational. Banks, card providers and money transfer services may use different rates and fees.</p>
+      </article>
+      <article class="faq-item">
+        <h3>How often are exchange rates updated?</h3>
+        <p>Rates are retrieved from the exchange rate service. The update timestamp shown on the page indicates the source's latest available update, not a guaranteed real-time market quote.</p>
+      </article>
+      <article class="faq-item">
+        <h3>Is this currency converter free?</h3>
+        <p>Yes. You can use the Toolora AI currency converter free of charge.</p>
+      </article>
+    </div>
+  </section>
 
-<section class="info-section">
-
-<article class="info-card">
-<h2>🌍 About Currency Converter</h2>
-<p>Toolora AI Currency Converter helps you calculate the value of one currency in another. Select your currencies, enter an amount and get an estimated converted value using the latest available exchange-rate data from the API.</p>
-</article>
-
-<article class="info-card">
-<h2>✨ How to Use</h2>
-<ul>
-<li>Enter the amount you want to convert.</li>
-<li>Select the currency you are converting from.</li>
-<li>Select your target currency.</li>
-<li>Press the Convert Currency button.</li>
-<li>Use the swap button to reverse the currencies.</li>
-</ul>
-</article>
-
-<article class="info-card">
-<h2>❓ Frequently Asked Questions</h2>
-
-<div class="faq-item">
-<h3>1. Is this currency converter free?</h3>
-<p>Yes. You can use this converter for free without creating an account.</p>
-</div>
-
-<div class="faq-item">
-<h3>2. Are the exchange rates updated?</h3>
-<p>Rates are fetched from an external exchange-rate API and are generally updated daily. They may not match the exact rate offered by banks or payment providers.</p>
-</div>
-
-<div class="faq-item">
-<h3>3. Does it support USD to INR?</h3>
-<p>Yes. You can convert USD to INR, INR to USD and many other supported currencies.</p>
-</div>
-
-<div class="faq-item">
-<h3>4. Can I use it on mobile?</h3>
-<p>Yes. The converter is designed to work on mobile phones, tablets and desktop devices.</p>
-</div>
-
-</article>
-
-<article class="info-card">
-<h2>Explore More Toolora Tools</h2>
-<p>
-<a href="calculator.html">Calculator</a> ·
-<a href="unit-converter.html">Unit Converter</a> ·
-<a href="age-calculator.html">Age Calculator</a> ·
-<a href="world-clock.html">World Clock</a> ·
-<a href="expense-tracker.html">Expense Tracker</a>
-</p>
-</article>
-
-</section>
-
-<footer class="footer">
-<p>© 2026 Toolora AI. All Rights Reserved.</p>
-<p>Simple, smart and useful online tools.</p>
-<a href="privacy.html">Privacy Policy</a> ·
-<a href="about.html">About Us</a> ·
-<a href="contact.html">Contact</a>
-</footer>
+  <section class="section">
+    <div class="section-heading">
+      <div>
+        <h2>Explore More Tools</h2>
+        <p>Discover more free utilities from Toolora AI.</p>
+      </div>
+    </div>
+    <div class="quick-grid">
+      <a class="quick-card" href="calculator.html"><span class="flag">🧮</span><strong>Calculator</strong><span>Everyday calculations</span></a>
+      <a class="quick-card" href="unit-converter.html"><span class="flag">📏</span><strong>Unit Converter</strong><span>Convert measurements</span></a>
+      <a class="quick-card" href="age-calculator.html"><span class="flag">🎂</span><strong>Age Calculator</strong><span>Calculate your age</span></a>
+      <a class="quick-card" href="world-clock.html"><span class="flag">🌐</span><strong>World Clock</strong><span>Check global time</span></a>
+    </div>
+  </section>
 
 </main>
 
+<footer>
+  <div class="container footer-inner">
+    <div>
+      <a class="logo" href="index.html">Toolora<span>AI.</span></a>
+      <p class="footer-copy">Smart tools. Simple solutions.<br>© <span id="year"></span> Toolora AI. All rights reserved.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
+"use strict";
+
+const API_BASE = "https://open.er-api.com/v6/latest/";
+const HISTORY_KEY = "toolora_currency_history_v2";
+
+const amountInput = document.getElementById("amount");
+const fromSelect = document.getElementById("fromCurrency");
+const toSelect = document.getElementById("toCurrency");
+const resultAmount = document.getElementById("resultAmount");
+const rateLine = document.getElementById("rateLine");
+const updatedText = document.getElementById("updatedText");
+const converterCard = document.getElementById("converterCard");
+
+let ratesCache = {};
+let activeRates = null;
+let activeBase = "";
+let lastUpdated = null;
+let isLoading = false;
+
+const popularCurrencies = [
+  "USD","INR","EUR","GBP","AED","CAD","AUD","JPY","CNY","CHF",
+  "SGD","NZD","SAR","QAR","PKR","BDT","NPR","LKR","ZAR","THB",
+  "MYR","IDR","KRW","TRY","BRL","MXN","SEK","NOK","DKK","HKD"
+];
+
 const currencyNames = {
-USD:"US Dollar",
-INR:"Indian Rupee",
-EUR:"Euro",
-GBP:"British Pound",
-AED:"UAE Dirham",
-CAD:"Canadian Dollar",
-AUD:"Australian Dollar",
-JPY:"Japanese Yen",
-CNY:"Chinese Yuan",
-CHF:"Swiss Franc",
-SGD:"Singapore Dollar",
-NZD:"New Zealand Dollar",
-SAR:"Saudi Riyal",
-QAR:"Qatari Riyal",
-PKR:"Pakistani Rupee",
-BDT:"Bangladeshi Taka",
-NPR:"Nepalese Rupee",
-LKR:"Sri Lankan Rupee",
-ZAR:"South African Rand",
-THB:"Thai Baht",
-MYR:"Malaysian Ringgit",
-IDR:"Indonesian Rupiah",
-KRW:"South Korean Won",
-TRY:"Turkish Lira",
-BRL:"Brazilian Real",
-MXN:"Mexican Peso",
-SEK:"Swedish Krona",
-NOK:"Norwegian Krone",
-DKK:"Danish Krone",
-HKD:"Hong Kong Dollar"
+  USD:"US Dollar",INR:"Indian Rupee",EUR:"Euro",GBP:"British Pound",
+  AED:"UAE Dirham",CAD:"Canadian Dollar",AUD:"Australian Dollar",
+  JPY:"Japanese Yen",CNY:"Chinese Yuan",CHF:"Swiss Franc",
+  SGD:"Singapore Dollar",NZD:"New Zealand Dollar",SAR:"Saudi Riyal",
+  QAR:"Qatari Riyal",PKR:"Pakistani Rupee",BDT:"Bangladeshi Taka",
+  NPR:"Nepalese Rupee",LKR:"Sri Lankan Rupee",ZAR:"South African Rand",
+  THB:"Thai Baht",MYR:"Malaysian Ringgit",IDR:"Indonesian Rupiah",
+  KRW:"South Korean Won",TRY:"Turkish Lira",BRL:"Brazilian Real",
+  MXN:"Mexican Peso",SEK:"Swedish Krona",NOK:"Norwegian Krone",
+  DKK:"Danish Krone",HKD:"Hong Kong Dollar"
 };
 
-const fromSelect = document.getElementById("from");
-const toSelect = document.getElementById("to");
-const amountInput = document.getElementById("amount");
-const convertBtn = document.getElementById("convert");
-const resultBox = document.getElementById("resultBox");
-const resultValue = document.getElementById("resultValue");
-const resultRate = document.getElementById("resultRate");
-const statusText = document.getElementById("status");
-const historyList = document.getElementById("historyList");
+const flags = {
+  USD:"🇺🇸",INR:"🇮🇳",EUR:"🇪🇺",GBP:"🇬🇧",AED:"🇦🇪",
+  CAD:"🇨🇦",AUD:"🇦🇺",JPY:"🇯🇵",CNY:"🇨🇳",CHF:"🇨🇭",
+  SGD:"🇸🇬",NZD:"🇳🇿",SAR:"🇸🇦",QAR:"🇶🇦",PKR:"🇵🇰",
+  BDT:"🇧🇩",NPR:"🇳🇵",LKR:"🇱🇰",ZAR:"🇿🇦",THB:"🇹🇭",
+  MYR:"🇲🇾",IDR:"🇮🇩",KRW:"🇰🇷",TRY:"🇹🇷",BRL:"🇧🇷",
+  MXN:"🇲🇽",SEK:"🇸🇪",NOK:"🇳🇴",DKK:"🇩🇰",HKD:"🇭🇰"
+};
 
-let exchangeRates = null;
-let lastUpdated = null;
-let history = [];
-
-function populateCurrencies(){
-Object.entries(currencyNames).forEach(([code,name])=>{
-const label = `${code} — ${name}`;
-
-fromSelect.add(new Option(label,code));
-toSelect.add(new Option(label,code));
-});
-
-fromSelect.value = "USD";
-toSelect.value = "INR";
+function showToast(message){
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(()=>toast.classList.remove("show"),2600);
 }
 
-function setStatus(message,type=""){
-statusText.textContent = message;
-statusText.className = "status " + type;
+function formatNumber(value, currency){
+  try{
+    return new Intl.NumberFormat("en-IN",{
+      style:"currency",
+      currency,
+      maximumFractionDigits: currency === "JPY" || currency === "KRW" ? 0 : 4
+    }).format(value);
+  }catch{
+    return `${value.toLocaleString("en-IN")} ${currency}`;
+  }
 }
 
-async function loadRates(){
-setStatus("Loading latest available exchange rates...");
-
-try{
-const response = await fetch("https://open.er-api.com/v6/latest/USD");
-
-if(!response.ok){
-throw new Error("Unable to connect to exchange-rate service.");
+function formatRate(value){
+  return Number(value).toLocaleString("en-IN",{
+    maximumFractionDigits:6
+  });
 }
 
-const data = await response.json();
-
-if(data.result !== "success" || !data.rates){
-throw new Error("Exchange-rate data is currently unavailable.");
+function formatUpdateTime(timestamp){
+  if(!timestamp) return "Update time unavailable";
+  const date = new Date(timestamp);
+  if(Number.isNaN(date.getTime())) return "Update time unavailable";
+  return "Source last updated: " + date.toLocaleString();
 }
 
-exchangeRates = data.rates;
-lastUpdated = data.time_last_update_utc || "Not provided";
-
-setStatus("Exchange rates loaded successfully. Last update: " + lastUpdated,"success");
-
-}catch(error){
-exchangeRates = null;
-setStatus("Could not load exchange rates. Please check your internet connection and try again.","error");
-}
+function setLoading(loading){
+  isLoading = loading;
+  converterCard.classList.toggle("loading",loading);
+  document.getElementById("refreshBtn").textContent = loading ? "Loading..." : "↻ Refresh Rates";
+  document.getElementById("convertBtn").textContent = loading ? "Please wait..." : "Convert Now ↗";
 }
 
-function convert(){
-const amount = Number(amountInput.value);
-const from = fromSelect.value;
-const to = toSelect.value;
+async function fetchRates(base, forceRefresh=false){
+  if(!forceRefresh && ratesCache[base]){
+    activeRates = ratesCache[base].rates;
+    activeBase = base;
+    lastUpdated = ratesCache[base].time;
+    return ratesCache[base];
+  }
 
-if(amountInput.value.trim() === "" || !Number.isFinite(amount) || amount < 0){
-setStatus("Please enter a valid amount greater than or equal to zero.","error");
-resultBox.style.display = "none";
-return;
+  const response = await fetch(API_BASE + encodeURIComponent(base),{
+    cache:"no-store"
+  });
+
+  if(!response.ok) throw new Error("Exchange rate service is unavailable.");
+
+  const data = await response.json();
+
+  if(data.result !== "success" || !data.rates || !data.rates[base]){
+    throw new Error("The exchange rate service returned invalid data.");
+  }
+
+  const record = {
+    rates:data.rates,
+    time:data.time_last_update_utc || null
+  };
+
+  ratesCache[base] = record;
+  activeRates = record.rates;
+  activeBase = base;
+  lastUpdated = record.time;
+
+  return record;
 }
 
-if(!exchangeRates){
-setStatus("Exchange rates are not loaded yet. Please try again.","error");
-return;
+function populateCurrencies(rates){
+  const available = Object.keys(rates).sort();
+  const preferred = popularCurrencies.filter(code=>available.includes(code));
+  const remaining = available.filter(code=>!preferred.includes(code));
+  const codes = [...preferred,...remaining];
+
+  const previousFrom = fromSelect.value || "USD";
+  const previousTo = toSelect.value || "INR";
+
+  [fromSelect,toSelect].forEach(select=>{
+    const current = select.value;
+    select.innerHTML = "";
+
+    codes.forEach(code=>{
+      const option = document.createElement("option");
+      option.value = code;
+      option.textContent = `${flags[code] || "💱"} ${code} – ${currencyNames[code] || code}`;
+      select.appendChild(option);
+    });
+
+    if(codes.includes(current)) select.value = current;
+  });
+
+  if(codes.includes(previousFrom)) fromSelect.value = previousFrom;
+  else fromSelect.value = codes.includes("USD") ? "USD" : codes[0];
+
+  if(codes.includes(previousTo)) toSelect.value = previousTo;
+  else toSelect.value = codes.includes("INR") ? "INR" : codes[1] || codes[0];
 }
 
-const fromRate = exchangeRates[from];
-const toRate = exchangeRates[to];
+async function loadRates(forceRefresh=false){
+  if(isLoading) return;
 
-if(!fromRate || !toRate){
-setStatus("Rate unavailable for the selected currency.","error");
-return;
+  const base = fromSelect.value || "USD";
+  setLoading(true);
+  updatedText.textContent = "Fetching exchange rates...";
+
+  try{
+    const record = await fetchRates(base,forceRefresh);
+    populateCurrencies(record.rates);
+    activeRates = record.rates;
+    activeBase = base;
+    lastUpdated = record.time;
+
+    updateConversion(false);
+    updatedText.textContent = formatUpdateTime(lastUpdated);
+
+    if(forceRefresh) showToast("Exchange rates refreshed successfully.");
+  }catch(error){
+    console.error("Currency API error:",error);
+    resultAmount.textContent = "Unavailable";
+    rateLine.textContent = "Could not load exchange rates. Please try again.";
+    updatedText.textContent = "Check your internet connection and refresh.";
+    showToast("Unable to fetch rates. Please try again.");
+  }finally{
+    setLoading(false);
+  }
 }
 
-const converted = (amount / fromRate) * toRate;
+function updateConversion(save=true){
+  const amount = Number(amountInput.value);
+  const from = fromSelect.value;
+  const to = toSelect.value;
 
-if(!Number.isFinite(converted)){
-setStatus("Conversion could not be completed.","error");
-return;
+  if(amountInput.value.trim()==="" || !Number.isFinite(amount) || amount<0){
+    resultAmount.textContent = "Enter a valid amount";
+    rateLine.textContent = "Please enter an amount greater than or equal to zero.";
+    return;
+  }
+
+  if(!activeRates || activeBase !== from){
+    loadRates();
+    return;
+  }
+
+  const toRate = activeRates[to];
+
+  if(typeof toRate !== "number" || !Number.isFinite(toRate)){
+    resultAmount.textContent = "Rate unavailable";
+    rateLine.textContent = "This currency pair is currently unavailable.";
+    return;
+  }
+
+  const converted = amount * toRate;
+  resultAmount.textContent = formatNumber(converted,to);
+
+  const oneUnit = formatRate(toRate);
+  rateLine.textContent = `1 ${from} = ${oneUnit} ${to} • ${formatNumber(amount,from)} = ${formatNumber(converted,to)}`;
+
+  if(save && amount>0) saveHistory({
+    amount,from,to,converted,
+    date:new Date().toISOString()
+  });
 }
 
-resultValue.textContent = new Intl.NumberFormat("en-US",{
-maximumFractionDigits:4
-}).format(converted) + " " + to;
-
-const oneUnitRate = toRate / fromRate;
-
-resultRate.textContent =
-`1 ${from} = ${oneUnitRate.toFixed(5)} ${to}`;
-
-resultBox.style.display = "block";
-
-setStatus("Conversion successful. Rates are indicative and may differ from provider rates.","success");
-
-addHistory(amount,from,converted,to);
+function getHistory(){
+  try{
+    const data = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+    return Array.isArray(data) ? data : [];
+  }catch{
+    return [];
+  }
 }
 
-function addHistory(amount,from,result,to){
-history.unshift({
-amount,
-from,
-result,
-to
-});
+function saveHistory(item){
+  const history = getHistory();
+  const previous = history[0];
 
-history = history.slice(0,5);
-renderHistory();
+  if(previous &&
+     previous.amount===item.amount &&
+     previous.from===item.from &&
+     previous.to===item.to &&
+     Math.abs(previous.converted-item.converted)<0.000001){
+    return;
+  }
+
+  history.unshift(item);
+  localStorage.setItem(HISTORY_KEY,JSON.stringify(history.slice(0,8)));
+  renderHistory();
 }
 
 function renderHistory(){
-if(history.length === 0){
-historyList.innerHTML = '<p class="status">Your recent conversions will appear here.</p>';
-return;
+  const list = document.getElementById("historyList");
+  const history = getHistory();
+
+  if(!history.length){
+    list.innerHTML='<div class="empty-history">Your recent conversions will appear here.</div>';
+    return;
+  }
+
+  list.innerHTML = "";
+
+  history.forEach(item=>{
+    const row = document.createElement("div");
+    row.className = "history-row";
+
+    const left = document.createElement("div");
+    const pair = document.createElement("div");
+    pair.className = "history-pair";
+    pair.textContent = `${item.from} → ${item.to}`;
+
+    const date = document.createElement("div");
+    date.className = "history-date";
+    date.textContent = new Date(item.date).toLocaleString();
+
+    left.append(pair,date);
+
+    const right = document.createElement("div");
+    right.className = "history-value";
+    right.textContent = formatNumber(item.converted,item.to);
+
+    row.append(left,right);
+    list.appendChild(row);
+  });
 }
 
-historyList.innerHTML = "";
+function clearHistory(){
+  localStorage.removeItem(HISTORY_KEY);
+  renderHistory();
+  showToast("Conversion history cleared.");
+}
 
-history.forEach(item=>{
-const row = document.createElement("div");
-row.className = "history-item";
+document.getElementById("swapBtn").addEventListener("click",async()=>{
+  const oldFrom = fromSelect.value;
+  fromSelect.value = toSelect.value;
+  toSelect.value = oldFrom;
 
-const left = document.createElement("span");
-left.textContent = `${item.amount} ${item.from}`;
-
-const right = document.createElement("strong");
-right.textContent = `${item.result.toFixed(2)} ${item.to}`;
-
-row.append(left,right);
-historyList.appendChild(row);
+  if(!ratesCache[fromSelect.value]){
+    await loadRates();
+  }else{
+    activeRates = ratesCache[fromSelect.value].rates;
+    activeBase = fromSelect.value;
+    lastUpdated = ratesCache[fromSelect.value].time;
+    updateConversion(false);
+    updatedText.textContent = formatUpdateTime(lastUpdated);
+  }
 });
-}
 
-convertBtn.addEventListener("click",convert);
-
-document.getElementById("swap").addEventListener("click",()=>{
-const previousFrom = fromSelect.value;
-fromSelect.value = toSelect.value;
-toSelect.value = previousFrom;
-
-if(exchangeRates && amountInput.value.trim() !== ""){
-convert();
-}
+document.getElementById("convertBtn").addEventListener("click",()=>{
+  if(activeBase !== fromSelect.value){
+    loadRates();
+  }else{
+    updateConversion(true);
+  }
 });
 
-document.getElementById("clearHistory").addEventListener("click",()=>{
-history = [];
+document.getElementById("refreshBtn").addEventListener("click",()=>{
+  loadRates(true);
+});
+
+document.getElementById("clearHistory").addEventListener("click",clearHistory);
+
+amountInput.addEventListener("input",()=>updateConversion(false));
+
+fromSelect.addEventListener("change",()=>{
+  if(activeBase !== fromSelect.value) loadRates();
+  else updateConversion(false);
+});
+
+toSelect.addEventListener("change",()=>updateConversion(false));
+
+document.querySelectorAll(".quick-card[data-from]").forEach(button=>{
+  button.addEventListener("click",async()=>{
+    fromSelect.value = button.dataset.from;
+    toSelect.value = button.dataset.to;
+
+    if(!ratesCache[fromSelect.value]){
+      await loadRates();
+    }else{
+      activeRates = ratesCache[fromSelect.value].rates;
+      activeBase = fromSelect.value;
+      lastUpdated = ratesCache[fromSelect.value].time;
+      updateConversion(false);
+      updatedText.textContent = formatUpdateTime(lastUpdated);
+    }
+    showToast(`${fromSelect.value} to ${toSelect.value} selected.`);
+    document.querySelector(".converter-wrap").scrollIntoView({behavior:"smooth"});
+  });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
 renderHistory();
-});
-
-amountInput.addEventListener("keydown",event=>{
-if(event.key === "Enter"){
-convert();
-}
-});
-
-populateCurrencies();
 loadRates();
 </script>
 
