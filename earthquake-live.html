@@ -3,844 +3,527 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#050812">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050b16">
 
-<title>Live Earthquake Map & Global Seismic Tracker | Toolora AI</title>
-<meta name="description" content="Track reported earthquakes worldwide with Toolora AI's interactive live earthquake map. Explore USGS earthquake data, magnitude, depth, location and recent seismic activity.">
-<meta name="keywords" content="live earthquake map, earthquake tracker, earthquake monitor, USGS earthquake data, global seismic activity, recent earthquakes, earthquake magnitude map">
-<meta name="robots" content="index, follow">
+<title>Live Earthquake Map – Worldwide Earthquake Tracker | Toolora AI</title>
+<meta name="description" content="Track earthquakes around the world on a live interactive map. Explore earthquake locations, magnitude, depth and recent seismic activity using USGS data.">
+<meta name="keywords" content="live earthquake map, earthquake tracker, world earthquake map, recent earthquakes, USGS earthquake data">
 <link rel="canonical" href="https://gamingsss-hub.github.io/earthquake.html">
-
-<meta property="og:type" content="website">
 <meta property="og:title" content="Live Earthquake Map | Toolora AI">
-<meta property="og:description" content="Explore global earthquake activity through an interactive map powered by USGS data.">
-<meta property="og:url" content="https://gamingsss-hub.github.io/earthquake.html">
-<meta property="og:site_name" content="Toolora AI">
+<meta property="og:description" content="Explore recent earthquakes around the world with an interactive live map.">
+<meta property="og:type" content="website">
 
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Live Earthquake Map | Toolora AI">
-<meta name="twitter:description" content="Monitor reported earthquakes around the world with interactive USGS data.">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://unpkg.com">
 <link rel="preconnect" href="https://earthquake.usgs.gov">
-
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
-<script type="application/ld+json">
-{
- "@context":"https://schema.org",
- "@type":"WebApplication",
- "name":"Toolora AI Earthquake Live Map",
- "url":"https://gamingsss-hub.github.io/earthquake.html",
- "applicationCategory":"EducationalApplication",
- "operatingSystem":"Any",
- "description":"An interactive global earthquake monitoring map using publicly available USGS earthquake feeds."
-}
-</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 :root{
- --bg:#050812;
- --panel:#0c1423;
- --panel2:#101c2d;
- --blue:#397cff;
+ --bg:#050b16;
+ --panel:#0d1728;
+ --border:rgba(148,163,184,.14);
  --cyan:#00e5ff;
- --purple:#9b5cff;
- --red:#ff456b;
- --orange:#ff9b50;
- --green:#47e6a1;
- --text:#f3f7ff;
- --muted:#91a0b8;
- --border:rgba(145,175,220,.13);
- --gradient:linear-gradient(120deg,#397cff,#8d5cff,#00cfff);
+ --blue:#3987ff;
+ --muted:#91a4bf;
+ --text:#f1f7ff;
 }
-
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
+*{margin:0;padding:0;box-sizing:border-box}
 body{
- margin:0;
- background:
-  radial-gradient(ellipse at 50% 0%,rgba(26,91,160,.20),transparent 43%),
-  radial-gradient(ellipse at 0% 30%,rgba(25,92,160,.12),transparent 35%),
-  #050812;
+ background:var(--bg);
  color:var(--text);
- font-family:Inter,sans-serif;
- overflow-x:hidden;
+ font-family:Inter,Arial,sans-serif;
+ min-height:100vh;
 }
-a{text-decoration:none;color:inherit}
-button,select{font:inherit}
-button{cursor:pointer}
-.container{width:min(1450px,94%);margin:auto}
-
-/* Background */
-.background-grid{
- position:fixed;inset:0;pointer-events:none;z-index:-2;
- background-image:
- linear-gradient(rgba(0,229,255,.035) 1px,transparent 1px),
- linear-gradient(90deg,rgba(0,229,255,.035) 1px,transparent 1px);
- background-size:55px 55px;
- mask-image:linear-gradient(to bottom,black,transparent 85%);
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-1;
+ pointer-events:none;
+ background:
+ radial-gradient(circle at 15% 15%,rgba(0,229,255,.10),transparent 30%),
+ radial-gradient(circle at 85% 75%,rgba(57,135,255,.12),transparent 30%);
 }
-.orbit{
- position:fixed;left:50%;top:45%;width:500px;height:500px;
- transform:translate(-50%,-50%);
- border:1px solid rgba(0,229,255,.09);
- border-radius:50%;pointer-events:none;z-index:-1;
- box-shadow:0 0 0 55px rgba(0,229,255,.018),
- 0 0 0 110px rgba(0,229,255,.012);
- animation:orbitPulse 8s infinite ease-out;
-}
-@keyframes orbitPulse{
- 0%{opacity:.15;transform:translate(-50%,-50%) scale(.85)}
- 50%{opacity:.7}
- 100%{opacity:.1;transform:translate(-50%,-50%) scale(1.2)}
-}
-
-/* Navbar */
-header{
- position:sticky;top:0;z-index:1000;
- background:rgba(5,8,18,.86);
- backdrop-filter:blur(20px);
- border-bottom:1px solid var(--border);
-}
+a{color:inherit;text-decoration:none}
 .nav{
- min-height:72px;display:flex;align-items:center;
- justify-content:space-between;gap:20px;
+ min-height:70px;
+ padding:15px 5%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+ border-bottom:1px solid var(--border);
+ background:rgba(5,11,22,.9);
 }
-.brand{
- font:900 25px Outfit,sans-serif;letter-spacing:-1px;
-}
-.brand span{
- background:var(--gradient);background-clip:text;
- -webkit-background-clip:text;color:transparent;
-}
-.nav-links{display:flex;gap:25px;color:#b1bdd0;font-size:13px}
-.nav-links a:hover{color:var(--cyan)}
-.nav-btn{
- padding:10px 16px;border-radius:10px;
- background:rgba(57,124,255,.12);
- border:1px solid rgba(57,124,255,.35);
- font-size:12px;font-weight:700;
-}
-
-/* Hero */
-.hero{padding:60px 0 26px}
-.hero-top{
- display:flex;align-items:center;justify-content:space-between;
- gap:20px;flex-wrap:wrap;
-}
+.logo{font-size:22px;font-weight:900;letter-spacing:-1px}
+.logo span{color:var(--cyan)}
+.nav a:last-child{color:var(--cyan);font-size:13px}
+.container{width:min(1450px,94%);margin:auto}
+.hero{text-align:center;padding:38px 10px 25px}
 .eyebrow{
- display:inline-flex;align-items:center;gap:9px;
- padding:8px 13px;border-radius:30px;
- background:rgba(0,229,255,.07);
- border:1px solid rgba(0,229,255,.19);
- color:var(--cyan);font-size:10px;font-weight:800;
- letter-spacing:1.8px;
+ display:inline-block;
+ padding:7px 13px;
+ border:1px solid rgba(0,229,255,.25);
+ border-radius:30px;
+ color:var(--cyan);
+ font-size:11px;
+ letter-spacing:1.5px;
+ font-weight:800;
 }
-.live-dot{
- width:7px;height:7px;background:var(--green);
- border-radius:50%;box-shadow:0 0 12px var(--green);
- animation:blink 1.5s infinite;
-}
-@keyframes blink{50%{opacity:.3}}
-.hero h1{
- font:900 clamp(36px,6vw,65px)/1.08 Outfit,sans-serif;
- letter-spacing:-2.5px;margin:23px 0 14px;
-}
-.hero h1 span{
- background:linear-gradient(100deg,var(--cyan),#648cff,#b28aff);
- background-clip:text;-webkit-background-clip:text;color:transparent;
-}
-.hero p{
- color:var(--muted);max-width:710px;font-size:14px;line-height:1.85;
-}
-.hero-side{
- padding:14px 18px;border:1px solid var(--border);
- background:rgba(255,255,255,.025);border-radius:13px;
-}
-.hero-side small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px}
-.hero-side strong{display:block;font:700 16px Outfit;margin-top:6px}
-
-/* Stats */
+.hero h1{font-size:clamp(27px,5vw,45px);margin:16px 0 10px}
+.hero h1 span{color:var(--cyan)}
+.hero p{color:var(--muted);font-size:14px;line-height:1.7}
 .stats{
- display:grid;grid-template-columns:repeat(4,1fr);
- gap:13px;margin:28px 0;
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:13px;
+ margin:20px 0;
 }
 .stat{
- padding:20px;border-radius:16px;
- background:linear-gradient(145deg,rgba(18,32,53,.92),rgba(10,17,30,.92));
- border:1px solid var(--border);position:relative;overflow:hidden;
-}
-.stat:after{
- content:"";position:absolute;right:-35px;top:-45px;
- width:100px;height:100px;border-radius:50%;
- background:rgba(0,229,255,.055);
-}
-.stat small{color:var(--muted);font-size:10px;letter-spacing:1px;font-weight:700}
-.stat strong{display:block;font:800 29px Outfit;margin-top:9px}
-.stat .sub{font-size:10px;color:#8292a9;margin-top:5px}
-
-/* Controls */
-.controls{
- display:flex;align-items:end;gap:13px;flex-wrap:wrap;
- padding:17px;border:1px solid var(--border);
- border-radius:17px;background:rgba(13,22,38,.9);
- margin-bottom:18px;
-}
-.field{display:flex;flex-direction:column;gap:8px;flex:1;min-width:155px}
-.field label{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.7px}
-select{
- width:100%;padding:12px;border-radius:10px;
- background:#111d30;color:#fff;border:1px solid var(--border);
- outline:none;
-}
-select:focus{border-color:var(--cyan)}
-.action{
- min-height:43px;padding:0 18px;border:0;border-radius:10px;
- background:var(--gradient);color:#fff;font-weight:800;font-size:12px;
-}
-.action:disabled{opacity:.55;cursor:wait}
-.auto-label{
- font-size:11px;color:var(--muted);padding:12px 0;
-}
-
-/* Layout */
-.layout{
- display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,.8fr);
- gap:17px;align-items:stretch;
-}
-.panel{
+ background:linear-gradient(145deg,#111e32,#0b1424);
  border:1px solid var(--border);
- background:linear-gradient(145deg,rgba(14,25,43,.96),rgba(8,15,27,.96));
- border-radius:18px;overflow:hidden;
+ padding:18px;
+ border-radius:14px;
 }
-.map-panel{padding:13px;min-width:0}
-.panel-head{
- display:flex;align-items:center;justify-content:space-between;
- gap:12px;padding:7px 5px 15px;
+.stat small{color:var(--muted);font-size:11px}
+.stat strong{display:block;font-size:25px;margin-top:9px}
+.stat .cyan{color:var(--cyan)}
+.toolbar{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ flex-wrap:wrap;
+ margin:20px 0 13px;
 }
-.panel-head h2{font:700 18px Outfit}
-.panel-head span{font-size:10px;color:var(--muted)}
-#map{
- height:550px;width:100%;border-radius:13px;
- background:#081322;overflow:hidden;
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+button,select{
+ background:#111e32;
+ color:white;
+ border:1px solid var(--border);
+ padding:10px 13px;
+ border-radius:9px;
+ cursor:pointer;
+ font-size:12px;
 }
-.leaflet-container{background:#081322;font-family:Inter,sans-serif}
-.leaflet-popup-content-wrapper,.leaflet-popup-tip{
- background:#101d30;color:white;border:1px solid var(--border);
+button.active{
+ background:rgba(0,229,255,.14);
+ border-color:var(--cyan);
+ color:var(--cyan);
 }
-.leaflet-popup-content{font-size:12px;line-height:1.8}
-.leaflet-popup-content a{color:var(--cyan)}
-.leaflet-control-zoom a{
- background:#101d30!important;color:white!important;border-color:var(--border)!important;
+button:hover{border-color:var(--cyan)}
+.status{font-size:12px;color:var(--muted)}
+.dot{
+ display:inline-block;
+ height:8px;width:8px;
+ border-radius:50%;
+ background:#20df94;
+ margin-right:7px;
+ box-shadow:0 0 10px #20df94;
 }
-.leaflet-control-attribution{font-size:9px!important}
-
-/* Legend */
-.legend{
- display:flex;gap:16px;flex-wrap:wrap;padding:13px 5px 2px;
+.layout{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) 340px;
+ gap:15px;
+ align-items:stretch;
 }
-.legend span{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:10px}
-.legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
-
-/* Events */
-.events{padding:17px;min-height:100%}
-.event-list{
- display:flex;flex-direction:column;gap:10px;
- max-height:530px;overflow:auto;margin-top:12px;
+.map-card,.side-card{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:15px;
+ overflow:hidden;
 }
+.map-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:14px 17px;
+ gap:10px;
+}
+.map-head h2{font-size:14px}
+.map-head span{font-size:11px;color:var(--muted)}
+#map{height:570px;width:100%;background:#081323}
+.map-legend{
+ display:flex;gap:15px;flex-wrap:wrap;
+ padding:12px 16px;
+ color:var(--muted);
+ font-size:11px;
+ border-top:1px solid var(--border);
+}
+.legend-dot{
+ width:9px;height:9px;border-radius:50%;
+ display:inline-block;margin-right:5px;
+}
+.side-card{padding:16px;max-height:650px;display:flex;flex-direction:column}
+.side-title{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:15px;
+}
+.side-title h2{font-size:15px}
+.side-title span{font-size:10px;color:var(--cyan)}
+#eventList{overflow-y:auto;min-height:100px}
 .event{
- padding:14px;border:1px solid var(--border);
- border-radius:13px;background:rgba(255,255,255,.025);
- cursor:pointer;transition:.2s;
-}
-.event:hover{border-color:rgba(0,229,255,.45);transform:translateY(-2px)}
-.event-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.mag{font:800 20px Outfit}
-.badge{
- padding:5px 8px;border-radius:7px;
- background:rgba(255,255,255,.06);font-size:9px;color:#b7c4d8;
-}
-.event-place{font-size:12px;font-weight:600;line-height:1.6;margin:10px 0 7px}
-.event-meta{font-size:10px;color:var(--muted);line-height:1.8}
-.empty{text-align:center;color:var(--muted);font-size:12px;padding:35px 12px;line-height:1.8}
-
-/* Content */
-.section{margin-top:65px}
-.section-title{margin-bottom:20px}
-.section-title h2{font:800 27px Outfit}
-.section-title p{font-size:13px;color:var(--muted);margin-top:7px;line-height:1.7}
-.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.info{
- padding:22px;border:1px solid var(--border);border-radius:16px;
+ padding:13px 11px;
+ border:1px solid var(--border);
  background:rgba(255,255,255,.025);
+ border-radius:10px;
+ margin-bottom:9px;
+ cursor:pointer;
+ transition:.2s;
 }
-.info-icon{font-size:26px;margin-bottom:13px}
-.info h3{font:700 16px Outfit;margin-bottom:9px}
-.info p{color:var(--muted);font-size:12px;line-height:1.8}
-.faq{display:grid;gap:12px}
-.faq-item{padding:19px;border:1px solid var(--border);border-radius:13px;background:rgba(255,255,255,.025)}
-.faq-item h3{font:700 14px Outfit;margin:0 0 8px}
-.faq-item p{color:var(--muted);font-size:12px;line-height:1.8;margin:0}
-.notice{
- padding:17px;border-radius:13px;margin-top:25px;
- background:rgba(0,229,255,.045);
- border:1px solid rgba(0,229,255,.12);
- color:#aabbd1;font-size:11px;line-height:1.8;
+.event:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.event-top{display:flex;justify-content:space-between;gap:10px}
+.mag{font-weight:900;color:#ffb45d;font-size:17px}
+.event-location{font-size:12px;font-weight:600;margin:7px 0}
+.event-meta{font-size:10px;color:var(--muted);line-height:1.7}
+.empty{padding:20px;text-align:center;color:var(--muted);font-size:12px}
+.error{
+ display:none;
+ background:rgba(255,75,75,.08);
+ color:#ff9b9b;
+ padding:12px;
+ border:1px solid rgba(255,75,75,.25);
+ border-radius:9px;
+ font-size:12px;
+ margin-bottom:12px;
 }
-.explore{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.explore a{
- padding:17px;border:1px solid var(--border);
- border-radius:13px;background:rgba(255,255,255,.025);
- font-size:12px;font-weight:700;transition:.2s;
+.info{
+ margin:30px 0;
+ background:var(--panel);
+ border:1px solid var(--border);
+ padding:22px;
+ border-radius:14px;
 }
-.explore a:hover{border-color:var(--purple);background:rgba(155,92,255,.08)}
-.explore span{display:block;font-size:23px;margin-bottom:8px}
-
-/* Footer */
-footer{margin-top:65px;border-top:1px solid var(--border);padding:28px 0}
-.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
-.footer-copy{font-size:11px;color:var(--muted);line-height:1.8;margin-top:8px}
-.footer-links{display:flex;gap:17px;flex-wrap:wrap;font-size:11px;color:#aab7ca}
-.footer-links a:hover{color:var(--cyan)}
-.toast{
- position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);
- opacity:0;pointer-events:none;z-index:2000;
- padding:13px 20px;border:1px solid var(--border);
- background:#14233a;border-radius:12px;font-size:12px;
- transition:.25s;max-width:90%;text-align:center;
+.info h2{font-size:19px;margin-bottom:12px}
+.info p{font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:10px}
+footer{
+ text-align:center;
+ color:var(--muted);
+ border-top:1px solid var(--border);
+ padding:25px 10px;
+ font-size:12px;
 }
-.toast.show{opacity:1;transform:translate(-50%,0)}
-
-@media(max-width:950px){
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{
+ background:#0d1728;color:white;
+}
+.leaflet-popup-content{line-height:1.7}
+.leaflet-popup-content strong{color:var(--cyan)}
+.leaflet-container{font-family:Inter,Arial,sans-serif}
+@media(max-width:900px){
  .layout{grid-template-columns:1fr}
- #map{height:430px}
- .event-list{max-height:420px}
+ .side-card{max-height:450px}
+ #map{height:480px}
 }
-@media(max-width:650px){
- .nav{min-height:62px}
- .nav-links{display:none}
- .hero{padding-top:40px}
- .hero h1{letter-spacing:-1.5px}
- .stats{grid-template-columns:repeat(2,1fr);gap:9px}
- .stat{padding:15px}
- .stat strong{font-size:24px}
- .controls{gap:10px}
- .field{min-width:125px}
- #map{height:360px}
- .info-grid{grid-template-columns:1fr}
- .explore{grid-template-columns:repeat(2,1fr)}
- .section-title h2{font-size:23px}
-}
-@media(prefers-reduced-motion:reduce){
- *,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}
+@media(max-width:600px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .stat{padding:14px}
+ .stat strong{font-size:21px}
+ .hero{padding-top:28px}
+ #map{height:390px}
+ .toolbar{align-items:flex-start}
+ .filters{width:100%}
+ .filters button{flex:1}
 }
 </style>
 </head>
 
 <body>
-<div class="background-grid"></div>
-<div class="orbit"></div>
-
-<header>
- <div class="container nav">
-  <a href="index.html" class="brand">TOOLORA<span> AI.</span></a>
-  <nav class="nav-links" aria-label="Main navigation">
-   <a href="index.html">Home</a>
-   <a href="live-earth.html">Live Earth</a>
-   <a href="world-clock.html">World Clock</a>
-   <a href="unit-converter.html">Utilities</a>
-  </nav>
-  <a href="index.html" class="nav-btn">← Back to Tools</a>
- </div>
-</header>
+<nav class="nav">
+ <a href="index.html" class="logo">TOOLORA<span> AI</span></a>
+ <a href="live-earth.html">← Back to Live Earth</a>
+</nav>
 
 <main class="container">
+ <section class="hero">
+  <span class="eyebrow">GLOBAL SEISMIC MONITOR</span>
+  <h1>Live <span>Earthquake</span> Tracker</h1>
+  <p>Explore earthquake activity across the globe with an interactive map and real USGS earthquake reports.</p>
+ </section>
 
-<section class="hero">
- <div class="hero-top">
-  <div>
-   <div class="eyebrow"><span class="live-dot"></span> GLOBAL SEISMIC MONITOR</div>
-   <h1>Earthquake <span>Live Tracker</span></h1>
-   <p>Explore reported seismic activity across the planet. Monitor earthquake locations, magnitude, depth and event details through an interactive global map powered by USGS data.</p>
+ <section class="stats">
+  <div class="stat"><small>EARTHQUAKES FOUND</small><strong class="cyan" id="total">—</strong></div>
+  <div class="stat"><small>STRONGEST MAGNITUDE</small><strong id="strongest">—</strong></div>
+  <div class="stat"><small>MAGNITUDE 4.0+</small><strong id="strongCount">—</strong></div>
+  <div class="stat"><small>LAST DATA UPDATE</small><strong id="updated" style="font-size:16px">—</strong></div>
+ </section>
+
+ <div class="toolbar">
+  <div class="filters">
+   <button class="active" data-period="day">24 Hours</button>
+   <button data-period="hour">1 Hour</button>
+   <button data-period="week">7 Days</button>
   </div>
-  <div class="hero-side">
-   <small>DATA PROVIDER</small>
-   <strong>USGS Earthquake Hazards</strong>
-  </div>
- </div>
-</section>
-
-<section class="stats" aria-label="Earthquake statistics">
- <div class="stat">
-  <small>EARTHQUAKES FOUND</small>
-  <strong id="totalCount">—</strong>
-  <div class="sub">Matching selected filters</div>
- </div>
- <div class="stat">
-  <small>STRONGEST MAGNITUDE</small>
-  <strong id="strongest">—</strong>
-  <div class="sub">In selected dataset</div>
- </div>
- <div class="stat">
-  <small>MAGNITUDE 4.0+</small>
-  <strong id="majorCount">—</strong>
-  <div class="sub">Matching selected period</div>
- </div>
- <div class="stat">
-  <small>FEED GENERATED</small>
-  <strong id="updated" style="font-size:17px">—</strong>
-  <div class="sub">USGS feed timestamp</div>
- </div>
-</section>
-
-<section class="controls" aria-label="Map filters">
- <div class="field">
-  <label for="timeFilter">TIME PERIOD</label>
-  <select id="timeFilter">
-   <option value="hour">Past hour</option>
-   <option value="day" selected>Past 24 hours</option>
-   <option value="week">Past 7 days</option>
-  </select>
- </div>
- <div class="field">
-  <label for="magFilter">MINIMUM MAGNITUDE</label>
-  <select id="magFilter">
-   <option value="0">All reported</option>
-   <option value="2.5" selected>2.5+</option>
-   <option value="4">4.0+</option>
-   <option value="5">5.0+</option>
-  </select>
- </div>
- <button class="action" id="refreshBtn" type="button">↻ Refresh Data</button>
- <div class="auto-label">Auto-refresh: 60 seconds</div>
-</section>
-
-<section class="layout">
- <div class="panel map-panel">
-  <div class="panel-head">
-   <h2>🌍 Global Seismic Map</h2>
-   <span>Select a marker for details</span>
-  </div>
-  <div id="map" role="application" aria-label="Interactive earthquake map"></div>
-  <div class="legend">
-   <span><i style="background:#00e5ff"></i> Below M4</span>
-   <span><i style="background:#ffd166"></i> M4–4.9</span>
-   <span><i style="background:#ff9b50"></i> M5–5.9</span>
-   <span><i style="background:#ff456b"></i> M6+</span>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+   <select id="magnitude">
+    <option value="0">All magnitudes</option>
+    <option value="2">Magnitude 2.0+</option>
+    <option value="3">Magnitude 3.0+</option>
+    <option value="4">Magnitude 4.0+</option>
+    <option value="5">Magnitude 5.0+</option>
+   </select>
+   <button id="refresh">↻ Refresh</button>
   </div>
  </div>
 
- <aside class="panel events">
-  <div class="panel-head">
-   <h2>Recent Earthquakes</h2>
-   <span id="eventLabel">Loading...</span>
+ <p class="status" style="margin-bottom:12px"><span class="dot"></span><span id="status">Connecting to USGS earthquake feed...</span></p>
+ <div class="error" id="error"></div>
+
+ <section class="layout">
+  <div class="map-card">
+   <div class="map-head">
+    <h2>🌍 Worldwide Earthquake Map</h2>
+    <span>Click a circle for details</span>
+   </div>
+   <div id="map"></div>
+   <div class="map-legend">
+    <span><i class="legend-dot" style="background:#36e58b"></i>Minor</span>
+    <span><i class="legend-dot" style="background:#ffe45c"></i>Moderate</span>
+    <span><i class="legend-dot" style="background:#ff9b42"></i>Strong</span>
+    <span><i class="legend-dot" style="background:#ff4545"></i>Major</span>
+    <span>Circle size represents magnitude</span>
+   </div>
   </div>
-  <div class="event-list" id="eventList" aria-live="polite">
-   <div class="empty">Connecting to USGS earthquake feed...</div>
-  </div>
- </aside>
-</section>
 
-<section class="notice">
- <strong>Important information:</strong> This website displays earthquake reports from the United States Geological Survey (USGS). Data can be revised as more information becomes available. This tool is for informational and educational purposes only. It does not predict earthquakes and is not an official emergency warning system.
-</section>
+  <aside class="side-card">
+   <div class="side-title">
+    <h2>Recent Earthquakes</h2>
+    <span>USGS DATA</span>
+   </div>
+   <div id="eventList"><div class="empty">Loading earthquake reports...</div></div>
+  </aside>
+ </section>
 
-<section class="section">
- <div class="section-title">
-  <h2>Explore Earthquake Monitoring</h2>
-  <p>Understand the information shown on the global seismic map.</p>
- </div>
- <div class="info-grid">
-  <article class="info">
-   <div class="info-icon">📍</div>
-   <h3>Global Epicenters</h3>
-   <p>Explore the reported surface locations associated with earthquake events. Select a map marker to view available event information.</p>
-  </article>
-  <article class="info">
-   <div class="info-icon">📊</div>
-   <h3>Magnitude</h3>
-   <p>Magnitude describes the size of an earthquake. The map uses different marker colors to help distinguish reported magnitudes.</p>
-  </article>
-  <article class="info">
-   <div class="info-icon">🌐</div>
-   <h3>Depth Information</h3>
-   <p>Earthquake depth is reported in kilometers below the surface. Depth is displayed in the event details when available.</p>
-  </article>
- </div>
-</section>
-
-<section class="section">
- <div class="section-title">
-  <h2>Frequently Asked Questions</h2>
-  <p>Quick answers about earthquake data and this tracker.</p>
- </div>
- <div class="faq">
-  <article class="faq-item">
-   <h3>Where does this earthquake data come from?</h3>
-   <p>The map retrieves public earthquake GeoJSON feeds from the United States Geological Survey (USGS).</p>
-  </article>
-  <article class="faq-item">
-   <h3>Is the earthquake map updated in real time?</h3>
-   <p>The page checks the selected USGS feed every 60 seconds. USGS feeds are updated periodically, so this is a frequently refreshed report rather than a guaranteed real-time sensor stream.</p>
-  </article>
-  <article class="faq-item">
-   <h3>What does earthquake magnitude mean?</h3>
-   <p>Magnitude is a measure of the size of an earthquake. Different magnitude scales may be used depending on the event and available measurements.</p>
-  </article>
-  <article class="faq-item">
-   <h3>Can this website predict earthquakes?</h3>
-   <p>No. Earthquakes cannot currently be predicted with reliable exact time, location and magnitude. This website only displays reported events.</p>
-  </article>
-  <article class="faq-item">
-   <h3>Why might an earthquake report change?</h3>
-   <p>Initial reports may be updated as additional seismic observations and analysis become available.</p>
-  </article>
- </div>
-</section>
-
-<section class="section">
- <div class="section-title">
-  <h2>Explore More Toolora AI</h2>
-  <p>Discover more free online tools.</p>
- </div>
- <div class="explore">
-  <a href="live-earth.html"><span>🌎</span>Live Earth</a>
-  <a href="world-clock.html"><span>🕒</span>World Clock</a>
-  <a href="calculator.html"><span>🧮</span>Calculator</a>
-  <a href="unit-converter.html"><span>📏</span>Unit Converter</a>
- </div>
-</section>
-
+ <section class="info">
+  <h2>About the Live Earthquake Map</h2>
+  <p>This interactive earthquake tracker displays recorded seismic events from the United States Geological Survey (USGS). The map shows the reported locations of earthquakes around the world, including magnitude, depth and occurrence time.</p>
+  <h2>How to read the map</h2>
+  <p>Each circle represents a reported earthquake. Larger circles indicate higher magnitude. Circle colors provide a quick visual guide to the reported magnitude. Select any circle to view its details.</p>
+  <p>Data is supplied by USGS and may be revised as earthquake reports are reviewed. This map is an informational tool, not an earthquake prediction or emergency alert system.</p>
+ </section>
 </main>
 
 <footer>
- <div class="container footer-inner">
-  <div>
-   <a href="index.html" class="brand">TOOLORA<span> AI.</span></a>
-   <div class="footer-copy">© <span id="year"></span> Toolora AI. All rights reserved.<br>Global earthquake information powered by USGS.</div>
-  </div>
-  <nav class="footer-links" aria-label="Footer links">
-   <a href="about.html">About</a>
-   <a href="contact.html">Contact</a>
-   <a href="privacy.html">Privacy</a>
-   <a href="index.html">Home</a>
-  </nav>
- </div>
+ © 2026 Toolora AI · Earthquake data: USGS · Map: OpenStreetMap contributors / CARTO
 </footer>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
 <script>
-(() => {
- "use strict";
+const map = L.map('map', {
+  center:[20,10],
+  zoom:2,
+  minZoom:2,
+  worldCopyJump:true
+});
 
- const API = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/";
- const FEEDS = {
-  hour:"all_hour.geojson",
-  day:"all_day.geojson",
-  week:"all_week.geojson"
- };
+L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{
+  attribution:'&copy; OpenStreetMap contributors &copy; CARTO',
+  subdomains:'abcd',
+  maxZoom:19
+}).addTo(map);
 
- const $ = id => document.getElementById(id);
+const markerLayer = L.featureGroup().addTo(map);
 
- const map = L.map("map",{
-  worldCopyJump:true,
-  preferCanvas:true,
-  zoomControl:true
- }).setView([20,0],2);
+let period = 'day';
+let allEvents = [];
+let loading = false;
 
- L.tileLayer(
-  "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
-  {
-   attribution:'&copy; OpenStreetMap &copy; CARTO',
-   subdomains:"abcd",
-   maxZoom:18
-  }
- ).addTo(map);
+const feeds = {
+ hour:'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_hour.geojson',
+ day:'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson',
+ week:'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_week.geojson'
+};
 
- const markers = L.layerGroup().addTo(map);
+const $ = id => document.getElementById(id);
 
- let allEvents = [];
- let loading = false;
- let lastSuccessfulUpdate = null;
+function colorForMagnitude(mag){
+ if(mag >= 6) return '#ff4545';
+ if(mag >= 4) return '#ff9b42';
+ if(mag >= 2) return '#ffe45c';
+ return '#36e58b';
+}
 
- function toast(message){
-  const element=$("toast");
-  element.textContent=message;
-  element.classList.add("show");
-  clearTimeout(toast.timer);
-  toast.timer=setTimeout(()=>element.classList.remove("show"),3000);
+function readableTime(timestamp){
+ return new Date(timestamp).toLocaleString([],{
+  dateStyle:'medium',
+  timeStyle:'short'
+ });
+}
+
+function relativeTime(timestamp){
+ const diff = Math.max(0,Date.now()-timestamp);
+ const minutes = Math.floor(diff/60000);
+ if(minutes < 1) return 'Just now';
+ if(minutes < 60) return minutes+' min ago';
+ const hours = Math.floor(minutes/60);
+ if(hours < 24) return hours+' hr ago';
+ return Math.floor(hours/24)+' days ago';
+}
+
+function escapeHTML(value){
+ return String(value ?? '').replace(/[&<>"']/g, char => ({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[char]));
+}
+
+function showError(message){
+ $('error').style.display='block';
+ $('error').textContent=message;
+}
+
+function hideError(){
+ $('error').style.display='none';
+}
+
+function render(){
+ const minimum = Number($('magnitude').value);
+ const events = allEvents.filter(e => e.mag >= minimum);
+
+ markerLayer.clearLayers();
+ $('total').textContent=events.length;
+ $('strongest').textContent=events.length
+  ? Math.max(...events.map(e=>e.mag)).toFixed(1)
+  : '—';
+ $('strongCount').textContent=events.filter(e=>e.mag>=4).length;
+
+ const list=$('eventList');
+ list.innerHTML='';
+
+ if(!events.length){
+  list.innerHTML='<div class="empty">No earthquakes match this filter.</div>';
+  return;
  }
 
- function feedURL(){
-  return API + FEEDS[$("timeFilter").value];
- }
+ events.forEach((e,index)=>{
+  const color=colorForMagnitude(e.mag);
+  const radius=Math.max(4,Math.min(19,4+e.mag*2.1));
 
- function colorFor(m){
-  if(m>=6)return "#ff456b";
-  if(m>=5)return "#ff9b50";
-  if(m>=4)return "#ffd166";
-  return "#00e5ff";
- }
+  const marker=L.circleMarker([e.lat,e.lon],{
+   radius,
+   color:color,
+   weight:1.5,
+   fillColor:color,
+   fillOpacity:.78
+  }).addTo(markerLayer);
 
- function safeTime(timestamp){
-  if(!Number.isFinite(Number(timestamp)))return "Time unavailable";
-  return new Date(Number(timestamp)).toLocaleString([],{
-   dateStyle:"medium",
-   timeStyle:"short"
+  const location=escapeHTML(e.place || 'Location unavailable');
+  const depth=Number(e.depth).toFixed(1);
+
+  marker.bindPopup(`
+   <strong>Magnitude ${e.mag.toFixed(1)}</strong><br>
+   ${location}<br>
+   Depth: ${depth} km<br>
+   Time: ${readableTime(e.time)}<br>
+   <a href="${escapeHTML(e.url)}" target="_blank" rel="noopener noreferrer" style="color:#00e5ff">USGS event details ↗</a>
+  `);
+
+  const item=document.createElement('div');
+  item.className='event';
+  item.innerHTML=`
+   <div class="event-top">
+    <span class="mag" style="color:${color}">M ${e.mag.toFixed(1)}</span>
+    <span class="event-meta">${relativeTime(e.time)}</span>
+   </div>
+   <div class="event-location">${location}</div>
+   <div class="event-meta">Depth: ${depth} km · ${readableTime(e.time)}</div>
+  `;
+  item.addEventListener('click',()=>{
+   map.flyTo([e.lat,e.lon],Math.max(map.getZoom(),5),{duration:1});
+   marker.openPopup();
   });
- }
+  list.appendChild(item);
+ });
+}
 
- function number(value,digits=1){
-  return Number(value).toLocaleString(undefined,{
-   minimumFractionDigits:digits,
-   maximumFractionDigits:digits
+async function loadData(){
+ if(loading) return;
+ loading=true;
+ $('status').textContent='Fetching earthquake reports...';
+ $('refresh').textContent='Loading...';
+ $('refresh').disabled=true;
+ hideError();
+
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),15000);
+
+ try{
+  const response=await fetch(feeds[period],{
+   signal:controller.signal,
+   cache:'no-store'
   });
- }
+  if(!response.ok) throw new Error('USGS server returned HTTP '+response.status);
 
- function validEvent(event){
-  const coords=event?.geometry?.coordinates;
-  const p=event?.properties;
-  return Array.isArray(coords) &&
-   coords.length>=3 &&
-   coords.slice(0,3).every(value=>Number.isFinite(Number(value))) &&
-   p &&
-   Number.isFinite(Number(p.mag)) &&
-   Number.isFinite(Number(p.time));
- }
+  const data=await response.json();
+  if(!Array.isArray(data.features)) throw new Error('Unexpected earthquake data format.');
 
- function filteredEvents(){
-  const minimum=Number($("magFilter").value);
-  return allEvents
-   .filter(event=>Number(event.properties.mag)>=minimum)
-   .sort((a,b)=>b.properties.time-a.properties.time);
- }
-
- function updateStats(events,generated){
-  $("totalCount").textContent=events.length.toLocaleString();
-
-  const strongest=events.reduce(
-   (max,event)=>Math.max(max,Number(event.properties.mag)),0
-  );
-
-  $("strongest").textContent=events.length?number(strongest):"—";
-
-  $("majorCount").textContent=events.filter(
-   event=>Number(event.properties.mag)>=4
-  ).length.toLocaleString();
-
-  $("updated").textContent=generated
-   ?new Date(generated).toLocaleTimeString([],{
-      hour:"2-digit",minute:"2-digit"
-    })
-   :"—";
- }
-
- function renderEvents(){
-  markers.clearLayers();
-
-  const events=filteredEvents();
-
-  updateStats(events,lastSuccessfulUpdate);
-
-  $("eventLabel").textContent=events.length+" reports";
-
-  if(!events.length){
-   $("eventList").innerHTML=
-    '<div class="empty">No earthquake reports match the selected filters.</div>';
-   return;
-  }
-
-  $("eventList").innerHTML="";
-
-  const fragment=document.createDocumentFragment();
-
-  events.forEach(event=>{
-   const p=event.properties;
-   const [lon,lat,depth]=event.geometry.coordinates;
-   const magnitude=Number(p.mag);
-   const color=colorFor(magnitude);
-
-   const marker=L.circleMarker([lat,lon],{
-    radius:Math.max(5,Math.min(15,5+magnitude*1.25)),
-    color:color,
-    fillColor:color,
-    fillOpacity:.82,
-    weight:1.6
-   }).addTo(markers);
-
-   const popup=document.createElement("div");
-
-   const heading=document.createElement("strong");
-   heading.textContent=`Magnitude ${number(magnitude)}`;
-
-   const place=document.createElement("div");
-   place.textContent=p.place||"Location unavailable";
-
-   const depthText=document.createElement("div");
-   depthText.textContent=`Depth: ${number(depth)} km`;
-
-   const timeText=document.createElement("div");
-   timeText.textContent=safeTime(p.time);
-
-   const details=document.createElement("a");
-   details.href=p.url||"https://earthquake.usgs.gov/earthquakes/search/";
-   details.target="_blank";
-   details.rel="noopener noreferrer";
-   details.textContent="Open official USGS details ↗";
-
-   popup.append(heading,place,depthText,timeText,details);
-   marker.bindPopup(popup);
-
-   const item=document.createElement("article");
-   item.className="event";
-   item.tabIndex=0;
-   item.setAttribute("role","button");
-   item.setAttribute("aria-label",`Magnitude ${number(magnitude)} earthquake at ${p.place||"unknown location"}`);
-
-   const top=document.createElement("div");
-   top.className="event-top";
-
-   const mag=document.createElement("strong");
-   mag.className="mag";
-   mag.style.color=color;
-   mag.textContent=`M ${number(magnitude)}`;
-
-   const badge=document.createElement("span");
-   badge.className="badge";
-   badge.textContent=p.status||"Reported";
-
-   top.append(mag,badge);
-
-   const location=document.createElement("div");
-   location.className="event-place";
-   location.textContent=p.place||"Location unavailable";
-
-   const meta=document.createElement("div");
-   meta.className="event-meta";
-   meta.textContent=`Depth: ${number(depth)} km · ${safeTime(p.time)}`;
-
-   item.append(top,location,meta);
-
-   const focusMarker=()=>{
-    map.setView([lat,lon],Math.max(map.getZoom(),5),{animate:true});
-    marker.openPopup();
+  allEvents=data.features.map(feature=>{
+   const p=feature.properties || {};
+   const c=feature.geometry?.coordinates || [];
+   return {
+    mag:Number(p.mag),
+    place:p.place || 'Unknown location',
+    time:Number(p.time),
+    lon:Number(c[0]),
+    lat:Number(c[1]),
+    depth:Number(c[2]),
+    url:p.url || 'https://earthquake.usgs.gov/earthquakes/'
    };
+  }).filter(e=>
+   Number.isFinite(e.mag) &&
+   Number.isFinite(e.time) &&
+   Number.isFinite(e.lat) &&
+   Number.isFinite(e.lon) &&
+   Number.isFinite(e.depth) &&
+   Math.abs(e.lat)<=90 &&
+   Math.abs(e.lon)<=180
+  ).sort((a,b)=>b.time-a.time);
 
-   item.addEventListener("click",focusMarker);
-   item.addEventListener("keydown",event=>{
-    if(event.key==="Enter"||event.key===" "){
-     event.preventDefault();
-     focusMarker();
-    }
-   });
+  render();
 
-   fragment.appendChild(item);
+  $('updated').textContent=new Date().toLocaleTimeString([],{
+   hour:'2-digit',minute:'2-digit'
   });
-
-  $("eventList").appendChild(fragment);
+  $('status').textContent='USGS feed connected · '+allEvents.length+' events received';
+ }catch(error){
+  console.error('Earthquake feed error:',error);
+  showError(
+   error.name==='AbortError'
+   ? 'The earthquake data request timed out. Please try refreshing.'
+   : 'Could not load earthquake data. Check your internet connection and try again.'
+  );
+  $('status').textContent='Data connection unavailable';
+  $('eventList').innerHTML='<div class="empty">Unable to load earthquake reports right now.</div>';
+ }finally{
+  clearTimeout(timeout);
+  loading=false;
+  $('refresh').disabled=false;
+  $('refresh').textContent='↻ Refresh';
  }
+}
 
- async function loadData(manual=false){
-  if(loading)return;
-
-  loading=true;
-  $("refreshBtn").disabled=true;
-  $("refreshBtn").textContent="Connecting...";
-
-  const controller=new AbortController();
-  const timeout=setTimeout(()=>controller.abort(),15000);
-
-  try{
-   const response=await fetch(feedURL(),{
-    method:"GET",
-    cache:"no-store",
-    signal:controller.signal,
-    headers:{"Accept":"application/geo+json, application/json"}
-   });
-
-   if(!response.ok){
-    throw new Error(`USGS returned HTTP ${response.status}`);
-   }
-
-   const data=await response.json();
-
-   if(data.type!=="FeatureCollection"||!Array.isArray(data.features)){
-    throw new Error("Invalid GeoJSON response");
-   }
-
-   const valid=data.features.filter(validEvent);
-
-   allEvents=valid;
-   lastSuccessfulUpdate=data.metadata?.generated||Date.now();
-
-   renderEvents();
-
-   if(manual)toast("Earthquake data refreshed.");
-
-  }catch(error){
-   console.error("USGS API:",error);
-
-   $("eventLabel").textContent="Connection issue";
-
-   if(allEvents.length){
-    $("eventList").insertAdjacentHTML(
-     "afterbegin",
-     '<div class="notice">Latest refresh failed. Previously loaded reports are still displayed.</div>'
-    );
-   }else{
-    $("eventList").innerHTML=
-     '<div class="empty">Unable to connect to the USGS earthquake feed.<br><br>Please check your internet connection and try again.<br><br><button class="action" id="retryBtn" type="button">Try Again</button></div>';
-
-    $("retryBtn").addEventListener("click",()=>loadData(true));
-   }
-
-   if(manual)toast("Could not refresh data. Please try again.");
-
-  }finally{
-   clearTimeout(timeout);
-   loading=false;
-   $("refreshBtn").disabled=false;
-   $("refreshBtn").textContent="↻ Refresh Data";
-  }
- }
-
- $("refreshBtn").addEventListener("click",()=>loadData(true));
-
- $("timeFilter").addEventListener("change",()=>{
+document.querySelectorAll('[data-period]').forEach(button=>{
+ button.addEventListener('click',()=>{
+  if(period===button.dataset.period) return;
+  period=button.dataset.period;
+  document.querySelectorAll('[data-period]').forEach(b=>b.classList.remove('active'));
+  button.classList.add('active');
   allEvents=[];
-  markers.clearLayers();
-  $("eventList").innerHTML='<div class="empty">Loading selected earthquake feed...</div>';
+  render();
   loadData();
  });
+});
 
- $("magFilter").addEventListener("change",renderEvents);
+$('magnitude').addEventListener('change',render);
+$('refresh').addEventListener('click',loadData);
 
- $("year").textContent=new Date().getFullYear();
+loadData();
+setInterval(loadData,60000);
 
- loadData();
-
- setInterval(()=>{
-  if(!document.hidden)loadData();
- },60000);
-
- document.addEventListener("visibilitychange",()=>{
-  if(!document.hidden && Date.now()-(lastSuccessfulUpdate||0)>60000){
-   loadData();
-  }
- });
-
- window.addEventListener("resize",()=>{
-  map.invalidateSize();
- });
-})();
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden) loadData();
+});
 </script>
 </body>
 </html>
