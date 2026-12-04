@@ -1,832 +1,1517 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>
+<meta name="theme-color" content="#050816">
 
-Brain Challenge Quiz 2026 | IQ • Logic • Mind Games | QuizEmpire
+<title>Brain Challenge Quiz – IQ, Logic & Mind Games | QuizEmpire</title>
+<meta name="description" content="Play the free Brain Challenge Quiz with number series, logic puzzles, reasoning questions and mind games. Challenge your thinking with QuizEmpire.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="QuizEmpire">
 
-</title>
+<!-- Add canonical after confirming the exact page filename. -->
 
- <meta
-name="description"
+<meta property="og:type" content="website">
+<meta property="og:title" content="Brain Challenge Quiz | QuizEmpire">
+<meta property="og:description" content="Challenge yourself with 25 brain teasers, number series and logic questions. Play free on QuizEmpire.">
+<meta property="og:site_name" content="QuizEmpire">
 
-content="Play Brain Challenge Quiz 2026 with IQ tests, logic puzzles, mind games and brain training questions for free on QuizEmpire.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Brain Challenge Quiz | QuizEmpire">
+<meta name="twitter:description" content="Play 25 free logic, reasoning and brain challenge questions.">
 
-<meta
-name="keywords"
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-content="Brain Challenge Quiz, IQ Quiz, Logic Quiz, Brain Games, Mind Challenge Quiz 2026">
-
- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9899839569140080"
-     crossorigin="anonymous"></script> 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Quiz",
+  "name": "Brain Challenge Quiz",
+  "description": "A free interactive quiz with number series, logic puzzles and reasoning questions.",
+  "educationalLevel": "General",
+  "inLanguage": "en",
+  "about": {
+    "@type": "Thing",
+    "name": "Logical reasoning and brain teasers"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "QuizEmpire"
+  }
+}
+</script>
 
 <style>
+:root{
+ --bg:#050816;
+ --panel:#111827;
+ --panel2:#0b1427;
+ --cyan:#22d3ee;
+ --blue:#2563eb;
+ --purple:#8b5cf6;
+ --green:#22c55e;
+ --red:#ef4444;
+ --muted:#94a3b8;
+ --white:#ffffff;
+}
+
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
+html{scroll-behavior:smooth}
 
 body{
-margin:0;
-font-family:Poppins,sans-serif;
-
-background:
-radial-gradient(circle at top,#1e3a8a,#050816 55%),
-linear-gradient(135deg,#020617,#0f172a);
-
-display:flex;
-justify-content:center;
-align-items:center;
-
-min-height:100vh;
-
-color:white;
-
-overflow:hidden;
+ min-height:100vh;
+ padding:24px 14px;
+ font-family:Poppins,sans-serif;
+ color:white;
+ background:
+ radial-gradient(circle at top,#1e3a8a 0%,transparent 42%),
+ radial-gradient(circle at bottom right,#581c87 0%,transparent 35%),
+ linear-gradient(135deg,#020617,#0f172a);
+ overflow-x:hidden;
 }
 
 body::before{
-content:"";
-position:fixed;
-inset:0;
+ content:"";
+ position:fixed;
+ inset:0;
+ background-image:radial-gradient(#38bdf822 1px,transparent 1px);
+ background-size:35px 35px;
+ opacity:.35;
+ pointer-events:none;
+ z-index:-1;
+}
 
-background:
-radial-gradient(#38bdf822 1px,transparent 1px);
+button{
+ font-family:inherit;
+}
 
-background-size:35px 35px;
+button:focus-visible{
+ outline:3px solid var(--cyan);
+ outline-offset:3px;
+}
 
-opacity:.3;
+.page{
+ width:100%;
+ max-width:850px;
+ margin:auto;
+}
 
-pointer-events:none;
+.brand{
+ text-align:center;
+ margin:0 0 20px;
+}
+
+.brand-name{
+ font-size:12px;
+ font-weight:900;
+ letter-spacing:4px;
+ color:var(--cyan);
+}
+
+.brand h1{
+ font-size:clamp(25px,5vw,38px);
+ font-weight:900;
+ margin:9px 0 5px;
+ line-height:1.25;
+ text-shadow:0 0 24px #38bdf855;
+}
+
+.brand p{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.7;
 }
 
 .box{
-
-width:95%;
-max-width:820px;
-
-background:
-rgba(17,24,39,.82);
-
-backdrop-filter:
-blur(20px);
-
-border:
-1px solid rgba(255,255,255,.08);
-
-padding:30px;
-
-border-radius:32px;
-
-box-shadow:
-0 0 60px #0ea5e922,
-0 0 120px #1d4ed822;
-
-position:relative;
-
-overflow:hidden;
+ width:100%;
+ background:rgba(17,24,39,.86);
+ backdrop-filter:blur(20px);
+ border:1px solid rgba(255,255,255,.1);
+ padding:27px;
+ border-radius:28px;
+ box-shadow:
+ 0 0 60px #0ea5e922,
+ 0 0 120px #1d4ed822;
+ position:relative;
+ overflow:hidden;
 }
 
 .box::before{
+ content:"";
+ position:absolute;
+ width:250px;
+ height:250px;
+ background:radial-gradient(#06b6d4,transparent 70%);
+ top:-140px;
+ right:-110px;
+ opacity:.2;
+ pointer-events:none;
+}
 
-content:"";
-
-position:absolute;
-
-width:250px;
-height:250px;
-
-background:
-radial-gradient(
-#06b6d4,
-transparent
-);
-
-top:-120px;
-right:-120px;
-
-opacity:.25;
+.game-content{
+ position:relative;
+ z-index:1;
 }
 
 .top{
-
-display:flex;
-
-justify-content:space-between;
-
-align-items:center;
-
-gap:10px;
-
-margin-bottom:25px;
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
+ margin-bottom:19px;
 }
 
-.top div{
+.stat{
+ background:rgba(255,255,255,.05);
+ padding:12px 14px;
+ border-radius:14px;
+ border:1px solid rgba(255,255,255,.09);
+ text-align:center;
+}
 
-background:
-rgba(255,255,255,.05);
+.stat small{
+ display:block;
+ color:var(--muted);
+ font-size:9px;
+ letter-spacing:1.5px;
+ font-weight:700;
+}
 
-padding:12px 18px;
+.stat strong{
+ display:block;
+ color:#67e8f9;
+ font-size:18px;
+ margin-top:3px;
+}
 
-border-radius:16px;
+.progress-area{
+ margin-bottom:22px;
+}
 
-border:
-1px solid rgba(255,255,255,.08);
+.progress-info{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ font-size:10px;
+ color:var(--muted);
+ margin-bottom:8px;
+}
 
-font-weight:700;
+.progress-track{
+ height:7px;
+ background:#ffffff12;
+ border-radius:20px;
+ overflow:hidden;
+}
 
-color:#67e8f9;
+.progress-fill{
+ width:0%;
+ height:100%;
+ background:linear-gradient(90deg,#06b6d4,#6366f1,#a855f7);
+ border-radius:20px;
+ transition:width .3s;
+}
 
-min-width:100px;
+.question-label{
+ display:inline-block;
+ color:var(--cyan);
+ background:#06b6d418;
+ border:1px solid #22d3ee33;
+ padding:6px 11px;
+ border-radius:30px;
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:1.5px;
+ margin-bottom:14px;
 }
 
 #q{
+ font-size:clamp(19px,3.5vw,27px);
+ line-height:1.55;
+ margin-bottom:20px;
+ color:#fff;
+ text-shadow:0 0 20px #38bdf833;
+ font-weight:700;
+ overflow-wrap:anywhere;
+}
 
-font-size:30px;
-
-line-height:1.5;
-
-margin-bottom:25px;
-
-color:#fff;
-
-text-shadow:
-0 0 20px #38bdf855;
+.options{
+ display:grid;
+ gap:12px;
 }
 
 .option{
-
-background:
-linear-gradient(
-135deg,
-#0f172a,
-#1e293b
-);
-
-padding:18px;
-
-margin-top:14px;
-
-border-radius:18px;
-
-cursor:pointer;
-
-font-size:18px;
-
-border:
-1px solid transparent;
-
-transition:.25s;
+ width:100%;
+ display:flex;
+ align-items:center;
+ gap:13px;
+ text-align:left;
+ background:linear-gradient(135deg,#0f172a,#1e293b);
+ padding:15px 17px;
+ border-radius:15px;
+ cursor:pointer;
+ color:#e2e8f0;
+ font-size:14px;
+ font-weight:500;
+ border:1px solid #ffffff12;
+ transition:transform .2s,border-color .2s,background .2s;
 }
 
-.option:hover{
-
-transform:
-translateX(8px);
-
-border-color:#22d3ee;
-
-background:
-linear-gradient(
-135deg,
-#0ea5e922,
-#1e293b
-);
-
-box-shadow:
-0 0 30px #06b6d433;
+.option:hover:not(:disabled){
+ transform:translateX(5px);
+ border-color:var(--cyan);
+ background:linear-gradient(135deg,#0ea5e922,#1e293b);
+ box-shadow:0 0 25px #06b6d422;
 }
 
-.correct{
-
-background:
-linear-gradient(
-135deg,
-#16a34a,
-#22c55e
-)!important;
-
-color:white;
+.option:disabled{
+ cursor:default;
+ opacity:1;
 }
 
-.wrong{
-
-background:
-linear-gradient(
-135deg,
-#dc2626,
-#ef4444
-)!important;
-
-color:white;
+.option-letter{
+ flex-shrink:0;
+ width:31px;
+ height:31px;
+ display:grid;
+ place-items:center;
+ border-radius:9px;
+ background:#ffffff10;
+ color:var(--cyan);
+ font-size:12px;
+ font-weight:800;
 }
 
-button{
-
-margin-top:20px;
-
-padding:14px 24px;
-
-border:none;
-
-border-radius:16px;
-
-background:
-linear-gradient(
-90deg,
-#06b6d4,
-#2563eb
-);
-
-color:white;
-
-font-weight:900;
-
-cursor:pointer;
-
-transition:.3s;
+.option.correct{
+ background:linear-gradient(135deg,#166534,#15803d)!important;
+ border-color:#4ade80!important;
+ color:white;
 }
 
-button:hover{
-
-transform:
-scale(1.05);
-
-box-shadow:
-0 0 35px #38bdf8;
+.option.wrong{
+ background:linear-gradient(135deg,#991b1b,#dc2626)!important;
+ border-color:#f87171!important;
+ color:white;
 }
 
-.previewBox{
-
-position:absolute;
-
-top:90px;
-
-left:0;
-right:0;
-
-background:
-rgba(2,6,23,.95);
-
-backdrop-filter:
-blur(20px);
-
-border:
-1px solid #38bdf855;
-
-max-height:350px;
-
-overflow:auto;
-
-padding:16px;
-
-border-radius:22px;
-
-display:none;
-
-z-index:999;
+.option.correct .option-letter,
+.option.wrong .option-letter{
+ color:white;
+ background:#ffffff22;
 }
 
-.previewItem{
-
-padding:12px;
-
-margin:10px 0;
-
-background:
-linear-gradient(
-90deg,
-#111827,
-#172554
-);
-
-border-radius:14px;
-
-cursor:pointer;
-
-font-size:14px;
-
-transition:.25s;
+.answer-box{
+ display:none;
+ margin-top:17px;
+ padding:15px;
+ border-radius:14px;
+ background:#22c55e13;
+ border:1px solid #22c55e55;
+ color:#86efac;
+ font-size:13px;
+ line-height:1.7;
 }
 
-.previewItem:hover{
+.answer-box.show{display:block}
 
-transform:translateX(6px);
-
-background:
-linear-gradient(
-90deg,
-#0ea5e922,
-#1e293b
-);
+.answer-box.wrong-answer{
+ background:#ef444413;
+ border-color:#ef444455;
+ color:#fca5a5;
 }
 
-#ansBox{
+.actions{
+ display:flex;
+ flex-wrap:wrap;
+ gap:10px;
+ margin-top:22px;
+}
 
-margin-top:18px;
+.btn{
+ border:0;
+ border-radius:13px;
+ padding:12px 17px;
+ font-size:12px;
+ font-weight:800;
+ cursor:pointer;
+ transition:.2s;
+}
 
-font-size:18px;
+.btn:hover{
+ transform:translateY(-2px);
+}
 
-color:#22c55e;
+.primary{
+ color:#04111c;
+ background:linear-gradient(90deg,#22d3ee,#60a5fa);
+ box-shadow:0 0 24px #38bdf833;
+}
 
-text-shadow:
-0 0 15px #22c55e;
+.secondary{
+ color:#e2e8f0;
+ background:#ffffff0c;
+ border:1px solid #ffffff20;
+}
+
+.btn:disabled{
+ opacity:.4;
+ cursor:not-allowed;
+ transform:none;
+}
+
+.next-btn{
+ margin-left:auto;
+ min-width:140px;
+}
+
+.utility-row{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ margin-top:18px;
+}
+
+.utility-row p{
+ font-size:10px;
+ color:var(--muted);
+}
+
+.utility-buttons{
+ display:flex;
+ gap:8px;
+}
+
+.preview-wrap{
+ position:relative;
+}
+
+.preview-box{
+ position:absolute;
+ bottom:calc(100% + 12px);
+ right:0;
+ width:min(420px,90vw);
+ max-height:300px;
+ overflow-y:auto;
+ padding:12px;
+ border-radius:17px;
+ background:#020617f5;
+ border:1px solid #38bdf855;
+ box-shadow:0 12px 40px #0008;
+ display:none;
+ z-index:10;
+}
+
+.preview-box.show{display:block}
+
+.preview-title{
+ color:var(--cyan);
+ font-size:11px;
+ font-weight:800;
+ padding:8px;
+ letter-spacing:1px;
+}
+
+.preview-item{
+ width:100%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ text-align:left;
+ padding:11px;
+ margin:5px 0;
+ border:1px solid #ffffff12;
+ border-radius:11px;
+ background:#111827;
+ color:#e2e8f0;
+ font-size:11px;
+ cursor:pointer;
+}
+
+.preview-item:hover:not(:disabled){
+ border-color:var(--cyan);
+}
+
+.preview-item.current{
+ border-color:var(--cyan);
+ background:#0e749022;
+}
+
+.preview-item:disabled{
+ cursor:default;
+ opacity:.7;
+}
+
+.preview-status{
+ flex-shrink:0;
+ color:var(--cyan);
+ font-size:10px;
+ font-weight:800;
+}
+
+.overlay{
+ position:fixed;
+ inset:0;
+ background:#020617c9;
+ backdrop-filter:blur(9px);
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:18px;
+ z-index:100;
+}
+
+.overlay.show{display:flex}
+
+.modal{
+ width:100%;
+ max-width:450px;
+ max-height:90vh;
+ overflow-y:auto;
+ padding:28px;
+ text-align:center;
+ border-radius:25px;
+ background:linear-gradient(145deg,#111e35,#080f20);
+ border:1px solid #38bdf855;
+ box-shadow:0 0 70px #278dff25;
+}
+
+.modal-icon{
+ font-size:48px;
+ margin-bottom:12px;
+}
+
+.modal h2{
+ font-size:27px;
+ font-weight:900;
+ margin-bottom:8px;
+}
+
+.modal p{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.8;
+}
+
+.final-score{
+ font-size:54px;
+ font-weight:900;
+ color:var(--cyan);
+ margin:14px 0;
+ text-shadow:0 0 25px #22d3ee55;
+}
+
+.final-stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:9px;
+ margin:20px 0;
+}
+
+.final-stat{
+ padding:13px 7px;
+ border-radius:12px;
+ background:#ffffff09;
+ border:1px solid #ffffff12;
+}
+
+.final-stat strong{
+ display:block;
+ font-size:20px;
+ color:#67e8f9;
+}
+
+.final-stat small{
+ display:block;
+ color:var(--muted);
+ font-size:9px;
+ margin-top:4px;
+}
+
+.modal .primary{
+ width:100%;
+ padding:15px;
+ margin-top:12px;
 }
 
 .pop{
-
-position:fixed;
-
-top:30px;
-
-right:30px;
-
-padding:14px 20px;
-
-border-radius:14px;
-
-font-weight:900;
-
-box-shadow:
-0 0 30px rgba(0,0,0,.5);
-
-animation:fade .9s;
+ position:fixed;
+ top:20px;
+ right:20px;
+ padding:12px 17px;
+ border-radius:13px;
+ font-size:12px;
+ font-weight:800;
+ color:white;
+ background:#15803d;
+ box-shadow:0 0 30px #0007;
+ z-index:200;
+ animation:popin .3s ease;
 }
 
-@keyframes fade{
-
-0%{
-opacity:0;
-transform:translateY(-20px);
+@keyframes popin{
+ from{opacity:0;transform:translateY(-12px)}
+ to{opacity:1;transform:translateY(0)}
 }
 
-50%{
-opacity:1;
+.seo-content{
+ position:relative;
+ margin:24px 0;
+ padding:22px;
+ border-radius:20px;
+ background:#0b1427d9;
+ border:1px solid #ffffff12;
 }
 
-100%{
-opacity:0;
-transform:translateY(-40px);
+.seo-content h2{
+ color:#67e8f9;
+ font-size:18px;
+ margin-bottom:10px;
 }
 
+.seo-content h3{
+ color:#c4b5fd;
+ font-size:13px;
+ margin:16px 0 6px;
 }
 
-::-webkit-scrollbar{
-width:8px;
+.seo-content p{
+ color:#aab8ce;
+ font-size:12px;
+ line-height:1.9;
+ margin-bottom:9px;
 }
 
-::-webkit-scrollbar-thumb{
-background:#06b6d4;
-border-radius:20px;
+.footer{
+ text-align:center;
+ color:#718096;
+ font-size:10px;
+ line-height:1.8;
+ padding:10px;
 }
 
-/* PHONE OPTIMIZED SIZE */
-
-.box{
-
-width:94%;
-
-max-width:520px;
-
-padding:18px;
-
-border-radius:22px;
-
+.footer a{
+ color:#67e8f9;
+ text-decoration:none;
 }
 
-.top{
+.footer a:hover{text-decoration:underline}
 
-gap:6px;
-
-margin-bottom:16px;
-
+@media(max-width:600px){
+ body{padding:14px 10px}
+ .box{padding:17px;border-radius:21px}
+ .top{gap:6px;margin-bottom:15px}
+ .stat{padding:9px 5px}
+ .stat small{font-size:8px;letter-spacing:.8px}
+ .stat strong{font-size:15px}
+ #q{font-size:19px}
+ .option{padding:12px;font-size:13px}
+ .option-letter{width:28px;height:28px}
+ .actions{gap:8px}
+ .btn{padding:11px 13px;font-size:11px}
+ .next-btn{min-width:110px}
+ .utility-row{align-items:flex-start}
+ .utility-row p{max-width:130px}
+ .seo-content{padding:17px}
+ .modal{padding:22px}
 }
 
-.top div{
-
-padding:8px 12px;
-
-font-size:13px;
-
-min-width:auto;
-
-border-radius:12px;
-
-}
-
-#q{
-
-font-size:21px;
-
-line-height:1.45;
-
-margin-bottom:18px;
-
-}
-
-.option{
-
-padding:14px;
-
-font-size:15px;
-
-border-radius:14px;
-
-margin-top:10px;
-
-}
-
-button{
-
-padding:11px 18px;
-
-font-size:14px;
-
-border-radius:12px;
-
-}
-
-.previewBox{
-
-top:72px;
-
-max-height:240px;
-
-padding:10px;
-
-border-radius:16px;
-
-}
-
-.previewItem{
-
-padding:10px;
-
-font-size:12px;
-
-margin:6px 0;
-
-}
-
-#ansBox{
-
-font-size:15px;
-
-margin-top:12px;
-
-}
-
-.pop{
-
-top:14px;
-
-right:14px;
-
-padding:10px 14px;
-
-font-size:13px;
-
-}
-
-@media(max-width:480px){
-
-body{
-
-padding:10px;
-
-align-items:flex-start;
-
-}
-
-.box{
-
-margin-top:12px;
-
-}
-
-#q{
-
-font-size:18px;
-
-}
-
-.option{
-
-font-size:14px;
-
-padding:12px;
-
-}
-
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  scroll-behavior:auto!important;
+  animation-duration:.01ms!important;
+  transition-duration:.01ms!important;
+ }
 }
 </style>
 </head>
 
 <body>
 
-<div class="box">
+<div class="page">
 
-<div class="top">
-<div id="sec">START</div>
-<div>Score: <span id="score">0</span></div>
-<div id="timer">⏳ 15</div>
+<header class="brand">
+ <div class="brand-name">QUIZEMPIRE / BRAIN ARENA</div>
+ <h1>🧠 Brain Challenge Quiz</h1>
+ <p>25 questions · Logic · Number series · Reasoning · Mind games</p>
+</header>
+
+<main class="box">
+<div class="game-content">
+
+ <div class="top">
+  <div class="stat">
+   <small>QUESTION</small>
+   <strong id="sec">1 / 25</strong>
+  </div>
+  <div class="stat">
+   <small>SCORE</small>
+   <strong id="score">0</strong>
+  </div>
+  <div class="stat">
+   <small>TIME LEFT</small>
+   <strong id="timer">⏳ 15</strong>
+  </div>
+ </div>
+
+ <div class="progress-area">
+  <div class="progress-info">
+   <span>QUIZ PROGRESS</span>
+   <span id="progressText">0% completed</span>
+  </div>
+  <div class="progress-track">
+   <div class="progress-fill" id="progressFill"></div>
+  </div>
+ </div>
+
+ <div class="question-label" id="category">LOGIC CHALLENGE</div>
+
+ <h2 id="q">Loading question...</h2>
+
+ <div class="options" id="opt"></div>
+
+ <div class="answer-box" id="ansBox" role="status" aria-live="polite"></div>
+
+ <div class="actions">
+  <button class="btn secondary" id="skipBtn" type="button">SKIP →</button>
+  <button class="btn primary next-btn" id="nextBtn" type="button" disabled>NEXT QUESTION →</button>
+ </div>
+
+ <div class="utility-row">
+  <p>Choose one answer. Each question has 15 seconds.</p>
+
+  <div class="utility-buttons">
+   <div class="preview-wrap">
+    <button class="btn secondary" id="previewBtn" type="button" aria-expanded="false">👁 PREVIEW</button>
+    <div class="preview-box" id="previewBox">
+     <div class="preview-title">QUESTION NAVIGATION</div>
+     <div id="previewList"></div>
+    </div>
+   </div>
+  </div>
+ </div>
+
+</div>
+</main>
+
+<section class="seo-content">
+ <h2>Play the Free Brain Challenge Quiz</h2>
+ <p>
+  Welcome to the QuizEmpire Brain Challenge Quiz. Try a collection
+  of number series, logical reasoning, pattern recognition and
+  everyday problem-solving questions. Each question gives you a
+  limited time to think and choose an answer.
+ </p>
+
+ <h3>What does this quiz include?</h3>
+ <p>
+  This brain game includes number patterns, sequences, basic maths,
+  clock reasoning, odd-one-out questions and simple logic puzzles.
+  It is designed as a casual entertainment and practice activity.
+ </p>
+
+ <h3>How to play</h3>
+ <p>
+  Select one of the four options before the timer ends. Correct
+  answers earn one point. Incorrect answers and skipped questions
+  earn zero points. You can use Preview to navigate between questions.
+ </p>
+
+ <h3>Is this a professional IQ test?</h3>
+ <p>
+  No. This is an informal brain challenge for entertainment and
+  reasoning practice. Its score is not a scientifically validated
+  IQ measurement or a formal assessment of intelligence.
+ </p>
+</section>
+
+<footer class="footer">
+ QUIZEMPIRE • BRAIN CHALLENGE QUIZ
+ <br>
+ <a href="index.html">Home</a>
+</footer>
+
 </div>
 
-<h2 id="q"></h2>
-<div id="opt"></div>
+<div class="overlay" id="resultOverlay">
+ <div class="modal">
+  <div class="modal-icon">🏆</div>
+  <h2 id="resultTitle">Challenge Complete!</h2>
+  <p id="resultDescription">You completed the Brain Challenge.</p>
 
-<div id="ansBox" style="margin-top:10px;color:#22c55e;font-weight:bold;"></div>
+  <div class="final-score" id="finalScore">0 / 25</div>
 
-<button onclick="togglePreview()">👁 Preview</button>
-<div class="previewBox" id="preview"></div>
+  <div class="final-stats">
+   <div class="final-stat">
+    <strong id="correctCount">0</strong>
+    <small>CORRECT</small>
+   </div>
+   <div class="final-stat">
+    <strong id="wrongCount">0</strong>
+    <small>INCORRECT</small>
+   </div>
+   <div class="final-stat">
+    <strong id="skippedCount">0</strong>
+    <small>SKIPPED</small>
+   </div>
+  </div>
 
+  <p id="percentageText">0% correct answers</p>
+  <button class="btn primary" id="restartBtn" type="button">↻ PLAY AGAIN</button>
+ </div>
 </div>
-
-<audio id="ok" src="https://assets.mixkit.co/active_storage/sfx/2018/2018-preview.mp3"></audio>
-<audio id="no" src="https://assets.mixkit.co/active_storage/sfx/2955/2955-preview.mp3"></audio>
 
 <script>
+"use strict";
 
-let quiz=[];
+/* ================= QUESTION BANK ================= */
 
-function add(sec,arr){
-arr.forEach(q=>{
-quiz.push({sec,q:q.q,o:q.o,c:q.c});
-});
-}
+const quiz = [
 
-
-/* ================= ENGLISH 25 REAL ================= */
-add("ENGLISH",[
 {
-q:"Series: 1,2,4,7,11,?",
+category:"NUMBER SERIES",
+q:"Series: 1, 2, 4, 7, 11, ?",
 o:["15","16","17","18"],
-c:1
+c:1,
+ex:"The differences are +1, +2, +3 and +4. The next difference is +5, so the answer is 16."
 },
+
 {
-q:"Odd one out?",
+category:"ODD ONE OUT",
+q:"Which one is different from the others?",
 o:["Apple","Mango","Potato","Banana"],
-c:2
+c:2,
+ex:"Potato is commonly classified as a vegetable, while the others are fruits."
 },
+
 {
-q:"If 3 cats catch 3 rats in 3 min, 100 cats catch 100 rats in?",
-o:["100","10","3","1"],
-c:2
+category:"LOGICAL REASONING",
+q:"If 3 cats catch 3 rats in 3 minutes, how long will 100 cats take to catch 100 rats?",
+o:["100 minutes","10 minutes","3 minutes","1 minute"],
+c:2,
+ex:"Each cat catches one rat in 3 minutes. Therefore, 100 cats can catch 100 rats in 3 minutes."
 },
+
 {
-q:"Series: A,C,F,J,?",
+category:"LETTER SERIES",
+q:"Complete the series: A, C, F, J, ?",
 o:["M","N","O","P"],
-c:2
+c:2,
+ex:"The letter jumps are +2, +3 and +4. The next jump is +5, giving O."
 },
+
 {
-q:"Which number doesn't belong?",
+category:"NUMBER PATTERN",
+q:"Which number does not belong?",
 o:["8","27","64","81"],
-c:3
+c:3,
+ex:"8, 27 and 64 are cubes: 2³, 3³ and 4³. 81 is not a cube."
 },
+
 {
-q:"If ALL = 36 then ONE = ?",
-o:["34","35","36","38"],
-c:0
-},
-{
-q:"Mirror of 2:45?",
+category:"CLOCK REASONING",
+q:"What is the mirror time of 2:45 on an analogue clock?",
 o:["9:15","9:20","9:25","9:30"],
-c:0
+c:0,
+ex:"For a standard clock mirror-time question, subtract the shown time from 11:60. The result is 9:15."
 },
+
 {
-q:"Series: 2,6,12,20,30,?",
+category:"NUMBER SERIES",
+q:"Find the next number: 2, 6, 12, 20, 30, ?",
 o:["36","40","42","44"],
-c:2
+c:2,
+ex:"The differences are +4, +6, +8 and +10. The next difference is +12, giving 42."
 },
+
 {
-q:"Find next: 121,144,169,?",
+category:"SQUARE NUMBERS",
+q:"Find the next number: 121, 144, 169, ?",
 o:["196","225","256","289"],
-c:0
+c:0,
+ex:"These are consecutive square numbers: 11², 12², 13². The next is 14² = 196."
 },
+
 {
-q:"If yesterday was Monday, tomorrow is?",
+category:"DAY REASONING",
+q:"If yesterday was Monday, what day will tomorrow be?",
 o:["Wednesday","Thursday","Friday","Sunday"],
-c:0
+c:0,
+ex:"If yesterday was Monday, today is Tuesday. Tomorrow is Wednesday."
 },
+
 {
-q:"Series: 5,10,17,26,?",
+category:"NUMBER SERIES",
+q:"Complete the series: 5, 10, 17, 26, ?",
 o:["35","37","39","41"],
-c:1
+c:1,
+ex:"The differences are +5, +7 and +9. The next difference is +11, giving 37."
 },
+
 {
-q:"Complete: 1,1,2,6,24,?",
+category:"FACTORIAL PATTERN",
+q:"Find the next number: 1, 1, 2, 6, 24, ?",
 o:["48","96","120","144"],
-c:2
+c:2,
+ex:"These are factorials: 0!, 1!, 2!, 3! and 4!. The next is 5! = 120."
 },
+
 {
-q:"Find odd?",
+category:"ODD ONE OUT",
+q:"Which one does not belong?",
 o:["Triangle","Circle","Rectangle","Car"],
-c:3
+c:3,
+ex:"The first three are geometric shapes. A car is a vehicle."
 },
+
 {
-q:"Series: Z,X,U,Q,?",
+category:"LETTER SERIES",
+q:"Complete the series: Z, X, U, Q, ?",
 o:["M","L","K","J"],
-c:1
+c:1,
+ex:"The letters move backward by 2, 3 and 4 positions. The next move is 5 positions, giving L."
 },
+
 {
-q:"If 8+8=96 then 6+6=?",
+category:"NUMBER PATTERN",
+q:"If 8 × 8 + 32 = 96, what is 6 × 6 + 36?",
 o:["60","72","84","48"],
-c:1
+c:2,
+ex:"6 × 6 = 36, and 36 + 36 = 72. The correct answer is 72."
 },
+
 {
-q:"Clock angle at 9:00?",
+category:"CLOCK REASONING",
+q:"What is the smaller angle between the clock hands at 9:00?",
 o:["90°","180°","120°","45°"],
-c:0
+c:0,
+ex:"At 9:00, the minute hand points to 12 and the hour hand to 9. The smaller angle is 90°."
 },
+
 {
-q:"Series: 4,9,19,39,?",
+category:"NUMBER SERIES",
+q:"Find the next number: 4, 9, 19, 39, ?",
 o:["59","79","81","89"],
-c:1
+c:1,
+ex:"Each number is multiplied by 2 and then 1 is added. 39 × 2 + 1 = 79."
 },
+
 {
-q:"One word different?",
+category:"ODD ONE OUT",
+q:"Which one is different?",
 o:["Lion","Tiger","Wolf","Car"],
-c:3
+c:3,
+ex:"Lion, tiger and wolf are animals. Car is a vehicle."
 },
+
 {
-q:"Find next: 3,5,9,17,?",
+category:"NUMBER SERIES",
+q:"Find the next number: 3, 5, 9, 17, ?",
 o:["25","33","35","37"],
-c:1
+c:1,
+ex:"The differences are +2, +4 and +8. The next difference doubles to +16, giving 33."
 },
+
 {
-q:"If PEN=35 and BOOK=50 then NOTE=?",
-o:["40","45","50","60"],
-c:1
+category:"LETTER VALUES",
+q:"If A = 1, B = 2, and so on, what is the value of NOTE?",
+o:["50","54","56","60"],
+c:1,
+ex:"N = 14, O = 15, T = 20 and E = 5. Their sum is 54."
 },
+
 {
-q:"Series: 2,3,5,9,17,?",
+category:"NUMBER SERIES",
+q:"Find the next number: 2, 3, 5, 9, 17, ?",
 o:["33","35","37","39"],
-c:0
+c:0,
+ex:"The differences are +1, +2, +4 and +8. The next difference is +16, giving 33."
 },
+
 {
-q:"A train covers 60 km in 1 hr. In 30 min?",
-o:["20","25","30","35"],
-c:2
+category:"MATH REASONING",
+q:"A train covers 60 km in 1 hour. How far does it travel in 30 minutes at the same speed?",
+o:["20 km","25 km","30 km","35 km"],
+c:2,
+ex:"30 minutes is half an hour. At 60 km per hour, the train travels 30 km."
 },
+
 {
-q:"Series: 10,20,21,42,43,?",
+category:"NUMBER SERIES",
+q:"Find the next number: 10, 20, 21, 42, 43, ?",
 o:["84","85","86","88"],
-c:2
+c:2,
+ex:"The pattern alternates between multiplying by 2 and adding 1. 43 × 2 = 86."
 },
+
 {
-q:"If all roses are flowers and some flowers fade, roses are?",
-o:["Flowers","Fade","None","Plants"],
-c:0
+category:"LOGICAL REASONING",
+q:"All roses are flowers. Which statement must be true?",
+o:["All roses are flowers","All flowers are roses","All roses fade","No roses are flowers"],
+c:0,
+ex:"The first statement directly tells us that every rose belongs to the group of flowers."
 },
+
 {
-q:"Find next: 1,4,13,40,?",
+category:"NUMBER SERIES",
+q:"Find the next number: 1, 4, 13, 40, ?",
 o:["81","120","121","122"],
-c:2
-}
-]);
+c:2,
+ex:"Each number is multiplied by 3 and then 1 is added. 40 × 3 + 1 = 121."
+},
 
-
-/* SHUFFLE */
-quiz.forEach(q=>{
-let correct=q.o[q.c];
-for(let i=q.o.length-1;i>0;i--){
-let j=Math.floor(Math.random()*i);
-[q.o[i],q.o[j]]=[q.o[j],q.o[i]];
-}
-q.c=q.o.indexOf(correct);
-});
-
-let i=0,score=0,timer,time=15;
-
-function load(){
-if(i>=quiz.length){
-document.body.innerHTML=`<h1>Finished</h1><h2>Score: ${score}</h2>`;
-return;
+{
+category:"MATH REASONING",
+q:"A book costs ₹80 after a discount of ₹20. What was its original price?",
+o:["₹90","₹100","₹110","₹120"],
+c:1,
+ex:"Original price = discounted price + discount = ₹80 + ₹20 = ₹100."
 }
 
-let q=quiz[i];
-document.getElementById("sec").innerText=q.sec;
-document.getElementById("q").innerText=q.q;
-document.getElementById("score").innerText=score;
+];
 
-let box=document.getElementById("opt");
-box.innerHTML="";
+/* ================= GAME STATE ================= */
 
-q.o.forEach((op,idx)=>{
-let d=document.createElement("div");
-d.className="option";
-d.innerText=op;
-d.onclick=()=>check(idx);
-box.appendChild(d);
-});
+const TOTAL=quiz.length;
+const TIME_LIMIT=15;
 
-startTimer();
+let current=0;
+let score=0;
+let correct=0;
+let wrong=0;
+let skipped=0;
+
+let timeLeft=TIME_LIMIT;
+let timerId=null;
+let nextTimeout=null;
+let locked=false;
+let completed=false;
+let soundOn=true;
+let audioContext=null;
+
+/*
+Each question has:
+status = unanswered | correct | wrong | skipped
+*/
+
+let answers=[];
+
+/* ================= ELEMENTS ================= */
+
+const $=id=>document.getElementById(id);
+
+const questionEl=$("q");
+const optionsEl=$("opt");
+const answerEl=$("ansBox");
+const previewBox=$("previewBox");
+const previewList=$("previewList");
+
+/* ================= SOUND ================= */
+
+function playTone(frequency,duration=.1,type="sine"){
+ if(!soundOn)return;
+
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return;
+
+  audioContext=audioContext||new AC();
+
+  if(audioContext.state==="suspended"){
+   audioContext.resume();
+  }
+
+  const oscillator=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+
+  oscillator.type=type;
+  oscillator.frequency.value=frequency;
+
+  gain.gain.setValueAtTime(.07,audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+   .001,
+   audioContext.currentTime+duration
+  );
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime+duration);
+ }catch(error){}
+}
+
+function playCorrectSound(){
+ playTone(650,.12);
+ setTimeout(()=>playTone(900,.13),90);
+}
+
+function playWrongSound(){
+ playTone(180,.2,"triangle");
+}
+
+/* ================= SCORE / PROGRESS ================= */
+
+function updateHUD(){
+ $("score").textContent=score;
+ $("sec").textContent=(current+1)+" / "+TOTAL;
+
+ const answered=answers.filter(a=>a.status!=="unanswered").length;
+ const percentage=Math.round(answered/TOTAL*100);
+
+ $("progressFill").style.width=percentage+"%";
+ $("progressText").textContent=percentage+"% completed";
+}
+
+/* ================= TIMER ================= */
+
+function stopTimer(){
+ clearInterval(timerId);
+ timerId=null;
 }
 
 function startTimer(){
-clearInterval(timer);
-time=15;
-timer=setInterval(()=>{
-time--;
-document.getElementById("timer").innerText="⏳ "+time;
-if(time<=0) next();
-},1000);
+ stopTimer();
+
+ timeLeft=TIME_LIMIT;
+ updateTimer();
+
+ if(answers[current].status!=="unanswered")return;
+
+ timerId=setInterval(()=>{
+  if(locked||completed)return;
+
+  timeLeft--;
+  updateTimer();
+
+  if(timeLeft<=0){
+   stopTimer();
+   handleTimeout();
+  }
+ },1000);
 }
 
-function pop(msg,color){
-let d=document.createElement("div");
-d.className="pop";
-d.style.background=color;
-d.innerText=msg;
-document.body.appendChild(d);
-setTimeout(()=>d.remove(),800);
+function updateTimer(){
+ $("timer").textContent="⏳ "+timeLeft;
+
+ $("timer").style.color=
+  timeLeft<=5?"#f87171":"#67e8f9";
 }
 
-function check(ans){
+/* ================= LOAD QUESTION ================= */
 
-clearInterval(timer);
+function loadQuestion(index){
+ if(completed)return;
 
-let q=quiz[i];
-let correctText=q.o[q.c];
+ current=Math.max(0,Math.min(index,TOTAL-1));
+ locked=false;
 
-let opt=document.querySelectorAll(".option");
+ stopTimer();
 
-opt.forEach(o=>o.style.pointerEvents="none");
+ const q=quiz[current];
+ const saved=answers[current];
 
-if(ans===q.c){
+ $("category").textContent=q.category;
+ questionEl.textContent=q.q;
 
-score++;
+ optionsEl.innerHTML="";
+ answerEl.textContent="";
+ answerEl.className="answer-box";
 
-document.getElementById("ok").play();
+ q.o.forEach((option,index)=>{
+  const button=document.createElement("button");
 
-pop("+1 Correct ✔","green");
+  button.type="button";
+  button.className="option";
 
-opt[ans].classList.add("correct");
+  const letter=document.createElement("span");
+  letter.className="option-letter";
+  letter.textContent=String.fromCharCode(65+index);
 
-}else{
+  const text=document.createElement("span");
+  text.textContent=option;
 
-score--;
+  button.append(letter,text);
 
-document.getElementById("no").play();
+  button.addEventListener("click",()=>{
+   selectAnswer(index);
+  });
 
-pop("-1 Wrong ❌","red");
+  optionsEl.appendChild(button);
+ });
 
-opt[ans].classList.add("wrong");
+ $("nextBtn").disabled=true;
+ $("nextBtn").textContent=
+  current===TOTAL-1?"VIEW RESULTS →":"NEXT QUESTION →";
 
-opt[q.c].classList.add("correct");
+ $("skipBtn").disabled=false;
 
+ if(saved.status==="unanswered"){
+  startTimer();
+ }else{
+  locked=true;
+  timeLeft=0;
+  updateTimer();
+  showSavedAnswer(saved);
+ }
+
+ updateHUD();
+ renderPreview();
 }
 
-document.getElementById("score").innerText=score;
+function showSavedAnswer(saved){
+ const q=quiz[current];
+ const buttons=optionsEl.querySelectorAll(".option");
 
-/* show answer */
+ buttons.forEach((button,index)=>{
+  button.disabled=true;
 
-document.getElementById("ansBox").innerHTML=
-"✅ Correct Answer: "+correctText;
+  if(index===q.c){
+   button.classList.add("correct");
+  }
 
-setTimeout(()=>{
+  if(saved.selected===index&&saved.status==="wrong"){
+   button.classList.add("wrong");
+  }
+ });
 
-document.getElementById("ansBox").innerHTML="";
+ if(saved.status==="correct"){
+  answerEl.textContent="✓ Correct answer! "+q.ex;
+  answerEl.classList.add("show");
+ }else if(saved.status==="wrong"){
+  answerEl.textContent="Correct answer: "+q.o[q.c]+". "+q.ex;
+  answerEl.classList.add("show","wrong-answer");
+ }else if(saved.status==="skipped"){
+  answerEl.textContent="Question skipped. Correct answer: "+q.o[q.c]+". "+q.ex;
+  answerEl.classList.add("show","wrong-answer");
+ }
 
-i++;
-
-load();
-
-},1500);
-
+ $("nextBtn").disabled=false;
+ $("skipBtn").disabled=true;
 }
 
-function togglePreview(){
+/* ================= ANSWER HANDLING ================= */
 
-let p=document.getElementById("preview");
+function selectAnswer(selected){
+ if(locked||completed)return;
+ if(answers[current].status!=="unanswered")return;
 
-if(p.style.display==="block"){
-p.style.display="none";
-return;
+ locked=true;
+ stopTimer();
+
+ const q=quiz[current];
+ const buttons=optionsEl.querySelectorAll(".option");
+
+ buttons.forEach(button=>button.disabled=true);
+
+ if(selected===q.c){
+  score++;
+  correct++;
+
+  answers[current]={
+   status:"correct",
+   selected
+  };
+
+  buttons[selected].classList.add("correct");
+
+  answerEl.textContent="✓ Correct! "+q.ex;
+  answerEl.classList.add("show");
+
+  playCorrectSound();
+  showToast("+1 CORRECT ✔","#15803d");
+
+ }else{
+  wrong++;
+
+  answers[current]={
+   status:"wrong",
+   selected
+  };
+
+  buttons[selected].classList.add("wrong");
+  buttons[q.c].classList.add("correct");
+
+  answerEl.textContent=
+   "Correct answer: "+q.o[q.c]+". "+q.ex;
+
+  answerEl.classList.add("show","wrong-answer");
+
+  playWrongSound();
+  showToast("INCORRECT ANSWER","#b91c1c");
+ }
+
+ updateHUD();
+ renderPreview();
+
+ $("nextBtn").disabled=false;
+ $("skipBtn").disabled=true;
 }
 
-p.style.display="block";
-p.innerHTML="";
+/* ================= SKIP / TIMEOUT ================= */
 
-quiz.forEach((q,idx)=>{
+function skipQuestion(){
+ if(locked||completed)return;
+ if(answers[current].status!=="unanswered")return;
 
-let d=document.createElement("div");
+ stopTimer();
 
-d.className="previewItem";
+ skipped++;
 
-d.innerText=(idx+1)+". "+q.q;
+ answers[current]={
+  status:"skipped",
+  selected:null
+ };
 
-d.onclick=()=>{
-i=idx;
-load();
-p.style.display="none";
-};
+ locked=true;
 
-p.appendChild(d);
+ showSavedAnswer(answers[current]);
+ updateHUD();
+ renderPreview();
+}
 
+function handleTimeout(){
+ if(locked||completed)return;
+
+ locked=true;
+ skipped++;
+
+ answers[current]={
+  status:"skipped",
+  selected:null
+ };
+
+ showSavedAnswer(answers[current]);
+
+ answerEl.textContent=
+  "⏰ Time is up! Correct answer: "+
+  quiz[current].o[quiz[current].c]+". "+
+  quiz[current].ex;
+
+ updateHUD();
+ renderPreview();
+
+ showToast("TIME'S UP!","#b45309");
+}
+
+/* ================= NEXT QUESTION ================= */
+
+function nextQuestion(){
+ if(completed)return;
+
+ if(answers[current].status==="unanswered"){
+  return;
+ }
+
+ if(current===TOTAL-1){
+  finishQuiz();
+  return;
+ }
+
+ loadQuestion(current+1);
+}
+
+function skipToNext(){
+ if(completed)return;
+
+ if(answers[current].status==="unanswered"){
+  skipQuestion();
+ }
+
+ if(current===TOTAL-1){
+  finishQuiz();
+ }else{
+  loadQuestion(current+1);
+ }
+}
+
+/* ================= PREVIEW NAVIGATION ================= */
+
+function renderPreview(){
+ previewList.innerHTML="";
+
+ quiz.forEach((q,index)=>{
+  const item=document.createElement("button");
+  item.type="button";
+  item.className="preview-item";
+
+  if(index===current)item.classList.add("current");
+
+  const title=document.createElement("span");
+  title.textContent=(index+1)+". "+q.q;
+
+  const status=document.createElement("span");
+  status.className="preview-status";
+
+  const answer=answers[index];
+
+  if(answer.status==="correct"){
+   status.textContent="✓";
+  }else if(answer.status==="wrong"){
+   status.textContent="✕";
+  }else if(answer.status==="skipped"){
+   status.textContent="—";
+  }else{
+   status.textContent="OPEN";
+  }
+
+  item.append(title,status);
+
+  item.addEventListener("click",()=>{
+   closePreview();
+   loadQuestion(index);
+  });
+
+  previewList.appendChild(item);
+ });
+}
+
+function openPreview(){
+ previewBox.classList.add("show");
+ $("previewBtn").setAttribute("aria-expanded","true");
+ renderPreview();
+}
+
+function closePreview(){
+ previewBox.classList.remove("show");
+ $("previewBtn").setAttribute("aria-expanded","false");
+}
+
+$("previewBtn").addEventListener("click",()=>{
+ if(previewBox.classList.contains("show")){
+  closePreview();
+ }else{
+  openPreview();
+ }
 });
 
+document.addEventListener("click",e=>{
+ if(!e.target.closest(".preview-wrap")){
+  closePreview();
+ }
+});
+
+/* ================= RESULT SCREEN ================= */
+
+function finishQuiz(){
+ if(completed)return;
+
+ completed=true;
+ stopTimer();
+ closePreview();
+
+ const percentage=Math.round((correct/TOTAL)*100);
+
+ $("finalScore").textContent=score+" / "+TOTAL;
+ $("correctCount").textContent=correct;
+ $("wrongCount").textContent=wrong;
+ $("skippedCount").textContent=skipped;
+
+ $("percentageText").textContent=
+  percentage+"% correct answers";
+
+ let title="Challenge Complete!";
+ let description="You completed the Brain Challenge.";
+
+ if(percentage>=80){
+  title="Outstanding Performance!";
+  description="Excellent work! You solved most of the challenges.";
+ }else if(percentage>=60){
+  title="Great Effort!";
+  description="Nice work! You handled many of the brain teasers.";
+ }else if(percentage>=40){
+  title="Good Try!";
+  description="Keep practising your reasoning and pattern skills.";
+ }else{
+  title="Keep Challenging Yourself!";
+  description="Every attempt is a chance to practise and learn.";
+ }
+
+ $("resultTitle").textContent=title;
+ $("resultDescription").textContent=description;
+
+ $("resultOverlay").classList.add("show");
+ $("resultOverlay").setAttribute("aria-hidden","false");
+
+ playTone(750,.25);
 }
-  
-load();
+
+function restartQuiz(){
+ stopTimer();
+
+ current=0;
+ score=0;
+ correct=0;
+ wrong=0;
+ skipped=0;
+ completed=false;
+ locked=false;
+
+ answers=quiz.map(()=>({
+  status:"unanswered",
+  selected:null
+ }));
+
+ $("resultOverlay").classList.remove("show");
+ $("resultOverlay").setAttribute("aria-hidden","true");
+
+ loadQuestion(0);
+}
+
+$("restartBtn").addEventListener("click",restartQuiz);
+$("nextBtn").addEventListener("click",nextQuestion);
+$("skipBtn").addEventListener("click",skipToNext);
+
+/* ================= NOTIFICATIONS ================= */
+
+function showToast(message,color){
+ const old=document.querySelector(".pop");
+ if(old)old.remove();
+
+ const toast=document.createElement("div");
+ toast.className="pop";
+ toast.textContent=message;
+ toast.style.background=color;
+
+ document.body.appendChild(toast);
+
+ setTimeout(()=>toast.remove(),1100);
+}
+
+/* ================= KEYBOARD SHORTCUTS ================= */
+
+document.addEventListener("keydown",e=>{
+ if(completed)return;
+
+ if(e.key==="Escape"){
+  closePreview();
+  return;
+ }
+
+ if(previewBox.classList.contains("show"))return;
+
+ if(locked)return;
+
+ const key=e.key.toLowerCase();
+
+ if(["1","2","3","4"].includes(key)){
+  selectAnswer(Number(key)-1);
+ }
+});
+
+/* ================= START ================= */
+
+restartQuiz();
 
 </script>
 
