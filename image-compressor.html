@@ -1,493 +1,1111 @@
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090807">
 
-<title>Image Compressor | Compress JPG, PNG & WEBP Online | Toolora</title>
-
-<meta name="description" content="Compress JPG, PNG and WEBP images online for free. Reduce image size while keeping quality. Fast and secure Image Compressor by Toolora.">
-
-<meta name="keywords" content="image compressor,image optimizer,jpg compressor,png compressor,webp compressor,toolora">
+<title>Image Compressor Online Free | JPG PNG WEBP | Toolora</title>
+<meta name="description" content="Compress JPG, PNG and WEBP images online for free. Resize images, adjust quality and download optimized images securely with Toolora.">
+<meta name="keywords" content="image compressor, compress image online, JPG compressor, PNG compressor, WEBP compressor, image optimizer">
 
 <link rel="icon" href="favicon.png">
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-
 *{
 margin:0;
 padding:0;
 box-sizing:border-box;
-font-family:Poppins,sans-serif;
+}
+
+:root{
+--bg:#090807;
+--panel:rgba(22,20,18,.91);
+--panel2:#171513;
+--gold:#e9a23b;
+--gold2:#ffc66e;
+--text:#f7f3ed;
+--muted:#aaa198;
+--border:rgba(255,255,255,.10);
+--green:#56d69b;
 }
 
 body{
-
-background:
-linear-gradient(135deg,#050816,#0f172a,#1e3a8a,#312e81);
-
 min-height:100vh;
+color:var(--text);
+font-family:'DM Sans',sans-serif;
+background:#090807;
+overflow-x:hidden;
+}
 
+body::before{
+content:"";
+position:fixed;
+inset:0;
+z-index:-3;
+background:
+url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=2200&q=85")
+center/cover no-repeat;
+}
+
+body::after{
+content:"";
+position:fixed;
+inset:0;
+z-index:-2;
+background:
+linear-gradient(110deg,rgba(7,7,6,.94),rgba(10,9,8,.87),rgba(8,8,7,.95)),
+radial-gradient(circle at 80% 20%,rgba(233,162,59,.12),transparent 35%);
+}
+
+button,input,select{font:inherit}
+button{cursor:pointer}
+
+.navbar{
+max-width:1200px;
+margin:auto;
+padding:23px 22px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid rgba(255,255,255,.07);
+}
+
+.logo{
+font-family:'Outfit',sans-serif;
+font-size:28px;
+font-weight:800;
+letter-spacing:-1.5px;
+}
+
+.logo span{color:var(--gold)}
+
+.nav-right{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.nav-label{
+border:1px solid rgba(233,162,59,.3);
+background:rgba(233,162,59,.08);
+color:var(--gold2);
+padding:8px 15px;
+border-radius:30px;
+font-size:11px;
+font-weight:700;
+letter-spacing:1px;
+}
+
+.hero{
+max-width:850px;
+margin:65px auto 38px;
+padding:0 20px;
+text-align:center;
+}
+
+.hero-tag{
+display:inline-flex;
+align-items:center;
+gap:8px;
+padding:8px 15px;
+border:1px solid rgba(233,162,59,.25);
+border-radius:30px;
+color:var(--gold2);
+background:rgba(233,162,59,.07);
+font-size:11px;
+font-weight:700;
+letter-spacing:1.4px;
+margin-bottom:20px;
+}
+
+.hero h1{
+font-family:'Outfit',sans-serif;
+font-size:clamp(38px,6vw,65px);
+line-height:1.1;
+letter-spacing:-2px;
+font-weight:800;
+}
+
+.hero h1 span{
+color:var(--gold);
+}
+
+.hero p{
+max-width:620px;
+margin:17px auto 0;
+font-size:14px;
+line-height:1.9;
+color:#c0b8ae;
+}
+
+.main{
+max-width:1100px;
+padding:0 20px;
+margin:auto;
+}
+
+.workspace{
+background:var(--panel);
+border:1px solid rgba(233,162,59,.15);
+border-radius:25px;
+padding:27px;
+backdrop-filter:blur(25px);
+box-shadow:0 30px 100px rgba(0,0,0,.55);
+}
+
+.upload-area{
+position:relative;
+border:2px dashed rgba(233,162,59,.43);
+background:rgba(233,162,59,.035);
+border-radius:20px;
+padding:52px 20px;
+text-align:center;
+transition:.3s;
+cursor:pointer;
+}
+
+.upload-area:hover,.upload-area.dragging{
+border-color:var(--gold2);
+background:rgba(233,162,59,.08);
+}
+
+.upload-icon{
+height:75px;
+width:75px;
+border-radius:23px;
+display:grid;
+place-items:center;
+font-size:33px;
+margin:0 auto 18px;
+background:linear-gradient(140deg,#75410f,#e9a23b);
+box-shadow:0 12px 35px rgba(233,162,59,.18);
+}
+
+.upload-area h2{
+font-family:'Outfit',sans-serif;
+font-size:23px;
+margin-bottom:9px;
+}
+
+.upload-area p{
+font-size:13px;
+color:var(--muted);
+line-height:1.8;
+}
+
+.upload-area strong{color:var(--gold2)}
+
+.upload-formats{
 display:flex;
 justify-content:center;
-align-items:center;
-
-padding:20px;
-
-color:white;
-
+gap:8px;
+margin-top:19px;
+flex-wrap:wrap;
 }
 
-.container{
-
-width:100%;
-max-width:900px;
-
-background:rgba(255,255,255,.08);
-
-backdrop-filter:blur(18px);
-
-border:1px solid rgba(255,255,255,.1);
-
-border-radius:28px;
-
-padding:35px;
-
-box-shadow:0 20px 60px rgba(0,0,0,.4);
-
-}
-
-h1{
-
-font-size:38px;
-
-text-align:center;
-
-margin-bottom:10px;
-
-}
-
-.sub{
-
-text-align:center;
-
-color:#d1d5db;
-
-margin-bottom:35px;
-
-}
-
-.upload{
-
-border:3px dashed #60a5fa;
-
-border-radius:25px;
-
-padding:50px;
-
-text-align:center;
-
-cursor:pointer;
-
-transition:.3s;
-
-}
-
-.upload:hover{
-
-background:rgba(255,255,255,.05);
-
-}
-
-.upload h2{
-
-margin-top:20px;
-
-font-size:28px;
-
-}
-
-.upload p{
-
-margin-top:10px;
-
-color:#cbd5e1;
-
-}
-
-input[type=file]{
-
-display:none;
-
-}
-
-.previewArea{
-
-display:none;
-
-margin-top:35px;
-
-grid-template-columns:1fr 1fr;
-
-gap:25px;
-
-}
-
-.previewCard{
-
-background:#111827;
-
-padding:20px;
-
-border-radius:20px;
-
-text-align:center;
-
-}
-
-.previewCard img{
-
-width:100%;
-
-max-height:280px;
-
-object-fit:contain;
-
-border-radius:15px;
-
-background:#000;
-
-}
-
-.previewCard h3{
-
-margin:15px 0;
-
-}
-
-.info{
-
-margin-top:10px;
-
-color:#d1d5db;
-
-}
-
-.buttons{
-
-margin-top:30px;
-
-display:flex;
-
-gap:15px;
-
-}
-
-.buttons button{
-
-flex:1;
-
-padding:18px;
-
-border:none;
-
-border-radius:18px;
-
-font-size:17px;
-
+.format{
+border:1px solid var(--border);
+background:rgba(255,255,255,.04);
+padding:5px 11px;
+border-radius:7px;
+font-size:10px;
+color:#d4c9bc;
 font-weight:700;
+}
 
+#imageInput{display:none}
+
+.section-title{
+font-family:'Outfit',sans-serif;
+font-size:17px;
+font-weight:700;
+margin-bottom:16px;
+}
+
+.settings-section{margin-top:27px}
+
+.settings{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+}
+
+.setting-card{
+background:rgba(255,255,255,.035);
+border:1px solid var(--border);
+border-radius:16px;
+padding:18px;
+min-width:0;
+}
+
+.setting-card label{
+display:block;
+font-size:12px;
+font-weight:700;
+margin-bottom:13px;
+}
+
+.setting-card select,
+.setting-card input[type=number]{
+width:100%;
+padding:11px 12px;
+border:1px solid var(--border);
+background:#100f0d;
+color:white;
+border-radius:10px;
+outline:none;
+}
+
+.setting-card select:focus,
+.setting-card input:focus{
+border-color:var(--gold);
+}
+
+.setting-card small{
+display:block;
+font-size:10px;
+line-height:1.7;
+color:var(--muted);
+margin-top:10px;
+}
+
+.quality-head{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+}
+
+.quality-head span{
+color:var(--gold2);
+font-size:14px;
+font-weight:800;
+}
+
+input[type=range]{
+width:100%;
+accent-color:var(--gold);
+margin-top:10px;
 cursor:pointer;
-
 }
 
-.compress{
+.dimensions{
+display:flex;
+align-items:center;
+gap:9px;
+}
 
-background:linear-gradient(45deg,#2563eb,#7c3aed);
+.dimensions input{
+width:50%!important;
+min-width:0;
+}
 
+.dimensions span{color:var(--muted)}
+
+.action-row{
+display:flex;
+gap:12px;
+margin-top:22px;
+}
+
+.btn{
+border:0;
+border-radius:12px;
+padding:14px 20px;
+font-size:13px;
+font-weight:800;
+transition:.25s;
+}
+
+.btn:hover{
+transform:translateY(-2px);
+filter:brightness(1.12);
+}
+
+.btn:disabled{
+opacity:.45;
+cursor:not-allowed;
+transform:none;
+}
+
+.btn-gold{
+color:#17110a;
+background:linear-gradient(110deg,#d58b27,#ffc66e);
+box-shadow:0 8px 25px rgba(233,162,59,.15);
+}
+
+.btn-dark{
 color:white;
-
+background:rgba(255,255,255,.07);
+border:1px solid var(--border);
 }
 
-.download{
+.action-row .btn-gold{flex:1}
 
-background:#22c55e;
-
-color:white;
-
-display:none;
-
+.status{
+min-height:20px;
+text-align:center;
+margin-top:16px;
+font-size:12px;
+color:var(--muted);
 }
 
+.results-section{margin-top:38px}
+
+.results-heading{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+margin-bottom:18px;
+}
+
+.results-heading h2{
+font-family:'Outfit',sans-serif;
+font-size:20px;
+}
+
+.results-heading span{
+font-size:11px;
+color:var(--muted);
+}
+
+.file-list{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:17px;
+}
+
+.empty-state{
+border:1px dashed var(--border);
+border-radius:15px;
+padding:35px 15px;
+text-align:center;
+font-size:13px;
+color:var(--muted);
+}
+
+.file-card{
+min-width:0;
+overflow:hidden;
+border:1px solid var(--border);
+background:#14120f;
+border-radius:17px;
+}
+
+.file-head{
+padding:14px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+}
+
+.file-name{
+font-size:12px;
+font-weight:700;
+overflow:hidden;
+text-overflow:ellipsis;
+white-space:nowrap;
+}
+
+.file-badge{
+font-size:10px;
+padding:5px 9px;
+border-radius:20px;
+background:rgba(255,255,255,.07);
+color:var(--muted);
+white-space:nowrap;
+}
+
+.file-badge.done{
+background:rgba(86,214,155,.12);
+color:var(--green);
+}
+
+.file-badge.error{
+background:rgba(239,68,68,.13);
+color:#ff8b8b;
+}
+
+.preview-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+padding:0 12px;
+}
+
+.preview-box{min-width:0}
+
+.preview-box img{
+width:100%;
+height:150px;
+object-fit:contain;
+background:#090807;
+border:1px solid var(--border);
+border-radius:10px;
+}
+
+.preview-label{
+font-size:10px;
+color:var(--muted);
+margin:7px 0;
+}
+
+.stats{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:8px;
+padding:13px;
+}
+
+.stat{
+padding:10px;
+background:rgba(255,255,255,.035);
+border-radius:9px;
+min-width:0;
+}
+
+.stat small{
+display:block;
+color:var(--muted);
+font-size:10px;
+margin-bottom:5px;
+}
+
+.stat strong{
+font-size:12px;
+overflow-wrap:anywhere;
+}
+
+.saved{color:var(--green)}
+
+.card-actions{
+display:flex;
+gap:9px;
+padding:0 13px 14px;
+}
+
+.card-actions button{
+flex:1;
+padding:10px 7px;
+font-size:11px;
+}
+
+.benefits{
+max-width:1100px;
+margin:28px auto 0;
+padding:0 20px;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:13px;
+}
+
+.benefit{
+padding:17px;
+border:1px solid var(--border);
+border-radius:15px;
+background:rgba(20,18,15,.8);
+}
+
+.benefit-icon{font-size:21px;margin-bottom:9px}
+
+.benefit h3{
+font-family:'Outfit',sans-serif;
+font-size:13px;
+margin-bottom:5px;
+}
+
+.benefit p{
+font-size:11px;
+line-height:1.7;
+color:var(--muted);
+}
+
+.footer{
+text-align:center;
+max-width:850px;
+margin:45px auto 0;
+padding:0 20px 30px;
+color:#8e877e;
+font-size:11px;
+line-height:1.9;
+}
+
+.toast{
+position:fixed;
+bottom:25px;
+left:50%;
+transform:translateX(-50%);
+z-index:99;
+padding:13px 20px;
+background:#262016;
+border:1px solid rgba(233,162,59,.4);
+border-radius:12px;
+box-shadow:0 10px 40px #0009;
+font-size:12px;
+white-space:nowrap;
+animation:toastIn .25s ease;
+}
+
+@keyframes toastIn{
+from{opacity:0;transform:translate(-50%,12px)}
+to{opacity:1;transform:translate(-50%,0)}
+}
+
+@media(max-width:750px){
+.settings{grid-template-columns:1fr 1fr}
+.file-list{grid-template-columns:1fr}
+.benefits{grid-template-columns:1fr}
+}
+
+@media(max-width:520px){
+.navbar{padding:18px 15px}
+.logo{font-size:24px}
+.hero{margin:48px auto 30px}
+.hero h1{letter-spacing:-1.5px}
+.workspace{padding:14px;border-radius:18px}
+.upload-area{padding:38px 12px}
+.upload-area h2{font-size:19px}
+.settings{grid-template-columns:1fr}
+.action-row{flex-direction:column}
+.action-row button{width:100%}
+.preview-box img{height:120px}
+.results-heading h2{font-size:17px}
+}
 </style>
-
 </head>
 
 <body>
 
-<div class="container">
+<header class="navbar">
+  <div class="logo">Toolora<span>.</span></div>
+  <div class="nav-right">
+    <div class="nav-label">✦ FREE IMAGE TOOL</div>
+  </div>
+</header>
 
-<h1>🖼 Image Compressor</h1>
+<section class="hero">
+  <div class="hero-tag">✦ SMART IMAGE OPTIMIZATION</div>
+  <h1>Image <span>Compressor</span></h1>
+  <p>
+    Make your images lighter without compromising what matters.
+    Resize, optimize and download your images in seconds.
+  </p>
+</section>
 
-<p class="sub">
+<main class="main">
+<section class="workspace">
 
-Compress JPG, PNG & WEBP Images Without Losing Quality
+  <label class="upload-area" id="dropZone" for="imageInput">
+    <input type="file" id="imageInput"
+      accept="image/jpeg,image/png,image/webp" multiple>
 
-</p>
+    <div class="upload-icon">📷</div>
+    <h2>Drop your images here</h2>
+    <p>Drag and drop files or <strong>browse your device</strong></p>
+    <p style="margin-top:8px">Maximum file size: 30 MB per image</p>
 
-<label class="upload">
+    <div class="upload-formats">
+      <span class="format">JPG</span>
+      <span class="format">PNG</span>
+      <span class="format">WEBP</span>
+    </div>
+  </label>
 
-<input
-type="file"
-id="imageInput"
-accept="image/*">
+  <div class="settings-section">
+    <div class="section-title">Compression Settings</div>
 
-<div style="font-size:70px;">
-📤
-</div>
+    <div class="settings">
 
-<h2>
+      <div class="setting-card">
+        <div class="quality-head">
+          <label for="quality">Image Quality</label>
+          <span id="qualityValue">75%</span>
+        </div>
+        <input type="range" id="quality" min="10" max="100" value="75">
+        <small>Adjust the balance between file size and visual quality.</small>
+      </div>
 
-Choose Image
+      <div class="setting-card">
+        <label for="outputFormat">Output Format</label>
+        <select id="outputFormat">
+          <option value="original">Keep Original</option>
+          <option value="image/jpeg">JPG</option>
+          <option value="image/png">PNG</option>
+          <option value="image/webp">WEBP</option>
+        </select>
+        <small>PNG keeps transparency. JPG flattens transparent areas onto white.</small>
+      </div>
 
-</h2>
+      <div class="setting-card">
+        <label>Maximum Dimensions (px)</label>
+        <div class="dimensions">
+          <input type="number" id="maxWidth" min="1" max="20000" value="1920" placeholder="Width" aria-label="Maximum width">
+          <span>×</span>
+          <input type="number" id="maxHeight" min="1" max="20000" value="1920" placeholder="Height" aria-label="Maximum height">
+        </div>
+        <small>Leave both blank to keep original dimensions.</small>
+      </div>
 
-<p>
+    </div>
+  </div>
 
-Click here to upload your image
+  <div class="action-row">
+    <button class="btn btn-gold" id="compressAll">✦ Compress All Images</button>
+    <button class="btn btn-dark" id="clearAll">Clear All</button>
+  </div>
 
-</p>
+  <div class="status" id="status" role="status" aria-live="polite">
+    Select images to start compressing.
+  </div>
 
-</label>
+  <section class="results-section">
+    <div class="results-heading">
+      <h2>Processed Images</h2>
+      <span id="fileCount">0 images</span>
+    </div>
 
-<div
-class="previewArea"
-id="previewArea">
+    <div class="empty-state" id="emptyState">
+      Your uploaded images will appear here.
+    </div>
 
-<div class="previewCard">
+    <div class="file-list" id="fileList"></div>
+  </section>
 
-<h3>
+</section>
+</main>
 
-Original Image
+<section class="benefits">
+  <div class="benefit">
+    <div class="benefit-icon">🔒</div>
+    <h3>Private & Secure</h3>
+    <p>Your images are processed locally in your browser, not uploaded to our server.</p>
+  </div>
 
-</h3>
+  <div class="benefit">
+    <div class="benefit-icon">⚡</div>
+    <h3>Fast Processing</h3>
+    <p>Optimize your images directly on your device without waiting for server uploads.</p>
+  </div>
 
-<img id="originalImage">
+  <div class="benefit">
+    <div class="benefit-icon">✦</div>
+    <h3>Flexible Settings</h3>
+    <p>Choose output format, image quality and maximum dimensions.</p>
+  </div>
+</section>
 
-<p
-class="info"
-id="originalSize">
-
-</p>
-
-</div>
-
-<div class="previewCard">
-
-<h3>
-
-Compressed Image
-
-</h3>
-
-<img id="compressedImage">
-
-<p
-class="info"
-id="compressedSize">
-
-</p>
-
-</div>
-
-</div>
-
-<div class="buttons">
-
-<button
-class="compress"
-id="compressBtn">
-
-⚡ Compress Image
-
-</button>
-
-<button
-class="download"
-id="downloadBtn">
-
-⬇ Download
-
-</button>
-
-</div>
+<footer class="footer">
+  <p>Toolora Image Compressor — Free online image optimization.</p>
+  <p>© 2026 Toolora AI. All rights reserved.</p>
+</footer>
 
 <script>
+const imageInput = document.getElementById("imageInput");
+const dropZone = document.getElementById("dropZone");
+const quality = document.getElementById("quality");
+const qualityValue = document.getElementById("qualityValue");
+const outputFormat = document.getElementById("outputFormat");
+const maxWidth = document.getElementById("maxWidth");
+const maxHeight = document.getElementById("maxHeight");
+const compressAll = document.getElementById("compressAll");
+const clearAll = document.getElementById("clearAll");
+const fileList = document.getElementById("fileList");
+const emptyState = document.getElementById("emptyState");
+const fileCount = document.getElementById("fileCount");
+const statusBox = document.getElementById("status");
 
-const imageInput=document.getElementById("imageInput");
-const previewArea=document.getElementById("previewArea");
+let items = [];
+let nextId = 0;
+let busy = false;
+let toastTimer;
 
-const originalImage=document.getElementById("originalImage");
-const compressedImage=document.getElementById("compressedImage");
+function toast(message){
+  document.querySelector(".toast")?.remove();
+  const el = document.createElement("div");
+  el.className = "toast";
+  el.textContent = message;
+  document.body.appendChild(el);
 
-const originalSize=document.getElementById("originalSize");
-const compressedSize=document.getElementById("compressedSize");
-
-const compressBtn=document.getElementById("compressBtn");
-const downloadBtn=document.getElementById("downloadBtn");
-
-let compressedBlob;
-
-// ========= IMAGE UPLOAD =========
-
-imageInput.addEventListener("change",function(){
-
-const file=this.files[0];
-
-if(!file) return;
-
-previewArea.style.display="grid";
-
-originalImage.src=URL.createObjectURL(file);
-
-originalSize.innerHTML=
-"Size : "+(file.size/1024).toFixed(2)+" KB";
-
-});
-
-// ========= COMPRESS =========
-
-compressBtn.addEventListener("click",()=>{
-
-const file=imageInput.files[0];
-
-if(!file){
-
-alert("Please select an image.");
-
-return;
-
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.remove(),2500);
 }
 
-const img=new Image();
-
-img.onload=function(){
-
-const canvas=document.createElement("canvas");
-
-const ctx=canvas.getContext("2d");
-
-canvas.width=img.width;
-canvas.height=img.height;
-
-ctx.drawImage(img,0,0);
-
-canvas.toBlob(function(blob){
-
-compressedBlob=blob;
-
-compressedImage.src=URL.createObjectURL(blob);
-
-compressedSize.innerHTML=
-"Compressed : "+
-(blob.size/1024).toFixed(2)+
-" KB";
-
-downloadBtn.style.display="block";
-
-},"image/jpeg",0.6);
-
-};
-
-img.src=URL.createObjectURL(file);
-
-});
-
-
-// ========= DOWNLOAD =========
-
-downloadBtn.addEventListener("click",()=>{
-
-const link=document.createElement("a");
-
-link.href=URL.createObjectURL(compressedBlob);
-
-link.download="toolora-compressed.jpg";
-
-link.click();
-
-});
-
-  // ========= SUCCESS POPUP =========
-
-function showToast(message){
-
-const toast=document.createElement("div");
-
-toast.innerHTML=message;
-
-toast.style.position="fixed";
-toast.style.bottom="25px";
-toast.style.right="25px";
-toast.style.background="#22c55e";
-toast.style.color="#fff";
-toast.style.padding="15px 22px";
-toast.style.borderRadius="14px";
-toast.style.fontWeight="600";
-toast.style.boxShadow="0 10px 30px rgba(0,0,0,.35)";
-toast.style.zIndex="9999";
-
-document.body.appendChild(toast);
-
-setTimeout(()=>{
-
-toast.remove();
-
-},2000);
-
+function formatSize(bytes){
+  if(bytes < 1024) return bytes+" B";
+  if(bytes < 1048576) return (bytes/1024).toFixed(2)+" KB";
+  return (bytes/1048576).toFixed(2)+" MB";
 }
 
-// Download success
+function makePreview(label,src){
+  const box = document.createElement("div");
+  box.className = "preview-box";
 
-downloadBtn.addEventListener("click",()=>{
+  const title = document.createElement("div");
+  title.className = "preview-label";
+  title.textContent = label;
 
-showToast("✅ Image Download Started");
+  const img = document.createElement("img");
+  img.alt = label+" preview";
+  if(src) img.src = src;
 
+  box.append(title,img);
+  return box;
+}
+
+function makeStat(label,value,saved=false){
+  const box = document.createElement("div");
+  box.className = "stat";
+
+  const small = document.createElement("small");
+  small.textContent = label;
+
+  const strong = document.createElement("strong");
+  strong.textContent = value;
+  if(saved) strong.className = "saved";
+
+  box.append(small,strong);
+  return box;
+}
+
+function updateUI(){
+  fileList.innerHTML = "";
+  emptyState.style.display = items.length ? "none" : "block";
+
+  fileCount.textContent = items.length+" image"+(items.length===1?"":"s");
+
+  items.forEach(item=>{
+    const card = document.createElement("article");
+    card.className = "file-card";
+
+    const head = document.createElement("div");
+    head.className = "file-head";
+
+    const name = document.createElement("div");
+    name.className = "file-name";
+    name.textContent = item.file.name;
+    name.title = item.file.name;
+
+    const badge = document.createElement("span");
+    badge.className = "file-badge "+(item.error?"error":item.blob?"done":"");
+    badge.textContent = item.error?"Failed":item.blob?"Completed":"Waiting";
+
+    head.append(name,badge);
+
+    const previews = document.createElement("div");
+    previews.className = "preview-grid";
+    previews.append(
+      makePreview("Original",item.originalURL),
+      makePreview("Compressed",item.compressedURL)
+    );
+
+    const stats = document.createElement("div");
+    stats.className = "stats";
+
+    const saved = item.blob
+      ? (item.blob.size < item.file.size
+          ? ((1-item.blob.size/item.file.size)*100).toFixed(1)+"%"
+          : "No reduction")
+      : "—";
+
+    stats.append(
+      makeStat("Original size",formatSize(item.file.size)),
+      makeStat("Compressed size",item.blob?formatSize(item.blob.size):"—"),
+      makeStat("Space saved",saved,item.blob && item.blob.size<item.file.size),
+      makeStat("Output format",item.blob?item.blob.type.replace("image/","").toUpperCase():"—")
+    );
+
+    if(item.errorMessage){
+      const error = document.createElement("div");
+      error.style.cssText="padding:0 13px 12px;color:#ff8b8b;font-size:11px";
+      error.textContent=item.errorMessage;
+      card.append(head,previews,stats,error);
+    }else{
+      card.append(head,previews,stats);
+    }
+
+    const actions = document.createElement("div");
+    actions.className = "card-actions";
+
+    const download = document.createElement("button");
+    download.className = "btn btn-gold";
+    download.textContent = "↓ Download";
+    download.disabled = !item.blob;
+    download.addEventListener("click",()=>downloadItem(item));
+
+    const remove = document.createElement("button");
+    remove.className = "btn btn-dark";
+    remove.textContent = "Remove";
+    remove.addEventListener("click",()=>removeItem(item.id));
+
+    actions.append(download,remove);
+    card.append(actions);
+    fileList.appendChild(card);
+  });
+
+  compressAll.disabled = busy || !items.length;
+  clearAll.disabled = busy || !items.length;
+}
+
+function addFiles(files){
+  const allowed = ["image/jpeg","image/png","image/webp"];
+  let added = 0;
+
+  for(const file of files){
+    if(!allowed.includes(file.type)){
+      toast("Unsupported image: "+file.name);
+      continue;
+    }
+
+    if(file.size > 30*1024*1024){
+      toast("Image exceeds 30 MB: "+file.name);
+      continue;
+    }
+
+    const duplicate = items.some(item=>
+      item.file.name===file.name &&
+      item.file.size===file.size &&
+      item.file.lastModified===file.lastModified
+    );
+
+    if(duplicate) continue;
+
+    items.push({
+      id:++nextId,
+      file,
+      originalURL:URL.createObjectURL(file),
+      compressedURL:null,
+      blob:null,
+      error:false,
+      errorMessage:""
+    });
+
+    added++;
+  }
+
+  updateUI();
+
+  if(added){
+    statusBox.textContent=added+" image(s) added successfully.";
+  }
+}
+
+imageInput.addEventListener("change",()=>{
+  addFiles(imageInput.files);
+  imageInput.value="";
 });
 
-// ========= DRAG & DROP =========
-
-const upload=document.querySelector(".upload");
-
-upload.addEventListener("dragover",(e)=>{
-
-e.preventDefault();
-
-upload.style.borderColor="#22c55e";
-
+quality.addEventListener("input",()=>{
+  qualityValue.textContent=quality.value+"%";
 });
 
-upload.addEventListener("dragleave",()=>{
-
-upload.style.borderColor="#60a5fa";
-
+["dragenter","dragover"].forEach(event=>{
+  dropZone.addEventListener(event,e=>{
+    e.preventDefault();
+    dropZone.classList.add("dragging");
+  });
 });
 
-upload.addEventListener("drop",(e)=>{
-
-e.preventDefault();
-
-upload.style.borderColor="#60a5fa";
-
-imageInput.files=e.dataTransfer.files;
-
-imageInput.dispatchEvent(new Event("change"));
-
+["dragleave","drop"].forEach(event=>{
+  dropZone.addEventListener(event,e=>{
+    e.preventDefault();
+    dropZone.classList.remove("dragging");
+  });
 });
 
+dropZone.addEventListener("drop",e=>{
+  addFiles(e.dataTransfer.files);
+});
+
+function loadImage(url){
+  return new Promise((resolve,reject)=>{
+    const img = new Image();
+    img.onload=()=>resolve(img);
+    img.onerror=()=>reject(new Error("Could not read this image."));
+    img.src=url;
+  });
+}
+
+function encodeCanvas(canvas,type,q){
+  return new Promise((resolve,reject)=>{
+    canvas.toBlob(blob=>{
+      if(!blob){
+        reject(new Error("Image encoding failed."));
+        return;
+      }
+
+      if(blob.type!==type){
+        reject(new Error("This browser cannot create "+type+" images."));
+        return;
+      }
+
+      resolve(blob);
+    },type,q);
+  });
+}
+
+async function compressItem(item){
+  try{
+    item.error=false;
+    item.errorMessage="";
+
+    const img=await loadImage(item.originalURL);
+
+    const wText=maxWidth.value.trim();
+    const hText=maxHeight.value.trim();
+
+    const wLimit=wText===""?Infinity:Number(wText);
+    const hLimit=hText===""?Infinity:Number(hText);
+
+    if((wLimit!==Infinity && (!Number.isFinite(wLimit)||wLimit<1||wLimit>20000))||
+       (hLimit!==Infinity && (!Number.isFinite(hLimit)||hLimit<1||hLimit>20000))){
+      throw new Error("Enter valid dimensions between 1 and 20000.");
+    }
+
+    const scale=Math.min(
+      1,
+      wLimit/img.naturalWidth,
+      hLimit/img.naturalHeight
+    );
+
+    const width=Math.max(1,Math.round(img.naturalWidth*scale));
+    const height=Math.max(1,Math.round(img.naturalHeight*scale));
+
+    const canvas=document.createElement("canvas");
+    canvas.width=width;
+    canvas.height=height;
+
+    const ctx=canvas.getContext("2d");
+    if(!ctx) throw new Error("Canvas is unavailable.");
+
+    const type=outputFormat.value==="original"
+      ? item.file.type
+      : outputFormat.value;
+
+    if(type==="image/jpeg"){
+      ctx.fillStyle="#ffffff";
+      ctx.fillRect(0,0,width,height);
+    }
+
+    ctx.drawImage(img,0,0,width,height);
+
+    const blob=await encodeCanvas(canvas,type,Number(quality.value)/100);
+
+    if(item.compressedURL){
+      URL.revokeObjectURL(item.compressedURL);
+    }
+
+    item.blob=blob;
+    item.compressedURL=URL.createObjectURL(blob);
+
+    canvas.width=0;
+    canvas.height=0;
+
+  }catch(error){
+    item.blob=null;
+    item.error=true;
+    item.errorMessage=error.message;
+  }
+}
+
+async function runCompression(){
+  if(busy||!items.length) return;
+
+  busy=true;
+  compressAll.textContent="Compressing...";
+  updateUI();
+
+  const total=items.length;
+  let complete=0;
+
+  for(const item of items){
+    statusBox.textContent="Processing "+(complete+1)+" of "+total+" images...";
+    await compressItem(item);
+    complete++;
+    updateUI();
+  }
+
+  busy=false;
+  compressAll.textContent="✦ Compress All Images";
+
+  const failed=items.filter(item=>item.error).length;
+  const successful=total-failed;
+
+  statusBox.textContent=successful+" images completed"+(failed?", "+failed+" failed.":".");
+  toast(successful+" image(s) processed");
+  updateUI();
+}
+
+function downloadItem(item){
+  if(!item.blob) return;
+
+  const extensions={
+    "image/jpeg":"jpg",
+    "image/png":"png",
+    "image/webp":"webp"
+  };
+
+  const extension=extensions[item.blob.type];
+  const base=item.file.name.replace(/\.[^.]+$/,"");
+  const url=URL.createObjectURL(item.blob);
+
+  const link=document.createElement("a");
+  link.href=url;
+  link.download=base+"-toolora."+extension;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+  toast("Download started!");
+}
+
+function removeItem(id){
+  if(busy) return;
+
+  const item=items.find(x=>x.id===id);
+  if(!item) return;
+
+  URL.revokeObjectURL(item.originalURL);
+  if(item.compressedURL) URL.revokeObjectURL(item.compressedURL);
+
+  items=items.filter(x=>x.id!==id);
+  updateUI();
+  statusBox.textContent="Image removed.";
+}
+
+function clearItems(){
+  if(busy) return;
+
+  items.forEach(item=>{
+    URL.revokeObjectURL(item.originalURL);
+    if(item.compressedURL) URL.revokeObjectURL(item.compressedURL);
+  });
+
+  items=[];
+  imageInput.value="";
+  updateUI();
+  statusBox.textContent="All images cleared.";
+}
+
+compressAll.addEventListener("click",runCompression);
+clearAll.addEventListener("click",clearItems);
+
+window.addEventListener("beforeunload",()=>{
+  items.forEach(item=>{
+    URL.revokeObjectURL(item.originalURL);
+    if(item.compressedURL) URL.revokeObjectURL(item.compressedURL);
+  });
+});
+
+updateUI();
 </script>
 
 </body>
