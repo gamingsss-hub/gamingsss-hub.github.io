@@ -1,332 +1,1224 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a0a0a">
 
-<title>PDF Merger | Toolora</title>
+<title>Free PDF Merger Online | Combine PDF Files - Toolora AI</title>
+<meta name="description" content="Merge multiple PDF files into one PDF online for free with Toolora AI. Reorder, remove and combine PDF documents directly in your browser.">
+<meta name="keywords" content="PDF merger, merge PDF online, combine PDF files, join PDF, free PDF combiner, PDF merger tool">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://gamingsss-hub.github.io/pdf-merger.html">
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<meta property="og:title" content="Free PDF Merger Online | Toolora AI">
+<meta property="og:description" content="Combine multiple PDF files into one document with a free browser-based PDF merger.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gamingsss-hub.github.io/pdf-merger.html">
+<meta name="twitter:card" content="summary">
 
-<script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 
 <style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Poppins,sans-serif;
+:root{
+  --bg:#0a0a0a;
+  --panel:#171717;
+  --panel2:#202020;
+  --gold:#e8b85b;
+  --gold2:#ffdc96;
+  --text:#f5f1e8;
+  --muted:#aaa49a;
+  --border:rgba(255,255,255,.09);
+  --green:#65d6a0;
+  --red:#ff7777;
 }
+
+*{margin:0;padding:0;box-sizing:border-box}
 
 body{
-
-background:linear-gradient(135deg,#050816,#111827,#1e3a8a,#7c3aed);
-
-min-height:100vh;
-
-display:flex;
-justify-content:center;
-align-items:center;
-
-padding:20px;
-
-color:white;
-
+  min-height:100vh;
+  padding:20px 15px 50px;
+  font-family:'Poppins',sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(ellipse at 12% 4%,rgba(218,165,75,.13),transparent 34%),
+    radial-gradient(ellipse at 90% 20%,rgba(255,255,255,.035),transparent 30%),
+    var(--bg);
 }
 
-.container{
+button,input{font:inherit}
+button{cursor:pointer}
+a{color:var(--gold2);text-decoration:none}
+a:hover{text-decoration:underline}
 
-width:100%;
-max-width:900px;
+.page{max-width:1050px;margin:auto}
 
-background:rgba(255,255,255,.08);
-
-backdrop-filter:blur(18px);
-
-padding:35px;
-
-border-radius:30px;
-
-box-shadow:0 20px 60px rgba(0,0,0,.4);
-
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  border-bottom:1px solid var(--border);
+  padding:5px 0 18px;
 }
 
-h1{
-
-text-align:center;
-font-size:38px;
-margin-bottom:10px;
-
+.logo{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  color:white;
+  font-family:'Outfit',sans-serif;
+  font-size:23px;
+  font-weight:800;
 }
 
-.sub{
+.logo-icon{
+  height:42px;
+  width:42px;
+  display:grid;
+  place-items:center;
+  border-radius:13px;
+  color:#17120a;
+  background:linear-gradient(135deg,var(--gold2),#c68c2f);
+}
 
-text-align:center;
-color:#d1d5db;
-margin-bottom:30px;
+.logo span{color:var(--gold)}
+.home-link{font-size:12px;color:var(--muted)}
 
+.hero{text-align:center;padding:44px 0 25px}
+
+.eyebrow{
+  display:inline-block;
+  padding:7px 13px;
+  border:1px solid rgba(233,185,91,.25);
+  background:rgba(233,185,91,.07);
+  color:var(--gold2);
+  border-radius:50px;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:2px;
+  margin-bottom:15px;
+}
+
+h1,h2,h3{font-family:'Outfit',sans-serif}
+
+.hero h1{
+  font-size:clamp(32px,5vw,48px);
+  line-height:1.12;
+  letter-spacing:-1px;
+}
+
+.gold{color:var(--gold2)}
+
+.hero p{
+  max-width:660px;
+  margin:14px auto 0;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+}
+
+.workspace{
+  display:grid;
+  grid-template-columns:minmax(0,1.2fr) minmax(270px,.8fr);
+  gap:20px;
+  align-items:start;
+  margin-top:15px;
+}
+
+.card{
+  background:linear-gradient(145deg,#1d1d1d,#121212);
+  border:1px solid var(--border);
+  border-radius:19px;
+  padding:22px;
+  box-shadow:0 20px 60px rgba(0,0,0,.23);
+}
+
+.card-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:18px;
+}
+
+.card-heading h2{font-size:19px}
+.card-heading i{color:var(--gold)}
+
+.local-badge{
+  color:#8ce9b8;
+  background:rgba(34,197,94,.09);
+  border:1px solid rgba(34,197,94,.18);
+  padding:7px 10px;
+  border-radius:30px;
+  font-size:9px;
+  font-weight:700;
+  white-space:nowrap;
 }
 
 .upload{
-
-border:3px dashed #60a5fa;
-
-padding:45px;
-
-border-radius:25px;
-
-text-align:center;
-
-cursor:pointer;
-
-transition:.3s;
-
+  display:block;
+  padding:32px 18px;
+  text-align:center;
+  border:2px dashed rgba(233,185,91,.4);
+  border-radius:16px;
+  background:rgba(233,185,91,.035);
+  cursor:pointer;
+  transition:.2s;
 }
 
-.upload:hover{
-
-background:rgba(255,255,255,.05);
-
+.upload:hover,.upload.dragover{
+  border-color:var(--gold2);
+  background:rgba(233,185,91,.09);
 }
 
-input[type=file]{
-
-display:none;
-
+.upload-icon{
+  font-size:38px;
+  color:var(--gold2);
+  margin-bottom:12px;
 }
 
-#fileList{
+.upload h3{font-size:17px;margin-bottom:6px}
+.upload p{font-size:11px;color:var(--muted);line-height:1.8}
+.upload input{display:none}
 
-margin-top:25px;
-
-background:#111827;
-
-padding:20px;
-
-border-radius:18px;
-
-line-height:2;
-
-display:none;
-
+.upload-note{
+  margin-top:11px;
+  color:var(--muted);
+  font-size:10px;
+  text-align:center;
 }
 
-button{
-
-width:100%;
-
-margin-top:25px;
-
-padding:18px;
-
-border:none;
-
-border-radius:18px;
-
-background:linear-gradient(45deg,#2563eb,#7c3aed);
-
-color:white;
-
-font-size:17px;
-
-font-weight:700;
-
-cursor:pointer;
-
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+  margin-top:18px;
 }
 
+.stat{
+  padding:13px 8px;
+  text-align:center;
+  background:#101010;
+  border:1px solid var(--border);
+  border-radius:11px;
+}
+
+.stat strong{
+  display:block;
+  color:var(--gold2);
+  font-family:'Outfit',sans-serif;
+  font-size:21px;
+}
+
+.stat span{
+  color:var(--muted);
+  font-size:9px;
+}
+
+.file-section{margin-top:22px}
+
+.file-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:12px;
+}
+
+.file-header h3{font-size:14px}
+
+.text-btn{
+  border:0;
+  background:transparent;
+  color:var(--red);
+  font-size:10px;
+  font-weight:600;
+}
+
+.file-list{
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+}
+
+.empty-state{
+  padding:24px 12px;
+  text-align:center;
+  color:var(--muted);
+  border:1px dashed var(--border);
+  border-radius:12px;
+  font-size:11px;
+}
+
+.file-item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px;
+  background:#101010;
+  border:1px solid var(--border);
+  border-radius:12px;
+  min-width:0;
+}
+
+.file-number{
+  width:27px;
+  height:27px;
+  display:grid;
+  place-items:center;
+  background:rgba(233,185,91,.1);
+  color:var(--gold2);
+  border-radius:8px;
+  font-size:10px;
+  font-weight:700;
+  flex-shrink:0;
+}
+
+.pdf-icon{
+  width:36px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  border-radius:9px;
+  background:rgba(255,100,100,.09);
+  color:#ff9999;
+  flex-shrink:0;
+}
+
+.file-info{
+  flex:1;
+  min-width:0;
+}
+
+.file-name{
+  color:#f1e9d8;
+  font-size:11px;
+  font-weight:600;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.file-meta{
+  color:var(--muted);
+  font-size:9px;
+  margin-top:4px;
+}
+
+.file-actions{
+  display:flex;
+  gap:5px;
+  flex-shrink:0;
+}
+
+.small-icon{
+  width:31px;
+  height:31px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:#242424;
+  color:#ddd;
+  font-size:10px;
+}
+
+.small-icon:hover{
+  border-color:var(--gold);
+  color:var(--gold2);
+}
+
+.small-icon.remove:hover{
+  border-color:var(--red);
+  color:var(--red);
+}
+
+.settings{margin-top:22px}
+
+.field-label{
+  display:block;
+  font-size:12px;
+  font-weight:600;
+  margin-bottom:9px;
+}
+
+.text-input{
+  width:100%;
+  background:#101010;
+  color:white;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px;
+  outline:none;
+  font-size:12px;
+}
+
+.text-input:focus{border-color:var(--gold)}
+
+.primary-btn,.secondary-btn{
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:9px;
+  padding:13px 16px;
+  border-radius:11px;
+  font-size:12px;
+  font-weight:700;
+  transition:.2s;
+}
+
+.primary-btn{
+  width:100%;
+  border:0;
+  color:#17120a;
+  background:linear-gradient(135deg,var(--gold2),#d59b3b);
+  box-shadow:0 7px 20px rgba(233,185,91,.12);
+  margin-top:20px;
+}
+
+.primary-btn:hover,.secondary-btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.primary-btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+.secondary-btn{
+  border:1px solid var(--border);
+  background:#262626;
+  color:white;
+}
+
+.secondary-btn.gold-outline{
+  color:var(--gold2);
+  border-color:rgba(233,185,91,.3);
+  background:transparent;
+}
+
+.progress-area{margin-top:18px;display:none}
+.progress-area.show{display:block}
+
+.progress-heading{
+  display:flex;
+  justify-content:space-between;
+  font-size:10px;
+  color:var(--muted);
+  margin-bottom:8px;
+}
+
+.progress-track{
+  height:7px;
+  background:#303030;
+  border-radius:30px;
+  overflow:hidden;
+}
+
+.progress-fill{
+  width:0;
+  height:100%;
+  background:var(--gold);
+  transition:width .2s;
+}
+
+.status{
+  display:none;
+  margin-top:14px;
+  padding:11px 13px;
+  border-radius:10px;
+  font-size:11px;
+  line-height:1.7;
+}
+
+.status.show{display:block}
+.status.success{background:rgba(101,214,160,.09);color:#8ce9b8}
+.status.error{background:rgba(255,119,119,.09);color:#ff9999}
+.status.info{background:rgba(233,185,91,.09);color:var(--gold2)}
+
+.result-card{position:sticky;top:18px}
+
+.result-preview{
+  min-height:210px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:12px;
+  background:#101010;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:15px;
+  text-align:center;
+}
+
+.result-preview i{font-size:45px;color:var(--gold2)}
+.result-preview h3{font-size:15px}
+.result-preview p{font-size:10px;color:var(--muted);line-height:1.7}
+
+.preview-frame{
+  width:100%;
+  height:250px;
+  border:1px solid var(--border);
+  border-radius:11px;
+  overflow:hidden;
+  background:#fff;
+  display:none;
+}
+
+.preview-frame.show{display:block}
+.preview-frame iframe{width:100%;height:100%;border:0}
+
+.result-actions{
+  display:none;
+  gap:8px;
+  margin-top:12px;
+}
+
+.result-actions.show{display:flex}
+.result-actions button{flex:1}
+
+.result-note{
+  margin-top:14px;
+  padding:13px;
+  background:rgba(233,185,91,.05);
+  border:1px solid rgba(233,185,91,.12);
+  border-radius:11px;
+  color:#d4c5a7;
+  font-size:10px;
+  line-height:1.8;
+}
+
+.info-section{max-width:950px;margin:42px auto 0}
+
+.info-card{
+  background:#151515;
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:24px;
+  margin-bottom:17px;
+}
+
+.info-card h2{
+  color:var(--gold2);
+  font-size:21px;
+  margin-bottom:12px;
+}
+
+.info-card h3{font-size:15px;margin:20px 0 8px}
+.info-card p,.info-card li{color:var(--muted);font-size:12px;line-height:1.9}
+.info-card ul{padding-left:20px}
+
+.faq-item{padding:14px 0;border-bottom:1px solid var(--border)}
+.faq-item:last-child{border:0}
+.faq-item h3{color:var(--gold2);margin:0 0 7px}
+
+.related{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin-top:14px;
+}
+
+.related a{
+  display:block;
+  padding:14px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:rgba(233,185,91,.045);
+}
+
+.related strong{display:block;color:white;font-size:12px}
+.related small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+
+footer{
+  text-align:center;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+  padding-top:22px;
+  margin:35px auto 0;
+  font-size:11px;
+  line-height:2;
+}
+
+.footer-links{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:16px;
+  margin-bottom:12px;
+}
+
+.footer-links a{color:#c4bba9}
+
+@media(max-width:850px){
+  .workspace{grid-template-columns:1fr}
+  .result-card{position:static}
+}
+
+@media(max-width:520px){
+  body{padding:15px 11px 35px}
+  .hero{padding-top:35px}
+  .card{padding:16px}
+  .stats{gap:6px}
+  .stat strong{font-size:18px}
+  .file-item{gap:7px;padding:9px}
+  .file-actions{gap:3px}
+  .small-icon{width:28px;height:29px}
+  .related{grid-template-columns:1fr}
+  .logo{font-size:19px}
+  .card-heading h2{font-size:17px}
+}
 </style>
-
 </head>
 
 <body>
-
-<div class="container">
-
-<h1>📄 PDF Merger</h1>
-
-<p class="sub">
-
-Merge Multiple PDF Files into One PDF
-
-</p>
-
-<label class="upload">
-
-<input
-type="file"
-id="pdfInput"
-accept=".pdf"
-multiple>
-
-<div style="font-size:70px;">📤</div>
-
-<h2>Select PDF Files</h2>
-
-<p>Choose two or more PDF files</p>
-
-</label>
-
-<div id="fileList"></div>
-
-<button id="mergeBtn">
-
-📄 Merge PDFs
-
-</button>
-
-<script>
-
-const pdfInput=document.getElementById("pdfInput");
-
-const fileList=document.getElementById("fileList");
-
-const mergeBtn=document.getElementById("mergeBtn");
-
-let files=[];
-
-// ========= Upload PDFs =========
-
-pdfInput.addEventListener("change",()=>{
-
-files=[...pdfInput.files];
-
-fileList.style.display="block";
-
-fileList.innerHTML="<b>Selected Files</b><br><br>";
-
-files.forEach((file,index)=>{
-
-fileList.innerHTML+=
-
-(index+1)+". "+file.name+"<br>";
-
-});
-
-});
-
-// ========= Merge PDFs =========
-
-mergeBtn.addEventListener("click",async()=>{
-
-if(files.length<2){
-
-alert("Please select at least 2 PDF files.");
-
-return;
-
-}
-
-const mergedPdf=await PDFLib.PDFDocument.create();
-
-for(const file of files){
-
-const bytes=await file.arrayBuffer();
-
-const pdf=await PDFLib.PDFDocument.load(bytes);
-
-const pages=await mergedPdf.copyPages(
-
-pdf,
-
-pdf.getPageIndices()
-
-);
-
-pages.forEach(page=>mergedPdf.addPage(page));
-
-}
-
-const mergedBytes=await mergedPdf.save();
-
-const blob=new Blob(
-
-[mergedBytes],
-
-{type:"application/pdf"}
-
-);
-
-const url=URL.createObjectURL(blob);
-
-const link=document.createElement("a");
-
-link.href=url;
-
-link.download="toolora-merged.pdf";
-
-link.click();
-
-showToast("✅ PDF Merged Successfully");
-
-});
-
-// ========= Toast =========
-
-function showToast(message){
-
-const toast=document.createElement("div");
-
-toast.innerHTML=message;
-
-toast.style.position="fixed";
-toast.style.bottom="20px";
-toast.style.right="20px";
-toast.style.background="#22c55e";
-toast.style.color="#fff";
-toast.style.padding="15px 22px";
-toast.style.borderRadius="14px";
-toast.style.fontWeight="700";
-toast.style.boxShadow="0 10px 30px rgba(0,0,0,.35)";
-toast.style.zIndex="9999";
-
-document.body.appendChild(toast);
-
-setTimeout(()=>{
-
-toast.remove();
-
-},2000);
-
-}
-
-// ========= Drag & Drop =========
-
-const upload=document.querySelector(".upload");
-
-upload.addEventListener("dragover",(e)=>{
-
-e.preventDefault();
-
-upload.style.borderColor="#22c55e";
-
-});
-
-upload.addEventListener("dragleave",()=>{
-
-upload.style.borderColor="#60a5fa";
-
-});
-
-upload.addEventListener("drop",(e)=>{
-
-e.preventDefault();
-
-upload.style.borderColor="#60a5fa";
-
-pdfInput.files=e.dataTransfer.files;
-
-pdfInput.dispatchEvent(new Event("change"));
-
-});
-
-</script>
+<div class="page">
+
+<header class="topbar">
+  <a href="index.html" class="logo">
+    <div class="logo-icon"><i class="fa-solid fa-file-pdf"></i></div>
+    <div>TOOLORA<span> AI</span></div>
+  </a>
+  <a href="index.html" class="home-link">← Back to Home</a>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="eyebrow">FREE PDF UTILITY</div>
+  <h1>PDF <span class="gold">Merger</span></h1>
+  <p>Combine multiple PDF documents into one organized file. Add, reorder and remove files before merging — all directly in your browser.</p>
+</section>
+
+<section class="workspace">
+
+  <div class="card">
+    <div class="card-heading">
+      <h2><i class="fa-solid fa-layer-group"></i> Merge Your PDFs</h2>
+      <span class="local-badge"><i class="fa-solid fa-shield-halved"></i> LOCAL PROCESSING</span>
+    </div>
+
+    <label class="upload" id="uploadArea" for="pdfInput">
+      <input type="file" id="pdfInput" accept=".pdf,application/pdf" multiple>
+      <div class="upload-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+      <h3>Drop PDF files here</h3>
+      <p>or click to browse your device</p>
+      <p>Choose two or more PDF files</p>
+    </label>
+
+    <p class="upload-note">PDF files only · Maximum 25 files · 50 MB per file</p>
+
+    <div class="stats">
+      <div class="stat">
+        <strong id="fileCount">0</strong>
+        <span>PDF FILES</span>
+      </div>
+      <div class="stat">
+        <strong id="totalSize">0 MB</strong>
+        <span>TOTAL SIZE</span>
+      </div>
+      <div class="stat">
+        <strong id="totalPages">0</strong>
+        <span>TOTAL PAGES</span>
+      </div>
+    </div>
+
+    <div class="file-section">
+      <div class="file-header">
+        <h3><i class="fa-solid fa-list"></i> Selected Files</h3>
+        <button type="button" class="text-btn" id="clearAll">Clear All</button>
+      </div>
+
+      <div class="file-list" id="fileList">
+        <div class="empty-state">
+          <i class="fa-regular fa-file-pdf" style="font-size:25px;margin-bottom:9px"></i>
+          <p>No PDF files selected yet.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings">
+      <label class="field-label" for="outputName">Output PDF Name</label>
+      <input class="text-input" id="outputName" type="text" value="toolora-merged" maxlength="80" placeholder="Enter output filename">
+    </div>
+
+    <button class="primary-btn" id="mergeBtn" type="button" disabled>
+      <i class="fa-solid fa-object-group"></i> Merge PDF Files
+    </button>
+
+    <div class="progress-area" id="progressArea">
+      <div class="progress-heading">
+        <span id="progressText">Preparing PDFs...</span>
+        <span id="progressPercent">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+  </div>
+
+  <aside class="card result-card">
+    <div class="card-heading">
+      <h2><i class="fa-solid fa-file-circle-check"></i> Merged PDF</h2>
+    </div>
+
+    <div class="result-preview" id="emptyPreview">
+      <i class="fa-solid fa-file-pdf"></i>
+      <h3>Your PDF will appear here</h3>
+      <p>Select at least two PDFs and click Merge PDF Files to create your document.</p>
+    </div>
+
+    <div class="preview-frame" id="previewFrame">
+      <iframe id="previewPdf" title="Merged PDF preview"></iframe>
+    </div>
+
+    <div class="result-actions" id="resultActions">
+      <button type="button" class="primary-btn" style="margin:0" id="downloadBtn">
+        <i class="fa-solid fa-download"></i> Download
+      </button>
+      <button type="button" class="secondary-btn" id="openBtn">
+        <i class="fa-solid fa-up-right-from-square"></i> Open
+      </button>
+    </div>
+
+    <div class="result-note">
+      <i class="fa-solid fa-circle-info"></i>
+      <strong>Privacy note:</strong> Your selected PDFs are processed in this browser. They are not uploaded to a Toolora server. The PDF library is loaded from a third-party CDN.
+    </div>
+  </aside>
+
+</section>
+
+<section class="info-section">
+
+  <article class="info-card">
+    <h2>What Is a PDF Merger?</h2>
+    <p>A PDF merger is an online utility that combines multiple PDF documents into a single file. It is useful when you want to organize reports, notes, assignments, forms or other documents in one place.</p>
+
+    <h3>Toolora PDF Merger Features</h3>
+    <ul>
+      <li>Combine multiple PDF documents into one file.</li>
+      <li>Reorder files before merging.</li>
+      <li>Remove individual files or clear the complete list.</li>
+      <li>View selected file sizes and total page count.</li>
+      <li>Choose a custom output filename.</li>
+      <li>Preview the merged PDF before downloading.</li>
+      <li>Process documents locally in your browser.</li>
+    </ul>
+  </article>
+
+  <article class="info-card">
+    <h2>How to Merge PDF Files Online</h2>
+    <ul>
+      <li>Click the upload area or drag PDF files into it.</li>
+      <li>Check the selected file list.</li>
+      <li>Use the arrow buttons to change the document order.</li>
+      <li>Remove any file you do not want to include.</li>
+      <li>Enter a name for your merged PDF.</li>
+      <li>Click Merge PDF Files.</li>
+      <li>Preview and download your combined document.</li>
+    </ul>
+  </article>
+
+  <article class="info-card">
+    <h2>Why Combine PDF Documents?</h2>
+    <p>Combining PDFs can make document management easier. Instead of sharing multiple separate files, you can organize related pages into a single document. This can be useful for school projects, work reports, scanned documents and personal records.</p>
+  </article>
+
+  <article class="info-card">
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+      <h3>1. Is Toolora PDF Merger free?</h3>
+      <p>Yes. You can use this browser-based PDF merger without a payment.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>2. Can I merge more than two PDF files?</h3>
+      <p>Yes. You can select multiple PDF files, subject to the per-file and file-count limits shown on this page.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>3. Can I change the order of PDF files?</h3>
+      <p>Yes. Use the up and down arrow buttons beside each file to set the order before merging.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>4. Are my PDFs uploaded to a server?</h3>
+      <p>No. The merging operation runs in your browser. The PDF library itself is loaded from a third-party CDN.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>5. Can I preview the merged PDF?</h3>
+      <p>Yes. A preview appears after the merge operation completes. You can also download the resulting file.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>6. Does merging reduce PDF file size?</h3>
+      <p>Not necessarily. This tool combines PDF pages; it is not a dedicated PDF compression tool.</p>
+    </div>
+  </article>
+
+  <article class="info-card">
+    <h2>Explore More Toolora AI Tools</h2>
+    <p>Discover other useful PDF and productivity utilities.</p>
+    <div class="related">
+      <a href="image-to-pdf.html">
+        <strong><i class="fa-solid fa-file-pdf"></i> Image to PDF</strong>
+        <small>Convert images into a PDF document.</small>
+      </a>
+      <a href="image-compressor.html">
+        <strong><i class="fa-solid fa-compress"></i> Image Compressor</strong>
+        <small>Reduce image file sizes.</small>
+      </a>
+      <a href="password-generator.html">
+        <strong><i class="fa-solid fa-key"></i> Password Generator</strong>
+        <small>Create random passwords.</small>
+      </a>
+      <a href="index.html">
+        <strong><i class="fa-solid fa-toolbox"></i> All Tools</strong>
+        <small>Explore the Toolora AI collection.</small>
+      </a>
+    </div>
+  </article>
+
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  © 2026 Toolora AI · PDF Merger
+</footer>
 
 </div>
 
-</body>
+<script>
+"use strict";
 
+const MAX_FILES = 25;
+const MAX_FILE_SIZE = 50 * 1024 * 1024;
+const MAX_TOTAL_SIZE = 150 * 1024 * 1024;
+
+const pdfInput = document.getElementById("pdfInput");
+const uploadArea = document.getElementById("uploadArea");
+const fileList = document.getElementById("fileList");
+const mergeBtn = document.getElementById("mergeBtn");
+const statusBox = document.getElementById("status");
+const progressArea = document.getElementById("progressArea");
+const progressFill = document.getElementById("progressFill");
+const progressText = document.getElementById("progressText");
+const progressPercent = document.getElementById("progressPercent");
+
+let files = [];
+let mergedBlob = null;
+let mergedUrl = null;
+let isMerging = false;
+let currentJob = 0;
+
+function formatSize(bytes) {
+  if (bytes < 1024 * 1024) {
+    return (bytes / 1024).toFixed(1) + " KB";
+  }
+  return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+}
+
+function showStatus(message, type = "info") {
+  statusBox.textContent = message;
+  statusBox.className = "status show " + type;
+}
+
+function hideStatus() {
+  statusBox.textContent = "";
+  statusBox.className = "status";
+}
+
+function setProgress(percent, text) {
+  progressArea.classList.add("show");
+  progressFill.style.width = percent + "%";
+  progressPercent.textContent = percent + "%";
+  progressText.textContent = text;
+}
+
+function resetResult() {
+  currentJob++;
+
+  if (mergedUrl) {
+    URL.revokeObjectURL(mergedUrl);
+    mergedUrl = null;
+  }
+
+  mergedBlob = null;
+
+  document.getElementById("previewPdf").removeAttribute("src");
+  document.getElementById("previewFrame").classList.remove("show");
+  document.getElementById("emptyPreview").style.display = "flex";
+  document.getElementById("resultActions").classList.remove("show");
+}
+
+function updateStats() {
+  const totalSize = files.reduce((sum, item) => sum + item.file.size, 0);
+  const totalPages = files.reduce((sum, item) => sum + (item.pages || 0), 0);
+
+  document.getElementById("fileCount").textContent = files.length;
+  document.getElementById("totalSize").textContent = formatSize(totalSize);
+  document.getElementById("totalPages").textContent = totalPages;
+  mergeBtn.disabled = files.length < 2 || isMerging;
+}
+
+function renderFiles() {
+  fileList.innerHTML = "";
+
+  if (!files.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty-state";
+    empty.innerHTML = '<i class="fa-regular fa-file-pdf" style="font-size:25px;margin-bottom:9px"></i><p>No PDF files selected yet.</p>';
+    fileList.appendChild(empty);
+    updateStats();
+    return;
+  }
+
+  files.forEach((item, index) => {
+    const row = document.createElement("div");
+    row.className = "file-item";
+
+    const number = document.createElement("div");
+    number.className = "file-number";
+    number.textContent = index + 1;
+
+    const icon = document.createElement("div");
+    icon.className = "pdf-icon";
+    icon.innerHTML = '<i class="fa-solid fa-file-pdf"></i>';
+
+    const info = document.createElement("div");
+    info.className = "file-info";
+
+    const name = document.createElement("div");
+    name.className = "file-name";
+    name.textContent = item.file.name;
+    name.title = item.file.name;
+
+    const meta = document.createElement("div");
+    meta.className = "file-meta";
+    meta.textContent = formatSize(item.file.size) + " · " +
+      (item.pages === null ? "Pages not checked" : item.pages + " pages");
+
+    info.append(name, meta);
+
+    const actions = document.createElement("div");
+    actions.className = "file-actions";
+
+    const up = document.createElement("button");
+    up.type = "button";
+    up.className = "small-icon";
+    up.title = "Move up";
+    up.setAttribute("aria-label", "Move " + item.file.name + " up");
+    up.innerHTML = '<i class="fa-solid fa-arrow-up"></i>';
+    up.disabled = index === 0;
+    up.addEventListener("click", () => moveFile(index, -1));
+
+    const down = document.createElement("button");
+    down.type = "button";
+    down.className = "small-icon";
+    down.title = "Move down";
+    down.setAttribute("aria-label", "Move " + item.file.name + " down");
+    down.innerHTML = '<i class="fa-solid fa-arrow-down"></i>';
+    down.disabled = index === files.length - 1;
+    down.addEventListener("click", () => moveFile(index, 1));
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "small-icon remove";
+    remove.title = "Remove file";
+    remove.setAttribute("aria-label", "Remove " + item.file.name);
+    remove.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+    remove.addEventListener("click", () => removeFile(index));
+
+    actions.append(up, down, remove);
+    row.append(number, icon, info, actions);
+    fileList.appendChild(row);
+  });
+
+  updateStats();
+}
+
+function moveFile(index, direction) {
+  const newIndex = index + direction;
+
+  if (newIndex < 0 || newIndex >= files.length) return;
+
+  [files[index], files[newIndex]] = [files[newIndex], files[index]];
+
+  resetResult();
+  hideStatus();
+  renderFiles();
+}
+
+function removeFile(index) {
+  files.splice(index, 1);
+  resetResult();
+  hideStatus();
+  renderFiles();
+}
+
+function clearFiles() {
+  files = [];
+  resetResult();
+  hideStatus();
+  progressArea.classList.remove("show");
+  renderFiles();
+  pdfInput.value = "";
+}
+
+async function inspectPdf(file) {
+  const bytes = await file.arrayBuffer();
+
+  const document = await PDFLib.PDFDocument.load(bytes, {
+    updateMetadata: false
+  });
+
+  return document.getPageCount();
+}
+
+async function addFiles(fileCollection) {
+  if (isMerging) return;
+
+  hideStatus();
+
+  const incoming = Array.from(fileCollection || []);
+  let added = 0;
+  let rejected = 0;
+
+  for (const file of incoming) {
+    if (files.length >= MAX_FILES) {
+      rejected++;
+      continue;
+    }
+
+    const looksLikePdf =
+      file.type === "application/pdf" ||
+      file.name.toLowerCase().endsWith(".pdf");
+
+    if (!looksLikePdf) {
+      rejected++;
+      continue;
+    }
+
+    if (file.size <= 0 || file.size > MAX_FILE_SIZE) {
+      rejected++;
+      continue;
+    }
+
+    const totalSize = files.reduce((sum, item) => sum + item.file.size, 0);
+
+    if (totalSize + file.size > MAX_TOTAL_SIZE) {
+      rejected++;
+      continue;
+    }
+
+    const duplicate = files.some(item =>
+      item.file.name === file.name &&
+      item.file.size === file.size &&
+      item.file.lastModified === file.lastModified
+    );
+
+    if (duplicate) {
+      rejected++;
+      continue;
+    }
+
+    const item = { file, pages: null };
+    files.push(item);
+    added++;
+
+    renderFiles();
+
+    try {
+      item.pages = await inspectPdf(file);
+    } catch (error) {
+      files = files.filter(existing => existing !== item);
+      added--;
+      rejected++;
+    }
+
+    renderFiles();
+  }
+
+  if (added > 0 && rejected === 0) {
+    showStatus(added + " PDF file(s) added successfully.", "success");
+  } else if (added > 0) {
+    showStatus(added + " PDF file(s) added. " + rejected + " file(s) were skipped because they were invalid, duplicated or over the limits.", "info");
+  } else if (rejected > 0) {
+    showStatus("No files were added. Check that your files are valid PDFs and within the upload limits.", "error");
+  }
+}
+
+function getOutputName() {
+  let name = document.getElementById("outputName").value.trim();
+
+  name = name.replace(/\.pdf$/i, "");
+  name = name.replace(/[<>:"/\\|?*\x00-\x1F]/g, "-").trim();
+
+  if (!name) name = "toolora-merged";
+
+  return name.slice(0, 80) + ".pdf";
+}
+
+async function mergePdfs() {
+  if (isMerging) return;
+
+  if (!window.PDFLib) {
+    showStatus("PDF library could not load. Check your internet connection and refresh the page.", "error");
+    return;
+  }
+
+  if (files.length < 2) {
+    showStatus("Please select at least two valid PDF files.", "error");
+    return;
+  }
+
+  isMerging = true;
+  const jobId = ++currentJob;
+
+  mergeBtn.disabled = true;
+  mergeBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Merging PDFs...';
+  hideStatus();
+  resetResult();
+
+  try {
+    const mergedPdf = await PDFLib.PDFDocument.create();
+
+    for (let i = 0; i < files.length; i++) {
+      if (jobId !== currentJob) return;
+
+      const item = files[i];
+      setProgress(
+        Math.round((i / files.length) * 90),
+        "Processing " + item.file.name
+      );
+
+      const bytes = await item.file.arrayBuffer();
+
+      const sourcePdf = await PDFLib.PDFDocument.load(bytes, {
+        updateMetadata: false
+      });
+
+      const copiedPages = await mergedPdf.copyPages(
+        sourcePdf,
+        sourcePdf.getPageIndices()
+      );
+
+      copiedPages.forEach(page => mergedPdf.addPage(page));
+
+      await new Promise(resolve => setTimeout(resolve, 0));
+    }
+
+    if (jobId !== currentJob) return;
+
+    setProgress(95, "Creating final PDF...");
+
+    const mergedBytes = await mergedPdf.save();
+
+    if (jobId !== currentJob) return;
+
+    mergedBlob = new Blob([mergedBytes], { type: "application/pdf" });
+    mergedUrl = URL.createObjectURL(mergedBlob);
+
+    document.getElementById("emptyPreview").style.display = "none";
+    document.getElementById("previewFrame").classList.add("show");
+    document.getElementById("previewPdf").src = mergedUrl;
+    document.getElementById("resultActions").classList.add("show");
+
+    setProgress(100, "PDF merge completed");
+
+    showStatus(
+      "Success! " + files.length + " PDFs were combined into one document.",
+      "success"
+    );
+
+  } catch (error) {
+    console.error("PDF merge error:", error);
+
+    showStatus(
+      "Unable to merge these PDFs. One file may be damaged, encrypted or unsupported. Try opening the files individually first.",
+      "error"
+    );
+
+    progressArea.classList.remove("show");
+
+  } finally {
+    if (jobId === currentJob) {
+      isMerging = false;
+      mergeBtn.disabled = files.length < 2;
+      mergeBtn.innerHTML = '<i class="fa-solid fa-object-group"></i> Merge PDF Files';
+    }
+  }
+}
+
+function downloadMergedPdf() {
+  if (!mergedBlob || !mergedUrl) {
+    showStatus("Please merge your PDF files first.", "error");
+    return;
+  }
+
+  const link = document.createElement("a");
+  link.href = mergedUrl;
+  link.download = getOutputName();
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  showStatus("Your merged PDF download has started.", "success");
+}
+
+function openMergedPdf() {
+  if (!mergedUrl) return;
+  window.open(mergedUrl, "_blank", "noopener");
+}
+
+pdfInput.addEventListener("change", async () => {
+  await addFiles(pdfInput.files);
+  pdfInput.value = "";
+});
+
+uploadArea.addEventListener("dragover", event => {
+  event.preventDefault();
+  uploadArea.classList.add("dragover");
+});
+
+uploadArea.addEventListener("dragleave", () => {
+  uploadArea.classList.remove("dragover");
+});
+
+uploadArea.addEventListener("drop", async event => {
+  event.preventDefault();
+  uploadArea.classList.remove("dragover");
+
+  await addFiles(event.dataTransfer.files);
+});
+
+document.getElementById("clearAll").addEventListener("click", () => {
+  if (isMerging) return;
+  clearFiles();
+});
+
+mergeBtn.addEventListener("click", mergePdfs);
+document.getElementById("downloadBtn").addEventListener("click", downloadMergedPdf);
+document.getElementById("openBtn").addEventListener("click", openMergedPdf);
+
+window.addEventListener("beforeunload", () => {
+  if (mergedUrl) URL.revokeObjectURL(mergedUrl);
+});
+
+renderFiles();
+</script>
+
+</body>
 </html>
-                          
