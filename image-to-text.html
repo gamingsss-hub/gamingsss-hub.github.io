@@ -4,537 +4,1019 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
+<meta name="theme-color" content="#0a0908">
 
-<title>Image to Text OCR - Free Online Image Text Extractor | Toolora AI</title>
-<meta name="description" content="Extract text from images online for free using Toolora AI Image to Text OCR. Supports English and Hindi with easy copy and download options.">
-<meta name="keywords" content="image to text, OCR online, image text extractor, photo to text, Hindi OCR, English OCR">
+<title>Image to Text Converter – Free Online OCR Tool | Toolora AI</title>
+<meta name="description" content="Extract text from images online for free with Toolora AI OCR. Convert JPG, PNG and WEBP images to editable text. Supports Hindi and English with copy and TXT download.">
+<meta name="keywords" content="image to text converter, OCR online free, image to text OCR, photo to text, JPG to text, PNG to text, Hindi OCR online, English OCR, extract text from image, picture to text, online text extractor, image text reader">
+<meta name="author" content="Toolora AI">
+<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://gamingsss-hub.github.io/image-to-text.html">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Image to Text OCR Converter | Toolora AI">
+<meta property="og:description" content="Convert images into editable text with free online OCR. Supports Hindi and English.">
+<meta property="og:url" content="https://gamingsss-hub.github.io/image-to-text.html">
+<meta property="og:site_name" content="Toolora AI">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Image to Text OCR | Toolora AI">
+<meta name="twitter:description" content="Extract text from images online for free using OCR.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 
 <style>
 :root {
-  --bg: #080808;
-  --surface: #141414;
-  --surface2: #1c1c1c;
-  --red: #e50914;
-  --red2: #ff2732;
-  --text: #fff;
-  --muted: #aaa;
-  --border: rgba(255,255,255,.09);
+  --bg:#090909;
+  --surface:#141311;
+  --surface2:#1c1a17;
+  --surface3:#24211c;
+  --gold:#d6a64c;
+  --gold2:#f0c878;
+  --gold-soft:rgba(214,166,76,.12);
+  --text:#f7f3eb;
+  --muted:#a49d91;
+  --border:rgba(214,166,76,.19);
+  --danger:#e16c61;
+  --success:#7fc69b;
 }
 
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
 }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:95px;
+}
 
 body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'Outfit', sans-serif;
-  min-height: 100vh;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Outfit',sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+button,input,select,textarea {
+  font:inherit;
+}
+
+button {
+  -webkit-tap-highlight-color:transparent;
+}
+
+a {
+  color:inherit;
+}
+
+/* BACKGROUND */
+
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  background:
+    linear-gradient(rgba(8,8,8,.94),rgba(8,8,8,.97)),
+    url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=2000&q=85") center/cover no-repeat;
+}
+
+body::after {
+  content:"";
+  position:fixed;
+  width:550px;
+  height:550px;
+  top:-250px;
+  right:-150px;
+  background:rgba(214,166,76,.08);
+  filter:blur(100px);
+  border-radius:50%;
+  pointer-events:none;
+  z-index:-1;
 }
 
 /* NAVBAR */
+
 .navbar {
-  height: 76px;
-  padding: 0 7%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: rgba(8,8,8,.94);
-  border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  backdrop-filter: blur(16px);
+  min-height:76px;
+  padding:0 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(9,9,9,.88);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(18px);
 }
 
 .logo {
-  color: white;
-  font-size: 25px;
-  font-weight: 900;
-  text-decoration: none;
-  letter-spacing: -1px;
+  text-decoration:none;
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:-1px;
+  white-space:nowrap;
 }
 
-.logo span { color: var(--red); }
+.logo span {
+  color:var(--gold);
+}
 
 .nav-links {
-  display: flex;
-  gap: 28px;
-  align-items: center;
+  display:flex;
+  align-items:center;
+  gap:27px;
 }
 
 .nav-links a {
-  text-decoration: none;
-  color: #bbb;
-  font-size: 14px;
-  transition: .2s;
+  color:#bcb5a9;
+  font-size:13px;
+  text-decoration:none;
+  transition:.25s;
 }
 
-.nav-links a:hover { color: white; }
+.nav-links a:hover {
+  color:var(--gold2);
+}
 
-.home-btn {
-  background: var(--red);
-  color: white !important;
-  padding: 10px 18px;
-  border-radius: 6px;
-  font-weight: 700;
+.nav-links .home-btn {
+  padding:11px 18px;
+  border-radius:7px;
+  color:#17120a;
+  background:linear-gradient(135deg,var(--gold2),var(--gold));
+  font-weight:800;
 }
 
 /* HERO */
+
 .hero {
-  padding: 75px 20px 55px;
-  text-align: center;
+  text-align:center;
+  padding:85px 20px 58px;
   background:
-    radial-gradient(ellipse at 50% 0%, rgba(229,9,20,.22), transparent 55%),
-    linear-gradient(180deg,#100809,#080808 85%);
+    radial-gradient(ellipse at 50% 0%,rgba(214,166,76,.14),transparent 58%),
+    linear-gradient(180deg,rgba(31,25,15,.36),transparent);
 }
 
-.tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 15px;
-  border: 1px solid rgba(229,9,20,.4);
-  background: rgba(229,9,20,.1);
-  border-radius: 30px;
-  color: #ff7379;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  margin-bottom: 22px;
+.eyebrow {
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:9px 16px;
+  border:1px solid var(--border);
+  background:rgba(214,166,76,.08);
+  border-radius:40px;
+  color:var(--gold2);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1.3px;
+  text-transform:uppercase;
+  margin-bottom:23px;
 }
 
 .hero h1 {
-  font-size: clamp(36px,6vw,64px);
-  font-weight: 900;
-  letter-spacing: -2px;
-  line-height: 1.08;
+  font-family:'Playfair Display',serif;
+  font-size:clamp(39px,6vw,68px);
+  line-height:1.1;
+  letter-spacing:-1.5px;
 }
 
-.hero h1 span { color: var(--red); }
+.hero h1 span {
+  color:var(--gold2);
+}
 
 .hero p {
-  color: #aaa;
-  font-size: 16px;
-  max-width: 590px;
-  line-height: 1.7;
-  margin: 18px auto 0;
+  max-width:650px;
+  margin:20px auto 0;
+  color:#aaa398;
+  font-size:15px;
+  line-height:1.8;
+}
+
+.hero-pills {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:25px;
+}
+
+.hero-pills span {
+  border:1px solid rgba(255,255,255,.09);
+  background:rgba(255,255,255,.035);
+  padding:8px 12px;
+  border-radius:30px;
+  color:#c9c1b4;
+  font-size:11px;
 }
 
 /* MAIN */
+
 .container {
-  max-width: 1050px;
-  width: 91%;
-  margin: auto;
-  padding: 20px 0 75px;
+  width:min(1050px,91%);
+  margin:auto;
+  padding:10px 0 85px;
 }
 
 .panel {
-  background: linear-gradient(145deg,#181818,#101010);
-  border: 1px solid var(--border);
-  border-radius: 17px;
-  padding: 28px;
-  box-shadow: 0 15px 50px rgba(0,0,0,.35);
+  background:linear-gradient(145deg,rgba(28,26,22,.97),rgba(15,15,14,.98));
+  border:1px solid var(--border);
+  border-radius:19px;
+  padding:30px;
+  box-shadow:0 20px 70px rgba(0,0,0,.35);
 }
 
-.panel-title {
-  font-size: 20px;
-  font-weight: 800;
-  margin-bottom: 8px;
+.panel-heading {
+  display:flex;
+  align-items:flex-start;
+  gap:13px;
+  margin-bottom:25px;
 }
 
-.panel-subtitle {
-  color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 23px;
+.heading-icon {
+  width:46px;
+  height:46px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  color:var(--gold2);
+  background:var(--gold-soft);
+  border:1px solid var(--border);
+  font-size:19px;
+}
+
+.panel-heading h2 {
+  font-size:21px;
+  font-weight:800;
+  margin-bottom:5px;
+}
+
+.panel-heading p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
 }
 
 /* UPLOAD */
+
 .upload-box {
-  min-height: 245px;
-  border: 2px dashed #454545;
+  min-height:235px;
+  padding:28px 18px;
+  border:2px dashed rgba(214,166,76,.35);
+  border-radius:14px;
   background:
-    radial-gradient(circle at center,rgba(229,9,20,.10),transparent 65%),
-    #111;
-  border-radius: 13px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 25px;
-  cursor: pointer;
-  transition: .25s;
+    radial-gradient(circle at center,rgba(214,166,76,.10),transparent 65%),
+    #11100e;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  cursor:pointer;
+  transition:.25s;
 }
 
 .upload-box:hover,
 .upload-box.dragover {
-  border-color: var(--red);
-  background-color: #1b1011;
+  border-color:var(--gold2);
+  background-color:#1b1710;
 }
 
 .upload-icon {
-  height: 70px;
-  width: 70px;
-  display: grid;
-  place-items: center;
-  border-radius: 18px;
-  background: rgba(229,9,20,.14);
-  color: var(--red2);
-  font-size: 29px;
-  margin-bottom: 18px;
+  width:67px;
+  height:67px;
+  border-radius:18px;
+  display:grid;
+  place-items:center;
+  background:rgba(214,166,76,.12);
+  color:var(--gold2);
+  font-size:27px;
+  margin-bottom:17px;
 }
 
 .upload-box h3 {
-  font-size: 19px;
-  margin-bottom: 8px;
+  font-size:19px;
+  margin-bottom:8px;
 }
 
 .upload-box p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.6;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
 }
 
-.upload-box strong { color: #ff5a61; }
-
-#fileInput { display: none; }
-
-.formats {
-  color: #777;
-  font-size: 11px;
-  margin-top: 13px;
-  letter-spacing: .5px;
+.upload-box strong {
+  color:var(--gold2);
 }
 
-/* IMAGE PREVIEW */
-.preview-area {
-  display: none;
-  margin-top: 22px;
+.upload-box .formats {
+  margin-top:13px;
+  font-size:10px;
+  letter-spacing:1px;
+  color:#777166;
 }
 
-.preview-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 12px;
+#fileInput {
+  display:none;
 }
 
-.preview-heading h3 { font-size: 15px; }
-
-.remove-btn {
-  background: #292929;
-  border: 1px solid #444;
-  color: #ddd;
-  border-radius: 6px;
-  padding: 7px 12px;
-  cursor: pointer;
+.upload-note {
+  margin-top:12px;
+  text-align:center;
+  font-size:11px;
+  color:#777166;
 }
 
-.image-preview {
-  width: 100%;
-  max-height: 350px;
-  object-fit: contain;
-  background: #080808;
-  border-radius: 10px;
-  border: 1px solid var(--border);
+/* IMAGE LIST */
+
+.file-section {
+  display:none;
+  margin-top:25px;
 }
 
-/* CONTROLS */
-.controls {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
-  margin-top: 23px;
+.file-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:13px;
+}
+
+.file-header h3 {
+  font-size:15px;
+}
+
+.file-header small {
+  color:var(--muted);
+  font-size:11px;
+}
+
+.file-list {
+  display:grid;
+  gap:10px;
+}
+
+.file-card {
+  display:grid;
+  grid-template-columns:76px minmax(0,1fr) auto;
+  align-items:center;
+  gap:14px;
+  padding:11px;
+  background:#11110f;
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:11px;
+  transition:.2s;
+}
+
+.file-card.dragging {
+  opacity:.45;
+  border-color:var(--gold);
+}
+
+.file-card.drag-target {
+  border-color:var(--gold2);
+  background:#1d1911;
+}
+
+.file-thumb {
+  width:76px;
+  height:67px;
+  object-fit:cover;
+  border-radius:7px;
+  background:#222;
+}
+
+.file-details {
+  min-width:0;
+}
+
+.file-name {
+  font-size:13px;
+  font-weight:700;
+  overflow-wrap:anywhere;
+  margin-bottom:5px;
+}
+
+.file-meta {
+  color:#8f887c;
+  font-size:10px;
+}
+
+.file-status {
+  display:inline-block;
+  margin-top:6px;
+  color:var(--gold2);
+  font-size:10px;
+}
+
+.file-status.done {
+  color:var(--success);
+}
+
+.file-actions {
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+
+.icon-btn {
+  width:32px;
+  height:32px;
+  border-radius:7px;
+  border:1px solid #39352e;
+  background:#211f1a;
+  color:#d4c9b7;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.icon-btn:hover {
+  color:var(--gold2);
+  border-color:var(--gold);
+}
+
+.icon-btn:disabled {
+  opacity:.3;
+  cursor:not-allowed;
+}
+
+.clear-files {
+  border:1px solid rgba(225,108,97,.3);
+  color:#e78b82;
+  background:rgba(225,108,97,.08);
+  padding:8px 12px;
+  border-radius:7px;
+  font-size:11px;
+  cursor:pointer;
+}
+
+/* SETTINGS */
+
+.settings {
+  margin-top:27px;
+  padding:21px;
+  border:1px solid rgba(255,255,255,.07);
+  background:rgba(255,255,255,.025);
+  border-radius:12px;
+}
+
+.settings-title {
+  font-size:14px;
+  font-weight:800;
+  margin-bottom:17px;
+}
+
+.settings-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
 }
 
 .field label {
-  display: block;
-  color: #ccc;
-  font-size: 13px;
-  margin-bottom: 9px;
-  font-weight: 600;
+  display:block;
+  color:#c7c0b4;
+  font-size:12px;
+  font-weight:600;
+  margin-bottom:9px;
 }
 
 .field select {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #383838;
-  border-radius: 8px;
-  background: #202020;
-  color: white;
-  outline: none;
-  font-family: inherit;
+  width:100%;
+  padding:13px 12px;
+  background:#191814;
+  color:#f4eee2;
+  border:1px solid #39352d;
+  border-radius:8px;
+  outline:none;
 }
 
-.field select:focus { border-color: var(--red); }
+.field select:focus {
+  border-color:var(--gold);
+}
+
+.setting-tip {
+  color:#827b70;
+  font-size:11px;
+  line-height:1.6;
+  margin-top:13px;
+}
 
 /* BUTTONS */
+
 .primary-btn {
-  border: none;
-  background: var(--red);
-  color: white;
-  border-radius: 8px;
-  padding: 15px 24px;
-  font-family: inherit;
-  font-size: 15px;
-  font-weight: 800;
-  cursor: pointer;
-  transition: .25s;
+  border:0;
+  border-radius:8px;
+  padding:15px 23px;
+  background:linear-gradient(135deg,var(--gold2),var(--gold));
+  color:#171109;
+  font-size:14px;
+  font-weight:900;
+  cursor:pointer;
+  transition:.25s;
 }
 
 .primary-btn:hover {
-  background: var(--red2);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(229,9,20,.2);
+  transform:translateY(-2px);
+  box-shadow:0 9px 25px rgba(214,166,76,.2);
 }
 
 .primary-btn:disabled {
-  opacity: .45;
-  cursor: not-allowed;
-  transform: none;
+  opacity:.4;
+  cursor:not-allowed;
+  transform:none;
+  box-shadow:none;
 }
 
 .extract-btn {
-  width: 100%;
-  margin-top: 22px;
+  width:100%;
+  margin-top:23px;
 }
 
 /* PROGRESS */
+
 .progress-area {
-  display: none;
-  margin-top: 25px;
-  padding: 18px;
-  background: #101010;
-  border: 1px solid var(--border);
-  border-radius: 10px;
+  display:none;
+  margin-top:23px;
+  padding:19px;
+  border:1px solid var(--border);
+  border-radius:11px;
+  background:#100f0d;
 }
 
 .progress-info {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  font-size: 13px;
-  margin-bottom: 12px;
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  font-size:12px;
+  margin-bottom:12px;
 }
 
-.progress-info span:last-child { color: #ff555d; }
+.progress-info span:last-child {
+  color:var(--gold2);
+  font-weight:800;
+}
 
 .progress-track {
-  height: 7px;
-  background: #333;
-  border-radius: 20px;
-  overflow: hidden;
+  height:8px;
+  background:#302b22;
+  border-radius:20px;
+  overflow:hidden;
 }
 
 .progress-fill {
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg,#a80009,#ff343d);
-  border-radius: 20px;
-  transition: width .25s;
+  width:0%;
+  height:100%;
+  background:linear-gradient(90deg,#a87a2e,#f2d18b);
+  border-radius:20px;
+  transition:width .2s;
 }
 
-/* RESULT */
+.progress-note {
+  margin-top:10px;
+  color:#81796d;
+  font-size:10px;
+  line-height:1.5;
+}
+
+/* RESULTS */
+
 .result-area {
-  display: none;
-  margin-top: 28px;
+  display:none;
+  margin-top:30px;
+  padding-top:26px;
+  border-top:1px solid var(--border);
 }
 
 .result-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 13px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+  margin-bottom:14px;
 }
 
-.result-top h2 { font-size: 21px; }
+.result-top h2 {
+  font-size:20px;
+}
 
 .result-actions {
-  display: flex;
-  gap: 9px;
-  flex-wrap: wrap;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
 }
 
 .action-btn {
-  padding: 9px 13px;
-  background: #242424;
-  border: 1px solid #414141;
-  border-radius: 7px;
-  color: white;
-  cursor: pointer;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 700;
+  padding:9px 12px;
+  border:1px solid #494237;
+  background:#211f1a;
+  color:#e9e1d3;
+  border-radius:7px;
+  cursor:pointer;
+  font-size:11px;
+  font-weight:700;
+  transition:.2s;
 }
 
 .action-btn:hover {
-  background: #333;
-  border-color: var(--red);
+  border-color:var(--gold);
+  color:var(--gold2);
 }
 
 #outputText {
-  width: 100%;
-  min-height: 250px;
-  padding: 18px;
-  resize: vertical;
-  background: #0b0b0b;
-  color: #e7e7e7;
-  border: 1px solid #383838;
-  border-radius: 10px;
-  outline: none;
-  font-family: 'Outfit',sans-serif;
-  font-size: 14px;
-  line-height: 1.8;
+  width:100%;
+  min-height:300px;
+  padding:19px;
+  resize:vertical;
+  background:#0c0c0b;
+  color:#eee8dc;
+  border:1px solid #38342c;
+  border-radius:11px;
+  outline:none;
+  font-family:'Outfit',sans-serif;
+  font-size:14px;
+  line-height:1.9;
 }
 
-#outputText:focus { border-color: var(--red); }
+#outputText:focus {
+  border-color:var(--gold);
+}
 
 .result-meta {
-  color: #888;
-  font-size: 12px;
-  margin-top: 10px;
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:12px;
+  color:#91897c;
+  font-size:11px;
 }
 
-/* FEATURES */
+.result-tip {
+  margin-top:14px;
+  padding:12px 14px;
+  background:rgba(127,198,155,.06);
+  border:1px solid rgba(127,198,155,.15);
+  border-radius:8px;
+  color:#a5cdb3;
+  font-size:11px;
+  line-height:1.6;
+}
+
+/* FEATURE CARDS */
+
 .features {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 15px;
-  margin-top: 28px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-top:27px;
 }
 
 .feature {
-  background: #141414;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 22px;
-  transition: .25s;
+  padding:23px;
+  background:linear-gradient(145deg,#191815,#11110f);
+  border:1px solid var(--border);
+  border-radius:12px;
+  transition:.25s;
 }
 
 .feature:hover {
-  border-color: rgba(229,9,20,.6);
-  transform: translateY(-4px);
+  transform:translateY(-4px);
+  border-color:rgba(214,166,76,.5);
 }
 
 .feature i {
-  font-size: 24px;
-  color: var(--red);
-  margin-bottom: 15px;
+  font-size:23px;
+  color:var(--gold2);
+  margin-bottom:15px;
 }
 
 .feature h3 {
-  font-size: 15px;
-  margin-bottom: 8px;
+  font-size:15px;
+  margin-bottom:8px;
 }
 
 .feature p {
-  color: #999;
-  font-size: 12px;
-  line-height: 1.6;
+  color:#9d968b;
+  font-size:12px;
+  line-height:1.7;
 }
 
-/* INFO */
-.info {
-  margin-top: 35px;
-  padding: 28px;
-  background: #121212;
-  border: 1px solid var(--border);
-  border-radius: 13px;
+/* CONTENT */
+
+.content-section {
+  margin-top:28px;
+  padding:30px;
+  background:rgba(20,19,17,.92);
+  border:1px solid var(--border);
+  border-radius:14px;
 }
 
-.info h2 {
-  font-size: 21px;
-  margin-bottom: 12px;
+.content-section h2 {
+  font-family:'Playfair Display',serif;
+  font-size:25px;
+  margin-bottom:15px;
 }
 
-.info p {
-  color: #aaa;
-  line-height: 1.8;
-  font-size: 14px;
+.content-section h3 {
+  font-size:16px;
+  margin:22px 0 8px;
+  color:#e8c987;
+}
+
+.content-section p,
+.content-section li {
+  color:#aaa398;
+  font-size:13px;
+  line-height:1.9;
+}
+
+.content-section ul {
+  padding-left:20px;
+  margin-top:10px;
+}
+
+.content-section li {
+  margin:5px 0;
+}
+
+.steps {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+  margin-top:18px;
+}
+
+.step {
+  padding:17px;
+  border:1px solid rgba(255,255,255,.07);
+  background:#11110f;
+  border-radius:10px;
+}
+
+.step-number {
+  width:30px;
+  height:30px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  color:#171109;
+  background:var(--gold2);
+  font-size:12px;
+  font-weight:900;
+  margin-bottom:12px;
+}
+
+.step h3 {
+  margin:0 0 7px;
+  color:#f1e6d1;
+  font-size:13px;
+}
+
+.step p {
+  font-size:11px;
+}
+
+/* FAQ */
+
+.faq-item {
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.faq-item:last-child {
+  border-bottom:0;
+}
+
+.faq-question {
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  text-align:left;
+  border:0;
+  background:none;
+  color:#eee5d6;
+  padding:17px 0;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.faq-question i {
+  color:var(--gold2);
+  transition:.2s;
+}
+
+.faq-answer {
+  display:none;
+  color:#a9a195;
+  font-size:12px;
+  line-height:1.8;
+  padding:0 20px 17px 0;
+}
+
+.faq-item.active .faq-answer {
+  display:block;
+}
+
+.faq-item.active .faq-question i {
+  transform:rotate(180deg);
+}
+
+/* PRIVACY NOTE */
+
+.privacy-note {
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  margin-top:20px;
+  padding:15px;
+  border:1px solid rgba(127,198,155,.17);
+  background:rgba(127,198,155,.05);
+  border-radius:10px;
+}
+
+.privacy-note i {
+  color:var(--success);
+  margin-top:2px;
+}
+
+.privacy-note p {
+  color:#a9b5a8;
+  font-size:11px;
+  line-height:1.7;
 }
 
 /* FOOTER */
+
 footer {
-  border-top: 1px solid #242424;
-  background: #050505;
-  padding: 30px 20px;
-  text-align: center;
+  padding:32px 20px;
+  text-align:center;
+  border-top:1px solid var(--border);
+  background:#070706;
 }
 
-footer a {
-  color: #aaa;
-  text-decoration: none;
-  margin: 0 9px;
-  font-size: 12px;
+.footer-links {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:20px;
 }
 
-footer a:hover { color: white; }
+.footer-links a {
+  text-decoration:none;
+  color:#aaa295;
+  font-size:12px;
+}
+
+.footer-links a:hover {
+  color:var(--gold2);
+}
 
 footer p {
-  color: #666;
-  font-size: 12px;
-  margin-top: 15px;
+  color:#6f695f;
+  font-size:11px;
+  margin-top:17px;
 }
 
+/* TOAST */
+
 .toast {
-  position: fixed;
-  bottom: 25px;
-  left: 50%;
-  transform: translateX(-50%) translateY(100px);
-  background: #202020;
-  border: 1px solid #444;
-  color: white;
-  padding: 13px 20px;
-  border-radius: 9px;
-  z-index: 500;
-  opacity: 0;
-  transition: .3s;
-  font-size: 13px;
+  position:fixed;
+  z-index:500;
+  left:50%;
+  bottom:25px;
+  transform:translate(-50%,100px);
+  opacity:0;
+  pointer-events:none;
+  padding:13px 19px;
+  border:1px solid var(--border);
+  background:#201e19;
+  color:#f6e7c7;
+  border-radius:9px;
+  font-size:12px;
+  box-shadow:0 10px 30px rgba(0,0,0,.4);
+  transition:.3s;
+  max-width:90%;
+  text-align:center;
 }
 
 .toast.show {
-  transform: translateX(-50%) translateY(0);
-  opacity: 1;
+  transform:translate(-50%,0);
+  opacity:1;
 }
 
-@media(max-width:700px) {
-  .navbar { padding: 0 5%; height: 65px; }
-  .nav-links { gap: 12px; }
-  .nav-links a:not(.home-btn) { display: none; }
-  .hero { padding: 55px 18px 40px; }
-  .hero h1 { letter-spacing: -1px; }
-  .panel { padding: 18px; }
-  .controls { grid-template-columns: 1fr; }
-  .features { grid-template-columns: 1fr; }
-  .upload-box { min-height: 215px; }
-  .result-top { align-items: flex-start; flex-direction: column; }
+/* RESPONSIVE */
+
+@media(max-width:760px) {
+  .navbar {
+    min-height:66px;
+    padding:0 5%;
+  }
+
+  .nav-links {
+    gap:12px;
+  }
+
+  .nav-links a:not(.home-btn) {
+    display:none;
+  }
+
+  .hero {
+    padding:60px 18px 43px;
+  }
+
+  .hero h1 {
+    letter-spacing:-.7px;
+  }
+
+  .panel {
+    padding:20px;
+  }
+
+  .features {
+    grid-template-columns:1fr;
+  }
+
+  .steps {
+    grid-template-columns:1fr;
+  }
+
+  .content-section {
+    padding:21px;
+  }
+
+  .file-card {
+    grid-template-columns:60px minmax(0,1fr);
+  }
+
+  .file-thumb {
+    width:60px;
+    height:60px;
+  }
+
+  .file-actions {
+    grid-column:2;
+    justify-content:flex-start;
+  }
 }
 
-@media(max-width:400px) {
-  .logo { font-size: 21px; }
-  .hero h1 { font-size: 35px; }
+@media(max-width:480px) {
+  .logo {
+    font-size:22px;
+  }
+
+  .hero h1 {
+    font-size:39px;
+  }
+
+  .hero p {
+    font-size:13px;
+  }
+
+  .settings-grid {
+    grid-template-columns:1fr;
+  }
+
+  .panel-heading h2 {
+    font-size:18px;
+  }
+
+  .upload-box {
+    min-height:205px;
+  }
+
+  .result-top {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .result-actions {
+    width:100%;
+  }
+
+  .action-btn {
+    flex:1;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
 }
 </style>
 </head>
@@ -554,7 +1036,7 @@ footer p {
 </nav>
 
 <header class="hero">
-  <div class="tag">
+  <div class="eyebrow">
     <i class="fa-solid fa-wand-magic-sparkles"></i>
     Free Online OCR Tool
   </div>
@@ -562,79 +1044,106 @@ footer p {
   <h1>Image to <span>Text</span></h1>
 
   <p>
-    Turn your images into editable text in seconds.
-    Upload a photo, scan the content and copy your extracted text instantly.
+    Extract editable text from photos, screenshots and scanned documents.
+    Convert JPG, PNG and WEBP images into text with Hindi and English OCR.
   </p>
+
+  <div class="hero-pills">
+    <span><i class="fa-solid fa-language"></i> Hindi + English</span>
+    <span><i class="fa-solid fa-images"></i> Multiple Images</span>
+    <span><i class="fa-solid fa-shield-halved"></i> Browser Processing</span>
+    <span><i class="fa-solid fa-download"></i> TXT Download</span>
+  </div>
 </header>
 
 <main class="container">
 
   <section class="panel">
 
-    <h2 class="panel-title">
-      <i class="fa-solid fa-file-image" style="color:#e50914"></i>
-      Extract Text from Image
-    </h2>
-
-    <p class="panel-subtitle">
-      Upload your image and let Toolora AI recognize the text.
-    </p>
+    <div class="panel-heading">
+      <div class="heading-icon">
+        <i class="fa-solid fa-file-image"></i>
+      </div>
+      <div>
+        <h2>Extract Text from Images</h2>
+        <p>Upload one or more images and convert their content into editable text.</p>
+      </div>
+    </div>
 
     <label class="upload-box" id="uploadBox" for="fileInput">
       <div class="upload-icon">
         <i class="fa-solid fa-cloud-arrow-up"></i>
       </div>
 
-      <h3>Drop your image here</h3>
+      <h3>Drop your images here</h3>
 
       <p>
         or <strong>browse files</strong> from your device
       </p>
 
-      <div class="formats">
-        JPG &nbsp; PNG &nbsp; WEBP &nbsp; BMP
-      </div>
+      <div class="formats">JPG &nbsp; PNG &nbsp; WEBP &nbsp; BMP</div>
     </label>
 
-    <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/bmp">
+    <input
+      type="file"
+      id="fileInput"
+      accept="image/jpeg,image/png,image/webp,image/bmp"
+      multiple
+    >
 
-    <div class="preview-area" id="previewArea">
-      <div class="preview-heading">
-        <h3><i class="fa-solid fa-image"></i> Image Preview</h3>
-        <button class="remove-btn" id="removeBtn">
-          <i class="fa-solid fa-trash"></i> Remove
+    <p class="upload-note">
+      Maximum 15 images · 12 MB per image · Supported formats: JPG, PNG, WEBP and BMP
+    </p>
+
+    <div class="file-section" id="fileSection">
+      <div class="file-header">
+        <div>
+          <h3><i class="fa-solid fa-images" style="color:var(--gold2)"></i> Selected Images</h3>
+          <small id="fileCount">0 images selected</small>
+        </div>
+        <button class="clear-files" id="clearFilesBtn">
+          <i class="fa-solid fa-trash"></i> Remove All
         </button>
       </div>
 
-      <img id="imagePreview" class="image-preview" alt="Uploaded image preview">
+      <div class="file-list" id="fileList"></div>
     </div>
 
-    <div class="controls">
-
-      <div class="field">
-        <label for="language">
-          <i class="fa-solid fa-language"></i> Select Language
-        </label>
-
-        <select id="language">
-          <option value="eng">English</option>
-          <option value="hin">Hindi</option>
-          <option value="eng+hin">English + Hindi</option>
-        </select>
+    <div class="settings">
+      <div class="settings-title">
+        <i class="fa-solid fa-sliders" style="color:var(--gold2)"></i>
+        OCR Settings
       </div>
 
-      <div class="field">
-        <label for="mode">
-          <i class="fa-solid fa-sliders"></i> Recognition Mode
-        </label>
+      <div class="settings-grid">
+        <div class="field">
+          <label for="language">
+            <i class="fa-solid fa-language"></i> Recognition Language
+          </label>
 
-        <select id="mode">
-          <option value="auto">Automatic</option>
-          <option value="single">Single block of text</option>
-          <option value="line">Single line of text</option>
-        </select>
+          <select id="language">
+            <option value="eng">English</option>
+            <option value="hin">Hindi</option>
+            <option value="eng+hin" selected>English + Hindi</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="mode">
+            <i class="fa-solid fa-align-left"></i> Text Layout
+          </label>
+
+          <select id="mode">
+            <option value="auto">Automatic Layout</option>
+            <option value="single">Single Block of Text</option>
+            <option value="line">Single Line of Text</option>
+          </select>
+        </div>
       </div>
 
+      <p class="setting-tip">
+        Tip: Select the language that matches your image. Clear, straight and well-lit images usually produce better OCR results.
+      </p>
     </div>
 
     <button class="primary-btn extract-btn" id="extractBtn" disabled>
@@ -644,20 +1153,23 @@ footer p {
 
     <div class="progress-area" id="progressArea">
       <div class="progress-info">
-        <span id="progressStatus">Preparing OCR...</span>
+        <span id="progressStatus">Preparing OCR engine...</span>
         <span id="progressPercent">0%</span>
       </div>
 
       <div class="progress-track">
         <div class="progress-fill" id="progressFill"></div>
       </div>
+
+      <p class="progress-note" id="progressNote">
+        Please keep this page open while OCR is processing.
+      </p>
     </div>
 
     <div class="result-area" id="resultArea">
-
       <div class="result-top">
         <h2>
-          <i class="fa-solid fa-file-lines" style="color:#e50914"></i>
+          <i class="fa-solid fa-file-lines" style="color:var(--gold2)"></i>
           Extracted Text
         </h2>
 
@@ -667,22 +1179,38 @@ footer p {
           </button>
 
           <button class="action-btn" id="downloadBtn">
-            <i class="fa-solid fa-download"></i> Download
+            <i class="fa-solid fa-download"></i> Download TXT
           </button>
 
-          <button class="action-btn" id="clearBtn">
+          <button class="action-btn" id="clearTextBtn">
             <i class="fa-solid fa-eraser"></i> Clear
           </button>
         </div>
       </div>
 
-      <textarea id="outputText" placeholder="Your extracted text will appear here..."></textarea>
+      <textarea
+        id="outputText"
+        placeholder="Your extracted text will appear here. You can edit it before copying or downloading..."
+        spellcheck="false"
+      ></textarea>
 
       <div class="result-meta">
         <span id="wordCount">0 words</span>
         <span id="charCount">0 characters</span>
+        <span id="imageResultCount">0 images processed</span>
       </div>
 
+      <div class="result-tip">
+        <i class="fa-solid fa-circle-info"></i>
+        OCR results may contain recognition errors. Review names, numbers and special characters before using the extracted text.
+      </div>
+    </div>
+
+    <div class="privacy-note">
+      <i class="fa-solid fa-shield-halved"></i>
+      <p>
+        <strong>Privacy:</strong> Image recognition runs in your browser using Tesseract.js. This page does not upload your selected images to a Toolora server. The OCR library and language data may be downloaded from the CDN when needed.
+      </p>
     </div>
 
   </section>
@@ -691,110 +1219,321 @@ footer p {
 
     <div class="feature">
       <i class="fa-solid fa-language"></i>
-      <h3>Multiple Languages</h3>
-      <p>Recognize English, Hindi and mixed-language text from images.</p>
+      <h3>Hindi & English OCR</h3>
+      <p>Recognize English, Hindi and mixed-language text from supported images.</p>
     </div>
 
     <div class="feature">
-      <i class="fa-solid fa-bolt"></i>
-      <h3>Fast OCR Processing</h3>
-      <p>Convert image text into editable content using browser-based OCR.</p>
+      <i class="fa-solid fa-layer-group"></i>
+      <h3>Multiple Image Support</h3>
+      <p>Add multiple photos and process them in sequence into one editable result.</p>
     </div>
 
     <div class="feature">
-      <i class="fa-solid fa-copy"></i>
+      <i class="fa-solid fa-file-arrow-down"></i>
       <h3>Copy & Download</h3>
-      <p>Copy extracted text or download it as a simple text file.</p>
+      <p>Copy your extracted text or save it as a simple UTF-8 text file.</p>
     </div>
 
   </section>
 
-  <section class="info">
-    <h2>What is Image to Text OCR?</h2>
+  <section class="content-section">
+    <h2>What Is an Image to Text Converter?</h2>
 
     <p>
-      OCR stands for Optical Character Recognition. It is a technology
-      that identifies written or printed characters inside an image
-      and converts them into editable digital text.
-      Toolora AI uses Tesseract.js to perform text recognition in
-      your browser. Recognition quality depends on image clarity,
-      lighting, language and text quality.
+      An image to text converter uses Optical Character Recognition (OCR) to identify printed or typed characters inside an image and turn them into editable digital text. Instead of manually typing content from a photograph, screenshot or scanned page, you can use an OCR tool to recognize the visible words.
     </p>
+
+    <p style="margin-top:12px">
+      Toolora AI uses Tesseract.js, an open-source OCR engine that runs in your web browser. It can recognize supported English and Hindi text in suitable images. The accuracy depends on image quality, font, lighting, orientation, language selection and the layout of the document.
+    </p>
+
+    <h3>How to Extract Text from an Image</h3>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">1</div>
+        <h3>Upload Images</h3>
+        <p>Select JPG, PNG, WEBP or BMP images from your device. You can add multiple files.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">2</div>
+        <h3>Choose Language</h3>
+        <p>Select English, Hindi or both. Choose the layout that best matches your image.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">3</div>
+        <h3>Extract and Save</h3>
+        <p>Start OCR, review the recognized text, then copy or download your result.</p>
+      </div>
+    </div>
+
+    <h3>Common Uses of Image to Text OCR</h3>
+
+    <ul>
+      <li>Extract text from screenshots and photographs.</li>
+      <li>Convert printed notes and study material into editable text.</li>
+      <li>Recognize Hindi and English text in supported images.</li>
+      <li>Copy text from posters, signs and printed pages.</li>
+      <li>Make text from scanned documents easier to edit and reuse.</li>
+    </ul>
+
+    <h3>Tips for Better OCR Accuracy</h3>
+
+    <ul>
+      <li>Use a clear, high-resolution image.</li>
+      <li>Keep the text straight and properly aligned.</li>
+      <li>Avoid shadows, glare and strong reflections.</li>
+      <li>Choose the correct recognition language.</li>
+      <li>Crop unnecessary backgrounds when possible.</li>
+      <li>Always review the extracted text for mistakes.</li>
+    </ul>
+  </section>
+
+  <section class="content-section">
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+      <button class="faq-question" type="button">
+        Is this image to text converter free?
+        <i class="fa-solid fa-chevron-down"></i>
+      </button>
+      <div class="faq-answer">
+        Yes. You can use this browser-based OCR tool without creating an account or paying a conversion fee. Internet access is needed to load the OCR library and language data when they are not already cached.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" type="button">
+        Can I extract Hindi text from an image?
+        <i class="fa-solid fa-chevron-down"></i>
+      </button>
+      <div class="faq-answer">
+        Yes. Select Hindi or English + Hindi in the language settings. Recognition quality can vary depending on the font, image clarity and text layout.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" type="button">
+        Which image formats are supported?
+        <i class="fa-solid fa-chevron-down"></i>
+      </button>
+      <div class="faq-answer">
+        The tool accepts JPG, JPEG, PNG, WEBP and BMP images supported by your browser.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" type="button">
+        Can I convert multiple images at once?
+        <i class="fa-solid fa-chevron-down"></i>
+      </button>
+      <div class="faq-answer">
+        Yes. You can add up to 15 images. They are processed one after another and their recognized text is combined in the result editor.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" type="button">
+        Are my uploaded images stored online?
+        <i class="fa-solid fa-chevron-down"></i>
+      </button>
+      <div class="faq-answer">
+        This page processes selected images locally in your browser and does not upload them to a Toolora server. The OCR engine and language data are loaded from a CDN when needed.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" type="button">
+        Why is some extracted text incorrect?
+        <i class="fa-solid fa-chevron-down"></i>
+      </button>
+      <div class="faq-answer">
+        OCR accuracy can be affected by blurry images, unusual fonts, handwriting, shadows, low contrast, rotated pages and incorrect language settings. Try a clearer image and check the extracted result manually.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" type="button">
+        Can I download the extracted text?
+        <i class="fa-solid fa-chevron-down"></i>
+      </button>
+      <div class="faq-answer">
+        Yes. Use the Download TXT button to save the editable result as a UTF-8 text file. You can also copy it directly to your clipboard.
+      </div>
+    </div>
   </section>
 
 </main>
 
 <footer>
-  <a href="index.html">Home</a>
-  <a href="index.html#ai-tools">AI Tools</a>
-  <a href="index.html#utilities">Utilities</a>
-  <a href="privacy.html">Privacy Policy</a>
-  <a href="about.html">About</a>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="index.html#ai-tools">AI Tools</a>
+    <a href="index.html#utilities">Utilities</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="about.html">About</a>
+  </div>
 
   <p>© 2026 Toolora AI. All rights reserved.</p>
 </footer>
 
-<div class="toast" id="toast">Done!</div>
+<div class="toast" id="toast" role="status" aria-live="polite">Done!</div>
 
 <script>
+/* =========================================
+   TOOLORA AI - IMAGE TO TEXT OCR 2.0
+========================================= */
+
+const MAX_FILES = 15;
+const MAX_FILE_SIZE = 12 * 1024 * 1024;
+const MAX_IMAGE_PIXELS = 40000000;
+
 const fileInput = document.getElementById("fileInput");
 const uploadBox = document.getElementById("uploadBox");
-const previewArea = document.getElementById("previewArea");
-const imagePreview = document.getElementById("imagePreview");
+const fileSection = document.getElementById("fileSection");
+const fileList = document.getElementById("fileList");
+const fileCount = document.getElementById("fileCount");
+
 const extractBtn = document.getElementById("extractBtn");
-const removeBtn = document.getElementById("removeBtn");
+const clearFilesBtn = document.getElementById("clearFilesBtn");
+
+const languageSelect = document.getElementById("language");
+const modeSelect = document.getElementById("mode");
 
 const progressArea = document.getElementById("progressArea");
 const progressFill = document.getElementById("progressFill");
 const progressStatus = document.getElementById("progressStatus");
 const progressPercent = document.getElementById("progressPercent");
+const progressNote = document.getElementById("progressNote");
 
 const resultArea = document.getElementById("resultArea");
 const outputText = document.getElementById("outputText");
 
 const copyBtn = document.getElementById("copyBtn");
 const downloadBtn = document.getElementById("downloadBtn");
-const clearBtn = document.getElementById("clearBtn");
-
-const languageSelect = document.getElementById("language");
-const modeSelect = document.getElementById("mode");
+const clearTextBtn = document.getElementById("clearTextBtn");
 
 const wordCount = document.getElementById("wordCount");
 const charCount = document.getElementById("charCount");
+const imageResultCount = document.getElementById("imageResultCount");
 
-let selectedFile = null;
-let imageURL = null;
+let files = [];
 let isProcessing = false;
+let activeWorker = null;
+let toastTimer = null;
+let dragIndex = null;
+
+/* TOAST */
 
 function showToast(message) {
   const toast = document.getElementById("toast");
+
   toast.textContent = message;
   toast.classList.add("show");
 
-  clearTimeout(showToast.timer);
-  showToast.timer = setTimeout(() => {
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
     toast.classList.remove("show");
-  }, 2400);
+  }, 2600);
+}
+
+/* HELPERS */
+
+function formatSize(bytes) {
+  if (bytes < 1024 * 1024) {
+    return (bytes / 1024).toFixed(1) + " KB";
+  }
+
+  return (bytes / (1024 * 1024)).toFixed(2) + " MB";
 }
 
 function updateCounts() {
-  const text = outputText.value.trim();
+  const text = outputText.value;
+  const trimmed = text.trim();
 
-  const words = text ? text.split(/\s+/).length : 0;
+  const words = trimmed ? trimmed.split(/\s+/u).length : 0;
 
-  wordCount.textContent = words + (words === 1 ? " word" : " words");
-  charCount.textContent = outputText.value.length + " characters";
+  wordCount.textContent =
+    words + (words === 1 ? " word" : " words");
+
+  charCount.textContent =
+    text.length + (text.length === 1 ? " character" : " characters");
 }
 
-function resetProgress() {
-  progressFill.style.width = "0%";
-  progressPercent.textContent = "0%";
+function setProgress(percent, status) {
+  const safePercent = Math.max(0, Math.min(100, percent));
+
+  progressFill.style.width = safePercent + "%";
+  progressPercent.textContent = Math.round(safePercent) + "%";
+
+  if (status) {
+    progressStatus.textContent = status;
+  }
 }
 
-function loadFile(file) {
+function setBusyState(busy) {
+  isProcessing = busy;
+
+  extractBtn.disabled = busy || files.length === 0;
+  fileInput.disabled = busy;
+  clearFilesBtn.disabled = busy;
+
+  languageSelect.disabled = busy;
+  modeSelect.disabled = busy;
+
+  uploadBox.style.pointerEvents = busy ? "none" : "";
+  uploadBox.style.opacity = busy ? ".55" : "1";
+
+  renderFiles();
+}
+
+/* IMAGE VALIDATION */
+
+function inspectImage(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const image = new Image();
+
+    image.onload = () => {
+      const width = image.naturalWidth;
+      const height = image.naturalHeight;
+
+      URL.revokeObjectURL(url);
+
+      if (!width || !height) {
+        reject(new Error("This image could not be read."));
+        return;
+      }
+
+      if (width * height > MAX_IMAGE_PIXELS) {
+        reject(new Error("Image resolution is too large. Please use a smaller image."));
+        return;
+      }
+
+      resolve({ width, height });
+    };
+
+    image.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error("This image file is damaged or unsupported."));
+    };
+
+    image.src = url;
+  });
+}
+
+/* ADD FILES */
+
+async function addFiles(fileCollection) {
   if (isProcessing) return;
 
-  if (!file) return;
+  const incoming = Array.from(fileCollection || []);
+
+  if (!incoming.length) return;
 
   const allowedTypes = [
     "image/jpeg",
@@ -803,159 +1542,424 @@ function loadFile(file) {
     "image/bmp"
   ];
 
-  if (!allowedTypes.includes(file.type)) {
-    showToast("Please select a JPG, PNG, WEBP or BMP image.");
-    return;
+  let added = 0;
+  let rejected = 0;
+
+  for (const file of incoming) {
+    if (files.length >= MAX_FILES) {
+      showToast("Maximum " + MAX_FILES + " images allowed.");
+      break;
+    }
+
+    if (!allowedTypes.includes(file.type)) {
+      rejected++;
+      continue;
+    }
+
+    if (file.size > MAX_FILE_SIZE || file.size === 0) {
+      rejected++;
+      continue;
+    }
+
+    const duplicate = files.some(item =>
+      item.file.name === file.name &&
+      item.file.size === file.size &&
+      item.file.lastModified === file.lastModified
+    );
+
+    if (duplicate) {
+      rejected++;
+      continue;
+    }
+
+    try {
+      const dimensions = await inspectImage(file);
+
+      if (files.length >= MAX_FILES) break;
+
+      const item = {
+        id: crypto.randomUUID
+          ? crypto.randomUUID()
+          : Date.now() + "-" + Math.random(),
+        file,
+        url: URL.createObjectURL(file),
+        width: dimensions.width,
+        height: dimensions.height,
+        status: "Ready",
+        text: ""
+      };
+
+      files.push(item);
+      added++;
+
+    } catch (error) {
+      rejected++;
+      showToast(error.message);
+    }
   }
-
-  if (file.size > 12 * 1024 * 1024) {
-    showToast("Maximum image size is 12 MB.");
-    return;
-  }
-
-  selectedFile = file;
-
-  if (imageURL) URL.revokeObjectURL(imageURL);
-
-  imageURL = URL.createObjectURL(file);
-
-  imagePreview.src = imageURL;
-  previewArea.style.display = "block";
-
-  extractBtn.disabled = false;
-  resultArea.style.display = "none";
-  progressArea.style.display = "none";
-
-  outputText.value = "";
-  updateCounts();
-
-  showToast("Image selected successfully!");
-}
-
-fileInput.addEventListener("change", (e) => {
-  loadFile(e.target.files[0]);
-});
-
-uploadBox.addEventListener("dragover", (e) => {
-  e.preventDefault();
-  uploadBox.classList.add("dragover");
-});
-
-uploadBox.addEventListener("dragleave", () => {
-  uploadBox.classList.remove("dragover");
-});
-
-uploadBox.addEventListener("drop", (e) => {
-  e.preventDefault();
-  uploadBox.classList.remove("dragover");
-
-  const file = e.dataTransfer.files[0];
-  loadFile(file);
-});
-
-removeBtn.addEventListener("click", () => {
-  if (isProcessing) return;
-
-  selectedFile = null;
-
-  if (imageURL) URL.revokeObjectURL(imageURL);
-  imageURL = null;
 
   fileInput.value = "";
-  imagePreview.removeAttribute("src");
 
-  previewArea.style.display = "none";
+  renderFiles();
+
+  if (added) {
+    resultArea.style.display = "none";
+    showToast(added + " image(s) added successfully.");
+  } else if (rejected) {
+    showToast("No new valid images were added.");
+  }
+}
+
+/* RENDER FILES */
+
+function renderFiles() {
+  fileList.replaceChildren();
+
+  fileSection.style.display = files.length ? "block" : "none";
+
+  fileCount.textContent =
+    files.length + (files.length === 1 ? " image selected" : " images selected");
+
+  files.forEach((item, index) => {
+    const card = document.createElement("div");
+    card.className = "file-card";
+    card.draggable = !isProcessing;
+    card.dataset.index = index;
+
+    const image = document.createElement("img");
+    image.className = "file-thumb";
+    image.src = item.url;
+    image.alt = "Preview of " + item.file.name;
+
+    const details = document.createElement("div");
+    details.className = "file-details";
+
+    const name = document.createElement("div");
+    name.className = "file-name";
+    name.textContent = item.file.name;
+
+    const meta = document.createElement("div");
+    meta.className = "file-meta";
+    meta.textContent =
+      formatSize(item.file.size) +
+      " · " + item.width + " × " + item.height;
+
+    const status = document.createElement("div");
+    status.className = "file-status";
+
+    if (item.status === "Done") {
+      status.classList.add("done");
+    }
+
+    status.textContent = item.status;
+
+    details.append(name, meta, status);
+
+    const actions = document.createElement("div");
+    actions.className = "file-actions";
+
+    const up = document.createElement("button");
+    up.className = "icon-btn";
+    up.type = "button";
+    up.title = "Move up";
+    up.setAttribute("aria-label", "Move " + item.file.name + " up");
+    up.innerHTML = '<i class="fa-solid fa-arrow-up"></i>';
+    up.disabled = isProcessing || index === 0;
+
+    up.addEventListener("click", () => moveFile(index, index - 1));
+
+    const down = document.createElement("button");
+    down.className = "icon-btn";
+    down.type = "button";
+    down.title = "Move down";
+    down.setAttribute("aria-label", "Move " + item.file.name + " down");
+    down.innerHTML = '<i class="fa-solid fa-arrow-down"></i>';
+    down.disabled = isProcessing || index === files.length - 1;
+
+    down.addEventListener("click", () => moveFile(index, index + 1));
+
+    const remove = document.createElement("button");
+    remove.className = "icon-btn";
+    remove.type = "button";
+    remove.title = "Remove image";
+    remove.setAttribute("aria-label", "Remove " + item.file.name);
+    remove.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+    remove.disabled = isProcessing;
+
+    remove.addEventListener("click", () => removeFile(index));
+
+    actions.append(up, down, remove);
+    card.append(image, details, actions);
+
+    card.addEventListener("dragstart", event => {
+      if (isProcessing) {
+        event.preventDefault();
+        return;
+      }
+
+      dragIndex = index;
+      card.classList.add("dragging");
+
+      event.dataTransfer.effectAllowed = "move";
+      event.dataTransfer.setData("text/plain", String(index));
+    });
+
+    card.addEventListener("dragover", event => {
+      if (isProcessing) return;
+
+      event.preventDefault();
+      card.classList.add("drag-target");
+    });
+
+    card.addEventListener("dragleave", () => {
+      card.classList.remove("drag-target");
+    });
+
+    card.addEventListener("drop", event => {
+      if (isProcessing) return;
+
+      event.preventDefault();
+
+      const from = dragIndex;
+      const to = index;
+
+      if (from !== null && from !== to) {
+        moveFile(from, to);
+      }
+    });
+
+    card.addEventListener("dragend", () => {
+      dragIndex = null;
+      renderFiles();
+    });
+
+    fileList.appendChild(card);
+  });
+
+  extractBtn.disabled = isProcessing || files.length === 0;
+}
+
+/* REORDER / REMOVE */
+
+function moveFile(from, to) {
+  if (isProcessing || from < 0 || to < 0 || to >= files.length) return;
+
+  const [item] = files.splice(from, 1);
+  files.splice(to, 0, item);
+
+  renderFiles();
+}
+
+function removeFile(index) {
+  if (isProcessing) return;
+
+  const item = files[index];
+  if (!item) return;
+
+  URL.revokeObjectURL(item.url);
+  files.splice(index, 1);
+
+  renderFiles();
+  resultArea.style.display = "none";
+
+  showToast("Image removed.");
+}
+
+function clearFiles() {
+  if (isProcessing) return;
+
+  files.forEach(item => URL.revokeObjectURL(item.url));
+
+  files = [];
+  fileInput.value = "";
+
+  renderFiles();
+
   resultArea.style.display = "none";
   progressArea.style.display = "none";
 
-  extractBtn.disabled = true;
   outputText.value = "";
-
   updateCounts();
-  showToast("Image removed.");
-});
 
-function getPageSegmentationMode() {
-  const mode = modeSelect.value;
-
-  if (mode === "single") return "6";
-  if (mode === "line") return "7";
-
-  return "3";
+  showToast("All images removed.");
 }
 
+/* FILE INPUT */
+
+fileInput.addEventListener("change", event => {
+  addFiles(event.target.files);
+});
+
+clearFilesBtn.addEventListener("click", clearFiles);
+
+/* DRAG AND DROP UPLOAD */
+
+uploadBox.addEventListener("dragover", event => {
+  event.preventDefault();
+  if (!isProcessing) uploadBox.classList.add("dragover");
+});
+
+uploadBox.addEventListener("dragleave", event => {
+  if (!uploadBox.contains(event.relatedTarget)) {
+    uploadBox.classList.remove("dragover");
+  }
+});
+
+uploadBox.addEventListener("drop", event => {
+  event.preventDefault();
+  uploadBox.classList.remove("dragover");
+
+  if (!isProcessing) {
+    addFiles(event.dataTransfer.files);
+  }
+});
+
+/* OCR CONFIG */
+
+function getPageSegmentationMode() {
+  switch (modeSelect.value) {
+    case "single":
+      return "6";
+
+    case "line":
+      return "7";
+
+    default:
+      return "3";
+  }
+}
+
+/* OCR PROCESSING */
+
 extractBtn.addEventListener("click", async () => {
-  if (!selectedFile || isProcessing) return;
+  if (isProcessing || files.length === 0) return;
 
   if (!window.Tesseract) {
     showToast("OCR library could not load. Check your internet connection.");
     return;
   }
 
-  isProcessing = true;
-  extractBtn.disabled = true;
-  removeBtn.disabled = true;
+  const language = languageSelect.value;
+  const selectedMode = getPageSegmentationMode();
 
-  resultArea.style.display = "none";
+  setBusyState(true);
+
   progressArea.style.display = "block";
+  resultArea.style.display = "none";
 
-  resetProgress();
+  setProgress(0, "Starting OCR engine...");
+  progressNote.textContent = "Preparing recognition engine. First-time language downloads may take a little longer.";
 
-  progressStatus.textContent = "Starting OCR engine...";
-
+  const total = files.length;
+  const results = [];
   let worker = null;
 
   try {
-    const language = languageSelect.value;
-
     worker = await Tesseract.createWorker(language, 1, {
-      logger: (message) => {
+      logger: message => {
         if (message.status) {
-          progressStatus.textContent = message.status
+          const readable = message.status
             .replaceAll("_", " ")
-            .replace(/\b\w/g, c => c.toUpperCase());
-        }
+            .replace(/\b\w/g, char => char.toUpperCase());
 
-        if (typeof message.progress === "number") {
-          const percent = Math.round(message.progress * 100);
-
-          progressFill.style.width = percent + "%";
-          progressPercent.textContent = percent + "%";
+          progressStatus.textContent = readable;
         }
       }
     });
 
+    activeWorker = worker;
+
     await worker.setParameters({
-      tessedit_pageseg_mode: getPageSegmentationMode()
+      tessedit_pageseg_mode: selectedMode
     });
 
-    progressStatus.textContent = "Recognizing text...";
+    for (let i = 0; i < total; i++) {
+      const item = files[i];
 
-    const result = await worker.recognize(selectedFile);
+      item.status = "Processing";
+      renderFiles();
 
-    outputText.value = result.data.text.trim();
+      progressNote.textContent =
+        "Processing image " + (i + 1) + " of " + total + ": " + item.file.name;
 
-    progressFill.style.width = "100%";
-    progressPercent.textContent = "100%";
+      progressStatus.textContent =
+        "Recognizing image " + (i + 1) + " of " + total + "...";
+
+      const result = await worker.recognize(
+        item.file,
+        {},
+        {
+          text: true
+        },
+        {
+          pdf: false,
+          hocr: false,
+          tsv: false,
+          box: false,
+          unlv: false,
+          osd: false
+        }
+      );
+
+      item.text = (result.data.text || "").trim();
+      item.status = "Done";
+
+      results.push({
+        name: item.file.name,
+        text: item.text
+      });
+
+      const overall = Math.round(((i + 1) / total) * 100);
+
+      setProgress(
+        overall,
+        "Completed " + (i + 1) + " of " + total + " images"
+      );
+
+      renderFiles();
+    }
+
+    const combinedText = results.map((item, index) => {
+      return (
+        "========== " + item.name + " ==========\n\n" +
+        (item.text || "[No text recognized in this image]")
+      );
+    }).join("\n\n\n");
+
+    outputText.value = combinedText;
 
     updateCounts();
 
+    imageResultCount.textContent =
+      results.length + (results.length === 1 ? " image processed" : " images processed");
+
     resultArea.style.display = "block";
 
-    if (outputText.value.length === 0) {
-      showToast("No text found. Try a clearer image.");
+    setProgress(100, "OCR processing completed");
+
+    progressNote.textContent =
+      "All selected images have been processed. You can now edit, copy or download the text.";
+
+    if (results.every(item => !item.text)) {
+      showToast("No text found. Try clearer images or another language.");
     } else {
-      showToast("Text extracted successfully!");
+      showToast("Text extracted from " + total + " image(s)!");
     }
 
     resultArea.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
+      behavior:"smooth",
+      block:"start"
     });
 
   } catch (error) {
     console.error("OCR Error:", error);
-    showToast("OCR failed. Please try another image or language.");
+
+    progressStatus.textContent = "OCR could not finish";
+
+    showToast(
+      "OCR failed. Check your connection and try again."
+    );
+
   } finally {
     if (worker) {
       try {
@@ -965,45 +1969,65 @@ extractBtn.addEventListener("click", async () => {
       }
     }
 
-    isProcessing = false;
-    extractBtn.disabled = !selectedFile;
-    removeBtn.disabled = false;
+    activeWorker = null;
+
+    setBusyState(false);
   }
 });
 
+/* OUTPUT EDITOR */
+
 outputText.addEventListener("input", updateCounts);
 
+/* COPY */
+
 copyBtn.addEventListener("click", async () => {
-  if (!outputText.value.trim()) {
+  const text = outputText.value;
+
+  if (!text.trim()) {
     showToast("There is no text to copy.");
     return;
   }
 
   try {
-    await navigator.clipboard.writeText(outputText.value);
+    await navigator.clipboard.writeText(text);
     showToast("Text copied successfully!");
-  } catch (error) {
-    outputText.select();
-    const copied = document.execCommand("copy");
 
-    showToast(copied ? "Text copied!" : "Please copy the selected text.");
+  } catch (error) {
+    outputText.focus();
+    outputText.select();
+
+    try {
+      const copied = document.execCommand("copy");
+
+      showToast(
+        copied ? "Text copied!" : "Please copy the selected text manually."
+      );
+
+    } catch (copyError) {
+      showToast("Please copy the selected text manually.");
+    }
   }
 });
 
+/* DOWNLOAD */
+
 downloadBtn.addEventListener("click", () => {
-  if (!outputText.value.trim()) {
+  const text = outputText.value;
+
+  if (!text.trim()) {
     showToast("There is no text to download.");
     return;
   }
 
   const blob = new Blob(
-    [outputText.value],
-    { type: "text/plain;charset=utf-8" }
+    ["\uFEFF" + text],
+    { type:"text/plain;charset=utf-8" }
   );
 
   const url = URL.createObjectURL(blob);
-
   const link = document.createElement("a");
+
   link.href = url;
   link.download = "toolora-extracted-text.txt";
 
@@ -1011,18 +2035,50 @@ downloadBtn.addEventListener("click", () => {
   link.click();
   link.remove();
 
-  URL.revokeObjectURL(url);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 
-  showToast("Text downloaded!");
+  showToast("Text downloaded successfully!");
 });
 
-clearBtn.addEventListener("click", () => {
+/* CLEAR TEXT */
+
+clearTextBtn.addEventListener("click", () => {
   outputText.value = "";
   updateCounts();
-  showToast("Text cleared.");
+  showToast("Extracted text cleared.");
 });
 
+/* FAQ */
+
+document.querySelectorAll(".faq-question").forEach(button => {
+  button.addEventListener("click", () => {
+    const item = button.closest(".faq-item");
+    const isActive = item.classList.contains("active");
+
+    document.querySelectorAll(".faq-item").forEach(faq => {
+      faq.classList.remove("active");
+    });
+
+    if (!isActive) {
+      item.classList.add("active");
+    }
+  });
+});
+
+/* CLEANUP */
+
+window.addEventListener("beforeunload", () => {
+  files.forEach(item => URL.revokeObjectURL(item.url));
+
+  if (activeWorker) {
+    activeWorker.terminate().catch(() => {});
+  }
+});
+
+/* INITIALIZE */
+
 updateCounts();
+renderFiles();
 </script>
 
 </body>
