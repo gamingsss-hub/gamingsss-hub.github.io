@@ -4,283 +4,1266 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#070816">
-<title>PDF to JPG Converter Online Free | Toolora AI</title>
-<meta name="description" content="Convert PDF pages into high-quality JPG or PNG images online for free. Preview pages, choose image quality and download all pages in a ZIP file with Toolora AI.">
-<meta name="keywords" content="PDF to JPG, PDF to PNG, convert PDF to image, PDF page to JPG, free PDF image converter">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#080808">
+
+<title>PDF to JPG Converter Online Free | Convert PDF to PNG | Toolora AI</title>
+<meta name="description" content="Convert PDF to JPG or PNG online for free with Toolora AI. Preview PDF pages, select specific pages, adjust image resolution and quality, and download images in a ZIP file.">
+<meta name="keywords" content="PDF to JPG converter, PDF to PNG converter, convert PDF to image, PDF page to JPG, PDF image extractor, online PDF converter, free PDF tools">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Toolora AI">
+<link rel="canonical" href="https://gamingsss-hub.github.io/pdf-to-jpg.html">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="PDF to JPG Converter Online | Toolora AI">
+<meta property="og:description" content="Convert PDF pages into high-quality JPG and PNG images. Free, fast and browser-based.">
+<meta property="og:url" content="https://gamingsss-hub.github.io/pdf-to-jpg.html">
+<meta property="og:site_name" content="Toolora AI">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PDF to JPG Converter | Toolora AI">
+<meta name="twitter:description" content="Convert PDF pages into JPG or PNG images online for free.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
-:root{--bg:#070816;--card:#11152a;--line:#292f50;--blue:#4f7cff;--purple:#9b5cff;--cyan:#00e5ff;--text:#f6f8ff;--muted:#9ba5c4}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 15% 0%,#17204b 0%,transparent 36%),radial-gradient(ellipse at 90% 20%,#28134b 0%,transparent 30%),var(--bg);color:var(--text);font-family:Poppins,Arial,sans-serif;min-height:100vh}
-header{max-width:1150px;margin:auto;padding:22px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.logo{font:800 25px Outfit;letter-spacing:-1px}.logo span{color:var(--cyan)}
-.pill{font-size:11px;color:#c3caff;border:1px solid #424b78;padding:7px 12px;border-radius:30px;background:#151a35}
-main{max-width:1150px;margin:auto;padding:20px 20px 60px}
-.hero{text-align:center;padding:30px 10px}
-.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:3px;font-weight:700}
-h1{font:800 clamp(32px,6vw,54px) Outfit;margin:12px 0;background:linear-gradient(90deg,#fff,#91b4ff,#d4a1ff);background-clip:text;color:transparent}
-.hero p{color:var(--muted);font-size:13px;line-height:1.8;max-width:650px;margin:auto}
-.layout{display:grid;grid-template-columns:1fr 330px;gap:18px;align-items:start}
-.card{background:linear-gradient(145deg,rgba(24,30,57,.97),rgba(13,17,36,.97));border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 15px 40px #0003}
-.drop{border:1.5px dashed #59658e;border-radius:16px;padding:35px 15px;text-align:center;background:#10162b}
-.drop.drag{border-color:var(--cyan);background:#14213b}
-.drop h3{font:700 19px Outfit;margin:8px}
-.drop p{font-size:12px;color:var(--muted)}
-button{cursor:pointer;border:0;font:600 12px Poppins;border-radius:10px;padding:11px 15px;transition:.2s}
-button:hover{filter:brightness(1.12);transform:translateY(-1px)}
-button:disabled{opacity:.5;cursor:wait;transform:none}
-.primary{background:linear-gradient(110deg,var(--blue),var(--purple));color:white}
-.secondary{background:#222a49;color:#dce5ff;border:1px solid #3b456e}
+:root{
+ --bg:#080808;
+ --panel:#141414;
+ --panel2:#1d1d1d;
+ --red:#e50914;
+ --red2:#ff2632;
+ --white:#f5f5f5;
+ --muted:#a3a3a3;
+ --border:#303030;
+ --green:#48c78e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);
+ color:var(--white);
+ font-family:'DM Sans',sans-serif;
+ min-height:100vh;
+ overflow-x:hidden;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
+a{color:inherit;text-decoration:none}
+
+/* NAVBAR */
+.navbar{
+ height:76px;
+ padding:0 5%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:20px;
+ background:linear-gradient(180deg,#000,rgba(0,0,0,.85));
+ border-bottom:1px solid #252525;
+ position:relative;
+ z-index:10;
+}
+.logo{
+ font-family:Outfit,sans-serif;
+ font-weight:900;
+ font-size:28px;
+ letter-spacing:-1.5px;
+}
+.logo span{color:var(--red)}
+.nav-right{
+ display:flex;
+ align-items:center;
+ gap:20px;
+}
+.nav-label{
+ font-size:11px;
+ color:#ccc;
+ letter-spacing:1.6px;
+ font-weight:700;
+ text-transform:uppercase;
+}
+.nav-pill{
+ background:var(--red);
+ color:white;
+ border-radius:5px;
+ padding:8px 13px;
+ font-size:11px;
+ font-weight:800;
+}
+
+/* HERO */
+.hero{
+ min-height:390px;
+ padding:85px 20px 75px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ position:relative;
+ overflow:hidden;
+ background:
+ linear-gradient(0deg,#080808 0%,rgba(8,8,8,.75) 55%,rgba(0,0,0,.75) 100%),
+ radial-gradient(ellipse at 50% 20%,rgba(229,9,20,.28),transparent 65%),
+ url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1800&q=85") center/cover;
+}
+.hero:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(90deg,#080808 0%,transparent 30%,transparent 70%,#080808 100%);
+ pointer-events:none;
+}
+.hero-content{position:relative;z-index:1;max-width:850px}
+.eyebrow{
+ display:inline-flex;
+ align-items:center;
+ gap:8px;
+ color:#ff6068;
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:3px;
+ text-transform:uppercase;
+ margin-bottom:17px;
+}
+.eyebrow:before{
+ content:"";
+ height:2px;
+ width:22px;
+ background:var(--red);
+}
+h1{
+ font-family:Outfit,sans-serif;
+ font-size:clamp(38px,7vw,72px);
+ font-weight:900;
+ line-height:1.03;
+ letter-spacing:-2px;
+ margin-bottom:18px;
+}
+h1 span{color:var(--red)}
+.hero p{
+ max-width:650px;
+ margin:auto;
+ color:#c5c5c5;
+ font-size:14px;
+ line-height:1.9;
+}
+.hero-tags{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:9px;
+ margin-top:24px;
+}
+.hero-tags span{
+ border:1px solid #555;
+ color:#ddd;
+ padding:7px 12px;
+ border-radius:4px;
+ font-size:10px;
+ background:#1118;
+}
+
+/* MAIN */
+.main{
+ max-width:1250px;
+ padding:0 22px 70px;
+ margin:auto;
+}
+.section-heading{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+ margin:15px 0 17px;
+}
+.section-heading h2{
+ font-family:Outfit,sans-serif;
+ font-size:21px;
+ font-weight:800;
+}
+.section-heading h2 span{color:var(--red)}
+.section-heading p{
+ font-size:11px;
+ color:var(--muted);
+}
+.layout{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) 335px;
+ gap:20px;
+ align-items:start;
+}
+.card{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:13px;
+ padding:21px;
+ box-shadow:0 15px 45px rgba(0,0,0,.22);
+}
+.drop{
+ border:1.5px dashed #575757;
+ background:linear-gradient(140deg,#1a1a1a,#101010);
+ border-radius:11px;
+ min-height:220px;
+ padding:30px 16px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ transition:.2s;
+}
+.drop.drag{
+ border-color:var(--red);
+ background:#281113;
+}
+.upload-icon{
+ width:60px;
+ height:60px;
+ display:grid;
+ place-items:center;
+ border-radius:15px;
+ background:rgba(229,9,20,.12);
+ border:1px solid rgba(229,9,20,.3);
+ margin:0 auto 15px;
+ font-size:27px;
+}
+.drop h3{
+ font-family:Outfit,sans-serif;
+ font-size:19px;
+ margin-bottom:8px;
+}
+.drop p{
+ color:var(--muted);
+ font-size:11px;
+ line-height:1.8;
+ margin-bottom:14px;
+}
+.browse{
+ background:var(--red);
+ color:white;
+ border:0;
+ border-radius:5px;
+ padding:12px 19px;
+ font-size:12px;
+ font-weight:800;
+}
+.browse:hover,.convert:hover{background:var(--red2)}
 #fileInput{display:none}
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:20px 0 12px}
-.toolbar h2{font:700 19px Outfit;margin:0}
-.muted{color:var(--muted);font-size:11px}
-.preview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.page{background:#0b1022;border:1px solid #303858;border-radius:12px;padding:9px;min-width:0}
-.page img{width:100%;height:170px;object-fit:contain;background:#fff;border-radius:7px}
-.page-name{font-size:11px;color:#dce5ff;margin-top:8px;text-align:center}
-.empty{color:var(--muted);font-size:12px;text-align:center;padding:25px 5px}
-.side h2{font:700 20px Outfit;margin:0 0 18px}
-.field{margin:15px 0}
-.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}
-.field select,.field input{width:100%;background:#0a0e20;color:white;border:1px solid #343c60;border-radius:10px;padding:11px;font:12px Poppins;outline:none}
-.field select:focus,.field input:focus{border-color:var(--cyan)}
-.range-line{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);margin-bottom:8px}
-input[type=range]{accent-color:var(--cyan)}
-.summary{background:#101a35;border:1px solid #35436f;border-radius:13px;padding:14px;margin-top:18px}
-.summary-row{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:var(--muted);margin:7px 0}
-.summary-row strong{color:white}
-.convert{width:100%;margin-top:15px;padding:14px;font-size:13px}
-.status{font-size:11px;line-height:1.7;color:var(--muted);margin-top:12px;min-height:22px}
-.progress{height:6px;border-radius:10px;background:#242b49;overflow:hidden;margin-top:10px;display:none}
-.progress div{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .2s}
-.privacy{font-size:10px;color:#9bb8ad;line-height:1.7;margin-top:14px}
-.info{margin-top:25px}
-.info h2{font:700 22px Outfit}
-.info p,.info li{font-size:12px;color:var(--muted);line-height:1.9}
-footer{text-align:center;padding:25px;color:#75809f;font-size:11px;border-top:1px solid #242943}
-@media(max-width:800px){.layout{grid-template-columns:1fr}}
-@media(max-width:480px){header{padding:17px}.logo{font-size:21px}main{padding:10px 13px 40px}.card{padding:14px}.preview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.page img{height:145px}}
+
+/* FILE INFO */
+.file-info{
+ display:none;
+ margin-top:16px;
+ padding:14px;
+ border-radius:9px;
+ background:#202020;
+ border:1px solid #383838;
+}
+.file-row{
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+.file-symbol{
+ width:43px;
+ height:43px;
+ border-radius:8px;
+ display:grid;
+ place-items:center;
+ background:rgba(229,9,20,.14);
+ font-size:21px;
+ flex-shrink:0;
+}
+.file-text{min-width:0;flex:1}
+.file-text strong{
+ display:block;
+ font-size:12px;
+ overflow-wrap:anywhere;
+}
+.file-text small{
+ display:block;
+ font-size:10px;
+ color:var(--muted);
+ margin-top:5px;
+}
+.remove{
+ color:#ff777d;
+ background:#321416;
+ border:1px solid #61252a;
+ border-radius:5px;
+ padding:8px 10px;
+ font-size:10px;
+}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:9px;
+ margin-top:13px;
+}
+.stat{
+ background:#111;
+ border:1px solid #303030;
+ border-radius:8px;
+ padding:12px 5px;
+ text-align:center;
+}
+.stat strong{
+ display:block;
+ font-family:Outfit,sans-serif;
+ font-size:20px;
+ color:#fff;
+}
+.stat span{
+ color:var(--muted);
+ font-size:9px;
+ text-transform:uppercase;
+ letter-spacing:1px;
+}
+
+/* PREVIEW */
+.preview-header{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ margin:24px 0 14px;
+}
+.preview-header h3{
+ font-family:Outfit,sans-serif;
+ font-size:17px;
+}
+.preview-header span{
+ font-size:10px;
+ color:var(--muted);
+}
+.preview-grid{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:12px;
+}
+.page-card{
+ background:#202020;
+ border:1px solid #383838;
+ border-radius:9px;
+ padding:9px;
+ min-width:0;
+ transition:.2s;
+}
+.page-card:hover{border-color:#8d3438}
+.page-card img{
+ width:100%;
+ height:175px;
+ display:block;
+ object-fit:contain;
+ background:white;
+ border-radius:5px;
+}
+.page-label{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:5px;
+ padding:9px 2px 2px;
+ color:#ccc;
+ font-size:10px;
+}
+.page-label input{accent-color:var(--red)}
+.empty{
+ grid-column:1/-1;
+ color:#858585;
+ text-align:center;
+ padding:35px 10px;
+ border:1px dashed #383838;
+ border-radius:10px;
+ font-size:12px;
+ line-height:1.8;
+}
+.preview-controls{
+ display:none;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ flex-wrap:wrap;
+ margin-top:13px;
+}
+.preview-controls button{
+ border:1px solid #444;
+ background:#242424;
+ color:#eee;
+ padding:8px 12px;
+ border-radius:5px;
+ font-size:10px;
+}
+.preview-controls button:hover{border-color:var(--red)}
+.select-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* SETTINGS */
+.settings-title{
+ font-family:Outfit,sans-serif;
+ font-size:20px;
+ margin-bottom:18px;
+}
+.field{margin:18px 0}
+.field label{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ color:#bbb;
+ font-size:11px;
+ margin-bottom:9px;
+}
+.field label strong{color:#fff}
+.field select,.field input[type=text]{
+ width:100%;
+ padding:12px;
+ background:#101010;
+ color:#fff;
+ border:1px solid #3b3b3b;
+ border-radius:6px;
+ outline:none;
+ font-size:12px;
+}
+.field select:focus,.field input:focus{border-color:var(--red)}
+input[type=range]{width:100%;accent-color:var(--red)}
+.field-hint{
+ color:#777;
+ font-size:10px;
+ margin-top:8px;
+ line-height:1.7;
+}
+.selection-box{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ background:#202020;
+ border:1px solid #393939;
+ padding:12px;
+ border-radius:7px;
+ margin-top:15px;
+ font-size:11px;
+ color:#aaa;
+}
+.selection-box strong{color:white}
+.convert{
+ width:100%;
+ padding:15px;
+ border:0;
+ border-radius:5px;
+ background:var(--red);
+ color:white;
+ font-size:13px;
+ font-weight:900;
+ margin-top:19px;
+ transition:.2s;
+}
+.convert:disabled{background:#5b2527}
+.reset{
+ width:100%;
+ padding:12px;
+ margin-top:9px;
+ background:#252525;
+ color:#ddd;
+ border:1px solid #414141;
+ border-radius:5px;
+ font-size:11px;
+}
+.privacy{
+ color:#86c9a7;
+ font-size:10px;
+ line-height:1.8;
+ margin-top:15px;
+ padding-top:13px;
+ border-top:1px solid #333;
+}
+.status{
+ color:#aaa;
+ font-size:11px;
+ line-height:1.7;
+ margin-top:13px;
+ min-height:20px;
+}
+.status.error{color:#ff858b}
+.status.success{color:#79d7a9}
+.progress-wrap{
+ display:none;
+ margin-top:13px;
+}
+.progress-top{
+ display:flex;
+ justify-content:space-between;
+ color:#aaa;
+ font-size:10px;
+ margin-bottom:7px;
+}
+.progress-track{
+ height:6px;
+ border-radius:20px;
+ background:#333;
+ overflow:hidden;
+}
+.progress-bar{
+ height:100%;
+ width:0;
+ background:linear-gradient(90deg,#a50008,#ff343d);
+ transition:width .2s;
+}
+
+/* CONTENT */
+.content-section{margin-top:55px}
+.content-section h2{
+ font-family:Outfit,sans-serif;
+ font-size:25px;
+ margin-bottom:14px;
+}
+.content-section h2 span{color:var(--red)}
+.content-section p,.content-section li{
+ color:#aaa;
+ font-size:12px;
+ line-height:2;
+}
+.content-section ol,.content-section ul{padding-left:20px}
+.feature-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:13px;
+ margin-top:20px;
+}
+.feature{
+ background:#151515;
+ border:1px solid #303030;
+ border-radius:10px;
+ padding:18px;
+}
+.feature-icon{
+ font-size:23px;
+ margin-bottom:12px;
+}
+.feature h3{
+ font-family:Outfit,sans-serif;
+ font-size:14px;
+ margin-bottom:8px;
+}
+.feature p{font-size:11px;line-height:1.8}
+.steps{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:12px;
+ margin-top:20px;
+}
+.step{
+ background:#151515;
+ border:1px solid #303030;
+ padding:17px;
+ border-radius:9px;
+}
+.step b{
+ display:block;
+ color:var(--red);
+ font-family:Outfit,sans-serif;
+ font-size:23px;
+ margin-bottom:10px;
+}
+.step h3{font-size:12px;margin-bottom:7px}
+.step p{font-size:10px;line-height:1.8;color:#999}
+.faq{margin-top:55px}
+.faq h2{
+ font-family:Outfit,sans-serif;
+ font-size:26px;
+ margin-bottom:18px;
+}
+.faq details{
+ background:#151515;
+ border:1px solid #333;
+ border-radius:8px;
+ padding:16px;
+ margin-bottom:9px;
+}
+.faq summary{
+ cursor:pointer;
+ font-size:12px;
+ font-weight:700;
+}
+.faq details p{
+ font-size:11px;
+ line-height:1.9;
+ color:#aaa;
+ margin-top:12px;
+}
+footer{
+ border-top:1px solid #292929;
+ margin-top:60px;
+ padding:28px 15px;
+ text-align:center;
+ color:#777;
+ font-size:10px;
+ line-height:2;
+}
+footer strong{color:#bbb}
+
+@media(max-width:900px){
+ .layout{grid-template-columns:1fr}
+ .side{order:2}
+ .preview-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .navbar{height:65px;padding:0 17px}
+ .logo{font-size:23px}
+ .nav-label{display:none}
+ .hero{min-height:350px;padding:65px 18px}
+ h1{letter-spacing:-1px}
+ .main{padding:0 13px 50px}
+ .card{padding:14px}
+ .preview-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .page-card img{height:145px}
+ .feature-grid{grid-template-columns:1fr}
+ .steps{grid-template-columns:repeat(2,1fr)}
+ .section-heading h2{font-size:18px}
+}
+@media(max-width:360px){
+ .preview-grid{grid-template-columns:1fr 1fr}
+ .steps{grid-template-columns:1fr}
+}
 </style>
 </head>
+
 <body>
-<header>
- <div class="logo">✦ TOOLORA<span> AI</span></div>
- <div class="pill">PDF TO IMAGE STUDIO</div>
+
+<header class="navbar">
+ <a href="index.html" class="logo">TOOLORA<span> AI</span></a>
+ <div class="nav-right">
+  <span class="nav-label">PDF CONVERSION STUDIO</span>
+  <span class="nav-pill">FREE TOOL</span>
+ </div>
 </header>
 
-<main>
 <section class="hero">
- <div class="eyebrow">FREE ONLINE PDF TOOL</div>
- <h1>PDF to JPG Converter.</h1>
- <p>Turn PDF pages into high-quality JPG or PNG images. Preview your pages and download them together in one ZIP file.</p>
+ <div class="hero-content">
+  <div class="eyebrow">TOOLORA DOCUMENT STUDIO</div>
+  <h1>PDF TO <span>JPG</span><br>CONVERTER.</h1>
+  <p>Turn your PDF documents into high-quality images. Preview pages, select exactly what you need, customize resolution and download everything in one ZIP file.</p>
+  <div class="hero-tags">
+   <span>JPG & PNG</span>
+   <span>High Resolution</span>
+   <span>ZIP Download</span>
+   <span>Browser Processing</span>
+  </div>
+ </div>
 </section>
 
-<div class="layout">
- <section class="card">
-  <div class="drop" id="drop">
-   <div style="font-size:38px">📑</div>
-   <h3>Upload your PDF file</h3>
-   <p>Select a PDF document to preview and convert its pages.</p>
-   <button class="primary" id="browse">＋ Choose PDF</button>
-   <input id="fileInput" type="file" accept="application/pdf,.pdf">
-  </div>
-  <div class="toolbar">
-   <h2>Page Preview</h2>
-   <span class="muted" id="pageCount">No PDF loaded</span>
-  </div>
-  <div class="preview-grid" id="preview">
-   <div class="empty" style="grid-column:1/-1">Your PDF page previews will appear here.</div>
+<main class="main">
+
+ <div class="section-heading">
+  <h2>PDF <span>Image</span> Studio</h2>
+  <p>Simple · Fast · Browser-based</p>
+ </div>
+
+ <div class="layout">
+
+  <section class="card">
+
+   <div class="drop" id="drop">
+    <div>
+     <div class="upload-icon">📄</div>
+     <h3>Upload your PDF document</h3>
+     <p>Drag and drop your PDF here or browse your device.<br>Maximum file size: 50 MB · Maximum 150 pages</p>
+     <button class="browse" type="button" id="browse">＋ SELECT PDF FILE</button>
+     <input id="fileInput" type="file" accept=".pdf,application/pdf">
+    </div>
+   </div>
+
+   <div class="file-info" id="fileInfo">
+    <div class="file-row">
+     <div class="file-symbol">📕</div>
+     <div class="file-text">
+      <strong id="fileName">Document.pdf</strong>
+      <small id="fileMeta">PDF document</small>
+     </div>
+     <button class="remove" id="removeFile" type="button">REMOVE</button>
+    </div>
+
+    <div class="stats">
+     <div class="stat"><strong id="statPages">0</strong><span>Pages</span></div>
+     <div class="stat"><strong id="statSize">0 MB</strong><span>File Size</span></div>
+     <div class="stat"><strong id="statSelected">0</strong><span>Selected</span></div>
+    </div>
+   </div>
+
+   <div class="preview-header">
+    <h3>Page Preview</h3>
+    <span id="pageCount">No document loaded</span>
+   </div>
+
+   <div class="preview-grid" id="previewGrid">
+    <div class="empty">Your PDF page previews will appear here.<br>Upload a PDF to get started.</div>
+   </div>
+
+   <div class="preview-controls" id="previewControls">
+    <span class="muted" id="selectionLabel">0 selected</span>
+    <div class="select-actions">
+     <button type="button" id="selectAll">Select All</button>
+     <button type="button" id="selectNone">Clear Selection</button>
+    </div>
+   </div>
+
+  </section>
+
+  <aside class="card side">
+
+   <h2 class="settings-title">⚙ Conversion Settings</h2>
+
+   <div class="field">
+    <label for="format">Image Format</label>
+    <select id="format">
+     <option value="jpeg">JPG / JPEG</option>
+     <option value="png">PNG</option>
+    </select>
+   </div>
+
+   <div class="field">
+    <label for="scale">
+     <span>Image Resolution</span>
+     <strong id="scaleValue">1.5×</strong>
+    </label>
+    <input type="range" id="scale" min="1" max="3" step="0.5" value="1.5">
+    <div class="field-hint">Higher resolution creates larger, sharper images. Large settings require more memory.</div>
+   </div>
+
+   <div class="field">
+    <label for="quality">
+     <span>JPG Image Quality</span>
+     <strong id="qualityValue">85%</strong>
+    </label>
+    <input type="range" id="quality" min="40" max="100" step="5" value="85">
+    <div class="field-hint">Controls JPG compression. This setting does not affect PNG images.</div>
+   </div>
+
+   <div class="field">
+    <label for="filename">ZIP File Name</label>
+    <input type="text" id="filename" value="toolora-pdf-images" maxlength="60">
+   </div>
+
+   <div class="selection-box">
+    <span>Pages selected</span>
+    <strong id="selectedSummary">0 pages</strong>
+   </div>
+
+   <div class="selection-box">
+    <span>Output format</span>
+    <strong id="formatSummary">JPG</strong>
+   </div>
+
+   <div class="selection-box">
+    <span>Download type</span>
+    <strong>ZIP Archive</strong>
+   </div>
+
+   <button class="convert" id="convert" disabled>⬇ CONVERT & DOWNLOAD ZIP</button>
+   <button class="reset" id="reset" type="button">↻ RESET TOOL</button>
+
+   <div class="progress-wrap" id="progressWrap">
+    <div class="progress-top">
+     <span id="progressText">Preparing...</span>
+     <strong id="progressPercent">0%</strong>
+    </div>
+    <div class="progress-track">
+     <div class="progress-bar" id="progressBar"></div>
+    </div>
+   </div>
+
+   <div class="status" id="status" role="status" aria-live="polite"></div>
+
+   <div class="privacy">
+    🔒 Your PDF is processed in your browser. This page does not upload your document to Toolora's server.
+   </div>
+
+  </aside>
+
+ </div>
+
+ <!-- FEATURES -->
+ <section class="content-section">
+  <h2>Why use Toolora <span>PDF Converter?</span></h2>
+  <p>Convert PDF documents into image files without installing desktop software. Toolora gives you control over the output format, page selection, image resolution and JPG quality.</p>
+
+  <div class="feature-grid">
+   <article class="feature">
+    <div class="feature-icon">🖼️</div>
+    <h3>JPG & PNG Export</h3>
+    <p>Choose JPG for smaller image files or PNG when you prefer lossless image compression.</p>
+   </article>
+   <article class="feature">
+    <div class="feature-icon">🎯</div>
+    <h3>Choose Specific Pages</h3>
+    <p>Select individual pages or select all pages before starting your conversion.</p>
+   </article>
+   <article class="feature">
+    <div class="feature-icon">⚡</div>
+    <h3>Resolution Control</h3>
+    <p>Adjust rendering scale to balance image sharpness, file size and device memory usage.</p>
+   </article>
+   <article class="feature">
+    <div class="feature-icon">📦</div>
+    <h3>One ZIP Download</h3>
+    <p>Get your selected converted pages together in a single ZIP archive.</p>
+   </article>
+   <article class="feature">
+    <div class="feature-icon">🔐</div>
+    <h3>Local Processing</h3>
+    <p>Your PDF pages are rendered inside your browser instead of being uploaded to Toolora's server.</p>
+   </article>
+   <article class="feature">
+    <div class="feature-icon">📱</div>
+    <h3>Works Across Devices</h3>
+    <p>Use the responsive converter on supported desktop, tablet and mobile browsers.</p>
+   </article>
   </div>
  </section>
 
- <aside class="card side">
-  <h2>⚙ Conversion Settings</h2>
-  <div class="field">
-   <label>Image Format</label>
-   <select id="format">
-    <option value="jpeg">JPG / JPEG</option>
-    <option value="png">PNG</option>
-   </select>
-  </div>
-  <div class="field">
-   <div class="range-line"><label for="scale" style="margin:0">Resolution / Scale</label><strong id="scaleValue">1.5×</strong></div>
-   <input id="scale" type="range" min="1" max="3" step="0.5" value="1.5" style="width:100%">
-   <div class="muted">Higher scale produces sharper, larger images.</div>
-  </div>
-  <div class="field">
-   <div class="range-line"><label for="quality" style="margin:0">JPG Quality</label><strong id="qualityValue">85%</strong></div>
-   <input id="quality" type="range" min="40" max="100" step="5" value="85" style="width:100%">
-   <div class="muted">Only applies when JPG format is selected.</div>
-  </div>
-  <div class="field">
-   <label>Download Filename</label>
-   <input id="filename" value="toolora-pdf-pages" type="text">
-  </div>
-  <div class="summary">
-   <div class="summary-row"><span>PDF Pages</span><strong id="sumPages">0</strong></div>
-   <div class="summary-row"><span>Output Format</span><strong id="sumFormat">JPG</strong></div>
-   <div class="summary-row"><span>ZIP Download</span><strong>Enabled</strong></div>
-  </div>
-  <button class="primary convert" id="convert" disabled>⬇ Convert & Download ZIP</button>
-  <div class="progress" id="progress"><div id="bar"></div></div>
-  <div class="status" id="status" role="status" aria-live="polite"></div>
-  <div class="privacy">🔒 Your PDF is processed in your browser. It is not uploaded to Toolora servers.</div>
- </aside>
-</div>
+ <!-- HOW TO -->
+ <section class="content-section">
+  <h2>How to convert PDF to <span>JPG or PNG</span></h2>
+  <p>Follow these four simple steps to convert your PDF pages into image files.</p>
 
-<section class="info">
- <h2>How to Convert PDF to JPG</h2>
- <ol>
-  <li>Upload your PDF file.</li>
-  <li>Preview the document pages.</li>
-  <li>Select JPG or PNG and choose your image quality.</li>
-  <li>Click Convert & Download ZIP.</li>
- </ol>
- <h2>Frequently Asked Questions</h2>
- <p><strong>Can I convert every page?</strong><br>Yes. The tool converts all pages of your uploaded PDF.</p>
- <p><strong>Can I download PNG images?</strong><br>Yes. Select PNG in the format menu before conversion.</p>
- <p><strong>Are my documents uploaded to a server?</strong><br>No. PDF rendering happens locally in your browser using PDF.js.</p>
-</section>
+  <div class="steps">
+   <article class="step">
+    <b>01</b>
+    <h3>Upload your PDF</h3>
+    <p>Choose a PDF file from your device or drag it into the upload area.</p>
+   </article>
+   <article class="step">
+    <b>02</b>
+    <h3>Select pages</h3>
+    <p>Preview your document and choose the pages you want to convert.</p>
+   </article>
+   <article class="step">
+    <b>03</b>
+    <h3>Customize settings</h3>
+    <p>Choose JPG or PNG, resolution and JPG quality.</p>
+   </article>
+   <article class="step">
+    <b>04</b>
+    <h3>Download images</h3>
+    <p>Click convert and download your images together in a ZIP file.</p>
+   </article>
+  </div>
+ </section>
+
+ <!-- SEO CONTENT -->
+ <section class="content-section">
+  <h2>Convert PDF pages into <span>image files</span></h2>
+  <p>A PDF document can contain text, photographs, graphics, tables and scanned pages. Converting its pages into JPG or PNG images can make them easier to preview, share in supported messaging applications, or insert into presentations and other documents.</p>
+  <br>
+  <p>Toolora PDF to JPG Converter uses browser-based PDF rendering to turn document pages into image files. You can preview the pages before conversion, choose which pages to include, and adjust the rendering resolution. The resulting images are placed into a ZIP archive for convenient downloading.</p>
+  <br>
+  <h3 style="font-family:Outfit;font-size:17px;margin-bottom:9px">JPG vs PNG: Which format should you choose?</h3>
+  <p>JPG is generally suitable for photographs and documents where smaller file sizes are useful. PNG uses lossless compression and can be helpful for diagrams, screenshots and graphics containing sharp edges. The best choice depends on the content and how you plan to use the images.</p>
+ </section>
+
+ <!-- FAQ -->
+ <section class="faq">
+  <h2>Frequently Asked <span style="color:var(--red)">Questions</span></h2>
+
+  <details>
+   <summary>How do I convert PDF to JPG online?</summary>
+   <p>Upload your PDF, select the pages you want, choose JPG as the output format and click Convert & Download ZIP. The tool creates a JPG image for each selected page.</p>
+  </details>
+
+  <details>
+   <summary>Can I convert PDF to PNG instead of JPG?</summary>
+   <p>Yes. Select PNG from the Image Format menu before converting. Your selected PDF pages will be exported as PNG images.</p>
+  </details>
+
+  <details>
+   <summary>Can I convert only selected PDF pages?</summary>
+   <p>Yes. Every page has a selection checkbox. Select only the pages you need, or use Select All to include every page.</p>
+  </details>
+
+  <details>
+   <summary>Can I adjust the image resolution?</summary>
+   <p>Yes. Use the resolution slider to choose a rendering scale between 1× and 3×. Higher scales generally produce larger images and require more device memory.</p>
+  </details>
+
+  <details>
+   <summary>Does this converter upload my PDF?</summary>
+   <p>The PDF is processed locally in your browser and is not uploaded to Toolora's own server. The PDF.js and JSZip libraries are loaded from external CDNs, which require an internet connection.</p>
+  </details>
+
+  <details>
+   <summary>Is there a page limit?</summary>
+   <p>This version supports PDF documents with up to 150 pages and a maximum upload size of 50 MB. Actual performance depends on your device and available memory.</p>
+  </details>
+
+  <details>
+   <summary>Why is my converted ZIP file large?</summary>
+   <p>Higher resolution and PNG output can create larger image files. Try a lower rendering scale or JPG format if you need a smaller archive.</p>
+  </details>
+
+  <details>
+   <summary>Can I use this tool on my phone?</summary>
+   <p>Yes. The interface is responsive and works in supported mobile browsers. Very large documents may take longer to process on phones.</p>
+  </details>
+ </section>
+
 </main>
 
-<footer>© Toolora AI · PDF to JPG Converter · Browser-based utility</footer>
+<footer>
+ <strong>TOOLORA AI</strong><br>
+ Free Online PDF & Image Tools<br>
+ © 2026 Toolora AI. All rights reserved.
+</footer>
 
+<!-- PDF.JS -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
 <script>
 const $=id=>document.getElementById(id);
+
 let pdfDocument=null;
 let selectedFile=null;
+let selectedPages=new Set();
 let previewURLs=[];
+let isConverting=false;
+let loadJob=0;
+let conversionJob=0;
 
 if(window.pdfjsLib){
  pdfjsLib.GlobalWorkerOptions.workerSrc=
  "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 }
 
-function status(message,error=false){
- $("status").textContent=message;
- $("status").style.color=error?"#ff8a9c":"#a9b8dc";
+function setStatus(message,type="normal"){
+ const box=$("status");
+ box.textContent=message;
+ box.className="status";
+ if(type==="error")box.classList.add("error");
+ if(type==="success")box.classList.add("success");
 }
-function clearPreviews(){
+
+function formatSize(bytes){
+ return bytes<1024*1024
+  ?(bytes/1024).toFixed(1)+" KB"
+  :(bytes/(1024*1024)).toFixed(2)+" MB";
+}
+
+function revokePreviews(){
  previewURLs.forEach(url=>URL.revokeObjectURL(url));
  previewURLs=[];
 }
-function resetPreviews(){
- clearPreviews();
- $("preview").innerHTML='<div class="empty" style="grid-column:1/-1">Your PDF page previews will appear here.</div>';
- $("pageCount").textContent="No PDF loaded";
- $("sumPages").textContent="0";
- $("convert").disabled=true;
+
+function updateSelection(){
+ const count=selectedPages.size;
+ $("statSelected").textContent=count;
+ $("selectedSummary").textContent=count+" pages";
+ $("selectionLabel").textContent=count+" selected";
+ $("convert").disabled=!pdfDocument||count===0||isConverting;
+}
+
+function resetTool(){
+ if(isConverting)return;
+
+ loadJob++;
+ conversionJob++;
+
+ revokePreviews();
  pdfDocument=null;
  selectedFile=null;
+ selectedPages.clear();
+
+ $("fileInput").value="";
+ $("fileInfo").style.display="none";
+ $("pageCount").textContent="No document loaded";
+ $("previewGrid").innerHTML=
+ '<div class="empty">Your PDF page previews will appear here.<br>Upload a PDF to get started.</div>';
+
+ $("previewControls").style.display="none";
+ $("statPages").textContent="0";
+ $("statSize").textContent="0 MB";
+ $("statSelected").textContent="0";
+ $("selectedSummary").textContent="0 pages";
+ $("convert").disabled=true;
+ $("progressWrap").style.display="none";
+ $("progressBar").style.width="0%";
+ $("progressPercent").textContent="0%";
+ setStatus("");
 }
-function canvasBlob(canvas,type,quality){
+
+function makeCanvasBlob(canvas,type,quality){
  return new Promise((resolve,reject)=>{
-  canvas.toBlob(blob=>blob?resolve(blob):reject(new Error("Could not create image.")),type,quality);
+  canvas.toBlob(blob=>{
+   if(blob)resolve(blob);
+   else reject(new Error("Could not create image. Try a different format or lower resolution."));
+  },type,quality);
  });
 }
-async function renderPreview(pageNumber){
+
+async function renderPreview(pageNumber,job){
+ if(job!==loadJob||!pdfDocument)return;
+
  const page=await pdfDocument.getPage(pageNumber);
- const viewport=page.getViewport({scale:0.45});
+ const viewport=page.getViewport({scale:.42});
+
  const canvas=document.createElement("canvas");
- const context=canvas.getContext("2d");
+ const context=canvas.getContext("2d",{alpha:false});
+
  canvas.width=Math.ceil(viewport.width);
  canvas.height=Math.ceil(viewport.height);
- await page.render({canvasContext:context,viewport}).promise;
- const blob=await canvasBlob(canvas,"image/jpeg",0.75);
+
+ await page.render({
+  canvasContext:context,
+  viewport,
+  background:"rgb(255,255,255)"
+ }).promise;
+
+ if(job!==loadJob){
+  canvas.width=1;
+  canvas.height=1;
+  return;
+ }
+
+ const blob=await makeCanvasBlob(canvas,"image/jpeg",.72);
  const url=URL.createObjectURL(blob);
  previewURLs.push(url);
 
  const box=document.createElement("div");
- box.className="page";
+ box.className="page-card";
+
  const image=document.createElement("img");
  image.src=url;
- image.alt="PDF page "+pageNumber;
- const name=document.createElement("div");
- name.className="page-name";
- name.textContent="Page "+pageNumber;
- box.append(image,name);
- $("preview").append(box);
+ image.alt="Preview of PDF page "+pageNumber;
+ image.loading="lazy";
+
+ const label=document.createElement("div");
+ label.className="page-label";
+
+ const title=document.createElement("span");
+ title.textContent="PAGE "+pageNumber;
+
+ const checkbox=document.createElement("input");
+ checkbox.type="checkbox";
+ checkbox.checked=true;
+ checkbox.setAttribute("aria-label","Select page "+pageNumber);
+
+ checkbox.addEventListener("change",()=>{
+  if(checkbox.checked)selectedPages.add(pageNumber);
+  else selectedPages.delete(pageNumber);
+  updateSelection();
+ });
+
+ label.append(title,checkbox);
+ box.append(image,label);
+ $("previewGrid").append(box);
+
+ canvas.width=1;
+ canvas.height=1;
 }
+
 async function loadPDF(file){
- resetPreviews();
+ if(isConverting)return;
+
+ const job=++loadJob;
+ conversionJob++;
+ revokePreviews();
+
+ pdfDocument=null;
+ selectedFile=null;
+ selectedPages.clear();
+
+ $("fileInfo").style.display="none";
+ $("previewControls").style.display="none";
+ $("previewGrid").innerHTML="";
+ $("pageCount").textContent="Loading...";
+ $("convert").disabled=true;
+
  if(!file)return;
- if(file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf")){
-  status("Please choose a valid PDF file.",true);return;
- }
- if(file.size>50*1024*1024){
-  status("File is too large. Maximum supported upload size is 50 MB.",true);return;
- }
- if(!window.pdfjsLib||!window.JSZip){
-  status("Required libraries did not load. Check your internet connection and reload.",true);return;
+
+ const isPdf=file.type==="application/pdf"||file.name.toLowerCase().endsWith(".pdf");
+
+ if(!isPdf){
+  setStatus("Please select a valid PDF file.","error");
+  $("pageCount").textContent="No PDF loaded";
+  return;
  }
 
- selectedFile=file;
- status("Opening PDF...");
+ if(file.size>50*1024*1024){
+  setStatus("File exceeds the 50 MB limit. Please select a smaller PDF.","error");
+  $("pageCount").textContent="No PDF loaded";
+  return;
+ }
+
+ if(file.size===0){
+  setStatus("The selected file is empty.","error");
+  return;
+ }
+
+ if(!window.pdfjsLib||!window.JSZip){
+  setStatus("Required libraries did not load. Check your internet connection and reload the page.","error");
+  return;
+ }
+
+ setStatus("Opening your PDF document...");
+
  try{
   const data=await file.arrayBuffer();
-  pdfDocument=await pdfjsLib.getDocument({data}).promise;
-  if(pdfDocument.numPages>150){
-   resetPreviews();
-   status("This tool supports up to 150 pages per PDF.",true);return;
+  const task=pdfjsLib.getDocument({data});
+  const document=await task.promise;
+
+  if(job!==loadJob){
+   await document.destroy();
+   return;
   }
-  $("pageCount").textContent=pdfDocument.numPages+" pages";
-  $("sumPages").textContent=pdfDocument.numPages;
-  $("convert").disabled=false;
-  $("preview").innerHTML="";
-  for(let i=1;i<=pdfDocument.numPages;i++){
-   await renderPreview(i);
+
+  if(document.numPages<1||document.numPages>150){
+   await document.destroy();
+   throw new Error("This tool supports PDFs containing 1 to 150 pages.");
   }
-  status("PDF loaded successfully. Ready to convert.");
+
+  pdfDocument=document;
+  selectedFile=file;
+
+  for(let i=1;i<=document.numPages;i++){
+   if(job!==loadJob)return;
+   selectedPages.add(i);
+  }
+
+  $("fileName").textContent=file.name;
+  $("fileMeta").textContent=formatSize(file.size)+" · PDF document";
+  $("statPages").textContent=document.numPages;
+  $("statSize").textContent=formatSize(file.size);
+  $("fileInfo").style.display="block";
+  $("pageCount").textContent=document.numPages+" pages";
+
+  $("previewGrid").innerHTML="";
+  $("previewControls").style.display="flex";
+
+  updateSelection();
+
+  for(let i=1;i<=document.numPages;i++){
+   if(job!==loadJob)return;
+   await renderPreview(i,job);
+   setStatus("Loading page previews: "+i+" of "+document.numPages);
+  }
+
+  if(job===loadJob){
+   updateSelection();
+   setStatus("Your PDF is ready. Select pages and customize your settings.","success");
+  }
+
  }catch(error){
   console.error(error);
-  resetPreviews();
-  status("Could not open this PDF. It may be damaged, password-protected or unsupported.",true);
+
+  if(job===loadJob){
+   pdfDocument=null;
+   selectedFile=null;
+   selectedPages.clear();
+   $("fileInfo").style.display="none";
+   $("previewControls").style.display="none";
+   $("previewGrid").innerHTML=
+   '<div class="empty">Unable to preview this PDF.</div>';
+   $("pageCount").textContent="No PDF loaded";
+   $("convert").disabled=true;
+   setStatus(error.message||"Could not open this PDF. It may be damaged or password-protected.","error");
+  }
  }
 }
+
 $("browse").addEventListener("click",()=>$("fileInput").click());
-$("fileInput").addEventListener("change",e=>{
- const file=e.target.files[0];
+
+$("fileInput").addEventListener("change",event=>{
+ const file=event.target.files[0];
  if(file)loadPDF(file);
- e.target.value="";
+ event.target.value="";
 });
-$("drop").addEventListener("dragover",e=>{
- e.preventDefault();$("drop").classList.add("drag");
+
+$("removeFile").addEventListener("click",resetTool);
+$("reset").addEventListener("click",resetTool);
+
+$("drop").addEventListener("dragover",event=>{
+ event.preventDefault();
+ $("drop").classList.add("drag");
 });
-$("drop").addEventListener("dragleave",e=>{
- e.preventDefault();$("drop").classList.remove("drag");
+
+$("drop").addEventListener("dragleave",()=>{
+ $("drop").classList.remove("drag");
 });
-$("drop").addEventListener("drop",e=>{
- e.preventDefault();$("drop").classList.remove("drag");
- const file=e.dataTransfer.files[0];
+
+$("drop").addEventListener("drop",event=>{
+ event.preventDefault();
+ $("drop").classList.remove("drag");
+
+ const file=event.dataTransfer.files[0];
  if(file)loadPDF(file);
 });
+
+$("selectAll").addEventListener("click",()=>{
+ if(!pdfDocument)return;
+ selectedPages.clear();
+ for(let i=1;i<=pdfDocument.numPages;i++)selectedPages.add(i);
+ document.querySelectorAll(".page-label input").forEach(input=>input.checked=true);
+ updateSelection();
+});
+
+$("selectNone").addEventListener("click",()=>{
+ selectedPages.clear();
+ document.querySelectorAll(".page-label input").forEach(input=>input.checked=false);
+ updateSelection();
+});
+
 $("scale").addEventListener("input",()=>{
  $("scaleValue").textContent=$("scale").value+"×";
 });
+
 $("quality").addEventListener("input",()=>{
  $("qualityValue").textContent=$("quality").value+"%";
 });
+
 $("format").addEventListener("change",()=>{
- $("sumFormat").textContent=$("format").value.toUpperCase();
- $("quality").disabled=$("format").value==="png";
+ const png=$("format").value==="png";
+ $("formatSummary").textContent=png?"PNG":"JPG";
+ $("quality").disabled=png;
 });
 
-async function convertAll(){
- if(!pdfDocument||!selectedFile){
-  status("Please upload a PDF first.",true);return;
- }
- if(!window.JSZip){status("ZIP library is unavailable. Reload the page.",true);return;}
+function safeFilename(){
+ let name=$("filename").value.trim()||"toolora-pdf-images";
+ name=name.replace(/\.zip$/i,"");
+ name=name.replace(/[\\/:*?"<>|\x00-\x1F]/g,"_");
+ return name.slice(0,60)||"toolora-pdf-images";
+}
 
- const button=$("convert");
- const progress=$("progress");
- const bar=$("bar");
- button.disabled=true;
- progress.style.display="block";
- bar.style.width="0%";
+function updateProgress(percent,message){
+ $("progressWrap").style.display="block";
+ $("progressBar").style.width=percent+"%";
+ $("progressPercent").textContent=percent+"%";
+ $("progressText").textContent=message;
+}
+
+async function convertAll(){
+ if(isConverting||!pdfDocument||!selectedFile)return;
+
+ if(selectedPages.size===0){
+  setStatus("Please select at least one PDF page.","error");
+  return;
+ }
+
+ if(!window.JSZip){
+  setStatus("ZIP library is unavailable. Reload the page.","error");
+  return;
+ }
+
+ const job=++conversionJob;
+ const pages=[...selectedPages].sort((a,b)=>a-b);
+
+ isConverting=true;
+ $("convert").disabled=true;
+ $("reset").disabled=true;
+ $("removeFile").disabled=true;
+ $("browse").disabled=true;
+
+ setStatus("Preparing selected pages...");
+ updateProgress(0,"Preparing conversion...");
 
  try{
   const zip=new JSZip();
@@ -289,11 +1272,21 @@ async function convertAll(){
   const quality=Number($("quality").value)/100;
   const scale=Number($("scale").value);
 
-  for(let i=1;i<=pdfDocument.numPages;i++){
-   const page=await pdfDocument.getPage(i);
+  for(let i=0;i<pages.length;i++){
+   if(job!==conversionJob)throw new Error("Conversion cancelled.");
+
+   const pageNumber=pages[i];
+   const page=await pdfDocument.getPage(pageNumber);
    const viewport=page.getViewport({scale});
+
+   const maxPixels=35000000;
+   if(viewport.width*viewport.height>maxPixels){
+    throw new Error("Page "+pageNumber+" is too large at this resolution. Choose a lower resolution.");
+   }
+
    const canvas=document.createElement("canvas");
    const context=canvas.getContext("2d",{alpha:false});
+
    canvas.width=Math.ceil(viewport.width);
    canvas.height=Math.ceil(viewport.height);
 
@@ -303,48 +1296,90 @@ async function convertAll(){
     background:"rgb(255,255,255)"
    }).promise;
 
-   const blob=await canvasBlob(canvas,mime,quality);
-   zip.file("page-"+String(i).padStart(3,"0")+"."+format,blob);
-   canvas.width=1;canvas.height=1;
+   const blob=await makeCanvasBlob(canvas,mime,quality);
 
-   bar.style.width=Math.round(i/pdfDocument.numPages*100)+"%";
-   status("Converting page "+i+" of "+pdfDocument.numPages+"...");
+   zip.file(
+    "page-"+String(pageNumber).padStart(3,"0")+"."+format,
+    blob
+   );
+
+   canvas.width=1;
+   canvas.height=1;
+
+   const percent=Math.round(((i+1)/pages.length)*85);
+   updateProgress(percent,"Converting page "+(i+1)+" of "+pages.length+"...");
+   setStatus("Converted "+(i+1)+" of "+pages.length+" selected pages.");
+
    await new Promise(resolve=>setTimeout(resolve,0));
   }
 
-  status("Preparing ZIP file...");
+  if(job!==conversionJob)throw new Error("Conversion cancelled.");
+
+  updateProgress(88,"Creating ZIP archive...");
+  setStatus("Packing images into a ZIP file...");
+
   const zipBlob=await zip.generateAsync({
    type:"blob",
    compression:"DEFLATE",
    compressionOptions:{level:5}
   },metadata=>{
-   bar.style.width=Math.round(metadata.percent)+"%";
+   const percent=88+Math.round(metadata.percent*.12);
+   updateProgress(Math.min(percent,100),"Preparing ZIP archive...");
   });
+
+  if(job!==conversionJob)throw new Error("Conversion cancelled.");
 
   const url=URL.createObjectURL(zipBlob);
   const link=document.createElement("a");
-  let filename=$("filename").value.trim()||"toolora-pdf-pages";
-  filename=filename.replace(/[\\/:*?"<>|]/g,"_");
+
   link.href=url;
-  link.download=filename+".zip";
+  link.download=safeFilename()+".zip";
+
   document.body.appendChild(link);
   link.click();
   link.remove();
+
   setTimeout(()=>URL.revokeObjectURL(url),60000);
-  status("Success! Your converted images have been packed into a ZIP file.");
+
+  updateProgress(100,"Conversion complete!");
+  setStatus("Success! "+pages.length+" image(s) have been converted and your ZIP download has started.","success");
+
  }catch(error){
   console.error(error);
-  status(error.message||"Conversion failed. Try a smaller PDF or lower resolution.",true);
+  setStatus(error.message||"Conversion failed. Try a lower resolution or a smaller PDF.","error");
  }finally{
-  button.disabled=false;
-  setTimeout(()=>{
-   progress.style.display="none";
-   bar.style.width="0%";
-  },1000);
+  isConverting=false;
+  $("convert").disabled=!pdfDocument||selectedPages.size===0;
+  $("reset").disabled=false;
+  $("removeFile").disabled=false;
+  $("browse").disabled=false;
  }
 }
+
 $("convert").addEventListener("click",convertAll);
-window.addEventListener("beforeunload",clearPreviews);
+
+window.addEventListener("beforeunload",()=>{
+ revokePreviews();
+});
 </script>
+
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"WebApplication",
+ "name":"Toolora PDF to JPG Converter",
+ "url":"https://gamingsss-hub.github.io/pdf-to-jpg.html",
+ "applicationCategory":"UtilitiesApplication",
+ "operatingSystem":"Windows, macOS, Linux, Android, iOS",
+ "description":"Free online PDF to JPG and PNG converter with page selection, resolution settings and ZIP downloads.",
+ "offers":{
+  "@type":"Offer",
+  "price":"0",
+  "priceCurrency":"USD"
+ },
+ "browserRequirements":"Requires JavaScript and a modern browser."
+}
+</script>
+
 </body>
 </html>
