@@ -6,11 +6,72 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
 
-<title>Regex Tester & Debugger Pro | Toolora AI</title>
-<meta name="description" content="Test regular expressions online with live matching, match highlighting, capture groups, replacement and regex debugging. Free Regex Tester by Toolora AI.">
+<title>Free Regex Tester Online | Regex Debugger & Matcher - Toolora AI</title>
+<meta name="description" content="Test and debug regular expressions online for free. Highlight matches, inspect capture groups, replace text and use common regex patterns with Toolora AI.">
+<meta name="keywords" content="regex tester, regular expression tester, regex debugger, online regex matcher, regex replace tool, regex validator">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://gamingsss-hub.github.io/regex-tester.html">
 
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Regex Tester Online - Toolora AI">
+<meta property="og:description" content="Test regular expressions, highlight matches and replace text with this free online regex tool.">
+<meta property="og:url" content="https://gamingsss-hub.github.io/regex-tester.html">
+<meta property="og:site_name" content="Toolora AI">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Regex Tester & Debugger - Toolora AI">
+<meta name="twitter:description" content="A free online regex testing and debugging workspace.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Toolora AI Regex Tester",
+  "url":"https://gamingsss-hub.github.io/regex-tester.html",
+  "applicationCategory":"DeveloperApplication",
+  "operatingSystem":"Any",
+  "description":"Free online regular expression tester with match highlighting, capture groups, replacement and regex validation.",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {
+      "@type":"Question",
+      "name":"What is a regex tester?",
+      "acceptedAnswer":{"@type":"Answer","text":"A regex tester is a tool that lets you test regular expressions against sample text and inspect matching results."}
+    },
+    {
+      "@type":"Question",
+      "name":"What does the global flag do?",
+      "acceptedAnswer":{"@type":"Answer","text":"The global flag searches for all matches instead of stopping after the first match."}
+    },
+    {
+      "@type":"Question",
+      "name":"What are capture groups?",
+      "acceptedAnswer":{"@type":"Answer","text":"Capture groups are parts of a regular expression enclosed in parentheses. They allow matching portions of text separately."}
+    },
+    {
+      "@type":"Question",
+      "name":"Can I replace regex matches?",
+      "acceptedAnswer":{"@type":"Answer","text":"Yes. Enter replacement text and use the Replace Matches feature to create a modified version of your test string."}
+    },
+    {
+      "@type":"Question",
+      "name":"Which regex engine does this tool use?",
+      "acceptedAnswer":{"@type":"Answer","text":"This tool uses the JavaScript regular expression engine supported by your browser."}
+    }
+  ]
+}
+</script>
 
 <style>
 :root{
@@ -27,6 +88,7 @@
  --blue:#66aaff;
 }
 *{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
  background:var(--bg);
  color:var(--text);
@@ -36,7 +98,7 @@ body{
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 .navbar{
- height:70px;
+ min-height:70px;
  padding:0 7%;
  display:flex;
  align-items:center;
@@ -56,11 +118,12 @@ button{cursor:pointer}
  padding:9px 16px;
  border:1px solid #444;
  border-radius:7px;
+ transition:.2s;
 }
 .nav-home:hover{background:var(--red);border-color:var(--red)}
 .hero{
  text-align:center;
- padding:48px 20px 38px;
+ padding:55px 20px 43px;
  background:radial-gradient(ellipse at top,#401015 0%,#17090b 40%,#080808 78%);
 }
 .tag{
@@ -74,32 +137,33 @@ button{cursor:pointer}
  letter-spacing:1px;
 }
 .hero h1{
- font:800 clamp(30px,5vw,52px) 'Outfit';
- margin:15px 0 8px;
+ font:800 clamp(32px,5vw,54px) 'Outfit';
+ margin:16px 0 9px;
 }
 .hero h1 span{color:var(--red)}
 .hero p{
  font-size:13px;
  color:#aaa;
- max-width:650px;
+ max-width:680px;
  margin:auto;
+ line-height:1.9;
 }
 .container{
  max-width:1250px;
- margin:30px auto;
+ margin:32px auto;
  padding:0 20px;
 }
 .section-title{
- font:700 17px 'Outfit';
- margin-bottom:13px;
+ font:700 18px 'Outfit';
+ margin-bottom:15px;
 }
 .section-title i{color:var(--red);margin-right:8px}
 .panel{
  background:var(--panel);
  border:1px solid var(--border);
  border-radius:12px;
- padding:18px;
- margin-bottom:16px;
+ padding:20px;
+ margin-bottom:17px;
 }
 .label{
  display:block;
@@ -107,10 +171,11 @@ button{cursor:pointer}
  color:#aaa;
  margin-bottom:9px;
  font-weight:600;
+ letter-spacing:.3px;
 }
 .regex-row{
  display:grid;
- grid-template-columns:1fr 160px;
+ grid-template-columns:1fr 170px;
  gap:10px;
 }
 input,textarea,select{
@@ -125,10 +190,11 @@ input,textarea,select{
 }
 input:focus,textarea:focus,select:focus{
  border-color:var(--red);
+ box-shadow:0 0 0 2px #e5091420;
 }
 textarea{
  resize:vertical;
- min-height:160px;
+ min-height:165px;
  line-height:1.8;
 }
 .flags{
@@ -147,14 +213,15 @@ textarea{
  border-radius:7px;
  font-size:11px;
  color:#ddd;
+ cursor:pointer;
 }
 .flag input{width:auto;accent-color:var(--red)}
 .flag strong{color:var(--red)}
 .help{
  color:#777;
  font-size:10px;
- margin-top:9px;
- line-height:1.7;
+ margin-top:10px;
+ line-height:1.8;
 }
 .btn{
  border:1px solid #414141;
@@ -169,7 +236,6 @@ textarea{
 .btn:hover{background:#383838;transform:translateY(-1px)}
 .btn.red{background:var(--red);border-color:var(--red);color:white}
 .btn.red:hover{background:#bd0710}
-.btn.green{color:var(--green)}
 .btn i{margin-right:6px}
 .toolbar{
  display:flex;
@@ -215,7 +281,7 @@ textarea{
  font-size:10px;
  margin-bottom:6px;
 }
-.stat strong{font:700 20px 'Outfit'}
+.stat strong{font:700 21px 'Outfit'}
 .stat strong.red{color:var(--red)}
 .result-grid{
  display:grid;
@@ -236,6 +302,7 @@ textarea{
  display:flex;
  justify-content:space-between;
  align-items:center;
+ gap:10px;
 }
 .result-head h3{font:700 13px 'Outfit'}
 .result-head i{color:var(--red);margin-right:7px}
@@ -263,7 +330,7 @@ mark{
  display:flex;
  flex-direction:column;
  gap:9px;
- max-height:350px;
+ max-height:400px;
  overflow:auto;
 }
 .match-item{
@@ -284,6 +351,7 @@ mark{
  font:12px 'Fira Code',monospace;
  color:var(--green);
  overflow-wrap:anywhere;
+ white-space:pre-wrap;
 }
 .group-list{margin-top:8px;padding-left:14px}
 .group-list li{
@@ -310,6 +378,7 @@ mark{
  padding:9px 12px;
  border-radius:6px;
  font-size:10px;
+ transition:.2s;
 }
 .templates button:hover{border-color:var(--red);color:white}
 .guide-grid{
@@ -319,7 +388,7 @@ mark{
 }
 .guide-item{
  background:#1c1c1c;
- padding:12px;
+ padding:13px;
  border-radius:8px;
  border:1px solid #303030;
 }
@@ -327,22 +396,77 @@ mark{
  color:#ff777f;
  font:12px 'Fira Code';
  display:block;
- margin-bottom:5px;
+ margin-bottom:6px;
 }
-.guide-item p{font-size:10px;color:#999;line-height:1.6}
+.guide-item p{font-size:10px;color:#999;line-height:1.7}
+.content-section{
+ margin-top:24px;
+}
+.content-section h2{
+ font:700 22px 'Outfit';
+ margin-bottom:12px;
+}
+.content-section h2 i{color:var(--red);margin-right:8px}
+.content-section p{
+ color:#aaa;
+ font-size:12px;
+ line-height:2;
+ margin-bottom:12px;
+}
+.content-section h3{
+ font:600 15px 'Outfit';
+ margin:18px 0 8px;
+}
+.content-section ul{
+ padding-left:20px;
+ color:#aaa;
+ font-size:12px;
+ line-height:2;
+}
+.faq-item{
+ padding:15px 0;
+ border-bottom:1px solid #303030;
+}
+.faq-item:last-child{border-bottom:0}
+.faq-item h3{
+ font:600 14px 'Outfit';
+ margin:0 0 7px;
+}
+.faq-item p{margin:0}
+.related-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
+}
+.related-card{
+ display:block;
+ text-decoration:none;
+ background:#1b1b1b;
+ border:1px solid #333;
+ padding:15px;
+ border-radius:9px;
+ color:white;
+ transition:.2s;
+}
+.related-card:hover{border-color:var(--red);transform:translateY(-2px)}
+.related-card i{color:var(--red);font-size:18px;margin-bottom:9px}
+.related-card strong{display:block;font:600 13px 'Outfit'}
+.related-card small{color:#888;font-size:10px}
 footer{
  text-align:center;
- padding:25px;
+ padding:27px 15px;
  margin-top:35px;
  border-top:1px solid #222;
  color:#777;
  font-size:11px;
+ line-height:1.8;
 }
 footer span{color:var(--red)}
 @media(max-width:800px){
  .result-grid{grid-template-columns:1fr}
  .guide-grid{grid-template-columns:repeat(2,1fr)}
  .navbar{padding:0 5%}
+ .related-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:550px){
  .regex-row{grid-template-columns:1fr}
@@ -351,6 +475,10 @@ footer span{color:var(--red)}
  .toolbar-group{width:100%}
  .toolbar-group .btn{flex:1}
  .container{padding:0 13px}
+ .panel{padding:15px}
+ .hero{padding:42px 15px 35px}
+ .related-grid{grid-template-columns:1fr 1fr}
+ .match-top{flex-direction:column}
 }
 </style>
 </head>
@@ -358,7 +486,7 @@ footer span{color:var(--red)}
 <body>
 
 <header class="navbar">
- <div class="logo">TOOLORA<span> AI</span></div>
+ <a href="index.html" class="logo" style="text-decoration:none">TOOLORA<span> AI</span></a>
  <a href="index.html" class="nav-home">
   <i class="fa-solid fa-house"></i> Home
  </a>
@@ -367,7 +495,7 @@ footer span{color:var(--red)}
 <section class="hero">
  <span class="tag"><i class="fa-solid fa-code-branch"></i> DEVELOPER TOOLKIT PRO</span>
  <h1>Regex <span>Tester</span></h1>
- <p>Build, test, debug and analyze regular expressions with a real-time developer workspace.</p>
+ <p>Build, test, debug and analyze regular expressions with live match highlighting, capture groups and text replacement.</p>
 </section>
 
 <main class="container">
@@ -400,7 +528,7 @@ footer span{color:var(--red)}
    <label class="flag"><input type="checkbox" id="flagU"><strong>u</strong> Unicode</label>
   </div>
 
-  <p class="help">Flags control how the expression searches. Global finds all matches; Ignore Case makes matching case-insensitive.</p>
+  <p class="help">Global finds all matches. Ignore Case makes matching case-insensitive. Multiline changes how line anchors work. Dot All allows a dot to match line breaks.</p>
  </section>
 
  <section class="panel">
@@ -417,9 +545,10 @@ footer span{color:var(--red)}
     <button class="btn" id="sampleBtn"><i class="fa-solid fa-flask"></i> Load Sample</button>
    </div>
   </div>
+  <p class="help">Tip: Press Ctrl + Enter (or Cmd + Enter on Mac) to test your expression.</p>
  </section>
 
- <div class="status" id="status">
+ <div class="status" id="status" role="status" aria-live="polite">
   <span id="statusText"><i class="fa-solid fa-circle-info"></i> Ready. Enter a pattern and test string.</span>
   <span class="status-right" id="statusRight">Waiting for input</span>
  </div>
@@ -436,7 +565,7 @@ footer span{color:var(--red)}
   <section class="result-box">
    <div class="result-head">
     <h3><i class="fa-solid fa-highlighter"></i> Highlighted Results</h3>
-    <span style="font-size:10px;color:#888">LIVE PREVIEW</span>
+    <span style="font-size:10px;color:#888">MATCH PREVIEW</span>
    </div>
    <div class="result-body">
     <div class="highlight-output" id="highlightOutput">
@@ -465,6 +594,8 @@ footer span{color:var(--red)}
   <label class="label" for="replaceInput">REPLACEMENT VALUE</label>
   <input id="replaceInput" type="text" placeholder="Enter replacement text...">
 
+  <p class="help">Replacement supports JavaScript replacement tokens such as $&, $1, $2 and $&lt;name&gt; for named groups.</p>
+
   <div class="toolbar">
    <div class="toolbar-group">
     <button class="btn red" id="replaceBtn"><i class="fa-solid fa-arrow-right-arrow-left"></i> Replace Matches</button>
@@ -487,7 +618,7 @@ footer span{color:var(--red)}
  </section>
 
  <section class="panel">
-  <h2 class="section-title"><i class="fa-solid fa-book"></i> Common Regex Templates</h2>
+  <h2 class="section-title"><i class="fa-solid fa-wand-magic-sparkles"></i> Common Regex Templates</h2>
   <div class="templates">
    <button data-pattern="\\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}\\b">Email Address</button>
    <button data-pattern="\\b[6-9]\\d{9}\\b">Indian Mobile</button>
@@ -506,23 +637,127 @@ footer span{color:var(--red)}
    <div class="guide-item"><code>\d</code><p>Matches any digit from 0–9.</p></div>
    <div class="guide-item"><code>\w</code><p>Matches letters, digits and underscore.</p></div>
    <div class="guide-item"><code>\s</code><p>Matches whitespace characters.</p></div>
-   <div class="guide-item"><code>.</code><p>Matches almost any single character.</p></div>
+   <div class="guide-item"><code>.</code><p>Matches almost any single character except line breaks unless Dot All is enabled.</p></div>
    <div class="guide-item"><code>+</code><p>One or more repetitions.</p></div>
    <div class="guide-item"><code>*</code><p>Zero or more repetitions.</p></div>
    <div class="guide-item"><code>?</code><p>Zero or one repetition.</p></div>
-   <div class="guide-item"><code>^</code><p>Beginning of a line or input.</p></div>
-   <div class="guide-item"><code>$</code><p>End of a line or input.</p></div>
+   <div class="guide-item"><code>^</code><p>Beginning of input or line.</p></div>
+   <div class="guide-item"><code>$</code><p>End of input or line.</p></div>
    <div class="guide-item"><code>[abc]</code><p>Matches any listed character.</p></div>
    <div class="guide-item"><code>{n,m}</code><p>Matches between n and m times.</p></div>
    <div class="guide-item"><code>(abc)</code><p>Creates a capture group.</p></div>
   </div>
  </section>
 
+ <section class="panel content-section">
+  <h2><i class="fa-solid fa-circle-info"></i> What Is a Regex Tester?</h2>
+  <p>A regular expression, commonly called regex or regexp, is a pattern used to search, match, validate and manipulate text. Developers use regular expressions for tasks such as finding email-like strings, extracting numbers, checking formats, cleaning text and processing large amounts of data.</p>
+  <p>The Toolora AI Regex Tester provides a browser-based workspace where you can enter a pattern, choose JavaScript regex flags, paste sample text and inspect matching results. Matching sections are highlighted, and capture groups are displayed separately when available.</p>
+
+  <h3>How to Use This Online Regex Tester</h3>
+  <ul>
+   <li>Enter a regular expression pattern in the pattern field.</li>
+   <li>Choose a preset or click a common regex template.</li>
+   <li>Select the flags needed for your search.</li>
+   <li>Paste your sample text into the test area.</li>
+   <li>Click Test Regex to validate the pattern and view matches.</li>
+   <li>Use Replace Matches to create modified text.</li>
+   <li>Copy the replacement result or download it as a TXT file.</li>
+  </ul>
+
+  <h3>Understanding Regex Flags</h3>
+  <p>The global flag (g) finds multiple matches. The ignore-case flag (i) makes matching case-insensitive. The multiline flag (m) changes the behavior of line anchors. The dot-all flag (s) allows the dot character to match line terminators. The Unicode flag (u) enables Unicode-aware pattern processing.</p>
+
+  <h3>Where Are Regular Expressions Used?</h3>
+  <p>Regex is useful in form validation, search tools, log analysis, text editors, data extraction, programming, content cleanup and developer workflows. Remember that a regex pattern is only as accurate as the rules you define. For example, a simple email pattern can identify email-like text but does not prove that an email address exists or can receive messages.</p>
+
+  <h3>Browser Compatibility</h3>
+  <p>This tester uses the JavaScript RegExp engine built into your browser. Some regex syntax available in other programming languages may not work in JavaScript. Advanced features and newer syntax can also depend on browser support.</p>
+ </section>
+
+ <section class="panel content-section">
+  <h2><i class="fa-solid fa-circle-question"></i> Frequently Asked Questions</h2>
+
+  <div class="faq-item">
+   <h3>1. What is a regex tester?</h3>
+   <p>A regex tester lets you check whether a regular expression matches a sample string. It can help developers validate patterns, inspect results and troubleshoot incorrect expressions.</p>
+  </div>
+  <div class="faq-item">
+   <h3>2. Is this regex tester free?</h3>
+   <p>Yes. The Toolora AI Regex Tester is free to use in your browser.</p>
+  </div>
+  <div class="faq-item">
+   <h3>3. What does the global flag do?</h3>
+   <p>The global flag searches for every non-overlapping match instead of stopping after the first match.</p>
+  </div>
+  <div class="faq-item">
+   <h3>4. What are capture groups?</h3>
+   <p>Capture groups are sections of a regex enclosed in parentheses. They let you extract specific portions of a matched string.</p>
+  </div>
+  <div class="faq-item">
+   <h3>5. Can I replace matching text?</h3>
+   <p>Yes. Enter a replacement value and click Replace Matches. You can then copy the result or download it as a text file.</p>
+  </div>
+  <div class="faq-item">
+   <h3>6. Which regex syntax does this tool support?</h3>
+   <p>It supports the JavaScript regular expression syntax implemented by the browser. Syntax from Python, PCRE or other regex engines may differ.</p>
+  </div>
+  <div class="faq-item">
+   <h3>7. Why is my regex invalid?</h3>
+   <p>Common causes include unmatched parentheses, missing brackets, invalid escape sequences or unsupported syntax. Check the error message and review the pattern.</p>
+  </div>
+  <div class="faq-item">
+   <h3>8. Does this tool validate real email addresses?</h3>
+   <p>A regex can check whether text resembles an email format, but it cannot confirm that the mailbox exists or is active.</p>
+  </div>
+ </section>
+
+ <section class="panel">
+  <h2 class="section-title"><i class="fa-solid fa-toolbox"></i> Explore More Tools</h2>
+  <div class="related-grid">
+   <a href="password-generator.html" class="related-card">
+    <i class="fa-solid fa-key"></i>
+    <strong>Password Generator</strong>
+    <small>Create secure passwords</small>
+   </a>
+   <a href="password-strength-checker.html" class="related-card">
+    <i class="fa-solid fa-shield-halved"></i>
+    <strong>Password Checker</strong>
+    <small>Check password strength</small>
+   </a>
+   <a href="qr-code-generator.html" class="related-card">
+    <i class="fa-solid fa-qrcode"></i>
+    <strong>QR Generator</strong>
+    <small>Create QR codes</small>
+   </a>
+   <a href="qr-scanner.html" class="related-card">
+    <i class="fa-solid fa-camera"></i>
+    <strong>QR Scanner</strong>
+    <small>Scan QR codes</small>
+   </a>
+   <a href="percentage-calculator.html" class="related-card">
+    <i class="fa-solid fa-calculator"></i>
+    <strong>Percentage Calculator</strong>
+    <small>Calculate percentages</small>
+   </a>
+   <a href="index.html" class="related-card">
+    <i class="fa-solid fa-layer-group"></i>
+    <strong>All Tools</strong>
+    <small>Explore Toolora AI</small>
+   </a>
+  </div>
+ </section>
+
 </main>
 
-<footer>© 2026 <span>Toolora AI</span> — Smart Tools for Everyone</footer>
+<footer>
+ © 2026 <span>Toolora AI</span> — Smart Tools for Everyone<br>
+Free online developer tools and utilities.
+</footer>
 
 <script>
+"use strict";
+
 const regexInput=document.getElementById("regexInput");
 const testInput=document.getElementById("testInput");
 const replaceInput=document.getElementById("replaceInput");
@@ -531,9 +766,9 @@ const matchList=document.getElementById("matchList");
 const replaceOutput=document.getElementById("replaceOutput");
 const statusBox=document.getElementById("status");
 
-let currentRegex=null;
 let currentMatches=[];
-let currentReplacement="";
+let currentReplacement=null;
+let lastTestSnapshot=null;
 
 const presets={
  email:"\\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}\\b",
@@ -560,84 +795,144 @@ function setStatus(message,type="info",right=""){
  statusBox.className="status "+type;
  const icon=type==="success"?"fa-circle-check":
             type==="error"?"fa-circle-exclamation":"fa-circle-info";
- document.getElementById("statusText").innerHTML=
-  '<i class="fa-solid '+icon+'"></i> '+message;
+
+ const text=document.getElementById("statusText");
+ text.textContent=message;
+ const iconElement=document.createElement("i");
+ iconElement.className="fa-solid "+icon;
+ text.prepend(iconElement);
  document.getElementById("statusRight").textContent=right;
 }
 
 function escapeHTML(value){
  return String(value).replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
  }[c]));
+}
+
+function showEmpty(element,message){
+ const div=document.createElement("div");
+ div.className="empty";
+ div.textContent=message;
+ element.replaceChildren(div);
 }
 
 function resetResults(){
  currentMatches=[];
- currentRegex=null;
- currentReplacement="";
+ currentReplacement=null;
+ lastTestSnapshot=null;
+
  document.getElementById("matchCount").textContent="0";
  document.getElementById("uniqueCount").textContent="0";
  document.getElementById("charCount").textContent=testInput.value.length;
- document.getElementById("regexStatus").textContent="—";
- document.getElementById("regexStatus").style.color="";
+
+ const regexStatus=document.getElementById("regexStatus");
+ regexStatus.textContent="—";
+ regexStatus.style.color="";
+
  document.getElementById("matchLabel").textContent="0 matches";
- highlightOutput.innerHTML='<div class="empty">Your highlighted matches will appear here.</div>';
- matchList.innerHTML='<div class="empty">No matches found yet.</div>';
- replaceOutput.innerHTML='<div class="empty">Replacement result will appear here.</div>';
+
+ showEmpty(highlightOutput,"Your highlighted matches will appear here.");
+ showEmpty(matchList,"No matches found yet.");
+ showEmpty(replaceOutput,"Replacement result will appear here.");
+}
+
+function getSnapshot(){
+ return {
+  pattern:regexInput.value,
+  text:testInput.value,
+  flags:getFlags()
+ };
+}
+
+function sameSnapshot(a,b){
+ return !!a&&!!b&&
+  a.pattern===b.pattern&&
+  a.text===b.text&&
+  a.flags===b.flags;
 }
 
 function runRegex(){
- const pattern=regexInput.value;
- const text=testInput.value;
- const flags=getFlags();
+ const snapshot=getSnapshot();
+ const {pattern,text,flags}=snapshot;
 
  resetResults();
  document.getElementById("charCount").textContent=text.length;
 
- if(!pattern){
+ if(!pattern.trim()){
   setStatus("Please enter a regular expression pattern.","error");
   return false;
  }
 
+ let validationRegex;
+
  try{
-  currentRegex=new RegExp(pattern,flags);
+  validationRegex=new RegExp(pattern,flags);
  }catch(error){
-  document.getElementById("regexStatus").textContent="INVALID";
-  document.getElementById("regexStatus").style.color="#ff626c";
+  const regexStatus=document.getElementById("regexStatus");
+  regexStatus.textContent="INVALID";
+  regexStatus.style.color="#ff626c";
   setStatus("Invalid regular expression: "+error.message,"error");
   return false;
  }
 
- document.getElementById("regexStatus").textContent="VALID";
- document.getElementById("regexStatus").style.color="#32d583";
+ const regexStatus=document.getElementById("regexStatus");
+ regexStatus.textContent="VALID";
+ regexStatus.style.color="#32d583";
 
  if(!text){
+  lastTestSnapshot=snapshot;
   setStatus("Regex is valid. Add a test string to find matches.","success");
   return true;
  }
 
- const searchRegex=new RegExp(pattern,flags.includes("g")?flags:flags+"g");
+ const searchFlags=flags.includes("g")?flags:flags+"g";
+ const searchRegex=new RegExp(pattern,searchFlags);
+
  let match;
- let matches=[];
+ const matches=[];
  let safety=0;
 
- while((match=searchRegex.exec(text))!==null){
-  matches.push({
-   value:match[0],
-   index:match.index,
-   end:match.index+match[0].length,
-   groups:match.slice(1)
-  });
+ try{
+  while((match=searchRegex.exec(text))!==null){
+   matches.push({
+    value:match[0],
+    index:match.index,
+    end:match.index+match[0].length,
+    groups:match.slice(1),
+    namedGroups:match.groups||null
+   });
 
-  if(match[0].length===0){
-   searchRegex.lastIndex++;
+   if(match[0].length===0){
+    const nextIndex=searchRegex.lastIndex;
+    if(nextIndex>=text.length)break;
+
+    // Advance by one Unicode code point when Unicode mode is enabled.
+    if(searchFlags.includes("u")&&
+       text.codePointAt(nextIndex)>0xFFFF){
+     searchRegex.lastIndex+=2;
+    }else{
+     searchRegex.lastIndex+=1;
+    }
+   }
+
+   safety++;
+   if(safety>=10000){
+    setStatus("Search stopped after 10,000 matches for performance.","error");
+    break;
+   }
   }
-
-  safety++;
-  if(safety>10000)break;
+ }catch(error){
+  setStatus("Regex search failed: "+error.message,"error");
+  return false;
  }
 
  currentMatches=matches;
+ lastTestSnapshot=snapshot;
 
  const unique=new Set(matches.map(m=>m.value));
  document.getElementById("matchCount").textContent=matches.length;
@@ -668,12 +963,14 @@ function renderHighlights(text,matches){
  let last=0;
 
  matches.forEach(match=>{
+  // Empty matches have no visible text to highlight.
+  if(match.value.length===0)return;
+
   if(match.index<last)return;
 
   html+=escapeHTML(text.slice(last,match.index));
-  if(match.value.length){
-   html+='<mark title="Match at position '+match.index+'">'+escapeHTML(match.value)+'</mark>';
-  }
+  html+='<mark title="Match at position '+match.index+'">'+
+        escapeHTML(match.value)+'</mark>';
   last=match.end;
  });
 
@@ -683,43 +980,88 @@ function renderHighlights(text,matches){
 
 function renderMatches(matches){
  if(!matches.length){
-  matchList.innerHTML='<div class="empty">No matching results found.</div>';
+  showEmpty(matchList,"No matching results found.");
   return;
  }
 
- matchList.innerHTML=matches.map((m,index)=>{
-  const groups=m.groups.length?
-   '<ul class="group-list">'+m.groups.map((g,i)=>
-    '<li>Group '+(i+1)+': '+escapeHTML(g===undefined?"undefined":g)+'</li>'
-   ).join("")+'</ul>':
-   "";
+ matchList.replaceChildren();
 
-  return `
-   <div class="match-item">
-    <div class="match-top">
-     <span class="match-number">MATCH #${index+1}</span>
-     <span class="match-position">Position: ${m.index} – ${m.end}</span>
-    </div>
-    <div class="match-value">${escapeHTML(m.value)||"(empty match)"}</div>
-    ${groups}
-   </div>`;
- }).join("");
+ matches.forEach((m,index)=>{
+  const card=document.createElement("div");
+  card.className="match-item";
+
+  const top=document.createElement("div");
+  top.className="match-top";
+
+  const number=document.createElement("span");
+  number.className="match-number";
+  number.textContent="MATCH #"+(index+1);
+
+  const position=document.createElement("span");
+  position.className="match-position";
+  position.textContent="Position: "+m.index+" – "+m.end;
+
+  top.append(number,position);
+
+  const value=document.createElement("div");
+  value.className="match-value";
+  value.textContent=m.value||"(empty match)";
+
+  card.append(top,value);
+
+  if(m.groups.length||m.namedGroups){
+   const list=document.createElement("ul");
+   list.className="group-list";
+
+   m.groups.forEach((group,i)=>{
+    const li=document.createElement("li");
+    li.textContent="Group "+(i+1)+": "+
+      (group===undefined?"undefined":group);
+    list.append(li);
+   });
+
+   if(m.namedGroups){
+    Object.entries(m.namedGroups).forEach(([name,group])=>{
+     const li=document.createElement("li");
+     li.textContent="Named group "+name+": "+
+       (group===undefined?"undefined":group);
+     list.append(li);
+    });
+   }
+
+   card.append(list);
+  }
+
+  matchList.append(card);
+ });
+}
+
+function ensureCurrentTest(){
+ if(!sameSnapshot(lastTestSnapshot,getSnapshot())){
+  return runRegex();
+ }
+ return true;
 }
 
 function replaceMatches(){
- if(!currentRegex){
-  if(!runRegex())return;
+ if(!ensureCurrentTest())return;
+
+ if(!lastTestSnapshot){
+  setStatus("Test a valid regex before replacing text.","error");
+  return;
  }
- if(!currentRegex)return;
 
  try{
-  const flags=getFlags();
-  const replacementRegex=new RegExp(regexInput.value,flags.includes("g")?flags:flags+"g");
-  currentReplacement=testInput.value.replace(replacementRegex,replaceInput.value);
+  const {pattern,text,flags}=lastTestSnapshot;
+  const replacementFlags=flags.includes("g")?flags:flags+"g";
+  const replacementRegex=new RegExp(pattern,replacementFlags);
 
+  currentReplacement=text.replace(replacementRegex,replaceInput.value);
   replaceOutput.textContent=currentReplacement;
+
   setStatus("Replacement completed successfully.","success");
  }catch(error){
+  currentReplacement=null;
   setStatus("Replacement failed: "+error.message,"error");
  }
 }
@@ -730,6 +1072,7 @@ document.getElementById("clearBtn").addEventListener("click",()=>{
  regexInput.value="";
  testInput.value="";
  replaceInput.value="";
+ document.getElementById("preset").value="";
  resetResults();
  setStatus("All fields cleared.");
 });
@@ -742,6 +1085,7 @@ document.getElementById("sampleBtn").addEventListener("click",()=>{
   "hello@example.com\n"+
   "invalid-email\n"+
   "admin@website.org";
+ document.getElementById("preset").value="email";
  runRegex();
 });
 
@@ -755,18 +1099,19 @@ document.getElementById("preset").addEventListener("change",e=>{
 document.querySelectorAll("[data-pattern]").forEach(button=>{
  button.addEventListener("click",()=>{
   regexInput.value=button.dataset.pattern;
-  runRegex();
   document.getElementById("preset").value="";
+  runRegex();
  });
 });
 
 document.getElementById("replaceBtn").addEventListener("click",replaceMatches);
 
 document.getElementById("copyReplaceBtn").addEventListener("click",async()=>{
- if(!currentReplacement){
+ if(currentReplacement===null){
   setStatus("Generate a replacement result first.","error");
   return;
  }
+
  try{
   await navigator.clipboard.writeText(currentReplacement);
   setStatus("Replacement result copied!","success");
@@ -776,7 +1121,7 @@ document.getElementById("copyReplaceBtn").addEventListener("click",async()=>{
 });
 
 document.getElementById("downloadBtn").addEventListener("click",()=>{
- if(!currentReplacement){
+ if(currentReplacement===null){
   setStatus("Generate a replacement result first.","error");
   return;
  }
@@ -784,11 +1129,13 @@ document.getElementById("downloadBtn").addEventListener("click",()=>{
  const blob=new Blob([currentReplacement],{type:"text/plain;charset=utf-8"});
  const url=URL.createObjectURL(blob);
  const a=document.createElement("a");
+
  a.href=url;
  a.download="toolora-regex-result.txt";
  document.body.appendChild(a);
  a.click();
  a.remove();
+
  setTimeout(()=>URL.revokeObjectURL(url),1000);
  setStatus("Text file downloaded successfully!","success");
 });
@@ -803,13 +1150,21 @@ document.addEventListener("keydown",e=>{
 [regexInput,testInput].forEach(el=>{
  el.addEventListener("input",()=>{
   resetResults();
+  document.getElementById("charCount").textContent=testInput.value.length;
   setStatus("Input changed. Click Test Regex to update results.");
  });
 });
 
+document.querySelectorAll(".flags input").forEach(input=>{
+ input.addEventListener("change",()=>{
+  resetResults();
+  setStatus("Regex flags changed. Click Test Regex to update results.");
+ });
+});
+
 replaceInput.addEventListener("input",()=>{
- currentReplacement="";
- replaceOutput.innerHTML='<div class="empty">Click Replace Matches to generate a result.</div>';
+ currentReplacement=null;
+ showEmpty(replaceOutput,"Click Replace Matches to generate a result.");
 });
 
 resetResults();
