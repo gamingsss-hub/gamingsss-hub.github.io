@@ -184,7 +184,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "color-picker",
                 "qr-generator",
                 "qr-scanner",
-                "qr-studio"
+                "qr-studio",
                 "youtube-thumbnail-studio",
             ]
         },
