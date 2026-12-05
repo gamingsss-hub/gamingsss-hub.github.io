@@ -4,142 +4,299 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
 
-<title>Free QR Code Scanner Online | Scan QR with Camera - Toolora AI</title>
-
-<meta name="description" content="Scan QR codes online for free using your mobile camera or upload a QR code image. Fast, easy and secure QR Code Scanner by Toolora AI.">
-
-<meta name="keywords" content="QR scanner, free QR code scanner, online QR scanner, scan QR code online, QR code reader, camera QR scanner, QR image scanner, scan QR from image, QR scanner online free, Toolora AI">
-
+<title>Free QR Code Scanner Online – Scan QR with Camera or Image | Toolora AI</title>
+<meta name="description" content="Scan QR codes online for free with your phone or laptop camera. Upload a QR code image, read links and text, and copy scan results instantly with Toolora AI.">
+<meta name="keywords" content="free QR code scanner, online QR scanner, scan QR code online, QR code reader, camera QR scanner, scan QR from image, QR image reader, Toolora AI">
 <meta name="author" content="Toolora AI">
-
 <meta name="robots" content="index, follow">
-
-<meta name="theme-color" content="#080d18">
+<link rel="canonical" href="https://gamingsss-hub.github.io/qr-scanner.html">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Free QR Code Scanner Online | Toolora AI">
-<meta property="og:description" content="Scan QR codes instantly using your camera or upload a QR image. Free online QR scanner.">
+<meta property="og:description" content="Scan QR codes instantly using your camera or upload an image. Free online QR code reader.">
 <meta property="og:url" content="https://gamingsss-hub.github.io/qr-scanner.html">
 <meta property="og:site_name" content="Toolora AI">
 
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Free QR Code Scanner | Toolora AI">
-<meta name="twitter:description" content="Scan QR codes online for free with your camera or an uploaded image.">
+<meta name="twitter:description" content="Read QR codes online using your camera or an uploaded image.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-<script src="https://unpkg.com/html5-qrcode"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Toolora AI QR Code Scanner",
+  "url": "https://gamingsss-hub.github.io/qr-scanner.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "description": "A free online QR code scanner that reads QR codes using a camera or uploaded image.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I scan a QR code online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open the QR scanner, allow camera permission, press Start Scanner and point your camera at the QR code. You can also upload a QR code image."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I scan a QR code from an image?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Select Upload QR Image and choose an image containing a QR code. The scanner will try to read it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this QR code scanner free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Toolora AI provides this QR code scanner free to use in a compatible browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my camera not working?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Camera scanning requires HTTPS or localhost, browser camera permission and a working camera. Check your browser permissions and try again."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it safe to open a scanned QR link?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Check the destination carefully before opening it. QR codes can contain links to unsafe or misleading websites."
+      }
+    }
+  ]
+}
+</script>
 
 <style>
+:root {
+    --bg: #090909;
+    --surface: #141414;
+    --surface2: #1c1c1c;
+    --border: #292929;
+    --text: #f5f5f5;
+    --muted: #a1a1aa;
+    --red: #e50914;
+    --red2: #ff2633;
+    --green: #16a36a;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: 'Outfit', sans-serif;
-    background: #080d18;
-    color: #fff;
+    background:
+        radial-gradient(ellipse at 50% 0%, #381014 0%, transparent 38%),
+        var(--bg);
+    color: var(--text);
     min-height: 100vh;
-    padding: 20px;
+    padding: 0 20px;
+}
+
+a {
+    color: inherit;
 }
 
 .navbar {
-    max-width: 1100px;
+    max-width: 1160px;
     margin: auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 15px 0 35px;
+    padding: 22px 0;
+    border-bottom: 1px solid #ffffff12;
 }
 
 .logo {
     display: flex;
     align-items: center;
-    gap: 10px;
-    font-size: 22px;
+    gap: 11px;
+    font-size: 23px;
     font-weight: 800;
+    letter-spacing: -.6px;
 }
 
-.logo i {
-    background: linear-gradient(135deg,#2563eb,#06b6d4);
-    padding: 11px;
+.logo-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
     border-radius: 12px;
+    background: linear-gradient(135deg, #e50914, #8e0008);
+    box-shadow: 0 5px 22px #e5091438;
+    font-size: 19px;
+}
+
+.logo span {
+    color: var(--red2);
 }
 
 .back {
-    color: #fff;
     text-decoration: none;
-    background: #182235;
+    background: #ffffff0d;
+    border: 1px solid #ffffff18;
     padding: 10px 17px;
     border-radius: 10px;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.back:hover {
+    background: #ffffff18;
 }
 
 .container {
-    max-width: 650px;
-    margin: 25px auto 60px;
+    max-width: 850px;
+    margin: 55px auto 75px;
+}
+
+.hero {
     text-align: center;
+    margin-bottom: 34px;
 }
 
 .badge {
-    display: inline-block;
-    background: #142b45;
-    color: #38bdf8;
-    border: 1px solid #23476b;
-    padding: 8px 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #e5091418;
+    color: #ff626a;
+    border: 1px solid #e5091440;
+    padding: 8px 15px;
     border-radius: 30px;
-    font-size: 13px;
-    margin-bottom: 18px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 19px;
 }
 
 h1 {
-    font-size: clamp(30px,6vw,45px);
-    margin-bottom: 12px;
+    font-size: clamp(34px, 6vw, 54px);
+    line-height: 1.12;
+    letter-spacing: -1.8px;
+    margin-bottom: 15px;
+}
+
+h1 span {
+    color: var(--red2);
 }
 
 .subtitle {
-    color: #9ba9bc;
-    line-height: 1.6;
-    margin-bottom: 30px;
+    max-width: 620px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.8;
 }
 
 .scanner-card {
-    background: #111a2a;
-    border: 1px solid #26354a;
+    background: linear-gradient(145deg, #191919, #101010);
+    border: 1px solid #343434;
     border-radius: 22px;
-    padding: 22px;
-    box-shadow: 0 20px 60px #0005;
+    padding: 25px;
+    box-shadow: 0 25px 75px #0009;
+}
+
+.card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.card-heading h2 {
+    font-size: 19px;
+}
+
+.live-indicator {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #a1a1aa;
+    font-size: 12px;
+}
+
+.live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #777;
+}
+
+.live-dot.active {
+    background: #22c55e;
+    box-shadow: 0 0 10px #22c55e;
 }
 
 #reader {
     width: 100%;
+    min-height: 270px;
     overflow: hidden;
     border-radius: 15px;
-    background: #080d18;
-    min-height: 250px;
+    background: #080808;
+    border: 1px solid #333;
 }
 
 #reader video {
+    object-fit: cover;
     border-radius: 12px;
+}
+
+#reader__dashboard_section_csr button,
+#reader__dashboard_section_swaplink {
+    cursor: pointer;
 }
 
 .controls {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 12px;
-    margin-top: 20px;
+    margin-top: 19px;
 }
 
 button, .upload-label {
-    border: none;
-    padding: 13px;
-    border-radius: 12px;
+    border: 0;
     font-family: inherit;
-    font-size: 15px;
-    font-weight: 600;
+    font-size: 14px;
+    font-weight: 700;
     cursor: pointer;
     transition: .2s;
 }
@@ -148,25 +305,53 @@ button:hover, .upload-label:hover {
     transform: translateY(-2px);
 }
 
-.primary {
-    background: linear-gradient(135deg,#2563eb,#0891b2);
-    color: white;
+button:focus-visible, .upload-label:focus-visible, a:focus-visible {
+    outline: 2px solid #ff626a;
+    outline-offset: 3px;
 }
 
-.secondary, .upload-label {
-    background: #202d42;
+.primary {
     color: white;
+    background: linear-gradient(135deg, #e50914, #b20710);
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 7px 22px #e5091425;
+}
+
+.primary:hover {
+    background: linear-gradient(135deg, #ff2633, #d50914);
+}
+
+.secondary {
+    color: white;
+    background: #292929;
+    border: 1px solid #3a3a3a;
+    padding: 15px;
+    border-radius: 12px;
 }
 
 button:disabled {
-    opacity: .45;
+    opacity: .4;
     cursor: not-allowed;
     transform: none;
 }
 
 .upload-label {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
     margin-top: 12px;
+    padding: 15px;
+    border: 1px dashed #555;
+    background: #ffffff08;
+    color: #eee;
+    border-radius: 12px;
+}
+
+.upload-label:hover {
+    border-color: var(--red);
+    background: #e5091410;
 }
 
 #fileInput {
@@ -175,76 +360,276 @@ button:disabled {
 
 .status {
     margin-top: 17px;
-    color: #9ba9bc;
-    font-size: 14px;
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.6;
     min-height: 22px;
+    text-align: center;
 }
 
 .result {
     display: none;
     text-align: left;
-    margin-top: 22px;
-    background: #0b1423;
-    border: 1px solid #29405c;
+    margin-top: 23px;
+    background: #101010;
+    border: 1px solid #393939;
     border-radius: 16px;
-    padding: 18px;
+    padding: 20px;
 }
 
-.result h3 {
-    color: #38bdf8;
-    margin-bottom: 12px;
+.result-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #4ade80;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 13px;
+}
+
+.result-title i {
+    font-size: 19px;
 }
 
 #resultText {
-    color: #dbeafe;
+    color: #e4e4e7;
+    background: #080808;
+    border: 1px solid #292929;
+    border-radius: 10px;
+    padding: 14px;
     word-break: break-word;
-    line-height: 1.6;
+    overflow-wrap: anywhere;
+    line-height: 1.7;
     font-size: 14px;
-    max-height: 150px;
+    max-height: 180px;
     overflow-y: auto;
+    white-space: pre-wrap;
 }
 
 .result-buttons {
     display: flex;
     gap: 10px;
-    margin-top: 16px;
+    margin-top: 15px;
     flex-wrap: wrap;
 }
 
-.result-buttons button, .result-buttons a {
+.result-buttons button,
+.result-buttons a {
     flex: 1;
-    min-width: 110px;
+    min-width: 130px;
     text-align: center;
     text-decoration: none;
-    padding: 11px;
+    padding: 12px;
     border-radius: 10px;
-    font-size: 14px;
-    font-weight: 600;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.copy-btn {
+    color: white;
+    background: #292929;
+    border: 1px solid #414141;
 }
 
 .open-link {
     display: none;
-    background: #075e48;
     color: white;
+    background: #126b49;
 }
 
-.copy-btn {
-    background: #24344c;
-    color: white;
+.security-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    margin-top: 18px;
+    padding: 14px;
+    background: #e509140d;
+    border: 1px solid #e5091425;
+    border-radius: 12px;
+    color: #c5c5c5;
+    font-size: 12px;
+    line-height: 1.7;
+    text-align: left;
+}
+
+.security-note i {
+    color: #ff626a;
+    margin-top: 3px;
+}
+
+.info-section {
+    margin-top: 55px;
+}
+
+.section-title {
+    font-size: 27px;
+    margin-bottom: 16px;
+    letter-spacing: -.5px;
+}
+
+.info-section p {
+    color: #aaa;
+    line-height: 1.9;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 23px;
+}
+
+.step {
+    background: #151515;
+    border: 1px solid #292929;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+.step-number {
+    width: 35px;
+    height: 35px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: #e5091420;
+    color: #ff626a;
+    font-weight: 800;
+    margin-bottom: 13px;
+}
+
+.step h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.step p {
+    font-size: 12px;
+    margin: 0;
+    line-height: 1.7;
+}
+
+.faq-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.faq-item {
+    background: #151515;
+    border: 1px solid #292929;
+    border-radius: 13px;
+    padding: 18px;
+}
+
+.faq-item h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.faq-item p {
+    margin: 0;
+    font-size: 13px;
+}
+
+.related-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.related-tools a {
+    text-decoration: none;
+    background: #191919;
+    border: 1px solid #333;
+    padding: 10px 15px;
+    border-radius: 9px;
+    color: #ddd;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.related-tools a:hover {
+    border-color: var(--red);
+    color: #ff626a;
 }
 
 .footer {
+    max-width: 1160px;
+    margin: auto;
     text-align: center;
-    color: #64748b;
-    font-size: 13px;
+    color: #777;
+    font-size: 12px;
     padding: 25px 0;
+    border-top: 1px solid #ffffff12;
 }
 
-@media(max-width:480px) {
-    body { padding: 14px; }
-    .scanner-card { padding: 13px; }
-    .controls { gap: 8px; }
-    button, .upload-label { font-size: 13px; }
+@media(max-width:650px) {
+    body {
+        padding: 0 14px;
+    }
+
+    .navbar {
+        padding: 17px 0;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .logo-icon {
+        width: 37px;
+        height: 37px;
+    }
+
+    .container {
+        margin: 38px auto 55px;
+    }
+
+    .scanner-card {
+        padding: 14px;
+        border-radius: 17px;
+    }
+
+    #reader {
+        min-height: 230px;
+    }
+
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title {
+        font-size: 23px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+    }
+
+    .info-section {
+        margin-top: 42px;
+    }
+}
+
+@media(max-width:380px) {
+    .controls {
+        grid-template-columns: 1fr;
+    }
+
+    .card-heading h2 {
+        font-size: 16px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
 }
 </style>
 </head>
@@ -252,79 +637,196 @@ button:disabled {
 <body>
 
 <header class="navbar">
-    <div class="logo">
-        <i class="fa-solid fa-qrcode"></i>
-        Toolora AI
-    </div>
-    <a href="index.html" class="back">← Home</a>
+    <a href="index.html" class="logo" style="text-decoration:none">
+        <div class="logo-icon"><i class="fa-solid fa-qrcode"></i></div>
+        <div>Toolora <span>AI</span></div>
+    </a>
+
+    <a href="index.html" class="back">
+        <i class="fa-solid fa-arrow-left"></i> Home
+    </a>
 </header>
 
 <main class="container">
 
-    <div class="badge">⚡ Free Online QR Scanner</div>
+    <section class="hero">
+        <div class="badge">
+            <i class="fa-solid fa-bolt"></i>
+            Free Online QR Scanner
+        </div>
 
-    <h1>QR Code Scanner</h1>
+        <h1>Scan QR Codes <span>Instantly.</span></h1>
 
-    <p class="subtitle">
-        Scan any QR code using your camera or upload a QR image.
-        Fast, simple and free.
-    </p>
+        <p class="subtitle">
+            Read QR codes in seconds using your camera or an uploaded image.
+            Simple, fast and free — right in your browser.
+        </p>
+    </section>
 
-    <div class="scanner-card">
+    <section class="scanner-card" aria-label="QR code scanner">
+
+        <div class="card-heading">
+            <h2><i class="fa-solid fa-camera"></i> QR Scanner</h2>
+
+            <div class="live-indicator">
+                <span class="live-dot" id="liveDot"></span>
+                <span id="cameraState">Camera inactive</span>
+            </div>
+        </div>
 
         <div id="reader"></div>
 
         <div class="controls">
             <button class="primary" id="startBtn">
-                Start Scanner
+                <i class="fa-solid fa-play"></i> Start Scanner
             </button>
 
             <button class="secondary" id="stopBtn" disabled>
-                Stop Scanner
+                <i class="fa-solid fa-stop"></i> Stop Scanner
             </button>
         </div>
 
         <label for="fileInput" class="upload-label">
-            📁 Upload QR Image
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            Upload QR Code Image
         </label>
 
-        <input
-            type="file"
-            id="fileInput"
-            accept="image/*"
-        >
+        <input type="file" id="fileInput" accept="image/*">
 
-        <div class="status" id="status">
-            Scanner is ready. Press Start Scanner.
+        <div class="status" id="status" role="status" aria-live="polite">
+            Scanner is ready. Press Start Scanner or upload an image.
         </div>
 
         <div class="result" id="resultBox">
 
-            <h3>✓ QR Code Detected</h3>
+            <div class="result-title">
+                <i class="fa-solid fa-circle-check"></i>
+                QR Code Detected
+            </div>
 
             <p id="resultText"></p>
 
             <div class="result-buttons">
-
                 <button class="copy-btn" id="copyBtn">
-                    Copy Result
+                    <i class="fa-regular fa-copy"></i> Copy Result
                 </button>
 
-                <a
-                    href="#"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="open-link"
-                    id="openLink"
-                >
-                    Open Link ↗
+                <a href="#" target="_blank" rel="noopener noreferrer"
+                   class="open-link" id="openLink">
+                    Open Link <i class="fa-solid fa-arrow-up-right-from-square"></i>
                 </a>
-
             </div>
-
         </div>
 
-    </div>
+        <div class="security-note">
+            <i class="fa-solid fa-shield-halved"></i>
+            <div>
+                <strong>Stay safe:</strong> Always check a QR code's destination
+                before opening it. Unknown QR codes may lead to suspicious websites.
+            </div>
+        </div>
+
+    </section>
+
+    <section class="info-section">
+        <h2 class="section-title">How to Scan a QR Code Online</h2>
+
+        <p>
+            Use the free Toolora AI QR Code Scanner to read QR codes from a
+            computer or mobile device. You can scan directly with your camera
+            or upload a saved QR code picture. No separate scanner app is required.
+        </p>
+
+        <div class="steps-grid">
+            <article class="step">
+                <div class="step-number">01</div>
+                <h3>Start the Scanner</h3>
+                <p>Press Start Scanner and allow camera access when your browser asks for permission.</p>
+            </article>
+
+            <article class="step">
+                <div class="step-number">02</div>
+                <h3>Scan or Upload</h3>
+                <p>Point your camera at a QR code or select an image from your device.</p>
+            </article>
+
+            <article class="step">
+                <div class="step-number">03</div>
+                <h3>View Your Result</h3>
+                <p>Read the decoded information, copy the result or open a recognized web link.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="info-section">
+        <h2 class="section-title">What Can a QR Code Contain?</h2>
+
+        <p>
+            A QR code is a type of two-dimensional barcode that can store
+            information in a compact, scannable pattern. Depending on how it
+            was created, it may contain a website address, plain text, contact
+            details, email information or other data.
+        </p>
+
+        <p>
+            QR codes are commonly used on product packaging, menus, event tickets,
+            posters, business cards and payment information. Always verify the
+            information before following a link or sharing personal details.
+        </p>
+    </section>
+
+    <section class="info-section">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+
+        <div class="faq-list">
+
+            <article class="faq-item">
+                <h3>1. How do I scan a QR code online?</h3>
+                <p>Open this page, press Start Scanner, allow camera permission and point your camera at the QR code. You can also upload an image.</p>
+            </article>
+
+            <article class="faq-item">
+                <h3>2. Can I scan a QR code from a photo?</h3>
+                <p>Yes. Select Upload QR Code Image and choose a picture containing a clear, visible QR code.</p>
+            </article>
+
+            <article class="faq-item">
+                <h3>3. Is this QR scanner free?</h3>
+                <p>Yes. Toolora AI's QR scanner is free to use in a compatible browser.</p>
+            </article>
+
+            <article class="faq-item">
+                <h3>4. Why is my camera not working?</h3>
+                <p>Camera scanning requires HTTPS or localhost, a working camera and browser permission. Check your site permissions and close other apps using the camera.</p>
+            </article>
+
+            <article class="faq-item">
+                <h3>5. Can I open a scanned website?</h3>
+                <p>If the scanned result is a valid HTTP or HTTPS web address, an Open Link option will appear. Check the address before visiting it.</p>
+            </article>
+
+            <article class="faq-item">
+                <h3>6. Is scanning a QR code always safe?</h3>
+                <p>No. A QR code can contain a misleading or unsafe link. Check the destination carefully and avoid entering sensitive information on unfamiliar websites.</p>
+            </article>
+
+        </div>
+    </section>
+
+    <section class="info-section">
+        <h2 class="section-title">Explore More Free Tools</h2>
+
+        <p>Discover more useful online tools from Toolora AI.</p>
+
+        <div class="related-tools">
+            <a href="index.html">All Tools</a>
+            <a href="qr-code-generator.html">QR Code Generator</a>
+            <a href="password-generator.html">Password Generator</a>
+            <a href="percentage-calculator.html">Percentage Calculator</a>
+            <a href="image-compressor.html">Image Compressor</a>
+            <a href="image-to-pdf.html">Image to PDF</a>
+        </div>
+    </section>
 
 </main>
 
@@ -343,11 +845,26 @@ const resultText = document.getElementById("resultText");
 const copyBtn = document.getElementById("copyBtn");
 const openLink = document.getElementById("openLink");
 
+const liveDot = document.getElementById("liveDot");
+const cameraState = document.getElementById("cameraState");
+
 let scanner = null;
 let isRunning = false;
+let isProcessing = false;
 let lastResult = "";
 
+function setStatus(message) {
+    statusText.textContent = message;
+}
+
+function setCameraState(active) {
+    liveDot.classList.toggle("active", active);
+    cameraState.textContent = active ? "Camera active" : "Camera inactive";
+}
+
 function showResult(text) {
+    if (!text) return;
+
     lastResult = text;
 
     resultText.textContent = text;
@@ -359,89 +876,116 @@ function showResult(text) {
     try {
         const url = new URL(text);
 
-        if (
-            url.protocol === "https:" ||
-            url.protocol === "http:"
-        ) {
+        if (url.protocol === "https:" || url.protocol === "http:") {
             openLink.href = url.href;
             openLink.style.display = "block";
         }
     } catch (error) {
-        // Result is text, not a valid URL.
+        // Scanned content is not a valid web URL.
     }
 
-    statusText.textContent = "QR code successfully scanned!";
+    setStatus("QR code successfully scanned!");
+    resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function getScanner() {
+    if (!window.Html5Qrcode) {
+        throw new Error("QR scanner library failed to load.");
+    }
+
+    if (!scanner) {
+        scanner = new Html5Qrcode("reader");
+    }
+
+    return scanner;
 }
 
 async function startScanner() {
+    if (isRunning || isProcessing) return;
 
-    if (isRunning) return;
-
-    if (!window.Html5Qrcode) {
-        statusText.textContent =
-            "QR scanner library failed to load. Check your internet.";
+    if (!window.isSecureContext) {
+        setStatus("Camera access requires HTTPS. Open the secure GitHub Pages website.");
         return;
     }
 
-    if (!window.isSecureContext) {
-        statusText.textContent =
-            "Camera requires HTTPS. Open your GitHub Pages website.";
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        setStatus("Camera access is not supported by this browser.");
         return;
     }
 
     try {
-        if (!scanner) {
-            scanner = new Html5Qrcode("reader");
-        }
+        const qrScanner = getScanner();
 
-        statusText.textContent = "Starting camera...";
+        isProcessing = true;
+        startBtn.disabled = true;
+        setStatus("Starting camera...");
 
-        await scanner.start(
+        await qrScanner.start(
             { facingMode: "environment" },
             {
                 fps: 10,
                 qrbox: { width: 230, height: 230 },
                 aspectRatio: 1
             },
-            (decodedText) => {
+            async (decodedText) => {
+                if (!decodedText || !isRunning) return;
+
                 showResult(decodedText);
-                stopScanner();
+                await stopScanner();
             },
-            () => {}
+            () => {
+                // No QR code detected in this frame.
+            }
         );
 
         isRunning = true;
-
-        startBtn.disabled = true;
+        setCameraState(true);
         stopBtn.disabled = false;
+        startBtn.disabled = true;
 
-        statusText.textContent = "Camera is active. Point it at a QR code.";
+        setStatus("Camera is active. Point it at a QR code.");
 
     } catch (error) {
-
-        statusText.textContent =
-            "Camera could not start. Allow camera permission and try again.";
-
         console.error(error);
+
+        startBtn.disabled = false;
+        stopBtn.disabled = true;
+        isRunning = false;
+        setCameraState(false);
+
+        const message = String(error && error.message || error).toLowerCase();
+
+        if (message.includes("permission") || message.includes("notallowed")) {
+            setStatus("Camera permission denied. Allow camera access in your browser settings.");
+        } else if (message.includes("notfound") || message.includes("requested device")) {
+            setStatus("No camera was found on this device.");
+        } else if (message.includes("library")) {
+            setStatus("Scanner library failed to load. Check your internet connection.");
+        } else {
+            setStatus("Camera could not start. Check camera permission and try again.");
+        }
+    } finally {
+        isProcessing = false;
     }
 }
 
 async function stopScanner() {
-
     if (!scanner || !isRunning) return;
 
     try {
         await scanner.stop();
+
         isRunning = false;
+        setCameraState(false);
 
         startBtn.disabled = false;
         stopBtn.disabled = true;
 
-        statusText.textContent = "Scanner stopped.";
+        setStatus("Scanner stopped.");
 
     } catch (error) {
         console.error(error);
-        statusText.textContent = "Unable to stop scanner.";
+        setStatus("Unable to stop the scanner. Please try again.");
     }
 }
 
@@ -449,59 +993,70 @@ startBtn.addEventListener("click", startScanner);
 stopBtn.addEventListener("click", stopScanner);
 
 fileInput.addEventListener("change", async function(event) {
-
-    const file = event.target.files[0];
+    const file = event.target.files && event.target.files[0];
 
     if (!file) return;
 
-    if (!window.Html5Qrcode) {
-        statusText.textContent = "Scanner library is unavailable.";
+    if (!file.type.startsWith("image/")) {
+        setStatus("Please select a valid image file.");
+        fileInput.value = "";
+        return;
+    }
+
+    if (isProcessing) {
+        setStatus("Please wait for the current scanner operation to finish.");
+        fileInput.value = "";
         return;
     }
 
     try {
+        isProcessing = true;
 
         if (isRunning) {
             await stopScanner();
         }
 
-        if (!scanner) {
-            scanner = new Html5Qrcode("reader");
-        }
+        startBtn.disabled = true;
+        setStatus("Scanning uploaded image...");
 
-        statusText.textContent = "Scanning uploaded image...";
-
-        const decodedText = await scanner.scanFile(file, true);
+        const qrScanner = getScanner();
+        const decodedText = await qrScanner.scanFile(file, true);
 
         showResult(decodedText);
 
     } catch (error) {
+        console.error(error);
 
         resultBox.style.display = "none";
-
-        statusText.textContent =
-            "No QR code found in this image. Try another image.";
+        setStatus("No QR code found. Try a clearer image with the full QR code visible.");
 
     } finally {
+        isProcessing = false;
+        startBtn.disabled = false;
         fileInput.value = "";
     }
 });
 
 copyBtn.addEventListener("click", async function() {
-
     if (!lastResult) return;
 
     try {
         await navigator.clipboard.writeText(lastResult);
-        copyBtn.textContent = "Copied ✓";
+
+        copyBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
 
         setTimeout(() => {
-            copyBtn.textContent = "Copy Result";
+            copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i> Copy Result';
         }, 1800);
 
     } catch (error) {
-        statusText.textContent =
-            "Copy failed. Please select and copy the result manually.";
+        setStatus("Copy is unavailable. Please select the result text and copy it manually.");
+    }
+});
+
+window.addEventListener("beforeunload", () => {
+    if (scanner && isRunning) {
+        scanner.stop().catch(() => {});
     }
 });
 </script>
