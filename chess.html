@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b18">
+<meta name="description" content="Play free online chess against AI or friends. Enjoy chess with a 30-second turn timer.">
+<title>Chess Arena | Online Chess Game – Toolora AI</title>
+
+<link rel="stylesheet" href="chess.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+</head>
+
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html">♞ TOOLORA <span>CHESS</span></a>
+  <span class="online-pill">● BROWSER CHESS</span>
+</header>
+
+<main class="app-shell">
+
+<section class="intro">
+  <div>
+    <p class="eyebrow">THINK. PLAY. WIN.</p>
+    <h1>Chess <span>Arena</span></h1>
+    <p class="subheading">Challenge AI or play with friends.</p>
+  </div>
+
+  <div class="mode-switch">
+    <button class="mode-btn active" data-mode="ai">Play vs AI</button>
+    <button class="mode-btn" data-mode="online">Play Online</button>
+  </div>
+</section>
+
+<section class="game-layout">
+
+<div class="board-panel panel">
+
+  <div class="player-strip">
+    <div class="avatar" id="topAvatar">♟</div>
+    <div class="player-meta">
+      <strong id="topName">Computer</strong>
+      <small id="topSub">Black pieces</small>
+    </div>
+    <div class="clock" id="topClock">00:30</div>
+  </div>
+
+  <div class="board-wrap">
+    <div id="chessBoard" class="chess-board"></div>
+  </div>
+
+  <div class="player-strip bottom-player">
+    <div class="avatar" id="bottomAvatar">♙</div>
+    <div class="player-meta">
+      <strong id="bottomName">You</strong>
+      <small id="bottomSub">White pieces</small>
+    </div>
+    <div class="clock active-clock" id="bottomClock">00:30</div>
+  </div>
+
+  <div class="board-actions">
+    <button class="secondary-btn" id="undoBtn">↶ Undo</button>
+    <button class="secondary-btn" id="flipBtn">⇅ Flip</button>
+    <button class="primary-btn" id="newGameBtn">＋ New Game</button>
+  </div>
+
+</div>
+
+<aside class="side-panel">
+
+  <section class="panel status-panel">
+    <p class="eyebrow">MATCH STATUS</p>
+    <h2 id="statusTitle">Your move</h2>
+    <p id="statusText">Choose a piece and make your move.</p>
+    <div class="turn-progress">
+      <span id="timerBar"></span>
+    </div>
+    <p class="hint-line">30 seconds per turn · Ticking at 10 seconds</p>
+  </section>
+
+  <section class="panel setup-panel" id="aiPanel">
+    <h2>Game Settings</h2>
+
+    <label>AI Difficulty</label>
+    <select id="difficulty">
+      <option value="1">Easy</option>
+      <option value="2" selected>Medium</option>
+      <option value="3">Hard</option>
+    </select>
+
+    <label>Play As</label>
+    <select id="playerColor">
+      <option value="w">White</option>
+      <option value="b">Black</option>
+    </select>
+  </section>
+
+  <section class="panel setup-panel hidden" id="onlinePanel">
+    <h2>Play With Friend</h2>
+
+    <button class="primary-btn full-btn" id="createRoomBtn">
+      Create Room
+    </button>
+
+    <div class="room-result hidden" id="roomResult">
+      <span>ROOM CODE</span>
+      <strong id="roomCodeText"></strong>
+      <button class="secondary-btn full-btn" id="copyCodeBtn">
+        Copy Code
+      </button>
+    </div>
+
+    <div class="join-row">
+      <input id="joinCode" maxlength="6" placeholder="Enter room code">
+      <button class="primary-btn" id="joinRoomBtn">Join</button>
+    </div>
+
+    <p class="small-note" id="onlineHelp">
+      Firebase configuration is required for online play.
+    </p>
+  </section>
+
+  <section class="panel moves-panel">
+    <div class="panel-heading">
+      <h2>Move History</h2>
+      <span class="tag" id="moveCount">0 MOVES</span>
+    </div>
+    <div class="move-list" id="moveList">
+      <p class="empty-moves">Your moves will appear here.</p>
+    </div>
+  </section>
+
+</aside>
+</section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<div class="promotion-modal hidden" id="promotionModal">
+  <div class="promotion-card">
+    <h3>Promote Pawn</h3>
+    <p>Choose your piece</p>
+    <div id="promotionChoices"></div>
+  </div>
+</div>
+
+<script src="chess.js"></script>
+</body>
+</html>
