@@ -1,242 +1,922 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport"
-content="width=device-width,initial-scale=1.0">
 
-<title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
 
-English Quiz 2026 | Grammar • Vocabulary • English Test | QuizEmpire
+<title>English Quiz Hub 2026 | Grammar, Vocabulary & Practice Tests | Toolora AI</title>
 
-</title>
+<meta name="description" content="Improve your English with free online grammar quizzes, vocabulary challenges, reading comprehension and English practice tests on Toolora AI.">
 
-<meta
-name="description"
+<meta name="keywords" content="English Quiz, English Grammar Quiz, Vocabulary Quiz, English Practice Test, Reading Comprehension, Free English Test">
 
-content="Play English Quiz 2026 with grammar, vocabulary, reading comprehension and free English practice tests on QuizEmpire.">
+<link rel="canonical" href="https://gamingsss-hub.github.io/englis.html">
 
-<meta
-name="keywords"
+<meta property="og:type" content="website">
+<meta property="og:title" content="English Quiz Hub | Toolora AI">
+<meta property="og:description" content="Explore English grammar, vocabulary, reading and practice tests for free.">
+<meta property="og:url" content="https://gamingsss-hub.github.io/englis.html">
+<meta property="og:site_name" content="Toolora AI">
 
-content="English Quiz, English Grammar Quiz, English Vocabulary Quiz, English Test, English Practice 2026">
-</title><link rel="icon" href="favicon.png"><style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#080808;
+  --card:#181818;
+  --red:#E50914;
+  --red-dark:#B20710;
+  --text:#fff;
+  --muted:#aaa;
+}
 
 *{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Poppins,sans-serif;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
 }
 
 body{
-
-background:
-linear-gradient(
-135deg,
-#2b2118,
-#1c1917,
-#111827
-);
-
-color:white;
-
-padding:20px;
-
-min-height:100vh;
-
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  overflow-x:hidden;
 }
+
+a{
+  color:inherit;
+  text-decoration:none;
+}
+
+button,input{
+  font:inherit;
+}
+
+/* NAVBAR */
+
+.navbar{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:17px 6%;
+  background:rgba(8,8,8,.94);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid #222;
+}
+
+.brand{
+  font-size:27px;
+  font-weight:900;
+  letter-spacing:-1px;
+}
+
+.brand span{
+  color:var(--red);
+}
+
+.nav-links{
+  display:flex;
+  gap:30px;
+  align-items:center;
+}
+
+.nav-links a{
+  color:#ddd;
+  font-size:14px;
+  transition:.2s;
+}
+
+.nav-links a:hover{
+  color:var(--red);
+}
+
+.nav-right{
+  display:flex;
+  gap:15px;
+  align-items:center;
+}
+
+.search-btn{
+  background:#222;
+  border:1px solid #444;
+  color:white;
+  padding:10px 15px;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+.menu-btn{
+  display:none;
+  background:none;
+  color:white;
+  border:0;
+  font-size:25px;
+  cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+  min-height:490px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  padding:70px 8%;
+  overflow:hidden;
+  background:
+    linear-gradient(90deg,#080808 0%,rgba(8,8,8,.92) 35%,rgba(8,8,8,.35) 100%),
+    linear-gradient(0deg,#080808 0%,transparent 55%),
+    url("https://images.unsplash.com/photo-1455390582262-044cdead277a?w=1800&q=85") center/cover;
+}
+
+.hero-content{
+  max-width:650px;
+  position:relative;
+  z-index:2;
+}
+
+.eyebrow{
+  color:#ff343d;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:3px;
+  margin-bottom:17px;
+}
+
+.hero h1{
+  font-size:clamp(38px,6vw,72px);
+  font-weight:900;
+  line-height:1.05;
+  margin-bottom:20px;
+}
+
+.hero h1 span{
+  color:var(--red);
+}
+
+.hero p{
+  color:#ccc;
+  line-height:1.8;
+  font-size:16px;
+  max-width:550px;
+  margin-bottom:28px;
+}
+
+.hero-buttons{
+  display:flex;
+  gap:13px;
+  flex-wrap:wrap;
+}
+
+.btn{
+  padding:14px 23px;
+  border-radius:5px;
+  font-weight:800;
+  border:0;
+  cursor:pointer;
+  transition:.25s;
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+}
+
+.btn-primary{
+  background:white;
+  color:black;
+}
+
+.btn-primary:hover{
+  background:#ddd;
+}
+
+.btn-secondary{
+  background:rgba(80,80,80,.75);
+  color:white;
+}
+
+.btn-secondary:hover{
+  background:#555;
+}
+
+/* MAIN */
 
 .container{
-
-max-width:1350px;
-
-margin:auto;
-
+  max-width:1500px;
+  padding:0 6%;
+  margin:auto;
 }
 
-.logo{
-
-font-size:66px;
-
-font-weight:900;
-
-text-align:center;
-
-background:
-linear-gradient(
-90deg,
-#fde68a,
-#f59e0b,
-#fef3c7
-);
-
--webkit-background-clip:text;
-
--webkit-text-fill-color:transparent;
-
-margin-top:20px;
-
+.section{
+  margin-top:45px;
 }
 
-.sub{
-
-text-align:center;
-
-font-size:20px;
-
-color:#e7d7b1;
-
-margin-top:10px;
-
+.section-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:20px;
 }
+
+.section-heading h2{
+  font-size:24px;
+  font-weight:800;
+}
+
+.section-heading span{
+  color:var(--red);
+}
+
+.section-heading p{
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* SEARCH */
+
+.search-box{
+  display:flex;
+  gap:10px;
+  margin:25px 0;
+}
+
+.search-box input{
+  width:100%;
+  padding:15px 18px;
+  background:#171717;
+  border:1px solid #333;
+  border-radius:6px;
+  color:white;
+  outline:none;
+}
+
+.search-box input:focus{
+  border-color:var(--red);
+}
+
+/* FILTERS */
+
+.filters{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:23px;
+}
+
+.filter{
+  border:1px solid #444;
+  background:#171717;
+  color:#ddd;
+  padding:9px 17px;
+  border-radius:30px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.filter.active,
+.filter:hover{
+  background:var(--red);
+  border-color:var(--red);
+  color:white;
+}
+
+/* CARDS */
 
 .cards{
-
-display:grid;
-
-grid-template-columns:
-repeat(
-auto-fit,
-minmax(280px,1fr)
-);
-
-gap:28px;
-
-margin-top:50px;
-
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:19px;
 }
 
 .card{
-
-background:
-linear-gradient(
-145deg,
-#4b2e1e,
-#1f2937
-);
-
-padding:35px;
-
-border-radius:30px;
-
-color:white;
-
-text-decoration:none;
-
-transition:.35s;
-
-border:
-1px solid
-rgba(
-245,
-158,
-11,
-0.25
-);
-
+  position:relative;
+  background:var(--card);
+  border-radius:9px;
+  overflow:hidden;
+  transition:transform .3s,box-shadow .3s;
+  border:1px solid #252525;
 }
 
 .card:hover{
-
-transform:
-translateY(-10px);
-
-box-shadow:
-0 0 35px
-rgba(
-245,
-158,
-11,
-0.35
-);
-
+  transform:translateY(-7px) scale(1.015);
+  box-shadow:0 12px 35px rgba(229,9,20,.18);
 }
 
-.title{
-
-font-size:34px;
-
-margin-bottom:12px;
-
-color:#fde68a;
-
+.card-image{
+  height:170px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:65px;
+  position:relative;
+  overflow:hidden;
 }
 
-.desc{
-
-color:#fef3c7;
-
-line-height:1.8;
-
+.card-image::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(0deg,#181818,transparent 70%);
 }
+
+.vocab{background:linear-gradient(135deg,#5a171d,#b32432);}
+.grammar{background:linear-gradient(135deg,#152d48,#285b91);}
+.reading{background:linear-gradient(135deg,#43301c,#966b30);}
+.test{background:linear-gradient(135deg,#242044,#51418c);}
+
+.card-content{
+  padding:20px;
+}
+
+.card-content h3{
+  font-size:19px;
+  margin-bottom:9px;
+}
+
+.card-content p{
+  color:#aaa;
+  font-size:13px;
+  line-height:1.7;
+  min-height:44px;
+}
+
+.card-meta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-top:18px;
+  font-size:11px;
+  color:#bbb;
+}
+
+.tag{
+  background:rgba(229,9,20,.15);
+  color:#ff646b;
+  padding:6px 9px;
+  border-radius:4px;
+  font-weight:700;
+}
+
+.card-btn{
+  display:block;
+  background:#292929;
+  padding:12px;
+  text-align:center;
+  border-radius:5px;
+  margin-top:17px;
+  font-size:13px;
+  font-weight:800;
+  transition:.2s;
+}
+
+.card-btn:hover{
+  background:var(--red);
+}
+
+/* FEATURE STRIP */
+
+.feature-strip{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-top:45px;
+}
+
+.feature{
+  background:linear-gradient(135deg,#1d1d1d,#111);
+  padding:24px;
+  border-radius:8px;
+  border:1px solid #292929;
+}
+
+.feature .icon{
+  font-size:27px;
+  margin-bottom:13px;
+}
+
+.feature h3{
+  font-size:16px;
+  margin-bottom:8px;
+}
+
+.feature p{
+  color:#aaa;
+  font-size:13px;
+  line-height:1.7;
+}
+
+/* ABOUT */
 
 .about{
-
-background:
-linear-gradient(
-145deg,
-#3f2d1c,
-#182338
-);
-
-padding:35px;
-
-border-radius:30px;
-
-margin-top:45px;
-
+  margin:55px 0;
+  padding:30px;
+  background:#141414;
+  border:1px solid #282828;
+  border-radius:9px;
 }
 
-.back{
-
-display:inline-block;
-
-margin-top:35px;
-
-padding:16px 34px;
-
-background:
-linear-gradient(
-90deg,
-#f59e0b,
-#fde68a
-);
-
-color:black;
-
-font-weight:bold;
-
-border-radius:18px;
-
-text-decoration:none;
-
+.about h2{
+  margin-bottom:15px;
+  font-size:23px;
 }
 
-</style></head><body><div class="container"><div class="logo">📖 ENGLISH QUIZ
+.about p{
+  color:#aaa;
+  font-size:14px;
+  line-height:1.9;
+  margin-bottom:12px;
+}
 
-</div><div class="sub">Vocabulary • Grammar • Reading • Practice
+/* FOOTER */
 
-</div><div class="cards"><a href="vocabulary.html" class="card"><div class="title">🔤 Vocabulary
+footer{
+  border-top:1px solid #252525;
+  padding:35px 6%;
+  text-align:center;
+  color:#888;
+  font-size:13px;
+}
 
-</div><div class="desc">Word Power Quiz
+footer a{
+  color:#ddd;
+  margin:0 10px;
+}
 
-</div></a><a href="grammar.html" class="card"><div class="title">📝 Grammar
+footer a:hover{
+  color:var(--red);
+}
 
-</div><div class="desc">Grammar Challenge
+.no-results{
+  display:none;
+  text-align:center;
+  padding:40px;
+  color:#aaa;
+}
 
-</div></a><a href="reading.html" class="card"><div class="title">📚 Reading
+/* MOBILE */
 
-</div><div class="desc">Reading Practice
+@media(max-width:950px){
+  .cards{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
 
-</div></a><a href="english-test.html" class="card"><div class="title">🎯 Practice Test
+  .nav-links{
+    gap:15px;
+  }
+}
 
-</div><div class="desc">English Mock Test
+@media(max-width:650px){
+  .navbar{
+    padding:15px 5%;
+  }
 
-</div></a></div><div class="about"><h2>📚 About English
+  .brand{
+    font-size:23px;
+  }
 
-</h2><br><p>Build vocabulary, improve grammar and practice reading with interactive quizzes.
+  .nav-links{
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    right:0;
+    background:#101010;
+    padding:20px;
+    flex-direction:column;
+    align-items:flex-start;
+    border-bottom:1px solid #333;
+  }
 
-</p></div><div style="text-align:center;"><a
-href="index.html"
-class="back">
+  .nav-links.show{
+    display:flex;
+  }
 
-🏠 Back To Home
+  .menu-btn{
+    display:block;
+  }
 
-</a></div></div></body></html>
+  .search-btn{
+    padding:9px 11px;
+  }
+
+  .hero{
+    min-height:470px;
+    padding:55px 6%;
+    background-position:center;
+  }
+
+  .hero h1{
+    font-size:43px;
+  }
+
+  .hero p{
+    font-size:14px;
+  }
+
+  .container{
+    padding:0 5%;
+  }
+
+  .section-heading h2{
+    font-size:20px;
+  }
+
+  .cards{
+    gap:12px;
+  }
+
+  .card-image{
+    height:125px;
+    font-size:48px;
+  }
+
+  .card-content{
+    padding:13px;
+  }
+
+  .card-content h3{
+    font-size:15px;
+  }
+
+  .card-content p{
+    font-size:12px;
+  }
+
+  .card-meta{
+    gap:5px;
+    flex-wrap:wrap;
+  }
+
+  .feature-strip{
+    grid-template-columns:1fr;
+  }
+
+  .about{
+    padding:22px;
+  }
+}
+
+@media(max-width:360px){
+  .cards{
+    grid-template-columns:1fr;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    transition:none!important;
+    animation:none!important;
+  }
+}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"CollectionPage",
+  "name":"English Quiz Hub",
+  "description":"Free English grammar, vocabulary, reading and practice quizzes.",
+  "url":"https://gamingsss-hub.github.io/englis.html",
+  "isPartOf":{
+    "@type":"WebSite",
+    "name":"Toolora AI",
+    "url":"https://gamingsss-hub.github.io/"
+  }
+}
+</script>
+</head>
+
+<body>
+
+<header class="navbar">
+
+<a href="index.html" class="brand">
+TOOLORA<span> AI</span>
+</a>
+
+<nav class="nav-links" id="navLinks">
+<a href="index.html">Home</a>
+<a href="#categories">English Quiz</a>
+<a href="#features">Features</a>
+<a href="#about">About</a>
+</nav>
+
+<div class="nav-right">
+<button class="search-btn" onclick="document.getElementById('searchInput').focus()">
+⌕ Search
+</button>
+
+<button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">
+☰
+</button>
+</div>
+
+</header>
+
+<main>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<div class="eyebrow">TOOLORA AI ORIGINAL LEARNING</div>
+
+<h1>
+MASTER<br>
+<span>ENGLISH</span>
+SKILLS
+</h1>
+
+<p>
+Improve your English with interactive grammar challenges,
+vocabulary games, reading exercises and practice tests.
+Learn at your own pace and track your progress.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#categories" class="btn btn-primary">
+▶ Explore Quizzes
+</a>
+
+<a href="english-test.html" class="btn btn-secondary">
+ⓘ Practice Test
+</a>
+
+</div>
+
+</div>
+</section>
+
+<div class="container">
+
+<section class="section" id="categories">
+
+<div class="section-heading">
+<h2>Explore English <span>Collection</span></h2>
+</div>
+
+<p style="color:#aaa;font-size:14px;line-height:1.7;">
+Choose your learning category and start improving your English.
+</p>
+
+<div class="search-box">
+<input
+type="search"
+id="searchInput"
+placeholder="Search grammar, vocabulary, reading..."
+aria-label="Search English quiz categories">
+</div>
+
+<div class="filters">
+
+<button class="filter active" data-filter="all">All</button>
+<button class="filter" data-filter="vocabulary">Vocabulary</button>
+<button class="filter" data-filter="grammar">Grammar</button>
+<button class="filter" data-filter="reading">Reading</button>
+<button class="filter" data-filter="test">Mock Tests</button>
+
+</div>
+
+<div class="cards" id="quizCards">
+
+<article class="card" data-category="vocabulary">
+
+<div class="card-image vocab">🔤</div>
+
+<div class="card-content">
+
+<h3>Vocabulary Challenge</h3>
+
+<p>Expand your word power with synonyms, antonyms and word meanings.</p>
+
+<div class="card-meta">
+<span>Word Power</span>
+<span class="tag">Beginner–Advanced</span>
+</div>
+
+<a href="vocabulary.html" class="card-btn">Start Learning →</a>
+
+</div>
+</article>
+
+<article class="card" data-category="grammar">
+
+<div class="card-image grammar">📝</div>
+
+<div class="card-content">
+
+<h3>English Grammar</h3>
+
+<p>Practice tenses, articles, prepositions, sentence correction and more.</p>
+
+<div class="card-meta">
+<span>Grammar Skills</span>
+<span class="tag">All Levels</span>
+</div>
+
+<a href="grammar.html" class="card-btn">Start Learning →</a>
+
+</div>
+</article>
+
+<article class="card" data-category="reading">
+
+<div class="card-image reading">📚</div>
+
+<div class="card-content">
+
+<h3>Reading Practice</h3>
+
+<p>Improve comprehension, understanding and reading accuracy.</p>
+
+<div class="card-meta">
+<span>Comprehension</span>
+<span class="tag">All Levels</span>
+</div>
+
+<a href="reading.html" class="card-btn">Start Learning →</a>
+
+</div>
+</article>
+
+<article class="card" data-category="test">
+
+<div class="card-image test">🎯</div>
+
+<div class="card-content">
+
+<h3>English Mock Test</h3>
+
+<p>Test your English knowledge with a structured practice examination.</p>
+
+<div class="card-meta">
+<span>Full Practice</span>
+<span class="tag">Challenge</span>
+</div>
+
+<a href="english-test.html" class="card-btn">Start Test →</a>
+
+</div>
+</article>
+
+</div>
+
+<div class="no-results" id="noResults">
+<h3>No categories found</h3>
+<p>Try another search term.</p>
+</div>
+
+</section>
+
+<section class="section" id="features">
+
+<div class="section-heading">
+<h2>Why Learn With <span>Toolora AI?</span></h2>
+</div>
+
+<div class="feature-strip">
+
+<div class="feature">
+<div class="icon">⚡</div>
+<h3>Interactive Learning</h3>
+<p>Practice English through engaging quiz-based activities.</p>
+</div>
+
+<div class="feature">
+<div class="icon">📈</div>
+<h3>Improve Your Skills</h3>
+<p>Build vocabulary, grammar and reading comprehension.</p>
+</div>
+
+<div class="feature">
+<div class="icon">🎯</div>
+<h3>Practice Anywhere</h3>
+<p>Access English learning activities on mobile and desktop.</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="about" id="about">
+
+<h2>About English Quiz</h2>
+
+<p>
+The Toolora AI English Quiz Hub provides free online English
+practice for learners who want to improve their language skills.
+Explore vocabulary quizzes, grammar exercises, reading
+comprehension and English mock tests.
+</p>
+
+<p>
+Whether you are learning basic English or preparing for
+competitive examinations, regular practice can help strengthen
+your understanding of English language concepts.
+</p>
+
+</section>
+
+</div>
+
+</main>
+
+<footer>
+
+<p>© 2026 Toolora AI. All Rights Reserved.</p>
+
+<br>
+
+<a href="index.html">Home</a>
+<a href="#categories">English Quiz</a>
+<a href="#about">About</a>
+
+</footer>
+
+<script>
+// MOBILE NAVIGATION
+
+const menuBtn=document.getElementById("menuBtn");
+const navLinks=document.getElementById("navLinks");
+
+menuBtn.addEventListener("click",()=>{
+  const isOpen=navLinks.classList.toggle("show");
+  menuBtn.setAttribute("aria-expanded",String(isOpen));
+  menuBtn.textContent=isOpen?"✕":"☰";
+});
+
+navLinks.querySelectorAll("a").forEach(link=>{
+  link.addEventListener("click",()=>{
+    navLinks.classList.remove("show");
+    menuBtn.setAttribute("aria-expanded","false");
+    menuBtn.textContent="☰";
+  });
+});
+
+// CATEGORY SEARCH AND FILTER
+
+const searchInput=document.getElementById("searchInput");
+const filterButtons=document.querySelectorAll(".filter");
+const cards=document.querySelectorAll(".card");
+const noResults=document.getElementById("noResults");
+
+let activeFilter="all";
+
+function filterCards(){
+
+  const search=searchInput.value.toLowerCase().trim();
+  let visibleCount=0;
+
+  cards.forEach(card=>{
+
+    const category=card.dataset.category;
+    const text=card.innerText.toLowerCase();
+
+    const matchesSearch=text.includes(search);
+    const matchesFilter=activeFilter==="all"||category===activeFilter;
+
+    const visible=matchesSearch&&matchesFilter;
+
+    card.style.display=visible?"":"none";
+
+    if(visible)visibleCount++;
+
+  });
+
+  noResults.style.display=visibleCount===0?"block":"none";
+}
+
+searchInput.addEventListener("input",filterCards);
+
+filterButtons.forEach(button=>{
+
+  button.addEventListener("click",()=>{
+
+    filterButtons.forEach(btn=>btn.classList.remove("active"));
+
+    button.classList.add("active");
+
+    activeFilter=button.dataset.filter;
+
+    filterCards();
+
+  });
+
+});
+</script>
+
+</body>
+</html>
