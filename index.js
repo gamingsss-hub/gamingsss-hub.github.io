@@ -276,6 +276,7 @@ document.addEventListener("DOMContentLoaded", () => {
             category: "category-games",
             keywords: [
                 "reaction",
+                "chess",
                 "memory",
                 "pattern-memory",
                 "aim-trainer",
