@@ -1,300 +1,24 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08070d">
-
-<title>Guess The Flag Quiz – World Flags Challenge | Toolora AI</title>
-<meta name="description" content="Play the free Guess The Flag quiz. Identify 60 country flags, beat the timer, use hints and test your world geography knowledge.">
-<meta name="keywords" content="guess the flag, world flags quiz, country flag game, geography quiz, flag challenge, Toolora AI">
-<meta name="robots" content="index, follow">
+<title>Guess The Flag Quiz – 60+ World Flags Challenge | Toolora AI</title>
+<meta name="description" content="Play the free Guess the Flag quiz. Identify 60+ country flags, beat the timer, use hints and test your world geography knowledge.">
+<meta name="keywords" content="guess the flag, world flags quiz, country flag game, geography quiz, flag challenge">
+<meta name="robots" content="index,follow">
 <link rel="canonical" href="https://gamingsss-hub.github.io/guess-the-flag.html">
-
 <meta property="og:title" content="Guess The Flag Quiz | Toolora AI">
-<meta property="og:description" content="How many world flags can you recognize? Play the free flag quiz challenge.">
+<meta property="og:description" content="Recognize world flags, beat the clock and test your geography knowledge in this free quiz.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gamingsss-hub.github.io/guess-the-flag.html">
 <meta name="twitter:card" content="summary">
-
+<meta name="twitter:title" content="Guess The Flag Quiz | Toolora AI">
+<meta name="twitter:description" content="How many country flags can you recognize? Play the free challenge.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<style>
-:root{
- --bg:#08070d;
- --panel:#12101b;
- --panel2:#191525;
- --red:#ff3155;
- --purple:#9b5cff;
- --cyan:#51dcff;
- --text:#f8f5ff;
- --muted:#a49bb5;
- --border:rgba(255,255,255,.09);
- --green:#37df9a;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-body{
- min-height:100vh;
- background:
- radial-gradient(ellipse at 10% 0%,rgba(255,49,85,.13),transparent 35%),
- radial-gradient(ellipse at 90% 15%,rgba(155,92,255,.14),transparent 35%),
- var(--bg);
- color:var(--text);
- font-family:'Poppins',sans-serif;
- padding:20px;
-}
-button{font-family:inherit}
-button:focus-visible,a:focus-visible{
- outline:2px solid var(--cyan);
- outline-offset:3px;
-}
-.topbar{
- max-width:1100px;margin:0 auto 30px;
- display:flex;justify-content:space-between;align-items:center;
- gap:15px;flex-wrap:wrap;
-}
-.brand{
- font-family:'Outfit',sans-serif;font-size:24px;font-weight:900;
- letter-spacing:-1px;
-}
-.brand span{color:var(--red)}
-.back{
- color:#fff;text-decoration:none;border:1px solid var(--border);
- padding:10px 16px;border-radius:12px;font-size:13px;
- background:rgba(255,255,255,.04);
- transition:.2s;
-}
-.back:hover{border-color:var(--purple)}
-.wrapper{max-width:760px;margin:auto}
-.hero{text-align:center;margin:15px 0 25px}
-.eyebrow{
- display:inline-block;padding:7px 13px;border-radius:30px;
- background:rgba(255,49,85,.1);color:#ff8297;
- border:1px solid rgba(255,49,85,.22);
- font-size:11px;font-weight:700;letter-spacing:1.5px;
-}
-h1{
- font-family:'Outfit',sans-serif;font-size:clamp(32px,7vw,49px);
- line-height:1.12;margin:15px 0 10px;font-weight:900;
-}
-h1 span{
- background:linear-gradient(90deg,var(--red),var(--purple),var(--cyan));
- -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.hero p{color:var(--muted);font-size:14px;line-height:1.7}
-.panel{
- background:linear-gradient(145deg,rgba(26,22,39,.97),rgba(15,13,23,.98));
- border:1px solid var(--border);border-radius:25px;
- padding:clamp(18px,4vw,30px);
- box-shadow:0 20px 70px rgba(0,0,0,.3);
-}
-.hidden{display:none!important}
-.section-title{
- font-family:'Outfit',sans-serif;font-size:23px;font-weight:800;
- margin-bottom:7px;
-}
-.muted{color:var(--muted);font-size:13px;line-height:1.7}
-.levels{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:12px;margin:23px 0;
-}
-.level{
- text-align:left;padding:17px;border-radius:16px;
- color:white;background:rgba(255,255,255,.035);
- border:1px solid var(--border);cursor:pointer;
- transition:.2s;
-}
-.level:hover,.level.selected{
- border-color:var(--purple);
- background:rgba(155,92,255,.12);
- transform:translateY(-2px);
-}
-.level strong{display:block;font-size:16px;margin-bottom:5px}
-.level small{color:var(--muted);font-size:11px}
-.level .level-icon{font-size:22px;margin-bottom:9px}
-.primary{
- width:100%;border:0;border-radius:14px;padding:15px 20px;
- background:linear-gradient(100deg,var(--red),#a43fff);
- color:white;font-size:15px;font-weight:800;cursor:pointer;
- box-shadow:0 8px 25px rgba(255,49,85,.2);
- transition:.2s;
-}
-.primary:hover{transform:translateY(-2px);filter:brightness(1.1)}
-.stats{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:10px;margin-bottom:18px;
-}
-.stat{
- background:rgba(255,255,255,.04);border:1px solid var(--border);
- padding:12px 8px;border-radius:14px;text-align:center;
-}
-.stat small{display:block;color:var(--muted);font-size:10px}
-.stat strong{display:block;font-size:19px;margin-top:3px}
-.progress-head{
- display:flex;justify-content:space-between;gap:10px;
- color:var(--muted);font-size:12px;margin-bottom:8px;
-}
-.progress-track{
- width:100%;height:7px;background:#292334;
- border-radius:20px;overflow:hidden;margin-bottom:22px;
-}
-.progress-fill{
- height:100%;width:0%;
- background:linear-gradient(90deg,var(--red),var(--purple));
- border-radius:20px;transition:width .3s;
-}
-.timer-row{
- display:flex;justify-content:space-between;align-items:center;
- gap:12px;margin-bottom:15px;
-}
-.timer{
- display:flex;align-items:center;gap:8px;
- font-weight:800;font-size:15px;
-}
-.timer-number{
- background:rgba(255,49,85,.12);color:#ff8297;
- padding:7px 13px;border-radius:10px;min-width:48px;text-align:center;
-}
-.timer-number.urgent{
- background:rgba(255,49,85,.25);
- color:#ff536e;
- animation:pulse .7s infinite alternate;
-}
-@keyframes pulse{to{transform:scale(1.06)}}
-.question-label{
- color:var(--muted);font-size:12px;text-align:center;
- letter-spacing:1.1px;font-weight:700;
-}
-.flag-box{
- margin:18px 0;padding:25px 10px;
- min-height:175px;display:flex;align-items:center;justify-content:center;
- background:linear-gradient(135deg,rgba(255,255,255,.045),rgba(155,92,255,.07));
- border:1px solid var(--border);border-radius:20px;
-}
-.flag{
- font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;
- font-size:clamp(85px,19vw,125px);line-height:1.3;
- filter:drop-shadow(0 8px 15px rgba(0,0,0,.25));
-}
-.question-text{text-align:center;font-size:15px;font-weight:600;margin-bottom:16px}
-.options{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
-.option{
- min-height:57px;padding:12px;border:1px solid var(--border);
- border-radius:13px;background:rgba(255,255,255,.045);
- color:white;font-size:13px;font-weight:600;cursor:pointer;
- transition:.18s;
-}
-.option:hover:not(:disabled){
- border-color:var(--purple);
- background:rgba(155,92,255,.12);
- transform:translateY(-2px);
-}
-.option:disabled{cursor:default;opacity:1}
-.option.correct{
- border-color:var(--green);
- background:rgba(55,223,154,.13);
- color:#75f5bd;
-}
-.option.wrong{
- border-color:var(--red);
- background:rgba(255,49,85,.13);
- color:#ff8297;
-}
-.option.removed{visibility:hidden;pointer-events:none}
-.feedback{
- min-height:25px;text-align:center;margin:14px 0 8px;
- font-size:13px;font-weight:700;
-}
-.feedback.good{color:var(--green)}
-.feedback.bad{color:#ff8297}
-.tools{
- display:grid;grid-template-columns:repeat(3,1fr);gap:9px;
- margin-top:15px;
-}
-.tool-btn{
- border:1px solid var(--border);border-radius:12px;
- padding:12px 6px;background:rgba(255,255,255,.04);
- color:white;font-size:11px;font-weight:700;cursor:pointer;
- transition:.2s;
-}
-.tool-btn:hover:not(:disabled){border-color:var(--purple)}
-.tool-btn:disabled{opacity:.35;cursor:not-allowed}
-.hint-text{
- color:#d5b7ff;text-align:center;font-size:12px;
- min-height:20px;margin-top:12px;
-}
-.next-btn{margin-top:14px}
-.result-icon{font-size:65px;text-align:center;margin:5px 0 12px}
-.result-title{text-align:center;font-family:'Outfit';font-size:32px;font-weight:900}
-.result-sub{text-align:center;color:var(--muted);font-size:13px;margin:7px 0 22px}
-.final-score{
- text-align:center;padding:20px;border-radius:18px;
- background:linear-gradient(120deg,rgba(255,49,85,.13),rgba(155,92,255,.15));
- border:1px solid var(--border);margin-bottom:17px;
-}
-.final-score strong{font-family:'Outfit';font-size:48px;display:block}
-.final-score small{color:var(--muted)}
-.result-grid{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:10px;margin-bottom:20px
-}
-.result-item{
- background:rgba(255,255,255,.04);border:1px solid var(--border);
- padding:13px;border-radius:13px;
-}
-.result-item small{color:var(--muted);font-size:10px;display:block}
-.result-item strong{font-size:19px}
-.review{margin:22px 0}
-.review h3{font-family:'Outfit';font-size:18px;margin-bottom:12px}
-.review-row{
- display:flex;justify-content:space-between;gap:10px;
- padding:11px 0;border-bottom:1px solid var(--border);
- font-size:12px;
-}
-.review-row span:last-child{text-align:right;font-weight:700}
-.correct-text{color:var(--green)}
-.wrong-text{color:#ff8297}
-.info-section{
- margin-top:28px;background:rgba(255,255,255,.025);
- border:1px solid var(--border);border-radius:18px;padding:22px;
-}
-.info-section h2{font-family:'Outfit';font-size:21px;margin-bottom:10px}
-.info-section h3{font-size:15px;margin:17px 0 6px}
-.info-section p,.info-section li{
- color:var(--muted);font-size:13px;line-height:1.8;
-}
-.info-section ul{padding-left:20px}
-.footer{
- text-align:center;color:#746d80;font-size:11px;
- padding:25px 10px;
-}
-.footer a{color:#c29aff;text-decoration:none}
-@media(max-width:520px){
- body{padding:13px}
- .topbar{margin-bottom:20px}
- .brand{font-size:21px}
- .hero{margin:8px 0 20px}
- .panel{border-radius:19px}
- .levels{gap:9px}
- .level{padding:13px}
- .options{grid-template-columns:1fr}
- .option{min-height:53px;font-size:14px}
- .flag-box{min-height:145px;padding:15px}
- .stats{gap:7px}
- .stat strong{font-size:17px}
- .tools{gap:6px}
- .tool-btn{font-size:10px;padding:11px 4px}
- .timer-row{align-items:flex-start}
- .question-label{text-align:left;max-width:65%}
-}
-@media(prefers-reduced-motion:reduce){
- *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
-}
-</style>
-
 <script type="application/ld+json">
 {
  "@context":"https://schema.org",
@@ -303,18 +27,90 @@ h1 span{
  "url":"https://gamingsss-hub.github.io/guess-the-flag.html",
  "applicationCategory":"GameApplication",
  "operatingSystem":"Any",
- "description":"A free interactive world flag quiz game with difficulty levels, hints and a countdown timer.",
+ "description":"A free interactive world flag quiz with four difficulty settings, hints, a countdown timer and score tracking.",
  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
 }
 </script>
+<style>
+:root{--bg:#08070d;--panel:#12101b;--red:#ff3155;--purple:#9b5cff;--cyan:#51dcff;--text:#f8f5ff;--muted:#a49bb5;--border:rgba(255,255,255,.09);--green:#37df9a}
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;background:radial-gradient(ellipse at 10% 0%,rgba(255,49,85,.13),transparent 35%),radial-gradient(ellipse at 90% 15%,rgba(155,92,255,.14),transparent 35%),var(--bg);color:var(--text);font-family:Poppins,sans-serif;padding:20px}
+button{font:inherit}
+button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.topbar{max-width:1100px;margin:0 auto 30px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font:900 24px Outfit,sans-serif;letter-spacing:-1px}.brand span{color:var(--red)}
+.top-actions{display:flex;align-items:center;gap:9px}
+.back,.sound-toggle{color:#fff;text-decoration:none;border:1px solid var(--border);padding:10px 14px;border-radius:12px;font-size:12px;background:rgba(255,255,255,.04);cursor:pointer}
+.back:hover,.sound-toggle:hover{border-color:var(--purple)}
+.wrapper{max-width:760px;margin:auto}
+.hero{text-align:center;margin:15px 0 25px}
+.eyebrow{display:inline-block;padding:7px 13px;border-radius:30px;background:rgba(255,49,85,.1);color:#ff8297;border:1px solid rgba(255,49,85,.22);font-size:11px;font-weight:700;letter-spacing:1.5px}
+h1{font:900 clamp(32px,7vw,49px)/1.12 Outfit,sans-serif;margin:15px 0 10px}
+h1 span{background:linear-gradient(90deg,var(--red),var(--purple),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p,.muted{color:var(--muted);font-size:13px;line-height:1.7}
+.panel{background:linear-gradient(145deg,rgba(26,22,39,.97),rgba(15,13,23,.98));border:1px solid var(--border);border-radius:25px;padding:clamp(18px,4vw,30px);box-shadow:0 20px 70px rgba(0,0,0,.3)}
+.hidden{display:none!important}
+.section-title{font:800 23px Outfit,sans-serif;margin-bottom:7px}
+.levels{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:23px 0}
+.level{text-align:left;padding:17px;border-radius:16px;color:white;background:rgba(255,255,255,.035);border:1px solid var(--border);cursor:pointer;transition:.2s}
+.level:hover,.level.selected{border-color:var(--purple);background:rgba(155,92,255,.12);transform:translateY(-2px)}
+.level strong{display:block;font-size:16px;margin-bottom:5px}.level small{color:var(--muted);font-size:11px}.level-icon{font-size:22px;margin-bottom:9px}
+.primary{width:100%;border:0;border-radius:14px;padding:15px 20px;background:linear-gradient(100deg,var(--red),#a43fff);color:white;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 8px 25px rgba(255,49,85,.2);transition:.2s}
+.primary:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.stat{background:rgba(255,255,255,.04);border:1px solid var(--border);padding:12px 8px;border-radius:14px;text-align:center}
+.stat small{display:block;color:var(--muted);font-size:10px}.stat strong{display:block;font-size:19px;margin-top:3px}
+.progress-head{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px;margin-bottom:8px}
+.progress-track{width:100%;height:7px;background:#292334;border-radius:20px;overflow:hidden;margin-bottom:22px}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--red),var(--purple));border-radius:20px;transition:width .3s}
+.timer-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
+.timer{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px}
+.timer-number{background:rgba(255,49,85,.12);color:#ff8297;padding:7px 13px;border-radius:10px;min-width:48px;text-align:center}
+.timer-number.urgent{background:rgba(255,49,85,.25);color:#ff536e;animation:pulse .7s infinite alternate}
+@keyframes pulse{to{transform:scale(1.06)}}
+.question-label{color:var(--muted);font-size:12px;letter-spacing:1.1px;font-weight:700}
+.flag-box{margin:18px 0;padding:25px 10px;min-height:175px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(255,255,255,.045),rgba(155,92,255,.07));border:1px solid var(--border);border-radius:20px}
+.flag{font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;font-size:clamp(85px,19vw,125px);line-height:1.3;filter:drop-shadow(0 8px 15px rgba(0,0,0,.25))}
+.question-text{text-align:center;font-size:15px;font-weight:600;margin-bottom:16px}
+.options{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.option{min-height:57px;padding:12px;border:1px solid var(--border);border-radius:13px;background:rgba(255,255,255,.045);color:white;font-size:13px;font-weight:600;cursor:pointer;transition:.18s}
+.option:hover:not(:disabled){border-color:var(--purple);background:rgba(155,92,255,.12);transform:translateY(-2px)}
+.option:disabled{cursor:default;opacity:1}.option.correct{border-color:var(--green);background:rgba(55,223,154,.13);color:#75f5bd}
+.option.wrong{border-color:var(--red);background:rgba(255,49,85,.13);color:#ff8297}
+.option.removed{display:none}
+.feedback{min-height:25px;text-align:center;margin:14px 0 8px;font-size:13px;font-weight:700}
+.feedback.good{color:var(--green)}.feedback.bad{color:#ff8297}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:15px}
+.tool-btn{border:1px solid var(--border);border-radius:12px;padding:12px 6px;background:rgba(255,255,255,.04);color:white;font-size:11px;font-weight:700;cursor:pointer;transition:.2s}
+.tool-btn:hover:not(:disabled){border-color:var(--purple)}.tool-btn:disabled{opacity:.35;cursor:not-allowed}
+.hint-text{color:#d5b7ff;text-align:center;font-size:12px;min-height:20px;margin-top:12px}
+.next-btn{margin-top:14px}
+.result-icon{font-size:65px;text-align:center;margin:5px 0 12px}
+.result-title{text-align:center;font:900 32px Outfit,sans-serif}.result-sub{text-align:center;color:var(--muted);font-size:13px;margin:7px 0 22px}
+.final-score{text-align:center;padding:20px;border-radius:18px;background:linear-gradient(120deg,rgba(255,49,85,.13),rgba(155,92,255,.15));border:1px solid var(--border);margin-bottom:17px}
+.final-score strong{font:900 48px Outfit,sans-serif;display:block}.final-score small{color:var(--muted)}
+.result-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:20px}
+.result-item{background:rgba(255,255,255,.04);border:1px solid var(--border);padding:13px;border-radius:13px}
+.result-item small{color:var(--muted);font-size:10px;display:block}.result-item strong{font-size:19px}
+.review{margin:22px 0}.review h3{font:800 18px Outfit,sans-serif;margin-bottom:12px}
+.review-row{display:grid;grid-template-columns:1fr auto;gap:10px;padding:11px 0;border-bottom:1px solid var(--border);font-size:12px}
+.review-row span:last-child{text-align:right;font-weight:700}.correct-text{color:var(--green)}.wrong-text{color:#ff8297}
+.info-section{margin-top:28px;background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:18px;padding:22px}
+.info-section h2{font:800 21px Outfit,sans-serif;margin-bottom:10px}.info-section h3{font-size:15px;margin:17px 0 6px}
+.info-section p,.info-section li{color:var(--muted);font-size:13px;line-height:1.8}.info-section ul{padding-left:20px}
+.footer{text-align:center;color:#746d80;font-size:11px;padding:25px 10px}.footer a{color:#c29aff;text-decoration:none}
+@media(max-width:520px){body{padding:13px}.topbar{margin-bottom:20px}.brand{font-size:21px}.hero{margin:8px 0 20px}.panel{border-radius:19px}.levels{gap:9px}.level{padding:13px}.options{grid-template-columns:1fr}.option{min-height:53px;font-size:14px}.flag-box{min-height:145px;padding:15px}.stats{gap:7px}.stat strong{font-size:17px}.tools{gap:6px}.tool-btn{font-size:10px;padding:11px 4px}.timer-row{align-items:flex-start}.question-label{text-align:left;max-width:65%}.back,.sound-toggle{padding:9px 11px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
 </head>
-
 <body>
 <header class="topbar">
  <div class="brand">TOOLORA<span> AI</span></div>
- <a class="back" href="index.html">← Home</a>
+ <div class="top-actions">
+  <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">🔊 Sound ON</button>
+  <a class="back" href="index.html">← Home</a>
+ </div>
 </header>
-
 <main class="wrapper">
 <section class="hero">
  <div class="eyebrow">🌍 WORLD GEOGRAPHY CHALLENGE</div>
@@ -324,75 +120,44 @@ h1 span{
 
 <section class="panel" id="startScreen">
  <h2 class="section-title">Choose Your Challenge</h2>
- <p class="muted">Select a difficulty level. Each round contains 15 random flags.</p>
-
+ <p class="muted">Select a difficulty level. Each round contains 15 random flags from the country collection.</p>
  <div class="levels">
-  <button class="level selected" data-level="easy" type="button">
-   <div class="level-icon">🟢</div>
-   <strong>Easy</strong>
-   <small>20 seconds per question</small>
-  </button>
-  <button class="level" data-level="medium" type="button">
-   <div class="level-icon">🟡</div>
-   <strong>Medium</strong>
-   <small>15 seconds per question</small>
-  </button>
-  <button class="level" data-level="hard" type="button">
-   <div class="level-icon">🔴</div>
-   <strong>Hard</strong>
-   <small>12 seconds per question</small>
-  </button>
-  <button class="level" data-level="expert" type="button">
-   <div class="level-icon">🔥</div>
-   <strong>Expert</strong>
-   <small>10 seconds per question</small>
-  </button>
+  <button class="level selected" data-level="easy" type="button"><div class="level-icon">🟢</div><strong>Easy</strong><small>20 seconds per question</small></button>
+  <button class="level" data-level="medium" type="button"><div class="level-icon">🟡</div><strong>Medium</strong><small>15 seconds per question</small></button>
+  <button class="level" data-level="hard" type="button"><div class="level-icon">🔴</div><strong>Hard</strong><small>12 seconds per question</small></button>
+  <button class="level" data-level="expert" type="button"><div class="level-icon">🔥</div><strong>Expert</strong><small>10 seconds per question</small></button>
  </div>
-
  <div class="stats">
-  <div class="stat"><small>COUNTRIES</small><strong>60</strong></div>
+  <div class="stat"><small>COUNTRIES</small><strong id="countryCount">61</strong></div>
   <div class="stat"><small>QUESTIONS</small><strong>15</strong></div>
   <div class="stat"><small>YOUR BEST</small><strong id="startBest">0</strong></div>
  </div>
-
  <button class="primary" id="startBtn" type="button">START QUIZ →</button>
  <p class="muted" style="text-align:center;margin-top:13px">💡 Use hints and 50:50 carefully. Good luck!</p>
 </section>
 
-<section class="panel hidden" id="gameScreen">
+<section class="panel hidden" id="gameScreen" aria-label="Flag quiz game">
  <div class="stats">
   <div class="stat"><small>🏆 SCORE</small><strong id="score">0</strong></div>
   <div class="stat"><small>🔥 STREAK</small><strong id="streak">0</strong></div>
   <div class="stat"><small>🎯 ACCURACY</small><strong id="accuracy">0%</strong></div>
  </div>
-
- <div class="progress-head">
-  <span id="questionCount">QUESTION 1 / 15</span>
-  <span id="levelName">EASY MODE</span>
- </div>
- <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-
+ <div class="progress-head"><span id="questionCount">QUESTION 1 / 15</span><span id="levelName">EASY MODE</span></div>
+ <div class="progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" id="progressTrack"><div class="progress-fill" id="progressFill"></div></div>
  <div class="timer-row">
   <div class="question-label">WHICH COUNTRY DOES THIS FLAG BELONG TO?</div>
-  <div class="timer">⏱ <span class="timer-number" id="timer">20</span></div>
+  <div class="timer">⏱ <span class="timer-number" id="timer" aria-live="off">20</span></div>
  </div>
-
- <div class="flag-box">
-  <div class="flag" id="flag" aria-label="Country flag">🇮🇳</div>
- </div>
-
+ <div class="flag-box"><div class="flag" id="flag" role="img" aria-label="Flag question">🇮🇳</div></div>
  <p class="question-text">Select the correct country</p>
  <div class="options" id="options"></div>
-
  <div class="feedback" id="feedback" aria-live="polite"></div>
-
  <div class="tools">
   <button class="tool-btn" id="hintBtn" type="button">💡 Hint</button>
   <button class="tool-btn" id="fiftyBtn" type="button">✂️ 50:50</button>
   <button class="tool-btn" id="skipBtn" type="button">⏭ Skip</button>
  </div>
  <div class="hint-text" id="hintText" aria-live="polite"></div>
-
  <button class="primary next-btn hidden" id="nextBtn" type="button">NEXT QUESTION →</button>
 </section>
 
@@ -400,521 +165,152 @@ h1 span{
  <div class="result-icon" id="resultIcon">🏆</div>
  <h2 class="result-title" id="resultTitle">Amazing!</h2>
  <p class="result-sub" id="resultSub">Your challenge is complete.</p>
-
- <div class="final-score">
-  <strong id="finalScore">0</strong>
-  <small>FINAL POINTS</small>
- </div>
-
+ <div class="final-score"><strong id="finalScore">0</strong><small>FINAL POINTS</small></div>
  <div class="result-grid">
   <div class="result-item"><small>✅ CORRECT</small><strong id="correctCount">0</strong></div>
   <div class="result-item"><small>❌ WRONG / MISSED</small><strong id="wrongCount">0</strong></div>
   <div class="result-item"><small>🎯 ACCURACY</small><strong id="finalAccuracy">0%</strong></div>
   <div class="result-item"><small>🔥 BEST STREAK</small><strong id="bestStreak">0</strong></div>
  </div>
-
- <div class="result-item" style="margin-bottom:18px">
-  <small>🏅 PERSONAL BEST</small>
-  <strong id="personalBest">0</strong>
- </div>
-
- <div class="review">
-  <h3>📋 Answer Review</h3>
-  <div id="reviewList"></div>
- </div>
-
- <button class="primary" id="playAgainBtn" type="button">PLAY AGAIN ↻</button>
+ <div class="result-item" style="margin-bottom:12px"><small>🏅 PERSONAL BEST</small><strong id="personalBest">0</strong></div>
+ <div class="result-item" style="margin-bottom:18px"><small>📊 PERFORMANCE</small><strong id="performanceLabel">Keep practising</strong></div>
+ <div class="review"><h3>📋 Answer Review</h3><div id="reviewList"></div></div>
+ <button class="primary" id="shareBtn" type="button">SHARE MY SCORE ↗</button>
+ <button class="primary" id="playAgainBtn" type="button" style="margin-top:10px">PLAY AGAIN ↻</button>
  <button class="tool-btn" id="homeBtn" type="button" style="width:100%;margin-top:10px">← Back to Home</button>
 </section>
 
 <section class="info-section">
  <h2>About Guess The Flag Quiz</h2>
- <p>Guess The Flag is a free geography game that challenges you to identify countries from their national flags. Improve your knowledge of world geography while enjoying a quick and interactive quiz.</p>
-
+ <p>Guess The Flag is a free geography game that challenges you to identify countries from their national flags. Improve your knowledge of world geography with a quick and interactive quiz.</p>
  <h3>How to Play</h3>
- <ul>
-  <li>Choose Easy, Medium, Hard or Expert difficulty.</li>
-  <li>Look at the displayed national flag.</li>
-  <li>Select the correct country from four options.</li>
-  <li>Answer before the countdown reaches zero.</li>
-  <li>Use hints, 50:50 and skip when needed.</li>
-  <li>Complete 15 questions and check your result.</li>
- </ul>
-
+ <ul><li>Choose Easy, Medium, Hard or Expert difficulty.</li><li>Identify the country shown by each national flag.</li><li>Select the correct country from four options.</li><li>Answer before the countdown reaches zero.</li><li>Use hints, 50:50 and skip when needed.</li><li>Complete 15 questions and review your answers.</li></ul>
  <h3>Scoring System</h3>
- <p>Correct answers earn 100 base points, plus a time bonus for answering quickly. Consecutive correct answers can also earn a streak bonus. Incorrect answers, skipped questions and timeouts do not earn points.</p>
-
+ <p>Correct answers earn 100 base points, plus a time bonus for answering quickly. Every third consecutive correct answer adds a streak bonus. Incorrect answers, skipped questions and timeouts do not earn points.</p>
  <h3>Frequently Asked Questions</h3>
- <h3>Is Guess The Flag free?</h3>
- <p>Yes. You can play this quiz for free on Toolora AI.</p>
-
- <h3>Can I play on mobile?</h3>
- <p>Yes. The game is responsive and works on mobile phones, tablets and desktop browsers.</p>
-
- <h3>Does the game need an account?</h3>
- <p>No account or registration is required.</p>
-
- <h3>Can I play offline?</h3>
- <p>The quiz logic works in your browser without an external game server. An internet connection may still be needed to load the website and its fonts.</p>
+ <h3>Is Guess The Flag free?</h3><p>Yes. You can play this quiz for free on Toolora AI.</p>
+ <h3>Can I play on mobile?</h3><p>Yes. The game is responsive and works on mobile phones, tablets and desktop browsers.</p>
+ <h3>Does the game need an account?</h3><p>No account or registration is required. Your personal best is stored locally in your browser.</p>
+ <h3>Can I play offline?</h3><p>The quiz logic runs in your browser after the page has loaded. The website fonts may require an internet connection.</p>
 </section>
 </main>
-
-<footer class="footer">
- © 2026 Toolora AI · Free Online Quiz Games
-<br><br>
-<a href="index.html">Home</a> ·
-<a href="worldgk.html">World GK</a> ·
-<a href="country-capital.html">Country Capital Quiz</a> ·
-<a href="privacy.html">Privacy</a>
+<footer class="footer">© 2026 Toolora AI · Free Online Quiz Games<br><br>
+<a href="index.html">Home</a> · <a href="worldgk.html">World GK</a> · <a href="country-capital.html">Country Capital Quiz</a> · <a href="privacy.html">Privacy</a>
 </footer>
 
 <script>
 "use strict";
-
 const countries = [
- {flag:"🇮🇳",name:"India",hint:"South Asia"},
- {flag:"🇺🇸",name:"United States",hint:"North America"},
- {flag:"🇬🇧",name:"United Kingdom",hint:"Europe"},
- {flag:"🇧🇷",name:"Brazil",hint:"South America"},
- {flag:"🇯🇵",name:"Japan",hint:"East Asia"},
- {flag:"🇩🇪",name:"Germany",hint:"Europe"},
- {flag:"🇫🇷",name:"France",hint:"Europe"},
- {flag:"🇨🇦",name:"Canada",hint:"North America"},
- {flag:"🇰🇷",name:"South Korea",hint:"East Asia"},
- {flag:"🇦🇺",name:"Australia",hint:"Oceania"},
- {flag:"🇲🇽",name:"Mexico",hint:"North America"},
- {flag:"🇨🇳",name:"China",hint:"East Asia"},
- {flag:"🇪🇸",name:"Spain",hint:"Europe"},
- {flag:"🇮🇹",name:"Italy",hint:"Europe"},
- {flag:"🇷🇺",name:"Russia",hint:"Europe and Asia"},
- {flag:"🇳🇵",name:"Nepal",hint:"South Asia"},
- {flag:"🇧🇹",name:"Bhutan",hint:"South Asia"},
- {flag:"🇧🇩",name:"Bangladesh",hint:"South Asia"},
- {flag:"🇵🇰",name:"Pakistan",hint:"South Asia"},
- {flag:"🇱🇰",name:"Sri Lanka",hint:"South Asia"},
- {flag:"🇦🇫",name:"Afghanistan",hint:"Central and South Asia"},
- {flag:"🇹🇭",name:"Thailand",hint:"Southeast Asia"},
- {flag:"🇻🇳",name:"Vietnam",hint:"Southeast Asia"},
- {flag:"🇮🇩",name:"Indonesia",hint:"Southeast Asia"},
- {flag:"🇲🇾",name:"Malaysia",hint:"Southeast Asia"},
- {flag:"🇸🇬",name:"Singapore",hint:"Southeast Asia"},
- {flag:"🇵🇭",name:"Philippines",hint:"Southeast Asia"},
- {flag:"🇸🇦",name:"Saudi Arabia",hint:"Middle East"},
- {flag:"🇦🇪",name:"United Arab Emirates",hint:"Middle East"},
- {flag:"🇶🇦",name:"Qatar",hint:"Middle East"},
- {flag:"🇹🇷",name:"Turkey",hint:"Europe and Asia"},
- {flag:"🇪🇬",name:"Egypt",hint:"North Africa"},
- {flag:"🇿🇦",name:"South Africa",hint:"Southern Africa"},
- {flag:"🇳🇬",name:"Nigeria",hint:"West Africa"},
- {flag:"🇰🇪",name:"Kenya",hint:"East Africa"},
- {flag:"🇲🇦",name:"Morocco",hint:"North Africa"},
- {flag:"🇬🇭",name:"Ghana",hint:"West Africa"},
- {flag:"🇸🇪",name:"Sweden",hint:"Northern Europe"},
- {flag:"🇳🇴",name:"Norway",hint:"Northern Europe"},
- {flag:"🇫🇮",name:"Finland",hint:"Northern Europe"},
- {flag:"🇩🇰",name:"Denmark",hint:"Northern Europe"},
- {flag:"🇳🇱",name:"Netherlands",hint:"Western Europe"},
- {flag:"🇧🇪",name:"Belgium",hint:"Western Europe"},
- {flag:"🇨🇭",name:"Switzerland",hint:"Central Europe"},
- {flag:"🇵🇹",name:"Portugal",hint:"Southern Europe"},
- {flag:"🇬🇷",name:"Greece",hint:"Southern Europe"},
- {flag:"🇺🇦",name:"Ukraine",hint:"Eastern Europe"},
- {flag:"🇵🇱",name:"Poland",hint:"Central Europe"},
- {flag:"🇦🇷",name:"Argentina",hint:"South America"},
- {flag:"🇨🇱",name:"Chile",hint:"South America"},
- {flag:"🇨🇴",name:"Colombia",hint:"South America"},
- {flag:"🇵🇪",name:"Peru",hint:"South America"},
- {flag:"🇳🇿",name:"New Zealand",hint:"Oceania"},
- {flag:"🇮🇪",name:"Ireland",hint:"Western Europe"},
- {flag:"🇦🇹",name:"Austria",hint:"Central Europe"},
- {flag:"🇨🇿",name:"Czechia",hint:"Central Europe"},
- {flag:"🇭🇺",name:"Hungary",hint:"Central Europe"},
- {flag:"🇮🇸",name:"Iceland",hint:"Northern Europe"},
- {flag:"🇯🇲",name:"Jamaica",hint:"Caribbean"},
- {flag:"🇨🇺",name:"Cuba",hint:"Caribbean"},
- {flag:"🇨🇷",name:"Costa Rica",hint:"Central America"}
+ {flag:"🇮🇳",name:"India",hint:"South Asia"},{flag:"🇺🇸",name:"United States",hint:"North America"},{flag:"🇬🇧",name:"United Kingdom",hint:"Europe"},{flag:"🇧🇷",name:"Brazil",hint:"South America"},{flag:"🇯🇵",name:"Japan",hint:"East Asia"},{flag:"🇩🇪",name:"Germany",hint:"Europe"},{flag:"🇫🇷",name:"France",hint:"Europe"},{flag:"🇨🇦",name:"Canada",hint:"North America"},{flag:"🇰🇷",name:"South Korea",hint:"East Asia"},{flag:"🇦🇺",name:"Australia",hint:"Oceania"},{flag:"🇲🇽",name:"Mexico",hint:"North America"},{flag:"🇨🇳",name:"China",hint:"East Asia"},{flag:"🇪🇸",name:"Spain",hint:"Europe"},{flag:"🇮🇹",name:"Italy",hint:"Europe"},{flag:"🇷🇺",name:"Russia",hint:"Europe and Asia"},{flag:"🇳🇵",name:"Nepal",hint:"South Asia"},{flag:"🇧🇹",name:"Bhutan",hint:"South Asia"},{flag:"🇧🇩",name:"Bangladesh",hint:"South Asia"},{flag:"🇵🇰",name:"Pakistan",hint:"South Asia"},{flag:"🇱🇰",name:"Sri Lanka",hint:"South Asia"},{flag:"🇦🇫",name:"Afghanistan",hint:"Central and South Asia"},{flag:"🇹🇭",name:"Thailand",hint:"Southeast Asia"},{flag:"🇻🇳",name:"Vietnam",hint:"Southeast Asia"},{flag:"🇮🇩",name:"Indonesia",hint:"Southeast Asia"},{flag:"🇲🇾",name:"Malaysia",hint:"Southeast Asia"},{flag:"🇸🇬",name:"Singapore",hint:"Southeast Asia"},{flag:"🇵🇭",name:"Philippines",hint:"Southeast Asia"},{flag:"🇸🇦",name:"Saudi Arabia",hint:"Middle East"},{flag:"🇦🇪",name:"United Arab Emirates",hint:"Middle East"},{flag:"🇶🇦",name:"Qatar",hint:"Middle East"},{flag:"🇹🇷",name:"Turkey",hint:"Europe and Asia"},{flag:"🇪🇬",name:"Egypt",hint:"North Africa"},{flag:"🇿🇦",name:"South Africa",hint:"Southern Africa"},{flag:"🇳🇬",name:"Nigeria",hint:"West Africa"},{flag:"🇰🇪",name:"Kenya",hint:"East Africa"},{flag:"🇲🇦",name:"Morocco",hint:"North Africa"},{flag:"🇬🇭",name:"Ghana",hint:"West Africa"},{flag:"🇸🇪",name:"Sweden",hint:"Northern Europe"},{flag:"🇳🇴",name:"Norway",hint:"Northern Europe"},{flag:"🇫🇮",name:"Finland",hint:"Northern Europe"},{flag:"🇩🇰",name:"Denmark",hint:"Northern Europe"},{flag:"🇳🇱",name:"Netherlands",hint:"Western Europe"},{flag:"🇧🇪",name:"Belgium",hint:"Western Europe"},{flag:"🇨🇭",name:"Switzerland",hint:"Central Europe"},{flag:"🇵🇹",name:"Portugal",hint:"Southern Europe"},{flag:"🇬🇷",name:"Greece",hint:"Southern Europe"},{flag:"🇺🇦",name:"Ukraine",hint:"Eastern Europe"},{flag:"🇵🇱",name:"Poland",hint:"Central Europe"},{flag:"🇦🇷",name:"Argentina",hint:"South America"},{flag:"🇨🇱",name:"Chile",hint:"South America"},{flag:"🇨🇴",name:"Colombia",hint:"South America"},{flag:"🇵🇪",name:"Peru",hint:"South America"},{flag:"🇳🇿",name:"New Zealand",hint:"Oceania"},{flag:"🇮🇪",name:"Ireland",hint:"Western Europe"},{flag:"🇦🇹",name:"Austria",hint:"Central Europe"},{flag:"🇨🇿",name:"Czechia",hint:"Central Europe"},{flag:"🇭🇺",name:"Hungary",hint:"Central Europe"},{flag:"🇮🇸",name:"Iceland",hint:"Northern Europe"},{flag:"🇯🇲",name:"Jamaica",hint:"Caribbean"},{flag:"🇨🇺",name:"Cuba",hint:"Caribbean"},{flag:"🇨🇷",name:"Costa Rica",hint:"Central America"}
 ];
+const levels={easy:{time:20,label:"EASY"},medium:{time:15,label:"MEDIUM"},hard:{time:12,label:"HARD"},expert:{time:10,label:"EXPERT"}};
+const $=id=>document.getElementById(id);
+let selectedLevel="easy",questions=[],current=0,score=0,streak=0,bestStreak=0,correctTotal=0,wrongTotal=0,timeLeft=20,timerInterval=null,locked=false,usedHint=false,usedFifty=false,answers=[],audioContext=null;
+let soundOn=true;
+try{soundOn=localStorage.getItem("toolora_flag_sound")!=="off";}catch(e){}
+$("countryCount").textContent=countries.length;
 
-const levels = {
- easy:{time:20,label:"EASY"},
- medium:{time:15,label:"MEDIUM"},
- hard:{time:12,label:"HARD"},
- expert:{time:10,label:"EXPERT"}
-};
-
-const $ = id => document.getElementById(id);
-
-let selectedLevel = "easy";
-let questions = [];
-let current = 0;
-let score = 0;
-let streak = 0;
-let bestStreak = 0;
-let correctTotal = 0;
-let wrongTotal = 0;
-let timeLeft = 20;
-let timerInterval = null;
-let locked = false;
-let usedHint = false;
-let usedFifty = false;
-let answers = [];
-let audioContext = null;
-
-function shuffle(array){
- const copy = [...array];
- for(let i=copy.length-1;i>0;i--){
-  const j = Math.floor(Math.random()*(i+1));
-  [copy[i],copy[j]] = [copy[j],copy[i]];
- }
- return copy;
-}
-
-function getBest(){
+function shuffle(array){const copy=[...array];for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}return copy;}
+function getBest(){try{return Number(localStorage.getItem("toolora_flag_best")||0);}catch(e){return 0;}}
+function updateBestDisplay(){$("startBest").textContent=getBest();}
+function playTone(frequency=600,duration=.16,delay=0){
+ if(!soundOn)return;
  try{
-  return Number(localStorage.getItem("toolora_flag_best") || 0);
- }catch(error){
-  return 0;
- }
+  audioContext=audioContext||new(window.AudioContext||window.webkitAudioContext)();
+  if(audioContext.state==="suspended")audioContext.resume();
+  const oscillator=audioContext.createOscillator(),gain=audioContext.createGain();
+  oscillator.type="sine";oscillator.frequency.setValueAtTime(frequency,audioContext.currentTime+delay);
+  gain.gain.setValueAtTime(.0001,audioContext.currentTime+delay);
+  gain.gain.exponentialRampToValueAtTime(.065,audioContext.currentTime+delay+.015);
+  gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+delay+duration);
+  oscillator.connect(gain);gain.connect(audioContext.destination);
+  oscillator.start(audioContext.currentTime+delay);oscillator.stop(audioContext.currentTime+delay+duration+.02);
+ }catch(e){}
 }
-
-function updateBestDisplay(){
- $("startBest").textContent = getBest();
+function playSound(type){
+ if(type==="click")playTone(520,.07);
+ if(type==="correct"){playTone(660,.13);playTone(880,.18,.12);}
+ if(type==="wrong"){playTone(260,.2);}
+ if(type==="tick")playTone(420,.07);
+ if(type==="complete"){playTone(523,.16);playTone(659,.16,.16);playTone(784,.25,.32);}
 }
+function stopTimer(){if(timerInterval!==null){clearInterval(timerInterval);timerInterval=null;}}
+function setScreen(screen){["startScreen","gameScreen","resultScreen"].forEach(id=>$(id).classList.toggle("hidden",id!==screen));}
+function setSoundButton(){$("soundToggle").textContent=soundOn?"🔊 Sound ON":"🔇 Sound OFF";$("soundToggle").setAttribute("aria-pressed",String(soundOn));}
+$("soundToggle").addEventListener("click",()=>{soundOn=!soundOn;try{localStorage.setItem("toolora_flag_sound",soundOn?"on":"off");}catch(e){}setSoundButton();if(soundOn)playSound("click");});
+setSoundButton();
 
-function playTone(frequency=600){
- try{
-  audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
-  if(audioContext.state === "suspended") audioContext.resume();
-  const oscillator = audioContext.createOscillator();
-  const gain = audioContext.createGain();
-  oscillator.connect(gain);
-  gain.connect(audioContext.destination);
-  oscillator.frequency.value = frequency;
-  gain.gain.setValueAtTime(.07,audioContext.currentTime);
-  gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+.16);
-  oscillator.start();
-  oscillator.stop(audioContext.currentTime+.17);
- }catch(error){}
-}
-
-function stopTimer(){
- if(timerInterval !== null){
-  clearInterval(timerInterval);
-  timerInterval = null;
- }
-}
-
-document.querySelectorAll(".level").forEach(button=>{
- button.addEventListener("click",()=>{
-  document.querySelectorAll(".level").forEach(item=>item.classList.remove("selected"));
-  button.classList.add("selected");
-  selectedLevel = button.dataset.level;
- });
-});
-
-$("startBtn").addEventListener("click",startGame);
-$("playAgainBtn").addEventListener("click",()=>{
- $("resultScreen").classList.add("hidden");
- $("startScreen").classList.remove("hidden");
- updateBestDisplay();
-});
-$("homeBtn").addEventListener("click",()=>{
- window.location.href="index.html";
-});
-$("nextBtn").addEventListener("click",nextQuestion);
-$("hintBtn").addEventListener("click",showHint);
-$("fiftyBtn").addEventListener("click",useFifty);
-$("skipBtn").addEventListener("click",skipQuestion);
+document.querySelectorAll(".level").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll(".level").forEach(item=>item.classList.remove("selected"));button.classList.add("selected");selectedLevel=button.dataset.level;playSound("click");}));
+$("startBtn").addEventListener("click",()=>{playSound("click");startGame();});
+$("playAgainBtn").addEventListener("click",()=>{playSound("click");setScreen("startScreen");updateBestDisplay();});
+$("homeBtn").addEventListener("click",()=>{window.location.href="index.html";});
+$("nextBtn").addEventListener("click",()=>{playSound("click");nextQuestion();});
+$("hintBtn").addEventListener("click",()=>{playSound("click");showHint();});
+$("fiftyBtn").addEventListener("click",()=>{playSound("click");useFifty();});
+$("skipBtn").addEventListener("click",()=>{playSound("click");skipQuestion();});
+$("shareBtn").addEventListener("click",shareScore);
 
 function startGame(){
- stopTimer();
-
- questions = shuffle(countries).slice(0,15);
- current = 0;
- score = 0;
- streak = 0;
- bestStreak = 0;
- correctTotal = 0;
- wrongTotal = 0;
- answers = [];
-
- $("startScreen").classList.add("hidden");
- $("resultScreen").classList.add("hidden");
- $("gameScreen").classList.remove("hidden");
-
- loadQuestion();
+ stopTimer();questions=shuffle(countries).slice(0,15);current=0;score=0;streak=0;bestStreak=0;correctTotal=0;wrongTotal=0;answers=[];setScreen("gameScreen");loadQuestion();
 }
-
 function loadQuestion(){
- stopTimer();
-
- locked = false;
- usedHint = false;
- usedFifty = false;
-
- const question = questions[current];
- timeLeft = levels[selectedLevel].time;
-
- $("flag").textContent = question.flag;
- $("flag").setAttribute("aria-label","Flag question "+(current+1));
- $("questionCount").textContent = `QUESTION ${current+1} / ${questions.length}`;
- $("levelName").textContent = levels[selectedLevel].label + " MODE";
- $("progressFill").style.width = `${(current/questions.length)*100}%`;
- $("feedback").textContent = "";
- $("feedback").className = "feedback";
- $("hintText").textContent = "";
+ stopTimer();locked=false;usedHint=false;usedFifty=false;
+ const question=questions[current];timeLeft=levels[selectedLevel].time;
+ $("flag").textContent=question.flag;$("flag").setAttribute("aria-label","Flag question "+(current+1));
+ $("questionCount").textContent=`QUESTION ${current+1} / ${questions.length}`;
+ $("levelName").textContent=levels[selectedLevel].label+" MODE";
+ $("progressFill").style.width=`${(current/questions.length)*100}%`;
+ $("progressTrack").setAttribute("aria-valuenow",String(current));
+ $("feedback").textContent="";$("feedback").className="feedback";$("hintText").textContent="";
  $("nextBtn").classList.add("hidden");
-
- $("hintBtn").disabled = false;
- $("fiftyBtn").disabled = false;
- $("skipBtn").disabled = false;
-
- updateStats();
- updateTimerDisplay();
-
- const wrongOptions = shuffle(
-  countries.filter(country=>country.name !== question.name)
- ).slice(0,3);
-
- const options = shuffle([question,...wrongOptions]);
- $("options").innerHTML = "";
-
- options.forEach(option=>{
-  const button = document.createElement("button");
-  button.className = "option";
-  button.type = "button";
-  button.textContent = option.name;
-  button.dataset.answer = option.name;
-  button.addEventListener("click",()=>checkAnswer(option.name,button));
-  $("options").appendChild(button);
- });
-
- timerInterval = setInterval(()=>{
-  if(locked) return;
-  timeLeft = Math.max(0,timeLeft-1);
-  updateTimerDisplay();
-
-  if(timeLeft <= 0){
-   stopTimer();
-   timeExpired();
-  }
- },1000);
+ ["hintBtn","fiftyBtn","skipBtn"].forEach(id=>$(id).disabled=false);
+ updateStats();updateTimerDisplay();
+ const options=shuffle([question,...shuffle(countries.filter(c=>c.name!==question.name)).slice(0,3)]);
+ $("options").replaceChildren();
+ options.forEach(option=>{const button=document.createElement("button");button.className="option";button.type="button";button.textContent=option.name;button.dataset.answer=option.name;button.addEventListener("click",()=>checkAnswer(option.name,button));$("options").appendChild(button);});
+ timerInterval=setInterval(()=>{if(locked)return;timeLeft=Math.max(0,timeLeft-1);updateTimerDisplay();if(timeLeft<=5&&timeLeft>0)playSound("tick");if(timeLeft<=0){stopTimer();timeExpired();}},1000);
 }
-
-function updateTimerDisplay(){
- $("timer").textContent = timeLeft;
- $("timer").classList.toggle("urgent",timeLeft<=5);
-}
-
-function updateStats(){
- $("score").textContent = score;
- $("streak").textContent = streak;
-
- const attempted = correctTotal + wrongTotal;
- $("accuracy").textContent = attempted
-  ? Math.round((correctTotal/attempted)*100)+"%"
-  : "0%";
-}
-
-function lockOptions(){
- document.querySelectorAll(".option").forEach(button=>{
-  button.disabled = true;
- });
-}
-
-function revealCorrect(){
- document.querySelectorAll(".option").forEach(button=>{
-  if(button.dataset.answer === questions[current].name){
-   button.classList.add("correct");
-  }
- });
-}
-
-function recordAnswer(result,given){
- const question = questions[current];
- answers.push({
-  flag:question.flag,
-  name:question.name,
-  result,
-  given
- });
-}
-
-function showNextButton(){
- $("nextBtn").classList.remove("hidden");
- $("nextBtn").textContent =
-  current === questions.length-1 ? "VIEW RESULTS →" : "NEXT QUESTION →";
-}
-
+function updateTimerDisplay(){$("timer").textContent=timeLeft;$("timer").classList.toggle("urgent",timeLeft<=5);}
+function updateStats(){ $("score").textContent=score;$("streak").textContent=streak;const attempted=correctTotal+wrongTotal;$("accuracy").textContent=attempted?Math.round(correctTotal/attempted*100)+"%":"0%";}
+function lockOptions(){document.querySelectorAll(".option").forEach(button=>button.disabled=true);}
+function revealCorrect(){document.querySelectorAll(".option").forEach(button=>{if(button.dataset.answer===questions[current].name)button.classList.add("correct");});}
+function recordAnswer(result,given){const q=questions[current];answers.push({flag:q.flag,name:q.name,result,given});}
+function showNextButton(){$("nextBtn").classList.remove("hidden");$("nextBtn").textContent=current===questions.length-1?"VIEW RESULTS →":"NEXT QUESTION →";}
 function checkAnswer(answer,button){
- if(locked) return;
-
- locked = true;
- stopTimer();
- lockOptions();
-
- const question = questions[current];
-
- if(answer === question.name){
-  correctTotal++;
-  streak++;
-  bestStreak = Math.max(bestStreak,streak);
-
-  const timeBonus = timeLeft*2;
-  const streakBonus = streak>1 && streak%3===0 ? 20 : 0;
-  const earned = 100 + timeBonus + streakBonus;
-
-  score += earned;
-  button.classList.add("correct");
-  $("feedback").textContent = `✓ Correct! +${earned} points`;
-  $("feedback").className = "feedback good";
-  playTone(850);
-  recordAnswer("Correct",answer);
- }else{
-  wrongTotal++;
-  streak = 0;
-  button.classList.add("wrong");
-  revealCorrect();
-  $("feedback").textContent = `✕ Incorrect! Correct answer: ${question.name}`;
-  $("feedback").className = "feedback bad";
-  playTone(230);
-  recordAnswer("Wrong",answer);
- }
-
- updateStats();
- showNextButton();
+ if(locked)return;locked=true;stopTimer();lockOptions();const question=questions[current];
+ if(answer===question.name){correctTotal++;streak++;bestStreak=Math.max(bestStreak,streak);const earned=100+timeLeft*2+(streak>1&&streak%3===0?20:0);score+=earned;button.classList.add("correct");$("feedback").textContent=`✓ Correct! +${earned} points`;$("feedback").className="feedback good";playSound("correct");recordAnswer("Correct",answer);}
+ else{wrongTotal++;streak=0;button.classList.add("wrong");revealCorrect();$("feedback").textContent=`✕ Incorrect! Correct answer: ${question.name}`;$("feedback").className="feedback bad";playSound("wrong");recordAnswer("Wrong",answer);}
+ updateStats();showNextButton();
 }
-
-function timeExpired(){
- if(locked) return;
-
- locked = true;
- lockOptions();
-
- const question = questions[current];
- wrongTotal++;
- streak = 0;
- revealCorrect();
-
- $("feedback").textContent = `⏰ Time's up! Answer: ${question.name}`;
- $("feedback").className = "feedback bad";
-
- recordAnswer("Time up","No answer");
- updateStats();
- showNextButton();
- playTone(230);
-}
-
-function nextQuestion(){
- if(!locked) return;
-
- if(current < questions.length-1){
-  current++;
-  loadQuestion();
- }else{
-  showResults();
- }
-}
-
-function showHint(){
- if(locked || usedHint) return;
-
- usedHint = true;
- $("hintBtn").disabled = true;
- $("hintText").textContent = "💡 Region hint: " + questions[current].hint;
-}
-
-function useFifty(){
- if(locked || usedFifty) return;
-
- usedFifty = true;
- $("fiftyBtn").disabled = true;
-
- const correct = questions[current].name;
- const wrongButtons = [...document.querySelectorAll(".option")]
-  .filter(button=>button.dataset.answer !== correct);
-
- shuffle(wrongButtons).slice(0,2).forEach(button=>{
-  button.classList.add("removed");
-  button.disabled = true;
- });
-}
-
-function skipQuestion(){
- if(locked) return;
-
- locked = true;
- stopTimer();
- lockOptions();
-
- const question = questions[current];
- wrongTotal++;
- streak = 0;
- revealCorrect();
-
- $("feedback").textContent = `⏭ Skipped! Answer: ${question.name}`;
- $("feedback").className = "feedback bad";
-
- recordAnswer("Skipped","Skipped");
- updateStats();
- showNextButton();
-}
-
+function timeExpired(){if(locked)return;locked=true;lockOptions();wrongTotal++;streak=0;revealCorrect();const q=questions[current];$("feedback").textContent=`⏰ Time's up! Answer: ${q.name}`;$("feedback").className="feedback bad";recordAnswer("Time up","No answer");updateStats();showNextButton();playSound("wrong");}
+function nextQuestion(){if(!locked)return;if(current<questions.length-1){current++;loadQuestion();}else showResults();}
+function showHint(){if(locked||usedHint)return;usedHint=true;$("hintBtn").disabled=true;$("hintText").textContent="💡 Region hint: "+questions[current].hint;}
+function useFifty(){if(locked||usedFifty)return;usedFifty=true;$("fiftyBtn").disabled=true;const correct=questions[current].name;const wrong=[...document.querySelectorAll(".option")].filter(b=>b.dataset.answer!==correct);shuffle(wrong).slice(0,2).forEach(button=>{button.classList.add("removed");button.disabled=true;});}
+function skipQuestion(){if(locked)return;locked=true;stopTimer();lockOptions();wrongTotal++;streak=0;revealCorrect();const q=questions[current];$("feedback").textContent=`⏭ Skipped! Answer: ${q.name}`;$("feedback").className="feedback bad";recordAnswer("Skipped","Skipped");updateStats();showNextButton();}
 function showResults(){
- stopTimer();
-
- $("gameScreen").classList.add("hidden");
- $("resultScreen").classList.remove("hidden");
-
- const accuracy = Math.round((correctTotal/questions.length)*100);
- let title = "Keep Practising!";
- let icon = "🌱";
-
- if(accuracy >= 90){title="Flag Master!";icon="🏆";}
- else if(accuracy >= 70){title="Excellent Work!";icon="🔥";}
- else if(accuracy >= 50){title="Good Effort!";icon="👏";}
-
- $("resultIcon").textContent = icon;
- $("resultTitle").textContent = title;
- $("resultSub").textContent = `You completed the ${levels[selectedLevel].label} challenge.`;
- $("finalScore").textContent = score;
- $("correctCount").textContent = correctTotal;
- $("wrongCount").textContent = wrongTotal;
- $("finalAccuracy").textContent = accuracy+"%";
- $("bestStreak").textContent = bestStreak;
-
- let personalBest = getBest();
-
- if(score > personalBest){
-  personalBest = score;
-  try{
-   localStorage.setItem("toolora_flag_best",String(score));
-  }catch(error){}
- }
-
- $("personalBest").textContent = personalBest;
- updateBestDisplay();
-
- $("reviewList").innerHTML = "";
-
- answers.forEach(item=>{
-  const row = document.createElement("div");
-  row.className = "review-row";
-
-  const left = document.createElement("span");
-  left.textContent = item.flag+" "+item.name;
-
-  const right = document.createElement("span");
-  right.textContent = item.result;
-  right.className = item.result === "Correct" ? "correct-text" : "wrong-text";
-
-  row.append(left,right);
-  $("reviewList").appendChild(row);
- });
-
- $("progressFill").style.width = "100%";
+ stopTimer();setScreen("resultScreen");const accuracy=Math.round(correctTotal/questions.length*100);
+ let title="Keep Practising!",icon="🌱",performance="Keep practising";
+ if(accuracy>=90){title="Flag Master!";icon="🏆";performance="Outstanding";}
+ else if(accuracy>=70){title="Excellent Work!";icon="🔥";performance="Excellent";}
+ else if(accuracy>=50){title="Good Effort!";icon="👏";performance="Good progress";}
+ $("resultIcon").textContent=icon;$("resultTitle").textContent=title;
+ $("resultSub").textContent=`You completed the ${levels[selectedLevel].label} challenge.`;
+ $("finalScore").textContent=score;$("correctCount").textContent=correctTotal;$("wrongCount").textContent=wrongTotal;
+ $("finalAccuracy").textContent=accuracy+"%";$("bestStreak").textContent=bestStreak;$("performanceLabel").textContent=performance;
+ let personalBest=getBest();if(score>personalBest){personalBest=score;try{localStorage.setItem("toolora_flag_best",String(score));}catch(e){}}
+ $("personalBest").textContent=personalBest;updateBestDisplay();
+ $("reviewList").replaceChildren();
+ answers.forEach(item=>{const row=document.createElement("div");row.className="review-row";const left=document.createElement("span");left.textContent=item.flag+" "+item.name+" — Your answer: "+item.given;const right=document.createElement("span");right.textContent=item.result;right.className=item.result==="Correct"?"correct-text":"wrong-text";row.append(left,right);$("reviewList").appendChild(row);});
+ $("progressFill").style.width="100%";$("progressTrack").setAttribute("aria-valuenow","15");playSound("complete");
 }
-
+async function shareScore(){
+ const accuracy=Math.round(correctTotal/questions.length*100);
+ const text=`I scored ${score} points and got ${correctTotal}/15 correct (${accuracy}%) in Toolora AI's Guess The Flag Quiz! Can you beat my score? https://gamingsss-hub.github.io/guess-the-flag.html`;
+ try{if(navigator.share){await navigator.share({title:"My Guess The Flag Score",text,url:"https://gamingsss-hub.github.io/guess-the-flag.html"});}
+ else if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);$("shareBtn").textContent="✓ SCORE COPIED";}
+ else{$("shareBtn").textContent="Copy unavailable on this browser";}}
+ catch(e){if(e.name!=="AbortError")$("shareBtn").textContent="Sharing unavailable";}
+}
 updateBestDisplay();
 </script>
 </body>
