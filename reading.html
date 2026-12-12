@@ -1,417 +1,911 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Reading Comprehension Quiz 2026 | English Practice Test | Passage Questions | Quiz Empire</title>
 
-<meta
-name="description"
-content="Improve your English reading skills with Quiz Empire Reading Comprehension Quiz 2026. Practice passages, questions and answers to boost your exam preparation and comprehension ability.">
+<title>Reading Comprehension Quiz 2026 | Toolora AI</title>
 
-<meta
-name="keywords"
-content="Reading Comprehension Quiz 2026, English Reading Test, Passage Questions, Comprehension Practice, English Mock Test, Reading Skills Quiz, Quiz Empire English">
+<meta name="description" content="Practice English reading comprehension with 25 passage-based questions, instant answers and a timed quiz on Toolora AI.">
 
- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9899839569140080"
-     crossorigin="anonymous"></script> 
+<meta name="keywords" content="Reading Comprehension Quiz, English Reading Test, Passage Questions, English Practice, Toolora AI">
+
+<link rel="canonical" href="https://gamingsss-hub.github.io/reading.html">
+
+<meta name="theme-color" content="#090909">
+<meta property="og:title" content="Reading Comprehension Quiz | Toolora AI">
+<meta property="og:description" content="Improve your English reading skills with passage-based practice questions.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gamingsss-hub.github.io/reading.html">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9899839569140080" crossorigin="anonymous"></script>
 
 <style>
-body{
-margin:0;
-font-family:Arial;
-background:#0b1220;
-display:flex;
-justify-content:center;
-align-items:center;
-height:100vh;
-color:white;
+:root {
+  --bg: #090909;
+  --panel: #151515;
+  --panel2: #1d1d1d;
+  --red: #e50914;
+  --red-dark: #b20710;
+  --text: #ffffff;
+  --muted: #a5a5a5;
+  --green: #22c55e;
 }
 
-.box{
-width:95%;
-max-width:750px;
-background:#1e293b;
-padding:20px;
-border-radius:15px;
-text-align:center;
-position:relative;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-.top{
-display:flex;
-justify-content:space-between;
-color:#fbbf24;
-margin-bottom:10px;
-font-weight:bold;
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Poppins', sans-serif;
+  padding: 20px;
 }
 
-.option{
-background:#111827;
-padding:12px;
-margin-top:10px;
-border-radius:8px;
-cursor:pointer;
-transition:0.2s;
+.navbar {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0 25px;
 }
 
-.option:hover{background:#00e6ff;color:black;}
-
-.correct{background:#22c55e !important;}
-.wrong{background:#ef4444 !important;}
-
-button{
-margin-top:10px;
-padding:8px 12px;
-border:none;
-border-radius:8px;
-background:#00e6ff;
-font-weight:bold;
-cursor:pointer;
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  color: white;
 }
 
-.previewBox{
-position:absolute;
-top:60px;
-left:0;
-right:0;
-background:#0f172a;
-max-height:300px;
-overflow:auto;
-display:none;
-padding:10px;
-border-radius:10px;
-z-index:999;
+.logo span {
+  color: var(--red);
 }
 
-.previewItem{
-padding:6px;
-margin:5px 0;
-background:#111827;
-cursor:pointer;
-border-radius:6px;
-font-size:12px;
+.back {
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+  background: #202020;
+  padding: 10px 16px;
+  border-radius: 8px;
 }
 
-.pop{
-position:fixed;
-top:20px;
-right:20px;
-padding:10px;
-border-radius:8px;
-animation:fade 1s;
+.back:hover {
+  background: var(--red);
 }
-@keyframes fade{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
+
+.container {
+  max-width: 850px;
+  margin: 20px auto;
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.heading h1 {
+  font-size: clamp(25px, 5vw, 36px);
+  font-weight: 800;
+}
+
+.heading h1 span {
+  color: var(--red);
+}
+
+.heading p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 7px;
+}
+
+.quiz-box {
+  background: var(--panel);
+  border: 1px solid #292929;
+  border-radius: 18px;
+  padding: 25px;
+  position: relative;
+  box-shadow: 0 15px 45px rgba(0,0,0,.35);
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.tag {
+  color: #ff5252;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(229,9,20,.12);
+  padding: 8px 12px;
+  border-radius: 7px;
+}
+
+.score, .timer {
+  background: var(--panel2);
+  padding: 8px 13px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.timer {
+  color: #ff5252;
+}
+
+.progress-bg {
+  height: 6px;
+  background: #303030;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 22px;
+}
+
+.progress {
+  height: 100%;
+  width: 0%;
+  background: var(--red);
+  transition: width .3s;
+}
+
+.question-info {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.passage-box {
+  background: #202020;
+  border-left: 4px solid var(--red);
+  padding: 17px;
+  border-radius: 8px;
+  margin-bottom: 22px;
+}
+
+.passage-box h3 {
+  font-size: 14px;
+  margin-bottom: 8px;
+  color: #ff5252;
+}
+
+.passage-box p {
+  font-size: 13px;
+  color: #dedede;
+  line-height: 1.8;
+}
+
+.question {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.options {
+  display: grid;
+  gap: 11px;
+}
+
+.option {
+  background: #202020;
+  border: 1px solid #333;
+  padding: 14px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 14px;
+  color: white;
+  text-align: left;
+  font-family: inherit;
+  transition: .2s;
+  width: 100%;
+}
+
+.option:hover:not(:disabled) {
+  border-color: var(--red);
+  background: #2a1516;
+}
+
+.option:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+.option.correct {
+  background: #14532d;
+  border-color: var(--green);
+}
+
+.option.wrong {
+  background: #7f1d1d;
+  border-color: #ef4444;
+}
+
+.option:disabled {
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.answer {
+  margin-top: 17px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #172b20;
+  color: #86efac;
+  font-size: 13px;
+  display: none;
+  line-height: 1.6;
+}
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  border: none;
+  padding: 11px 17px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+  background: var(--red);
+  color: white;
+  transition: .2s;
+}
+
+.btn:hover {
+  background: var(--red-dark);
+  transform: translateY(-1px);
+}
+
+.btn.secondary {
+  background: #303030;
+}
+
+.btn.secondary:hover {
+  background: #444;
+}
+
+.preview {
+  display: none;
+  margin-top: 15px;
+  padding: 13px;
+  background: #101010;
+  border: 1px solid #333;
+  border-radius: 10px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.preview-item {
+  padding: 10px;
+  margin-bottom: 7px;
+  background: #202020;
+  border-radius: 7px;
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.preview-item:hover {
+  background: #351517;
+}
+
+.preview-item.current {
+  border: 1px solid var(--red);
+}
+
+.preview-item.done {
+  color: #86efac;
+}
+
+.result {
+  display: none;
+  text-align: center;
+  padding: 30px 10px;
+}
+
+.result h2 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.result h2 span {
+  color: var(--red);
+}
+
+.result-score {
+  font-size: 48px;
+  font-weight: 800;
+  color: var(--red);
+  margin: 15px 0;
+}
+
+.result p {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 8px 0;
+}
+
+.result-actions {
+  margin-top: 20px;
+}
+
+.footer {
+  text-align: center;
+  color: #777;
+  font-size: 11px;
+  margin: 30px 0 10px;
+}
+
+@media(max-width:600px) {
+  body {
+    padding: 12px;
+  }
+
+  .navbar {
+    padding: 8px 2px 20px;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+
+  .quiz-box {
+    padding: 17px;
+  }
+
+  .question {
+    font-size: 17px;
+  }
+
+  .passage-box p {
+    font-size: 12px;
+  }
+
+  .option {
+    font-size: 13px;
+    padding: 13px;
+  }
+
+  .controls {
+    gap: 8px;
+  }
+
+  .btn {
+    padding: 10px 12px;
+  }
+}
 </style>
 </head>
 
 <body>
 
-<div class="box">
+<nav class="navbar">
+  <div class="logo">TOOLORA<span> AI</span></div>
+  <a class="back" href="englis.html">← Back to English</a>
+</nav>
 
-<div class="top">
-<div id="sec">START</div>
-<div>Score: <span id="score">0</span></div>
-<div id="timer">⏳ 15</div>
-</div>
+<main class="container">
 
-<h2 id="q"></h2>
-<div id="opt"></div>
+  <div class="heading">
+    <h1>Reading <span>Comprehension</span></h1>
+    <p>Read the passages carefully and test your understanding.</p>
+  </div>
 
-<div id="ansBox" style="margin-top:10px;color:#22c55e;font-weight:bold;"></div>
+  <section class="quiz-box">
 
-<button onclick="togglePreview()">👁 Preview</button>
-<div class="previewBox" id="preview"></div>
+    <div id="quizArea">
 
-</div>
+      <div class="top">
+        <div class="tag">ENGLISH READING TEST</div>
+        <div class="score">Score: <span id="score">0</span></div>
+        <div class="timer" id="timer">⏳ 15</div>
+      </div>
+
+      <div class="progress-bg">
+        <div class="progress" id="progress"></div>
+      </div>
+
+      <div class="question-info" id="questionInfo"></div>
+
+      <div class="passage-box">
+        <h3>📖 Read the Passage</h3>
+        <p id="passage"></p>
+      </div>
+
+      <h2 class="question" id="question"></h2>
+
+      <div class="options" id="options"></div>
+
+      <div class="answer" id="answer"></div>
+
+      <div class="controls">
+        <button class="btn secondary" id="previewBtn" onclick="togglePreview()">👁 Preview Questions</button>
+        <button class="btn" id="nextBtn" onclick="nextQuestion()" disabled>Next →</button>
+      </div>
+
+      <div class="preview" id="preview"></div>
+
+    </div>
+
+    <div class="result" id="result">
+      <h2>Quiz <span>Completed!</span></h2>
+      <div class="result-score" id="finalScore">0/25</div>
+      <p id="percentage"></p>
+      <p id="correctCount"></p>
+      <p id="wrongCount"></p>
+      <p id="resultMessage"></p>
+      <div class="result-actions">
+        <button class="btn" onclick="restartQuiz()">↻ Try Again</button>
+        <a href="englis.html" class="back">English Home</a>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="footer">
+    © 2026 Toolora AI. Learn, Practice and Improve.
+  </div>
+
+</main>
 
 <audio id="ok" src="https://assets.mixkit.co/active_storage/sfx/2018/2018-preview.mp3"></audio>
 <audio id="no" src="https://assets.mixkit.co/active_storage/sfx/2955/2955-preview.mp3"></audio>
 
 <script>
 
-let quiz=[];
+const passages = [
 
-function add(sec,arr){
-arr.forEach(q=>{
-quiz.push({sec,q:q.q,o:q.o,c:q.c});
-});
+{
+title: "The Importance of Trees",
+text: "Trees are essential for life on Earth. They provide oxygen, absorb carbon dioxide and offer shelter to many animals. Trees also help prevent soil erosion and keep the environment cool. People should plant more trees and protect forests for future generations."
+},
+
+{
+title: "A Visit to the Library",
+text: "Ravi visited the city library on Sunday. He wanted to find books about science and history. The library was quiet and well-organized. He borrowed two books and promised to return them within a week. Ravi enjoyed spending time reading there."
+},
+
+{
+title: "The Value of Time",
+text: "Time is one of the most valuable resources in life. Once it passes, it cannot be brought back. Successful people plan their daily activities and avoid unnecessary delays. Students can achieve better results by following a regular timetable and completing their work on time."
+},
+
+{
+title: "Healthy Habits",
+text: "Good health depends on daily habits. Eating balanced meals, drinking enough water, exercising regularly and sleeping well are important. Maintaining personal hygiene also protects people from many illnesses. Small healthy choices can make a positive difference over time."
+},
+
+{
+title: "Technology in Education",
+text: "Technology has changed the way students learn. Online classes, educational videos and digital libraries make information easier to access. However, students should use technology wisely and avoid distractions. Teachers and books continue to play an important role in education."
 }
 
+];
 
-/* ================= ENGLISH 25 REAL ================= */
-add("ENGLISH",[
-{
-q:"Read: Sun rises in east. Where does sun rise?",
-o:["West","East","North","South"],
-c:1
-},
-{
-q:"Read: Tom has 2 cats. How many cats?",
-o:["1","2","3","4"],
-c:1
-},
-{
-q:"Read: Birds can fly. What can birds do?",
-o:["Swim","Fly","Run","Jump"],
-c:1
-},
-{
-q:"Read: India is in Asia. India belongs to?",
-o:["Europe","Asia","Africa","America"],
-c:1
-},
-{
-q:"Read: Water freezes at 0°C. Water becomes?",
-o:["Gas","Ice","Fire","Steam"],
-c:1
-},
-{
-q:"Read: Moon revolves around Earth. Around what?",
-o:["Sun","Earth","Mars","Stars"],
-c:1
-},
-{
-q:"Read: Football has 11 players. Players?",
-o:["9","10","11","12"],
-c:2
-},
-{
-q:"Read: Plants need sunlight. What do plants need?",
-o:["Darkness","Sunlight","Plastic","Stone"],
-c:1
-},
-{
-q:"Read: Earth has one moon. Number?",
-o:["1","2","3","4"],
-c:0
-},
-{
-q:"Read: Tiger is a wild animal. Tiger is?",
-o:["Pet","Wild","Bird","Fish"],
-c:1
-},
-{
-q:"Read: Ice melts into water. Ice becomes?",
-o:["Water","Steam","Stone","Sand"],
-c:0
-},
-{
-q:"Read: Paris is capital of France.",
-o:["Italy","France","Spain","India"],
-c:1
-},
-{
-q:"Read: Mango is a fruit.",
-o:["Vegetable","Fruit","Drink","Flower"],
-c:1
-},
-{
-q:"Read: A week has seven days.",
-o:["5","6","7","8"],
-c:2
-},
-{
-q:"Read: Elephant is largest land animal.",
-o:["Tiger","Elephant","Lion","Dog"],
-c:1
-},
-{
-q:"Read: Jupiter is largest planet.",
-o:["Mars","Earth","Jupiter","Venus"],
-c:2
-},
-{
-q:"Read: Oxygen is important for breathing.",
-o:["Running","Breathing","Swimming","Jumping"],
-c:1
-},
-{
-q:"Read: School starts at 8 AM.",
-o:["7","8","9","10"],
-c:1
-},
-{
-q:"Read: Fish live in water.",
-o:["Water","Air","Land","Tree"],
-c:0
-},
-{
-q:"Read: January is first month.",
-o:["January","February","March","April"],
-c:0
-},
-{
-q:"Read: Circle has no corners.",
-o:["0","1","2","4"],
-c:0
-},
-{
-q:"Read: Lion is king of jungle.",
-o:["Tiger","Lion","Elephant","Wolf"],
-c:1
-},
-{
-q:"Read: Human body has 206 bones.",
-o:["200","206","210","250"],
-c:1
-},
-{
-q:"Read: Earth revolves around Sun.",
-o:["Moon","Sun","Mars","Jupiter"],
-c:1
-},
-{
-q:"Read: English has 26 letters.",
-o:["24","25","26","27"],
-c:2
-}
-]);
+const questions = [
 
+{p:0,q:"What do trees provide?",o:["Oxygen","Plastic","Petrol","Metal"],c:0},
+{p:0,q:"Which gas do trees absorb?",o:["Oxygen","Carbon dioxide","Nitrogen","Hydrogen"],c:1},
+{p:0,q:"What do trees help prevent?",o:["Rainfall","Soil erosion","Sunlight","Wind"],c:1},
+{p:0,q:"Why do animals need trees?",o:["For shelter","For machines","For roads","For electricity"],c:0},
+{p:0,q:"What should people do for forests?",o:["Destroy them","Ignore them","Protect them","Burn them"],c:2},
 
-/* SHUFFLE */
-quiz.forEach(q=>{
-let correct=q.o[q.c];
-for(let i=q.o.length-1;i>0;i--){
-let j=Math.floor(Math.random()*i);
-[q.o[i],q.o[j]]=[q.o[j],q.o[i]];
-}
-q.c=q.o.indexOf(correct);
-});
+{p:1,q:"When did Ravi visit the library?",o:["Monday","Sunday","Friday","Tuesday"],c:1},
+{p:1,q:"What subjects did Ravi want to read about?",o:["Sports and music","Science and history","Art and dance","Cooking and travel"],c:1},
+{p:1,q:"How was the library?",o:["Noisy","Crowded","Quiet and organized","Dirty"],c:2},
+{p:1,q:"How many books did Ravi borrow?",o:["One","Two","Three","Four"],c:1},
+{p:1,q:"When did Ravi promise to return the books?",o:["Within a week","Within a month","Next year","After a day"],c:0},
 
-let i=0,score=0,timer,time=15;
+{p:2,q:"What is one of life's most valuable resources?",o:["Money","Time","Clothes","Furniture"],c:1},
+{p:2,q:"Can passed time be brought back?",o:["Always","Sometimes","No","Every day"],c:2},
+{p:2,q:"What do successful people plan?",o:["Daily activities","Only holidays","Nothing","Only meals"],c:0},
+{p:2,q:"What should students avoid?",o:["Reading","Planning","Unnecessary delays","Learning"],c:2},
+{p:2,q:"How can students improve their results?",o:["Ignore work","Follow a timetable","Waste time","Avoid studying"],c:1},
 
-function load(){
-if(i>=quiz.length){
-document.body.innerHTML=`<h1>Finished</h1><h2>Score: ${score}</h2>`;
-return;
+{p:3,q:"What does good health depend on?",o:["Daily habits","Expensive clothes","Mobile phones","Luck alone"],c:0},
+{p:3,q:"Which of these is a healthy habit?",o:["Skipping sleep","Drinking enough water","Avoiding exercise","Eating only sweets"],c:1},
+{p:3,q:"Why is personal hygiene important?",o:["It protects against illnesses","It wastes time","It reduces learning","It causes illness"],c:0},
+{p:3,q:"What kind of meals are recommended?",o:["Unbalanced meals","Balanced meals","Only snacks","No meals"],c:1},
+{p:3,q:"What can small healthy choices do?",o:["Make a positive difference","Change nothing","Cause distractions","Stop learning"],c:0},
+
+{p:4,q:"What has technology changed?",o:["The way students learn","The weather","The seasons","The oceans"],c:0},
+{p:4,q:"Which tool helps students access information?",o:["Digital libraries","Only televisions","Washing machines","Vehicles"],c:0},
+{p:4,q:"What should students avoid?",o:["Learning","Reading","Distractions","Educational videos"],c:2},
+{p:4,q:"How should students use technology?",o:["Carelessly","Wisely","Never","Only for games"],c:1},
+{p:4,q:"What continues to play an important role in education?",o:["Teachers and books","Only mobile phones","Only games","Only advertisements"],c:0}
+
+];
+
+// Fisher-Yates shuffle
+function shuffle(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+  return array;
 }
 
-let q=quiz[i];
-document.getElementById("sec").innerText=q.sec;
-document.getElementById("q").innerText=q.q;
-document.getElementById("score").innerText=score;
+let quiz = [];
+let current = 0;
+let score = 0;
+let time = 15;
+let timer = null;
+let advanceTimeout = null;
+let answers = [];
+let locked = false;
 
-let box=document.getElementById("opt");
-box.innerHTML="";
+function prepareQuiz() {
+  quiz = questions.map(q => {
+    const options = q.o.map((text, index) => ({
+      text,
+      correct: index === q.c
+    }));
 
-q.o.forEach((op,idx)=>{
-let d=document.createElement("div");
-d.className="option";
-d.innerText=op;
-d.onclick=()=>check(idx);
-box.appendChild(d);
-});
+    shuffle(options);
 
-startTimer();
+    return {
+      ...q,
+      options,
+      correctIndex: options.findIndex(o => o.correct)
+    };
+  });
+
+  answers = new Array(quiz.length).fill(null);
 }
 
-function startTimer(){
-clearInterval(timer);
-time=15;
-timer=setInterval(()=>{
-time--;
-document.getElementById("timer").innerText="⏳ "+time;
-if(time<=0) next();
-},1000);
+function startTimer() {
+  clearInterval(timer);
+
+  time = 15;
+  document.getElementById("timer").textContent = "⏳ 15";
+
+  if (answers[current] !== null) {
+    document.getElementById("timer").textContent = "✓ Answered";
+    return;
+  }
+
+  timer = setInterval(() => {
+    time--;
+
+    document.getElementById("timer").textContent = "⏳ " + time;
+
+    if (time <= 0) {
+      clearInterval(timer);
+      recordAnswer(null);
+    }
+
+  }, 1000);
 }
 
-function pop(msg,color){
-let d=document.createElement("div");
-d.className="pop";
-d.style.background=color;
-d.innerText=msg;
-document.body.appendChild(d);
-setTimeout(()=>d.remove(),800);
+function loadQuestion() {
+
+  clearInterval(timer);
+  clearTimeout(advanceTimeout);
+  locked = false;
+
+  if (current >= quiz.length) {
+    showResult();
+    return;
+  }
+
+  const q = quiz[current];
+  const passage = passages[q.p];
+
+  document.getElementById("questionInfo").textContent =
+    `Question ${current + 1} of ${quiz.length}`;
+
+  document.getElementById("passage").textContent = passage.text;
+  document.getElementById("question").textContent = q.q;
+
+  document.getElementById("score").textContent = score;
+
+  document.getElementById("progress").style.width =
+    ((current + 1) / quiz.length * 100) + "%";
+
+  const optionsBox = document.getElementById("options");
+  optionsBox.innerHTML = "";
+
+  q.options.forEach((option, index) => {
+
+    const btn = document.createElement("button");
+    btn.className = "option";
+    btn.textContent =
+      String.fromCharCode(65 + index) + ". " + option.text;
+
+    btn.onclick = () => checkAnswer(index);
+
+    optionsBox.appendChild(btn);
+  });
+
+  document.getElementById("answer").style.display = "none";
+  document.getElementById("nextBtn").disabled = true;
+
+  if (answers[current] !== null) {
+    showSavedAnswer();
+  } else {
+    startTimer();
+  }
+
+  updatePreview();
 }
 
-function check(ans){
+function checkAnswer(index) {
 
-clearInterval(timer);
+  if (locked || answers[current] !== null) return;
 
-let q=quiz[i];
-let correctText=q.o[q.c];
+  locked = true;
+  clearInterval(timer);
 
-let opt=document.querySelectorAll(".option");
+  const q = quiz[current];
+  recordAnswer(index);
 
-opt.forEach(o=>o.style.pointerEvents="none");
+  const buttons = document.querySelectorAll(".option");
 
-if(ans===q.c){
+  buttons.forEach((btn, idx) => {
+    btn.disabled = true;
 
-score++;
+    if (idx === q.correctIndex) {
+      btn.classList.add("correct");
+    }
 
-document.getElementById("ok").play();
+    if (idx === index && idx !== q.correctIndex) {
+      btn.classList.add("wrong");
+    }
+  });
 
-pop("+1 Correct ✔","green");
+  const answerBox = document.getElementById("answer");
 
-opt[ans].classList.add("correct");
+  answerBox.style.display = "block";
 
-}else{
+  if (index === q.correctIndex) {
+    answerBox.textContent = "✓ Correct Answer: " +
+      q.options[q.correctIndex].text;
 
-score--;
+    playSound("ok");
 
-document.getElementById("no").play();
+  } else {
+    answerBox.textContent = "✗ Correct Answer: " +
+      q.options[q.correctIndex].text;
 
-pop("-1 Wrong ❌","red");
+    playSound("no");
+  }
 
-opt[ans].classList.add("wrong");
+  document.getElementById("nextBtn").disabled = false;
+  document.getElementById("nextBtn").textContent =
+    current === quiz.length - 1 ? "Finish Quiz →" : "Next →";
 
-opt[q.c].classList.add("correct");
-
+  updatePreview();
 }
 
-document.getElementById("score").innerText=score;
+function recordAnswer(index) {
 
-/* show answer */
+  if (answers[current] !== null) return;
 
-document.getElementById("ansBox").innerHTML=
-"✅ Correct Answer: "+correctText;
+  answers[current] = index;
 
-setTimeout(()=>{
+  if (index === quiz[current].correctIndex) {
+    score++;
+  }
 
-document.getElementById("ansBox").innerHTML="";
+  document.getElementById("score").textContent = score;
 
-i++;
+  if (index === null) {
+    locked = true;
 
-load();
+    const buttons = document.querySelectorAll(".option");
 
-},1500);
+    buttons.forEach((btn, idx) => {
+      btn.disabled = true;
 
+      if (idx === quiz[current].correctIndex) {
+        btn.classList.add("correct");
+      }
+    });
+
+    const answerBox = document.getElementById("answer");
+    answerBox.style.display = "block";
+    answerBox.textContent = "Time's up! Correct Answer: " +
+      quiz[current].options[quiz[current].correctIndex].text;
+
+    document.getElementById("nextBtn").disabled = false;
+
+    advanceTimeout = setTimeout(() => {
+      nextQuestion();
+    }, 1400);
+  }
 }
 
-function togglePreview(){
+function showSavedAnswer() {
 
-let p=document.getElementById("preview");
+  locked = true;
 
-if(p.style.display==="block"){
-p.style.display="none";
-return;
+  const q = quiz[current];
+  const buttons = document.querySelectorAll(".option");
+
+  buttons.forEach((btn, idx) => {
+    btn.disabled = true;
+
+    if (idx === q.correctIndex) {
+      btn.classList.add("correct");
+    }
+
+    if (idx === answers[current] && idx !== q.correctIndex) {
+      btn.classList.add("wrong");
+    }
+  });
+
+  const answerBox = document.getElementById("answer");
+  answerBox.style.display = "block";
+
+  answerBox.textContent =
+    answers[current] === null
+      ? "Time's up! Correct Answer: " + q.options[q.correctIndex].text
+      : "Correct Answer: " + q.options[q.correctIndex].text;
+
+  document.getElementById("nextBtn").disabled = false;
+
+  document.getElementById("nextBtn").textContent =
+    current === quiz.length - 1 ? "Finish Quiz →" : "Next →";
 }
 
-p.style.display="block";
-p.innerHTML="";
+function playSound(id) {
+  const audio = document.getElementById(id);
 
-quiz.forEach((q,idx)=>{
+  audio.currentTime = 0;
 
-let d=document.createElement("div");
+  const playback = audio.play();
 
-d.className="previewItem";
-
-d.innerText=(idx+1)+". "+q.q;
-
-d.onclick=()=>{
-i=idx;
-load();
-p.style.display="none";
-};
-
-p.appendChild(d);
-
-});
-
+  if (playback) {
+    playback.catch(() => {});
+  }
 }
-  
-load();
+
+function nextQuestion() {
+
+  if (answers[current] === null) return;
+
+  clearInterval(timer);
+  clearTimeout(advanceTimeout);
+
+  if (current < quiz.length - 1) {
+    current++;
+    loadQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function togglePreview() {
+
+  const preview = document.getElementById("preview");
+
+  preview.style.display =
+    preview.style.display === "block" ? "none" : "block";
+
+  updatePreview();
+}
+
+function updatePreview() {
+
+  const preview = document.getElementById("preview");
+
+  if (preview.style.display !== "block") return;
+
+  preview.innerHTML = "";
+
+  quiz.forEach((q, index) => {
+
+    const item = document.createElement("div");
+    item.className = "preview-item";
+
+    if (index === current) item.classList.add("current");
+    if (answers[index] !== null) item.classList.add("done");
+
+    const title = document.createElement("span");
+    title.textContent = `${index + 1}. ${q.q}`;
+
+    const status = document.createElement("span");
+    status.textContent = answers[index] !== null ? "✓" : "○";
+
+    item.appendChild(title);
+    item.appendChild(status);
+
+    item.onclick = () => {
+
+      clearInterval(timer);
+      clearTimeout(advanceTimeout);
+
+      current = index;
+
+      preview.style.display = "none";
+
+      loadQuestion();
+    };
+
+    preview.appendChild(item);
+  });
+}
+
+function showResult() {
+
+  clearInterval(timer);
+  clearTimeout(advanceTimeout);
+
+  document.getElementById("quizArea").style.display = "none";
+  document.getElementById("result").style.display = "block";
+
+  const correct = answers.filter((answer, index) =>
+    answer === quiz[index].correctIndex
+  ).length;
+
+  const wrong = answers.filter((answer, index) =>
+    answer !== null && answer !== quiz[index].correctIndex
+  ).length;
+
+  const percentage = Math.round((correct / quiz.length) * 100);
+
+  document.getElementById("finalScore").textContent =
+    `${correct}/${quiz.length}`;
+
+  document.getElementById("percentage").textContent =
+    `Your Percentage: ${percentage}%`;
+
+  document.getElementById("correctCount").textContent =
+    `Correct Answers: ${correct}`;
+
+  document.getElementById("wrongCount").textContent =
+    `Wrong Answers: ${wrong}`;
+
+  document.getElementById("resultMessage").textContent =
+    percentage >= 80 ? "Excellent work! Keep it up." :
+    percentage >= 60 ? "Good effort! Keep practising." :
+    "Keep practising to improve your reading skills.";
+}
+
+function restartQuiz() {
+
+  clearInterval(timer);
+  clearTimeout(advanceTimeout);
+
+  current = 0;
+  score = 0;
+
+  prepareQuiz();
+
+  document.getElementById("result").style.display = "none";
+  document.getElementById("quizArea").style.display = "block";
+  document.getElementById("preview").style.display = "none";
+
+  loadQuestion();
+}
+
+prepareQuiz();
+loadQuestion();
 
 </script>
 
