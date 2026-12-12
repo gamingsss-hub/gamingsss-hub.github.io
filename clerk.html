@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,11 +5,51 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#172d3b">
 
-<title>Army Clerk Quiz 2026 | Computer, GK, English & Maths | Toolora AI</title>
-<meta name="description" content="Prepare for the Indian Army Clerk exam with free Computer, GK, English, Maths and Reasoning mock tests.">
-<meta name="keywords" content="Army Clerk Quiz, Army Clerk Mock Test, Army Clerk Computer Questions, Army Clerk GK, Army Clerk English">
+<title>Army Clerk Mock Test 2026 – 110 Computer, GK, English & Maths Questions | Toolora AI</title>
+<meta name="description" content="Practice 110 free Indian Army Clerk mock test questions covering Computer, General Knowledge, Mathematics, English and Reasoning. Test your preparation with a 15-second timer and instant results.">
+<meta name="keywords" content="Army Clerk Mock Test 2026, Army Clerk Quiz, Army Clerk Computer Questions, Army Clerk GK Questions, Army Clerk English Questions, Army Clerk Maths Questions, Indian Army Clerk Practice Test, Army Clerk Online Test, Army Clerk Reasoning">
+<meta name="author" content="Toolora AI">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="googlebot" content="index, follow">
+<meta name="language" content="English">
+<meta name="application-name" content="Toolora AI">
 
 <link rel="canonical" href="https://gamingsss-hub.github.io/clerk.html">
+
+<!-- Open Graph SEO -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Army Clerk Mock Test 2026 | Toolora AI">
+<meta property="og:description" content="Practice 110 Army Clerk questions from Computer, GK, Maths, English and Reasoning with a free online mock test.">
+<meta property="og:url" content="https://gamingsss-hub.github.io/clerk.html">
+<meta property="og:site_name" content="Toolora AI">
+<meta property="og:locale" content="en_IN">
+
+<!-- Twitter SEO -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Army Clerk Mock Test 2026 | Toolora AI">
+<meta name="twitter:description" content="Attempt 110 free Army Clerk practice questions covering Computer, GK, Maths, English and Reasoning.">
+
+<!-- Quiz structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Quiz",
+  "name": "Army Clerk Mock Test 2026",
+  "description": "A free online Indian Army Clerk practice test with 110 questions covering Computer, General Knowledge, Mathematics, English and Reasoning.",
+  "educationalLevel": "Exam preparation",
+  "inLanguage": "en",
+  "about": {
+    "@type": "Thing",
+    "name": "Indian Army Clerk Exam Preparation"
+  },
+  "isAccessibleForFree": true,
+  "provider": {
+    "@type": "Organization",
+    "name": "Toolora AI",
+    "url": "https://gamingsss-hub.github.io/"
+  }
+}
+</script>
 
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9899839569140080" crossorigin="anonymous"></script>
 
@@ -154,9 +193,7 @@ body{
     border-color:var(--blue);
 }
 
-.option:hover::before{
-    background:var(--blue);
-}
+.option:hover::before{background:var(--blue)}
 
 .correct{
     background:#dcece0!important;
@@ -248,6 +285,10 @@ button:active{transform:scale(.97)}
     background:#dce9eb;
     transform:translateX(4px);
 }
+
+.previewItem.done{border-left-color:#39794b}
+.previewItem.incorrect{border-left-color:#b74737}
+.previewItem.skipped{border-left-color:#c69b55}
 
 .pop{
     position:fixed;
@@ -453,13 +494,15 @@ add("REASONING",[
 {q:"Father's brother is called?",o:["Uncle","Cousin","Nephew","Grandfather"],c:0}
 ]);
 
-/* SHUFFLE OPTIONS */
+/* SHUFFLE OPTIONS WITHOUT CHANGING CORRECT ANSWERS */
 quiz.forEach(q=>{
     const correct=q.o[q.c];
-    for(let i=q.o.length-1;i>0;i--){
-        const j=Math.floor(Math.random()*(i+1));
-        [q.o[i],q.o[j]]=[q.o[j],q.o[i]];
+
+    for(let j=q.o.length-1;j>0;j--){
+        const randomIndex=Math.floor(Math.random()*(j+1));
+        [q.o[j],q.o[randomIndex]]=[q.o[randomIndex],q.o[j]];
     }
+
     q.c=q.o.indexOf(correct);
 });
 
@@ -467,9 +510,12 @@ quiz.forEach(q=>{
 let i=0;
 let score=0;
 let timer=null;
+let advanceTimer=null;
 let time=15;
-let answered=false;
 let finished=false;
+
+/* null = not attempted, correct, wrong, skipped */
+const results=new Array(quiz.length).fill(null);
 
 const secEl=document.getElementById("sec");
 const scoreEl=document.getElementById("score");
@@ -479,48 +525,14 @@ const optionBox=document.getElementById("opt");
 const answerBox=document.getElementById("ansBox");
 const previewBox=document.getElementById("preview");
 
-function load(){
-    clearInterval(timer);
-
-    if(i>=quiz.length){
-        finishQuiz();
-        return;
-    }
-
-    answered=false;
-    const q=quiz[i];
-
-    secEl.innerText=q.sec;
-    questionEl.innerText=(i+1)+". "+q.q;
+function updateScore(){
+    score=results.filter(result=>result==="correct").length;
     scoreEl.innerText=score;
-    answerBox.innerText="";
-
-    optionBox.innerHTML="";
-
-    q.o.forEach((op,idx)=>{
-        const d=document.createElement("div");
-        d.className="option";
-        d.innerText=op;
-        d.onclick=()=>check(idx);
-        optionBox.appendChild(d);
-    });
-
-    startTimer();
 }
 
-function startTimer(){
+function clearQuizTimers(){
     clearInterval(timer);
-    time=15;
-    timerEl.innerText="⏳ "+time;
-
-    timer=setInterval(()=>{
-        time--;
-        timerEl.innerText="⏳ "+time;
-
-        if(time<=0){
-            next();
-        }
-    },1000);
+    clearTimeout(advanceTimer);
 }
 
 function pop(msg,color){
@@ -535,65 +547,178 @@ function pop(msg,color){
 function playSound(id){
     const sound=document.getElementById(id);
     if(!sound)return;
+
     sound.currentTime=0;
     const result=sound.play();
-    if(result && result.catch)result.catch(()=>{});
+
+    if(result && result.catch){
+        result.catch(()=>{});
+    }
+}
+
+function load(){
+    clearQuizTimers();
+
+    if(finished)return;
+
+    if(i>=quiz.length){
+        finishQuiz();
+        return;
+    }
+
+    const q=quiz[i];
+    const status=results[i];
+
+    secEl.innerText=q.sec;
+    questionEl.innerText=(i+1)+". "+q.q;
+    optionBox.innerHTML="";
+    answerBox.innerText="";
+
+    updateScore();
+
+    q.o.forEach((op,idx)=>{
+        const d=document.createElement("div");
+        d.className="option";
+        d.innerText=op;
+
+        if(status==="correct" || status==="wrong"){
+            d.style.pointerEvents="none";
+
+            if(idx===q.c){
+                d.classList.add("correct");
+            }
+
+            if(status==="wrong" && idx===q.selectedAnswer){
+                d.classList.add("wrong");
+            }
+        }else{
+            d.onclick=()=>check(idx);
+        }
+
+        optionBox.appendChild(d);
+    });
+
+    if(status==="correct" || status==="wrong"){
+        answerBox.innerText="✓ Correct Answer: "+q.o[q.c];
+        timerEl.innerText=status==="correct"?"✓ Correct":"✕ Wrong";
+        return;
+    }
+
+    if(status==="skipped"){
+        answerBox.innerText="This question was skipped. You can attempt it now.";
+    }
+
+    startTimer();
+}
+
+function startTimer(){
+    clearInterval(timer);
+
+    time=15;
+    timerEl.innerText="⏳ "+time;
+
+    timer=setInterval(()=>{
+        time--;
+        timerEl.innerText="⏳ "+time;
+
+        if(time<=0){
+            skipQuestion(true);
+        }
+    },1000);
 }
 
 function check(ans){
-    if(answered || finished)return;
+    if(finished)return;
+    if(results[i]==="correct" || results[i]==="wrong")return;
 
-    answered=true;
-    clearInterval(timer);
+    clearQuizTimers();
 
     const q=quiz[i];
-    const correctText=q.o[q.c];
-    const options=document.querySelectorAll(".option");
-
-    options.forEach(o=>o.style.pointerEvents="none");
+    q.selectedAnswer=ans;
 
     if(ans===q.c){
-        score++;
+        results[i]="correct";
         playSound("ok");
         pop("+1 CORRECT ✔","#39794b");
-        options[ans].classList.add("correct");
     }else{
-        score--;
+        results[i]="wrong";
         playSound("no");
-        pop("-1 WRONG ✖","#b74737");
-        options[ans].classList.add("wrong");
-        options[q.c].classList.add("correct");
+        pop("WRONG ✖","#b74737");
     }
 
-    scoreEl.innerText=score;
-    answerBox.innerText="✓ Correct Answer: "+correctText;
+    const options=document.querySelectorAll(".option");
 
-    setTimeout(()=>{
-        i++;
-        load();
+    options.forEach((option,index)=>{
+        option.style.pointerEvents="none";
+
+        if(index===q.c){
+            option.classList.add("correct");
+        }
+
+        if(ans!==q.c && index===ans){
+            option.classList.add("wrong");
+        }
+    });
+
+    answerBox.innerText="✓ Correct Answer: "+q.o[q.c];
+
+    updateScore();
+    refreshPreview();
+
+    advanceTimer=setTimeout(()=>{
+        goNextUnanswered();
     },1500);
 }
 
-function next(){
-    if(answered || finished)return;
+function skipQuestion(timeUp=false){
+    if(finished)return;
 
-    answered=true;
-    clearInterval(timer);
+    clearQuizTimers();
 
     const q=quiz[i];
+
+    if(results[i]==="correct" || results[i]==="wrong"){
+        goNextUnanswered();
+        return;
+    }
+
+    results[i]="skipped";
+
     const options=document.querySelectorAll(".option");
 
-    options.forEach(o=>o.style.pointerEvents="none");
+    options.forEach((option,index)=>{
+        option.style.pointerEvents="none";
 
-    options[q.c].classList.add("correct");
-    answerBox.innerText="Time up! Correct Answer: "+q.o[q.c];
+        if(index===q.c){
+            option.classList.add("correct");
+        }
+    });
 
-    pop("TIME UP!","#9b6c2c");
+    answerBox.innerText=(timeUp?"Time up! ":"Question skipped. ")+"Correct Answer: "+q.o[q.c];
 
-    setTimeout(()=>{
-        i++;
-        load();
+    if(timeUp){
+        pop("TIME UP!","#9b6c2c");
+    }
+
+    refreshPreview();
+
+    advanceTimer=setTimeout(()=>{
+        goNextUnanswered();
     },1200);
+}
+
+function goNextUnanswered(){
+    clearQuizTimers();
+
+    const nextIndex=results.findIndex(result=>result===null);
+
+    if(nextIndex===-1){
+        finishQuiz();
+        return;
+    }
+
+    i=nextIndex;
+    load();
 }
 
 function togglePreview(){
@@ -602,18 +727,50 @@ function togglePreview(){
         return;
     }
 
+    refreshPreview();
     previewBox.style.display="block";
+}
+
+function refreshPreview(){
     previewBox.innerHTML="";
 
     quiz.forEach((q,idx)=>{
         const d=document.createElement("div");
         d.className="previewItem";
-        d.innerText=(idx+1)+". "+q.q;
+
+        const status=results[idx];
+
+        if(status==="correct"){
+            d.classList.add("done");
+        }else if(status==="wrong"){
+            d.classList.add("incorrect");
+        }else if(status==="skipped"){
+            d.classList.add("skipped");
+        }
+
+        let label="";
+
+        if(status==="correct")label=" ✓";
+        if(status==="wrong")label=" ✕";
+        if(status==="skipped")label=" —";
+
+        d.innerText=(idx+1)+". "+q.q+label;
 
         d.onclick=()=>{
-            clearInterval(timer);
+            if(finished)return;
+
+            clearQuizTimers();
+
+            /* Mark current unanswered question as skipped
+               only when moving to a different question. */
+            if(i!==idx && results[i]===null){
+                results[i]="skipped";
+            }
+
             i=idx;
             previewBox.style.display="none";
+
+            updateScore();
             load();
         };
 
@@ -622,14 +779,21 @@ function togglePreview(){
 }
 
 function finishQuiz(){
+    if(finished)return;
+
     finished=true;
-    clearInterval(timer);
+    clearQuizTimers();
 
     const total=quiz.length;
-    const percentage=Math.max(0,Math.round((score/total)*100));
+    const correct=results.filter(result=>result==="correct").length;
+    const wrong=results.filter(result=>result==="wrong").length;
+    const skipped=results.filter(result=>result==="skipped" || result===null).length;
+
+    const percentage=Math.round((correct/total)*100);
 
     document.querySelector(".box").innerHTML=`
         <div style="text-align:center;padding:25px 5px">
+
             <div style="font-size:62px;margin-bottom:15px">🎖️</div>
 
             <div style="color:#477d91;font-size:11px;font-weight:900;letter-spacing:3px;margin-bottom:15px">
@@ -645,13 +809,46 @@ function finishQuiz(){
             </p>
 
             <div style="margin:28px auto;max-width:300px;padding:25px;background:#172d3b;color:white;border-radius:12px">
-                <div style="font-size:12px;color:#b9d9df">YOUR FINAL SCORE</div>
-                <div style="font-family:'Barlow Condensed',sans-serif;font-size:55px;font-weight:900;margin:8px 0">${score}</div>
-                <div style="font-size:13px;color:#edc780">${percentage}% SCORE</div>
+
+                <div style="font-size:12px;color:#b9d9df">
+                    YOUR FINAL SCORE
+                </div>
+
+                <div style="font-family:'Barlow Condensed',sans-serif;font-size:55px;font-weight:900;margin:8px 0">
+                    ${correct}/${total}
+                </div>
+
+                <div style="font-size:13px;color:#edc780">
+                    ${percentage}% SCORE
+                </div>
+
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:9px;max-width:420px;margin:20px auto">
+
+                <div style="padding:13px 5px;background:#dcece0;border-radius:7px;color:#21603a">
+                    <div style="font-size:22px;font-weight:900">${correct}</div>
+                    <div style="font-size:11px;font-weight:800">CORRECT</div>
+                </div>
+
+                <div style="padding:13px 5px;background:#f4e0dd;border-radius:7px;color:#a32e26">
+                    <div style="font-size:22px;font-weight:900">${wrong}</div>
+                    <div style="font-size:11px;font-weight:800">WRONG</div>
+                </div>
+
+                <div style="padding:13px 5px;background:#f3ead9;border-radius:7px;color:#9b6c2c">
+                    <div style="font-size:22px;font-weight:900">${skipped}</div>
+                    <div style="font-size:11px;font-weight:800">SKIPPED</div>
+                </div>
+
             </div>
 
             <p style="color:#758087;font-size:12px">
                 Total questions: ${total}
+            </p>
+
+            <p style="color:#758087;font-size:12px;margin-top:7px">
+                Marking: +1 for correct answer, 0 for wrong or skipped answer.
             </p>
 
             <button onclick="location.reload()">↻ RETAKE TEST</button>
@@ -661,10 +858,23 @@ function finishQuiz(){
             <a href="army.html" style="display:inline-block;margin-top:20px;color:#172d3b;font-size:13px;font-weight:800;text-decoration:none">
                 ← BACK TO ARMY QUIZ
             </a>
+
         </div>
     `;
 }
 
+/* Close preview when clicking outside it */
+document.addEventListener("click",function(event){
+    if(
+        previewBox.style.display==="block" &&
+        !previewBox.contains(event.target) &&
+        !event.target.closest("button")
+    ){
+        previewBox.style.display="none";
+    }
+});
+
+/* Start quiz */
 load();
 </script>
 
