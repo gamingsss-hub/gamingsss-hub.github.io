@@ -5,19 +5,82 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#08050c">
+<meta name="color-scheme" content="dark">
 
-<title>Country Capital Quiz 2026 | 50 Countries & Capitals – Toolora AI</title>
-<meta name="description" content="Test your geography knowledge with the Country Capital Quiz. Learn capitals of 50 countries with random questions, difficulty levels, timer and score tracking.">
+<title>Country Capitals Quiz 2026 – 50 Countries & Capitals | Toolora AI</title>
+<meta name="description" content="Play a free country capitals quiz online! Test your geography knowledge with 50 countries, 15 random questions, four difficulty levels, hints and score tracking.">
 <meta name="keywords" content="Country Capital Quiz, Countries and Capitals, World Capitals Quiz, Geography Quiz Online, Capital City Test, Toolora AI">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://gamingsss-hub.github.io/country-capital.html">
+<link rel="canonical" href="https://gamingsss-hub.github.io/country-capitals.html">
 
-<meta property="og:title" content="Country Capital Quiz – Toolora AI">
-<meta property="og:description" content="Can you identify the capitals of 50 countries? Play the free geography challenge.">
+<meta property="og:title" content="Country Capitals Quiz 2026 | Toolora AI">
+<meta property="og:description" content="Test your knowledge of 50 world capitals with 15 random questions, four difficulty levels and a timed geography challenge.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://gamingsss-hub.github.io/country-capital.html">
+<meta property="og:url" content="https://gamingsss-hub.github.io/country-capitals.html">
+<meta property="og:site_name" content="Toolora AI">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Country Capitals Quiz 2026 | Toolora AI">
+<meta name="twitter:description" content="Play a free geography quiz with 50 countries and four difficulty levels.">
 
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9899839569140080" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebPage",
+  "name":"Country Capitals Quiz 2026",
+  "url":"https://gamingsss-hub.github.io/country-capitals.html",
+  "description":"Free online country capitals quiz with 50 countries, random questions and four difficulty levels.",
+  "isPartOf":{
+    "@type":"WebSite",
+    "name":"Toolora AI",
+    "url":"https://gamingsss-hub.github.io/"
+  },
+  "inLanguage":"en"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {
+      "@type":"Question",
+      "name":"What is the Country Capitals Quiz?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"The Country Capitals Quiz is a free online geography game where players identify the capital cities of countries using multiple-choice questions."
+      }
+    },
+    {
+      "@type":"Question",
+      "name":"How many questions are in each quiz round?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"Each quiz round contains 15 randomly selected questions from a collection of 50 countries."
+      }
+    },
+    {
+      "@type":"Question",
+      "name":"What difficulty levels are available?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"The quiz offers Easy, Medium, Hard and Expert difficulty levels, each with a different timer and scoring system."
+      }
+    },
+    {
+      "@type":"Question",
+      "name":"Can I play the Country Capitals Quiz for free?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"Yes. The Country Capitals Quiz on Toolora AI is free to play online."
+      }
+    }
+  ]
+}
+</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,17 +115,15 @@ body{
     linear-gradient(145deg,#08050c,#100817 55%,#08050c);
 }
 
-button,select{
-  font:inherit;
-}
+button,select{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}
 
-button{
-  cursor:pointer;
-}
-
-button:disabled{
-  opacity:.4;
-  cursor:not-allowed;
+button:focus-visible,
+select:focus-visible,
+a:focus-visible{
+  outline:2px solid var(--cyan);
+  outline-offset:4px;
 }
 
 .topbar{
@@ -81,9 +142,7 @@ button:disabled{
   font-weight:900;
 }
 
-.logo span{
-  color:var(--red);
-}
+.logo span{color:var(--red)}
 
 .back{
   color:#c9b9d5;
@@ -91,9 +150,7 @@ button:disabled{
   font-size:13px;
 }
 
-.back:hover{
-  color:white;
-}
+.back:hover{color:white}
 
 .container{
   width:min(1000px,94%);
@@ -219,13 +276,8 @@ button:disabled{
   transition:width .3s;
 }
 
-.screen{
-  display:none;
-}
-
-.screen.active{
-  display:block;
-}
+.screen{display:none}
+.screen.active{display:block}
 
 .start-screen{
   text-align:center;
@@ -269,9 +321,7 @@ select{
   outline:none;
 }
 
-select option{
-  background:#170f20;
-}
+select option{background:#170f20}
 
 .primary{
   border:0;
@@ -316,6 +366,52 @@ select option{
   color:white;
   font-size:16px;
   margin-bottom:4px;
+}
+
+.scoring-note{
+  max-width:600px;
+  margin:20px auto 0;
+  padding:13px;
+  border-radius:12px;
+  background:rgba(0,229,255,.045);
+  border:1px solid rgba(0,229,255,.12);
+  color:#b8cbd0;
+  font-size:11px;
+  line-height:1.8;
+}
+
+.sound-control{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  margin:0 0 18px;
+}
+
+.sound-toggle{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:10px 17px;
+  border-radius:30px;
+  border:1px solid rgba(0,229,255,.25);
+  background:rgba(0,229,255,.07);
+  color:#baf7ff;
+  font-size:12px;
+  font-weight:700;
+  transition:.2s;
+}
+
+.sound-toggle:hover{
+  background:rgba(0,229,255,.14);
+  border-color:var(--cyan);
+}
+
+.sound-toggle.muted{
+  border-color:rgba(255,255,255,.15);
+  background:rgba(255,255,255,.04);
+  color:var(--muted);
 }
 
 .game-top{
@@ -466,9 +562,7 @@ select option{
   background:rgba(0,229,255,.08);
 }
 
-.lifeline:disabled{
-  text-decoration:line-through;
-}
+.lifeline:disabled{text-decoration:line-through}
 
 .bottom-actions{
   display:flex;
@@ -568,34 +662,41 @@ select option{
 }
 
 .review-row{
-  padding:10px 0;
+  padding:11px 0;
   border-bottom:1px solid var(--border);
   font-size:12px;
-  line-height:1.7;
+  line-height:1.8;
   color:#d4c8dd;
 }
 
-.review-row:last-child{
-  border-bottom:0;
+.review-row:last-child{border-bottom:0}
+
+.review-row .selected-answer{
+  display:block;
+  color:#ffb4c1;
 }
 
-.review-row span{
+.review-row .correct-answer{
   display:block;
   color:var(--green);
 }
 
-.content{
-  margin-top:35px;
+.review-row .review-status{
+  display:inline-block;
+  margin-top:4px;
+  font-size:10px;
+  font-weight:700;
+  color:#c49aff;
 }
+
+.content{margin-top:35px}
 
 .content h2,.content h3{
   font-family:'Outfit',sans-serif;
   margin-bottom:10px;
 }
 
-.content h2{
-  font-size:23px;
-}
+.content h2{font-size:23px}
 
 .content h3{
   font-size:18px;
@@ -613,6 +714,20 @@ select option{
   text-decoration:none;
 }
 
+.content a:hover{color:var(--cyan)}
+
+.faq-item{
+  padding:15px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.faq-item h3{
+  margin:0 0 7px;
+  font-size:15px;
+}
+
+.faq-item p{margin:0}
+
 .footer{
   text-align:center;
   color:#766b80;
@@ -621,52 +736,17 @@ select option{
 }
 
 @media(max-width:650px){
-  .topbar{
-    padding:14px 5%;
-  }
-
-  .logo{
-    font-size:19px;
-  }
-
-  .container{
-    margin-top:23px;
-  }
-
-  .game{
-    padding:14px;
-    border-radius:20px;
-  }
-
-  .stats{
-    grid-template-columns:repeat(2,1fr);
-    gap:8px;
-  }
-
-  .stat strong{
-    font-size:20px;
-  }
-
-  .options{
-    grid-template-columns:1fr;
-    gap:8px;
-  }
-
-  .option{
-    min-height:53px;
-  }
-
-  .level-cards{
-    grid-template-columns:repeat(2,1fr);
-  }
-
-  .result-grid{
-    grid-template-columns:repeat(2,1fr);
-  }
-
-  .question-card{
-    padding:22px 13px;
-  }
+  .topbar{padding:14px 5%}
+  .logo{font-size:19px}
+  .container{margin-top:23px}
+  .game{padding:14px;border-radius:20px}
+  .stats{grid-template-columns:repeat(2,1fr);gap:8px}
+  .stat strong{font-size:20px}
+  .options{grid-template-columns:1fr;gap:8px}
+  .option{min-height:53px}
+  .level-cards{grid-template-columns:repeat(2,1fr)}
+  .result-grid{grid-template-columns:repeat(2,1fr)}
+  .question-card{padding:22px 13px}
 }
 </style>
 </head>
@@ -682,31 +762,35 @@ select option{
 
 <section class="hero">
   <div class="tag">✦ THE CAPITAL CITY CHALLENGE ✦</div>
-  <h1>COUNTRY <span>& CAPITAL QUIZ</span></h1>
+  <h1>COUNTRY <span>&amp; CAPITAL QUIZ</span></h1>
   <p>
     How well do you know the world's capital cities?
-    Identify capitals from 50 countries, beat the timer and become a geography master.
+    Identify capitals from 50 countries, beat the timer and improve your geography knowledge.
   </p>
 </section>
 
 <section class="game">
+
+  <div class="sound-control">
+    <button class="sound-toggle" id="soundBtn" type="button" aria-pressed="true">
+      <span id="soundIcon">🔊</span>
+      <span id="soundLabel">SOUND ON</span>
+    </button>
+  </div>
 
   <div class="stats">
     <div class="stat">
       <small>Score</small>
       <strong id="score">0</strong>
     </div>
-
     <div class="stat">
       <small>Time Left</small>
       <strong id="timer">20s</strong>
     </div>
-
     <div class="stat">
       <small>Streak 🔥</small>
       <strong id="streak">0</strong>
     </div>
-
     <div class="stat">
       <small>Question</small>
       <strong id="number">0/15</strong>
@@ -722,11 +806,9 @@ select option{
     <div class="fill" id="fill"></div>
   </div>
 
-  <!-- START SCREEN -->
   <div class="screen start-screen active" id="startScreen">
 
     <div class="big-icon">🌍</div>
-
     <h2>Can You Name Every Capital?</h2>
 
     <p>
@@ -750,27 +832,23 @@ select option{
     </button>
 
     <div class="level-cards">
-      <div class="level-card">
-        <b>🟢 Easy</b>
-        Famous capitals
-      </div>
-      <div class="level-card">
-        <b>🟡 Medium</b>
-        Global capitals
-      </div>
-      <div class="level-card">
-        <b>🔴 Hard</b>
-        Tricky capitals
-      </div>
-      <div class="level-card">
-        <b>🟣 Expert</b>
-        Advanced capitals
-      </div>
+      <div class="level-card"><b>🟢 Easy</b>Famous capitals</div>
+      <div class="level-card"><b>🟡 Medium</b>Global capitals</div>
+      <div class="level-card"><b>🔴 Hard</b>Tricky capitals</div>
+      <div class="level-card"><b>🟣 Expert</b>Advanced capitals</div>
+    </div>
+
+    <div class="scoring-note">
+      <strong>SCORING SYSTEM</strong><br>
+      Correct answer: 10 / 20 / 30 / 40 points depending on difficulty.<br>
+      Speed bonus: extra points for answering quickly.<br>
+      Streak bonus: +10 points after building a streak of 2.<br>
+      Hint: -5 points · 50:50: -5 points · Skip: -3 points.<br>
+      Incorrect answer: difficulty-based penalty.
     </div>
 
   </div>
 
-  <!-- QUIZ SCREEN -->
   <div class="screen" id="quizScreen">
 
     <div class="game-top">
@@ -804,7 +882,6 @@ select option{
 
   </div>
 
-  <!-- RESULT SCREEN -->
   <div class="screen result-screen" id="resultScreen">
 
     <div class="result-icon" id="resultIcon">🏆</div>
@@ -812,37 +889,12 @@ select option{
     <p id="resultDescription"></p>
 
     <div class="result-grid">
-
-      <div class="result-card">
-        <strong id="finalScore">0</strong>
-        <span>FINAL SCORE</span>
-      </div>
-
-      <div class="result-card">
-        <strong id="correctCount">0/15</strong>
-        <span>CORRECT ANSWERS</span>
-      </div>
-
-      <div class="result-card">
-        <strong id="accuracy">0%</strong>
-        <span>ACCURACY</span>
-      </div>
-
-      <div class="result-card">
-        <strong id="bestStreak">0</strong>
-        <span>BEST STREAK</span>
-      </div>
-
-      <div class="result-card">
-        <strong id="wrongCount">0</strong>
-        <span>WRONG / SKIPPED</span>
-      </div>
-
-      <div class="result-card">
-        <strong id="rating">-</strong>
-        <span>YOUR RATING</span>
-      </div>
-
+      <div class="result-card"><strong id="finalScore">0</strong><span>FINAL SCORE</span></div>
+      <div class="result-card"><strong id="correctCount">0/15</strong><span>CORRECT ANSWERS</span></div>
+      <div class="result-card"><strong id="accuracy">0%</strong><span>ACCURACY</span></div>
+      <div class="result-card"><strong id="bestStreak">0</strong><span>BEST STREAK</span></div>
+      <div class="result-card"><strong id="wrongCount">0</strong><span>WRONG / SKIPPED</span></div>
+      <div class="result-card"><strong id="rating">-</strong><span>YOUR RATING</span></div>
     </div>
 
     <div class="review">
@@ -861,16 +913,17 @@ select option{
 
 <section class="content">
 
-  <h2>About Country & Capital Quiz</h2>
+  <h2>About Country &amp; Capital Quiz</h2>
 
   <p>
     The Country Capital Quiz is a free geography game that tests your
     knowledge of countries and their capital cities. Explore capitals
     from Asia, Europe, Africa, North America, South America and Oceania.
-    Each round contains 15 randomly selected questions.
+    Each round contains 15 randomly selected questions from a collection
+    of 50 countries.
   </p>
 
-  <h3>How to Play</h3>
+  <h3>How to Play the Country Capitals Quiz</h3>
 
   <p>
     Select a difficulty level and start the quiz. You will see a country
@@ -879,13 +932,54 @@ select option{
     lifelines can help you when you get stuck.
   </p>
 
-  <h3>Difficulty Levels</h3>
+  <h3>Country Capitals Quiz Difficulty Levels</h3>
 
   <p>
     Easy introduces well-known capitals. Medium covers a wider range
     of countries. Hard and Expert include less familiar capital cities
-    and shorter response times.
+    and shorter response times. Each level has its own scoring rules.
   </p>
+
+  <h3>Scoring and Points</h3>
+
+  <p>
+    Correct answers earn 10 points in Easy, 20 in Medium, 30 in Hard
+    and 40 in Expert mode. Fast answers can earn a speed bonus, and
+    consecutive correct answers can earn a streak bonus. Incorrect
+    answers and lifeline use can reduce your score.
+  </p>
+
+  <h2 style="margin-top:28px;">Frequently Asked Questions</h2>
+
+  <div class="faq-item">
+    <h3>1. What is the Country Capitals Quiz?</h3>
+    <p>It is a free online geography game where you identify the capital cities of different countries using multiple-choice questions.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>2. How many countries are included?</h3>
+    <p>The quiz currently includes 50 countries. Each round selects 15 random questions from the available country list.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>3. How many questions are in one round?</h3>
+    <p>Every round contains 15 questions. The countries are randomly selected when you start a new round.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>4. Which difficulty levels are available?</h3>
+    <p>You can choose Easy, Medium, Hard or Expert. Each level has a different time limit and base score.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>5. Can I use hints during the quiz?</h3>
+    <p>Yes. You can use a hint, a 50:50 option or skip a question. Each lifeline has a score penalty.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>6. Is this geography quiz free?</h3>
+    <p>Yes. You can play the Country Capitals Quiz online for free on Toolora AI.</p>
+  </div>
 
   <h3>Explore More Games</h3>
 
@@ -906,14 +1000,11 @@ select option{
 </footer>
 
 <script>
+"use strict";
 
-/*
-  Country data:
-  [country, capital, flag, hint]
-*/
+/* COUNTRY DATA: country, capital, flag, hint */
 
 const countries = [
-
 ["India","New Delhi","🇮🇳","It is located in northern India."],
 ["Australia","Canberra","🇦🇺","It is not Sydney or Melbourne."],
 ["Japan","Tokyo","🇯🇵","It is one of the world's largest metropolitan areas."],
@@ -985,13 +1076,160 @@ let correctCount = 0;
 let wrongCount = 0;
 let timeLeft = 20;
 let timerInterval = null;
+let advanceTimeout = null;
 let locked = false;
 let hintUsed = false;
 let fiftyUsed = false;
 let completed = false;
 let reviewData = [];
 
+/* SOUND SYSTEM */
+
+let soundEnabled = true;
+let audioContext = null;
+let lastCountdownSound = -1;
+
+function initAudio(){
+
+  if(!soundEnabled) return false;
+
+  try{
+    const AudioContextClass =
+      window.AudioContext || window.webkitAudioContext;
+
+    if(!AudioContextClass) return false;
+
+    if(!audioContext){
+      audioContext = new AudioContextClass();
+    }
+
+    if(audioContext.state === "suspended"){
+      audioContext.resume();
+    }
+
+    return true;
+
+  }catch(error){
+    return false;
+  }
+}
+
+function playNotes(notes){
+
+  if(!soundEnabled) return;
+
+  if(!initAudio()) return;
+
+  const now = audioContext.currentTime;
+
+  notes.forEach(note=>{
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = note.type || "sine";
+    oscillator.frequency.setValueAtTime(note.frequency,now+note.delay);
+
+    gain.gain.setValueAtTime(0.0001,now+note.delay);
+    gain.gain.exponentialRampToValueAtTime(
+      note.volume || 0.12,
+      now+note.delay+0.015
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+      0.0001,
+      now+note.delay+note.duration
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start(now+note.delay);
+    oscillator.stop(now+note.delay+note.duration+0.02);
+
+  });
+}
+
+function playSound(type){
+
+  if(!soundEnabled) return;
+
+  const sounds = {
+
+    click:[
+      {frequency:650,delay:0,duration:.07,volume:.045}
+    ],
+
+    correct:[
+      {frequency:660,delay:0,duration:.12},
+      {frequency:880,delay:.11,duration:.16},
+      {frequency:1100,delay:.23,duration:.2}
+    ],
+
+    wrong:[
+      {frequency:300,delay:0,duration:.15},
+      {frequency:210,delay:.14,duration:.23}
+    ],
+
+    countdown:[
+      {frequency:740,delay:0,duration:.1,volume:.07}
+    ],
+
+    timeout:[
+      {frequency:440,delay:0,duration:.15},
+      {frequency:330,delay:.15,duration:.18},
+      {frequency:220,delay:.3,duration:.25}
+    ],
+
+    skip:[
+      {frequency:500,delay:0,duration:.08},
+      {frequency:380,delay:.08,duration:.12}
+    ],
+
+    hint:[
+      {frequency:600,delay:0,duration:.1},
+      {frequency:800,delay:.1,duration:.14}
+    ],
+
+    victory:[
+      {frequency:523,delay:0,duration:.17},
+      {frequency:659,delay:.16,duration:.17},
+      {frequency:784,delay:.32,duration:.17},
+      {frequency:1047,delay:.48,duration:.35}
+    ]
+
+  };
+
+  if(sounds[type]){
+    playNotes(sounds[type]);
+  }
+}
+
+function updateSoundButton(){
+
+  const button = $("soundBtn");
+
+  button.classList.toggle("muted",!soundEnabled);
+  button.setAttribute("aria-pressed",String(soundEnabled));
+
+  $("soundIcon").textContent = soundEnabled ? "🔊" : "🔇";
+  $("soundLabel").textContent = soundEnabled ? "SOUND ON" : "SOUND OFF";
+}
+
+function toggleSound(){
+
+  soundEnabled = !soundEnabled;
+
+  if(soundEnabled){
+    initAudio();
+    playSound("click");
+  }
+
+  updateSoundButton();
+}
+
 function shuffle(array){
+
   const copy = [...array];
 
   for(let i=copy.length-1;i>0;i--){
@@ -1002,7 +1240,27 @@ function shuffle(array){
   return copy;
 }
 
+function clearGameTimers(){
+
+  clearInterval(timerInterval);
+  clearTimeout(advanceTimeout);
+
+  timerInterval = null;
+  advanceTimeout = null;
+}
+
+function scheduleNextQuestion(delay){
+
+  clearTimeout(advanceTimeout);
+
+  advanceTimeout = setTimeout(()=>{
+    advanceTimeout = null;
+    nextQuestion();
+  },delay);
+}
+
 function showScreen(id){
+
   document.querySelectorAll(".screen").forEach(screen=>{
     screen.classList.remove("active");
   });
@@ -1012,11 +1270,10 @@ function showScreen(id){
 
 function startGame(){
 
-  clearInterval(timerInterval);
+  clearGameTimers();
+  initAudio();
 
   mode = $("mode").value;
-
-  const config = settings[mode];
 
   questions = shuffle(countries).slice(0,15).map(country=>{
 
@@ -1047,6 +1304,7 @@ function startGame(){
   locked = false;
   completed = false;
   reviewData = [];
+  lastCountdownSound = -1;
 
   $("fill").style.width = "0%";
   $("progressText").textContent = "0 / 15 Completed";
@@ -1058,22 +1316,27 @@ function startGame(){
 }
 
 function updateStats(){
+
   $("score").textContent = score;
   $("streak").textContent = streak;
   $("number").textContent = Math.min(current+1,15)+"/15";
 }
 
 function updateProgress(){
+
   $("fill").style.width = (current/15*100)+"%";
   $("progressText").textContent = current+" / 15 Completed";
 }
 
 function setFeedback(message,type){
+
   $("feedback").textContent = message;
   $("feedback").className = "feedback "+type;
 }
 
 function loadQuestion(){
+
+  clearInterval(timerInterval);
 
   if(current >= questions.length){
     finishGame();
@@ -1083,6 +1346,7 @@ function loadQuestion(){
   locked = false;
   hintUsed = false;
   fiftyUsed = false;
+  lastCountdownSound = -1;
 
   const config = settings[mode];
   const q = questions[current];
@@ -1104,6 +1368,7 @@ function loadQuestion(){
     button.textContent = String.fromCharCode(65+index)+". "+option;
 
     button.addEventListener("click",()=>{
+      playSound("click");
       checkAnswer(option,button);
     });
 
@@ -1123,12 +1388,14 @@ function loadQuestion(){
 }
 
 function updateTimerDisplay(){
+
   const config = settings[mode];
 
   $("timer").textContent = timeLeft+"s";
   $("timerFill").style.width = (timeLeft/config.time*100)+"%";
 
-  $("timer").style.color = timeLeft <= 5 ? "#ff3155" : "#ff7188";
+  $("timer").style.color =
+    timeLeft <= 5 ? "#ff3155" : "#ff7188";
 }
 
 function startTimer(){
@@ -1142,8 +1409,18 @@ function startTimer(){
     timeLeft--;
     updateTimerDisplay();
 
+    if(timeLeft <= 5 && timeLeft > 0 &&
+       lastCountdownSound !== timeLeft){
+
+      lastCountdownSound = timeLeft;
+      playSound("countdown");
+    }
+
     if(timeLeft <= 0){
+
       clearInterval(timerInterval);
+      timerInterval = null;
+
       handleTimeout();
     }
 
@@ -1165,7 +1442,6 @@ function revealCorrect(){
     }
 
   });
-
 }
 
 function checkAnswer(selected,button){
@@ -1174,6 +1450,7 @@ function checkAnswer(selected,button){
 
   locked = true;
   clearInterval(timerInterval);
+  timerInterval = null;
 
   const q = questions[current];
   const config = settings[mode];
@@ -1196,11 +1473,12 @@ function checkAnswer(selected,button){
 
     reviewData.push({
       country:q.country,
+      selected:selected,
       answer:q.answer,
       result:"Correct"
     });
 
-    playTone(760,.13);
+    playSound("correct");
 
   }else{
 
@@ -1214,17 +1492,16 @@ function checkAnswer(selected,button){
 
     reviewData.push({
       country:q.country,
+      selected:selected,
       answer:q.answer,
       result:"Incorrect"
     });
 
-    playTone(190,.2);
-
+    playSound("wrong");
   }
 
   updateStats();
-
-  setTimeout(nextQuestion,1300);
+  scheduleNextQuestion(1300);
 }
 
 function handleTimeout(){
@@ -1243,13 +1520,15 @@ function handleTimeout(){
 
   reviewData.push({
     country:q.country,
+    selected:"Not answered",
     answer:q.answer,
     result:"Time up"
   });
 
+  playSound("timeout");
   updateStats();
 
-  setTimeout(nextQuestion,1400);
+  scheduleNextQuestion(1400);
 }
 
 function nextQuestion(){
@@ -1272,7 +1551,7 @@ function nextQuestion(){
 
 function useHint(){
 
-  if(locked || hintUsed) return;
+  if(locked || completed || hintUsed) return;
 
   hintUsed = true;
   score = Math.max(0,score-5);
@@ -1281,12 +1560,13 @@ function useHint(){
 
   setFeedback("💡 "+questions[current].hint+" (-5 points)","info");
 
+  playSound("hint");
   updateStats();
 }
 
 function useFifty(){
 
-  if(locked || fiftyUsed) return;
+  if(locked || completed || fiftyUsed) return;
 
   fiftyUsed = true;
   score = Math.max(0,score-5);
@@ -1297,7 +1577,8 @@ function useFifty(){
 
     const value = button.textContent.replace(/^[A-D]\.\s/,"");
 
-    return value !== q.answer && !button.classList.contains("eliminated");
+    return value !== q.answer &&
+      !button.classList.contains("eliminated");
 
   });
 
@@ -1310,6 +1591,7 @@ function useFifty(){
 
   setFeedback("⚡ Two incorrect options removed! (-5 points)","info");
 
+  playSound("click");
   updateStats();
 }
 
@@ -1319,6 +1601,7 @@ function skipQuestion(){
 
   locked = true;
   clearInterval(timerInterval);
+  timerInterval = null;
 
   score = Math.max(0,score-3);
   wrongCount++;
@@ -1332,21 +1615,25 @@ function skipQuestion(){
 
   reviewData.push({
     country:q.country,
+    selected:"Skipped",
     answer:q.answer,
     result:"Skipped"
   });
 
+  playSound("skip");
   updateStats();
 
-  setTimeout(nextQuestion,1300);
+  scheduleNextQuestion(1300);
 }
 
 function finishGame(){
 
-  clearInterval(timerInterval);
-  completed = true;
+  clearGameTimers();
 
-  const accuracy = Math.round((correctCount/15)*100);
+  completed = true;
+  locked = true;
+
+  const accuracy = Math.round((correctCount/questions.length)*100);
 
   let rating = "Beginner";
   let icon = "🙂";
@@ -1391,80 +1678,86 @@ function finishGame(){
     const question = document.createElement("div");
     question.textContent = (index+1)+". "+item.country;
 
+    const selected = document.createElement("span");
+    selected.className = "selected-answer";
+    selected.textContent = "Your answer: "+item.selected;
+
     const answer = document.createElement("span");
-    answer.textContent = "Capital: "+item.answer+" · "+item.result;
+    answer.className = "correct-answer";
+    answer.textContent = "Correct capital: "+item.answer;
 
-    row.append(question,answer);
+    const status = document.createElement("div");
+    status.className = "review-status";
+    status.textContent = item.result.toUpperCase();
+
+    row.append(question,selected,answer,status);
     list.appendChild(row);
-
   });
 
   $("progressText").textContent = "15 / 15 Completed";
   $("fill").style.width = "100%";
 
   showScreen("resultScreen");
+
+  playSound("victory");
 }
 
 function quitGame(){
 
   if(completed) return;
 
-  const confirmQuit = confirm("End this quiz now? Your current round will not be saved.");
+  const confirmQuit = confirm(
+    "End this quiz now? Your current round will not be saved."
+  );
 
   if(!confirmQuit) return;
 
-  clearInterval(timerInterval);
+  clearGameTimers();
   backToStart();
 }
 
 function backToStart(){
 
-  clearInterval(timerInterval);
+  clearGameTimers();
+
   completed = false;
+  locked = false;
 
   $("fill").style.width = "0%";
   $("progressText").textContent = "Ready to play";
+  $("timer").textContent = settings[$("mode").value].time+"s";
+  $("number").textContent = "0/15";
+  $("score").textContent = "0";
+  $("streak").textContent = "0";
 
   showScreen("startScreen");
 }
 
-function playTone(frequency,duration){
+/* EVENT LISTENERS */
 
-  try{
+$("soundBtn").addEventListener("click",toggleSound);
 
-    const AudioContext = window.AudioContext || window.webkitAudioContext;
+$("startBtn").addEventListener("click",()=>{
+  playSound("click");
+  startGame();
+});
 
-    if(!AudioContext) return;
-
-    const context = new AudioContext();
-    const oscillator = context.createOscillator();
-    const gain = context.createGain();
-
-    oscillator.connect(gain);
-    gain.connect(context.destination);
-
-    oscillator.frequency.value = frequency;
-    oscillator.type = "sine";
-
-    gain.gain.setValueAtTime(.07,context.currentTime);
-    gain.gain.exponentialRampToValueAtTime(.001,context.currentTime+duration);
-
-    oscillator.start();
-    oscillator.stop(context.currentTime+duration);
-
-    oscillator.onended = ()=>context.close();
-
-  }catch(error){}
-
-}
-
-$("startBtn").addEventListener("click",startGame);
 $("hintBtn").addEventListener("click",useHint);
 $("fiftyBtn").addEventListener("click",useFifty);
 $("skipBtn").addEventListener("click",skipQuestion);
 $("quitBtn").addEventListener("click",quitGame);
-$("againBtn").addEventListener("click",startGame);
-$("changeModeBtn").addEventListener("click",backToStart);
+
+$("againBtn").addEventListener("click",()=>{
+  playSound("click");
+  startGame();
+});
+
+$("changeModeBtn").addEventListener("click",()=>{
+  playSound("click");
+  backToStart();
+});
+
+updateSoundButton();
 
 </script>
 
