@@ -6,18 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Reading Comprehension Quiz 2026 | Toolora AI</title>
-
-<meta name="description" content="Practice English reading comprehension with 25 passage-based questions, instant answers and a timed quiz on Toolora AI.">
-
+<meta name="description" content="Practice English reading comprehension with 25 passage-based questions, instant answers and a 30-second timer on Toolora AI.">
 <meta name="keywords" content="Reading Comprehension Quiz, English Reading Test, Passage Questions, English Practice, Toolora AI">
-
 <link rel="canonical" href="https://gamingsss-hub.github.io/reading.html">
-
 <meta name="theme-color" content="#090909">
-<meta property="og:title" content="Reading Comprehension Quiz | Toolora AI">
-<meta property="og:description" content="Improve your English reading skills with passage-based practice questions.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://gamingsss-hub.github.io/reading.html">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,377 +19,348 @@
 
 <style>
 :root {
-  --bg: #090909;
-  --panel: #151515;
-  --panel2: #1d1d1d;
-  --red: #e50914;
-  --red-dark: #b20710;
-  --text: #ffffff;
-  --muted: #a5a5a5;
-  --green: #22c55e;
+  --bg:#090909;
+  --panel:#151515;
+  --panel2:#202020;
+  --red:#e50914;
+  --text:#fff;
+  --muted:#aaa;
+  --green:#22c55e;
 }
 
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
 }
 
 body {
-  min-height: 100vh;
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'Poppins', sans-serif;
-  padding: 20px;
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Poppins',sans-serif;
+  padding:20px;
 }
 
 .navbar {
-  max-width: 1100px;
-  margin: auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 0 25px;
+  max-width:1100px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 0 25px;
 }
 
 .logo {
-  font-size: 25px;
-  font-weight: 800;
-  color: white;
+  font-size:25px;
+  font-weight:800;
 }
 
-.logo span {
-  color: var(--red);
+.logo span,
+.heading h1 span {
+  color:var(--red);
 }
 
 .back {
-  color: white;
-  text-decoration: none;
-  font-size: 13px;
-  background: #202020;
-  padding: 10px 16px;
-  border-radius: 8px;
+  color:white;
+  text-decoration:none;
+  font-size:13px;
+  background:#252525;
+  padding:10px 15px;
+  border-radius:8px;
 }
 
 .back:hover {
-  background: var(--red);
+  background:var(--red);
 }
 
 .container {
-  max-width: 850px;
-  margin: 20px auto;
+  max-width:850px;
+  margin:20px auto;
 }
 
 .heading {
-  text-align: center;
-  margin-bottom: 25px;
+  text-align:center;
+  margin-bottom:25px;
 }
 
 .heading h1 {
-  font-size: clamp(25px, 5vw, 36px);
-  font-weight: 800;
-}
-
-.heading h1 span {
-  color: var(--red);
+  font-size:clamp(25px,5vw,36px);
+  font-weight:800;
 }
 
 .heading p {
-  color: var(--muted);
-  font-size: 13px;
-  margin-top: 7px;
+  color:var(--muted);
+  font-size:13px;
+  margin-top:7px;
 }
 
 .quiz-box {
-  background: var(--panel);
-  border: 1px solid #292929;
-  border-radius: 18px;
-  padding: 25px;
-  position: relative;
-  box-shadow: 0 15px 45px rgba(0,0,0,.35);
+  background:var(--panel);
+  border:1px solid #292929;
+  border-radius:18px;
+  padding:25px;
+  box-shadow:0 15px 45px rgba(0,0,0,.35);
 }
 
 .top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
 }
 
 .tag {
-  color: #ff5252;
-  font-size: 12px;
-  font-weight: 700;
-  background: rgba(229,9,20,.12);
-  padding: 8px 12px;
-  border-radius: 7px;
+  color:#ff5252;
+  font-size:12px;
+  font-weight:700;
+  background:#351517;
+  padding:8px 12px;
+  border-radius:7px;
 }
 
-.score, .timer {
-  background: var(--panel2);
-  padding: 8px 13px;
-  border-radius: 7px;
-  font-size: 13px;
-  font-weight: 600;
+.score,.timer {
+  background:var(--panel2);
+  padding:8px 13px;
+  border-radius:7px;
+  font-size:13px;
+  font-weight:600;
 }
 
 .timer {
-  color: #ff5252;
+  color:#ff5252;
+}
+
+.timer.urgent {
+  color:#fff;
+  background:#9f111a;
 }
 
 .progress-bg {
-  height: 6px;
-  background: #303030;
-  border-radius: 20px;
-  overflow: hidden;
-  margin-bottom: 22px;
+  height:6px;
+  background:#303030;
+  border-radius:20px;
+  overflow:hidden;
+  margin-bottom:22px;
 }
 
 .progress {
-  height: 100%;
-  width: 0%;
-  background: var(--red);
-  transition: width .3s;
+  height:100%;
+  width:0%;
+  background:var(--red);
+  transition:width .3s;
 }
 
 .question-info {
-  color: var(--muted);
-  font-size: 12px;
-  margin-bottom: 10px;
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:10px;
 }
 
 .passage-box {
-  background: #202020;
-  border-left: 4px solid var(--red);
-  padding: 17px;
-  border-radius: 8px;
-  margin-bottom: 22px;
+  background:#202020;
+  border-left:4px solid var(--red);
+  padding:17px;
+  border-radius:8px;
+  margin-bottom:22px;
 }
 
 .passage-box h3 {
-  font-size: 14px;
-  margin-bottom: 8px;
-  color: #ff5252;
+  font-size:14px;
+  margin-bottom:8px;
+  color:#ff5252;
 }
 
 .passage-box p {
-  font-size: 13px;
-  color: #dedede;
-  line-height: 1.8;
+  font-size:13px;
+  color:#dedede;
+  line-height:1.8;
 }
 
 .question {
-  font-size: 19px;
-  font-weight: 700;
-  line-height: 1.5;
-  margin-bottom: 20px;
+  font-size:19px;
+  line-height:1.5;
+  margin-bottom:20px;
 }
 
 .options {
-  display: grid;
-  gap: 11px;
+  display:grid;
+  gap:11px;
 }
 
 .option {
-  background: #202020;
-  border: 1px solid #333;
-  padding: 14px;
-  border-radius: 9px;
-  cursor: pointer;
-  font-size: 14px;
-  color: white;
-  text-align: left;
-  font-family: inherit;
-  transition: .2s;
-  width: 100%;
+  background:#202020;
+  border:1px solid #333;
+  padding:14px;
+  border-radius:9px;
+  cursor:pointer;
+  font-size:14px;
+  color:white;
+  text-align:left;
+  font-family:inherit;
+  transition:.2s;
+  width:100%;
 }
 
 .option:hover:not(:disabled) {
-  border-color: var(--red);
-  background: #2a1516;
-}
-
-.option:focus-visible,
-button:focus-visible,
-a:focus-visible {
-  outline: 2px solid white;
-  outline-offset: 3px;
+  border-color:var(--red);
+  background:#2a1516;
 }
 
 .option.correct {
-  background: #14532d;
-  border-color: var(--green);
+  background:#14532d;
+  border-color:var(--green);
 }
 
 .option.wrong {
-  background: #7f1d1d;
-  border-color: #ef4444;
+  background:#7f1d1d;
+  border-color:#ef4444;
 }
 
 .option:disabled {
-  cursor: not-allowed;
-  opacity: 1;
+  cursor:not-allowed;
+  opacity:1;
+}
+
+button:focus-visible,a:focus-visible {
+  outline:2px solid white;
+  outline-offset:3px;
 }
 
 .answer {
-  margin-top: 17px;
-  padding: 12px;
-  border-radius: 8px;
-  background: #172b20;
-  color: #86efac;
-  font-size: 13px;
-  display: none;
-  line-height: 1.6;
+  margin-top:17px;
+  padding:12px;
+  border-radius:8px;
+  background:#172b20;
+  color:#86efac;
+  font-size:13px;
+  display:none;
+  line-height:1.6;
 }
 
 .controls {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  margin-top: 22px;
-  flex-wrap: wrap;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-top:22px;
+  flex-wrap:wrap;
 }
 
 .btn {
-  border: none;
-  padding: 11px 17px;
-  border-radius: 8px;
-  font-family: inherit;
-  font-weight: 700;
-  font-size: 12px;
-  cursor: pointer;
-  background: var(--red);
-  color: white;
-  transition: .2s;
+  border:none;
+  padding:11px 17px;
+  border-radius:8px;
+  font-family:inherit;
+  font-weight:700;
+  font-size:12px;
+  cursor:pointer;
+  background:var(--red);
+  color:white;
+  transition:.2s;
 }
 
-.btn:hover {
-  background: var(--red-dark);
-  transform: translateY(-1px);
+.btn:hover:not(:disabled) {
+  background:#b20710;
+}
+
+.btn:disabled {
+  opacity:.45;
+  cursor:not-allowed;
 }
 
 .btn.secondary {
-  background: #303030;
-}
-
-.btn.secondary:hover {
-  background: #444;
+  background:#303030;
 }
 
 .preview {
-  display: none;
-  margin-top: 15px;
-  padding: 13px;
-  background: #101010;
-  border: 1px solid #333;
-  border-radius: 10px;
-  max-height: 260px;
-  overflow-y: auto;
+  display:none;
+  margin-top:15px;
+  padding:13px;
+  background:#101010;
+  border:1px solid #333;
+  border-radius:10px;
+  max-height:260px;
+  overflow-y:auto;
 }
 
 .preview-item {
-  padding: 10px;
-  margin-bottom: 7px;
-  background: #202020;
-  border-radius: 7px;
-  font-size: 12px;
-  cursor: pointer;
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
+  padding:10px;
+  margin-bottom:7px;
+  background:#202020;
+  border-radius:7px;
+  font-size:12px;
+  cursor:pointer;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
 }
 
 .preview-item:hover {
-  background: #351517;
+  background:#351517;
 }
 
 .preview-item.current {
-  border: 1px solid var(--red);
+  border:1px solid var(--red);
 }
 
 .preview-item.done {
-  color: #86efac;
+  color:#86efac;
 }
 
 .result {
-  display: none;
-  text-align: center;
-  padding: 30px 10px;
+  display:none;
+  text-align:center;
+  padding:30px 10px;
 }
 
 .result h2 {
-  font-size: 30px;
-  margin-bottom: 10px;
+  font-size:30px;
 }
 
 .result h2 span {
-  color: var(--red);
+  color:var(--red);
 }
 
 .result-score {
-  font-size: 48px;
-  font-weight: 800;
-  color: var(--red);
-  margin: 15px 0;
+  font-size:48px;
+  font-weight:800;
+  color:var(--red);
+  margin:15px 0;
 }
 
 .result p {
-  color: var(--muted);
-  font-size: 14px;
-  margin: 8px 0;
+  color:var(--muted);
+  font-size:14px;
+  margin:8px 0;
 }
 
 .result-actions {
-  margin-top: 20px;
+  margin-top:20px;
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
 }
 
 .footer {
-  text-align: center;
-  color: #777;
-  font-size: 11px;
-  margin: 30px 0 10px;
+  text-align:center;
+  color:#777;
+  font-size:11px;
+  margin:30px 0 10px;
 }
 
 @media(max-width:600px) {
-  body {
-    padding: 12px;
-  }
-
-  .navbar {
-    padding: 8px 2px 20px;
-  }
-
-  .logo {
-    font-size: 21px;
-  }
-
-  .quiz-box {
-    padding: 17px;
-  }
-
-  .question {
-    font-size: 17px;
-  }
-
-  .passage-box p {
-    font-size: 12px;
-  }
-
-  .option {
-    font-size: 13px;
-    padding: 13px;
-  }
-
-  .controls {
-    gap: 8px;
-  }
-
-  .btn {
-    padding: 10px 12px;
-  }
+  body {padding:12px;}
+  .navbar {padding:8px 2px 20px;}
+  .logo {font-size:21px;}
+  .quiz-box {padding:17px;}
+  .question {font-size:17px;}
+  .passage-box p {font-size:12px;}
+  .option {font-size:13px;padding:13px;}
+  .btn {padding:10px 12px;}
 }
 </style>
 </head>
@@ -423,7 +386,7 @@ a:focus-visible {
       <div class="top">
         <div class="tag">ENGLISH READING TEST</div>
         <div class="score">Score: <span id="score">0</span></div>
-        <div class="timer" id="timer">⏳ 15</div>
+        <div class="timer" id="timer">⏳ 30</div>
       </div>
 
       <div class="progress-bg">
@@ -458,7 +421,9 @@ a:focus-visible {
       <p id="percentage"></p>
       <p id="correctCount"></p>
       <p id="wrongCount"></p>
+      <p id="skippedCount"></p>
       <p id="resultMessage"></p>
+
       <div class="result-actions">
         <button class="btn" onclick="restartQuiz()">↻ Try Again</button>
         <a href="englis.html" class="back">English Home</a>
@@ -473,42 +438,31 @@ a:focus-visible {
 
 </main>
 
+<!-- Original sound URLs preserved -->
 <audio id="ok" src="https://assets.mixkit.co/active_storage/sfx/2018/2018-preview.mp3"></audio>
 <audio id="no" src="https://assets.mixkit.co/active_storage/sfx/2955/2955-preview.mp3"></audio>
 
 <script>
 
 const passages = [
-
 {
-title: "The Importance of Trees",
-text: "Trees are essential for life on Earth. They provide oxygen, absorb carbon dioxide and offer shelter to many animals. Trees also help prevent soil erosion and keep the environment cool. People should plant more trees and protect forests for future generations."
+text:"Trees are essential for life on Earth. They provide oxygen, absorb carbon dioxide and offer shelter to many animals. Trees also help prevent soil erosion and keep the environment cool. People should plant more trees and protect forests for future generations."
 },
-
 {
-title: "A Visit to the Library",
-text: "Ravi visited the city library on Sunday. He wanted to find books about science and history. The library was quiet and well-organized. He borrowed two books and promised to return them within a week. Ravi enjoyed spending time reading there."
+text:"Ravi visited the city library on Sunday. He wanted to find books about science and history. The library was quiet and well-organized. He borrowed two books and promised to return them within a week. Ravi enjoyed spending time reading there."
 },
-
 {
-title: "The Value of Time",
-text: "Time is one of the most valuable resources in life. Once it passes, it cannot be brought back. Successful people plan their daily activities and avoid unnecessary delays. Students can achieve better results by following a regular timetable and completing their work on time."
+text:"Time is one of the most valuable resources in life. Once it passes, it cannot be brought back. Successful people plan their daily activities and avoid unnecessary delays. Students can achieve better results by following a regular timetable and completing their work on time."
 },
-
 {
-title: "Healthy Habits",
-text: "Good health depends on daily habits. Eating balanced meals, drinking enough water, exercising regularly and sleeping well are important. Maintaining personal hygiene also protects people from many illnesses. Small healthy choices can make a positive difference over time."
+text:"Good health depends on daily habits. Eating balanced meals, drinking enough water, exercising regularly and sleeping well are important. Maintaining personal hygiene also protects people from many illnesses. Small healthy choices can make a positive difference over time."
 },
-
 {
-title: "Technology in Education",
-text: "Technology has changed the way students learn. Online classes, educational videos and digital libraries make information easier to access. However, students should use technology wisely and avoid distractions. Teachers and books continue to play an important role in education."
+text:"Technology has changed the way students learn. Online classes, educational videos and digital libraries make information easier to access. However, students should use technology wisely and avoid distractions. Teachers and books continue to play an important role in education."
 }
-
 ];
 
 const questions = [
-
 {p:0,q:"What do trees provide?",o:["Oxygen","Plastic","Petrol","Metal"],c:0},
 {p:0,q:"Which gas do trees absorb?",o:["Oxygen","Carbon dioxide","Nitrogen","Hydrogen"],c:1},
 {p:0,q:"What do trees help prevent?",o:["Rainfall","Soil erosion","Sunlight","Wind"],c:1},
@@ -538,10 +492,8 @@ const questions = [
 {p:4,q:"What should students avoid?",o:["Learning","Reading","Distractions","Educational videos"],c:2},
 {p:4,q:"How should students use technology?",o:["Carelessly","Wisely","Never","Only for games"],c:1},
 {p:4,q:"What continues to play an important role in education?",o:["Teachers and books","Only mobile phones","Only games","Only advertisements"],c:0}
-
 ];
 
-// Fisher-Yates shuffle
 function shuffle(array) {
   for (let i = array.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -553,17 +505,16 @@ function shuffle(array) {
 let quiz = [];
 let current = 0;
 let score = 0;
-let time = 15;
+let time = 30;
 let timer = null;
-let advanceTimeout = null;
 let answers = [];
 let locked = false;
 
 function prepareQuiz() {
   quiz = questions.map(q => {
-    const options = q.o.map((text, index) => ({
+    const options = q.o.map((text,index) => ({
       text,
-      correct: index === q.c
+      correct:index === q.c
     }));
 
     shuffle(options);
@@ -571,7 +522,7 @@ function prepareQuiz() {
     return {
       ...q,
       options,
-      correctIndex: options.findIndex(o => o.correct)
+      correctIndex:options.findIndex(o => o.correct)
     };
   });
 
@@ -581,31 +532,35 @@ function prepareQuiz() {
 function startTimer() {
   clearInterval(timer);
 
-  time = 15;
-  document.getElementById("timer").textContent = "⏳ 15";
+  time = 30;
+  const timerEl = document.getElementById("timer");
+
+  timerEl.textContent = "⏳ 30";
+  timerEl.classList.remove("urgent");
 
   if (answers[current] !== null) {
-    document.getElementById("timer").textContent = "✓ Answered";
+    timerEl.textContent = "✓ Answered";
     return;
   }
 
   timer = setInterval(() => {
     time--;
 
-    document.getElementById("timer").textContent = "⏳ " + time;
+    timerEl.textContent = "⏳ " + time;
+
+    if (time <= 10) {
+      timerEl.classList.add("urgent");
+    }
 
     if (time <= 0) {
       clearInterval(timer);
-      recordAnswer(null);
+      recordAnswer(-1);
     }
-
-  }, 1000);
+  },1000);
 }
 
 function loadQuestion() {
-
   clearInterval(timer);
-  clearTimeout(advanceTimeout);
   locked = false;
 
   if (current >= quiz.length) {
@@ -614,14 +569,14 @@ function loadQuestion() {
   }
 
   const q = quiz[current];
-  const passage = passages[q.p];
 
   document.getElementById("questionInfo").textContent =
     `Question ${current + 1} of ${quiz.length}`;
 
-  document.getElementById("passage").textContent = passage.text;
-  document.getElementById("question").textContent = q.q;
+  document.getElementById("passage").textContent =
+    passages[q.p].text;
 
+  document.getElementById("question").textContent = q.q;
   document.getElementById("score").textContent = score;
 
   document.getElementById("progress").style.width =
@@ -630,9 +585,9 @@ function loadQuestion() {
   const optionsBox = document.getElementById("options");
   optionsBox.innerHTML = "";
 
-  q.options.forEach((option, index) => {
-
+  q.options.forEach((option,index) => {
     const btn = document.createElement("button");
+
     btn.className = "option";
     btn.textContent =
       String.fromCharCode(65 + index) + ". " + option.text;
@@ -643,7 +598,11 @@ function loadQuestion() {
   });
 
   document.getElementById("answer").style.display = "none";
-  document.getElementById("nextBtn").disabled = true;
+
+  const nextBtn = document.getElementById("nextBtn");
+  nextBtn.disabled = true;
+  nextBtn.textContent =
+    current === quiz.length - 1 ? "Finish Quiz →" : "Next →";
 
   if (answers[current] !== null) {
     showSavedAnswer();
@@ -655,18 +614,17 @@ function loadQuestion() {
 }
 
 function checkAnswer(index) {
-
   if (locked || answers[current] !== null) return;
 
   locked = true;
   clearInterval(timer);
 
-  const q = quiz[current];
   recordAnswer(index);
 
+  const q = quiz[current];
   const buttons = document.querySelectorAll(".option");
 
-  buttons.forEach((btn, idx) => {
+  buttons.forEach((btn,idx) => {
     btn.disabled = true;
 
     if (idx === q.correctIndex) {
@@ -679,75 +637,71 @@ function checkAnswer(index) {
   });
 
   const answerBox = document.getElementById("answer");
-
   answerBox.style.display = "block";
 
   if (index === q.correctIndex) {
-    answerBox.textContent = "✓ Correct Answer: " +
-      q.options[q.correctIndex].text;
+    answerBox.textContent =
+      "✓ Correct Answer: " + q.options[q.correctIndex].text;
 
     playSound("ok");
-
   } else {
-    answerBox.textContent = "✗ Correct Answer: " +
-      q.options[q.correctIndex].text;
+    answerBox.textContent =
+      "✗ Correct Answer: " + q.options[q.correctIndex].text;
 
     playSound("no");
   }
 
   document.getElementById("nextBtn").disabled = false;
-  document.getElementById("nextBtn").textContent =
-    current === quiz.length - 1 ? "Finish Quiz →" : "Next →";
 
   updatePreview();
 }
 
-function recordAnswer(index) {
-
+/* -1 means time expired; null means not answered yet */
+function recordAnswer(value) {
   if (answers[current] !== null) return;
 
-  answers[current] = index;
+  answers[current] = value;
 
-  if (index === quiz[current].correctIndex) {
+  if (value === quiz[current].correctIndex) {
     score++;
   }
 
   document.getElementById("score").textContent = score;
 
-  if (index === null) {
+  if (value === -1) {
     locked = true;
 
+    const q = quiz[current];
     const buttons = document.querySelectorAll(".option");
 
-    buttons.forEach((btn, idx) => {
+    buttons.forEach((btn,idx) => {
       btn.disabled = true;
 
-      if (idx === quiz[current].correctIndex) {
+      if (idx === q.correctIndex) {
         btn.classList.add("correct");
       }
     });
 
     const answerBox = document.getElementById("answer");
     answerBox.style.display = "block";
-    answerBox.textContent = "Time's up! Correct Answer: " +
-      quiz[current].options[quiz[current].correctIndex].text;
+    answerBox.textContent =
+      "⏰ Time's up! Correct Answer: " +
+      q.options[q.correctIndex].text;
 
+    /* IMPORTANT: Enable Next after timeout */
     document.getElementById("nextBtn").disabled = false;
 
-    advanceTimeout = setTimeout(() => {
-      nextQuestion();
-    }, 1400);
+    updatePreview();
   }
 }
 
 function showSavedAnswer() {
-
   locked = true;
 
   const q = quiz[current];
   const buttons = document.querySelectorAll(".option");
 
-  buttons.forEach((btn, idx) => {
+  buttons.forEach((btn,idx) => {
     btn.disabled = true;
 
     if (idx === q.correctIndex) {
@@ -762,46 +716,38 @@ function showSavedAnswer() {
   const answerBox = document.getElementById("answer");
   answerBox.style.display = "block";
 
-  answerBox.textContent =
-    answers[current] === null
-      ? "Time's up! Correct Answer: " + q.options[q.correctIndex].text
-      : "Correct Answer: " + q.options[q.correctIndex].text;
+  if (answers[current] === -1) {
+    answerBox.textContent =
+      "⏰ Time's up! Correct Answer: " +
+      q.options[q.correctIndex].text;
+  } else {
+    answerBox.textContent =
+      "Correct Answer: " + q.options[q.correctIndex].text;
+  }
 
   document.getElementById("nextBtn").disabled = false;
-
-  document.getElementById("nextBtn").textContent =
-    current === quiz.length - 1 ? "Finish Quiz →" : "Next →";
 }
 
 function playSound(id) {
   const audio = document.getElementById(id);
-
   audio.currentTime = 0;
 
   const playback = audio.play();
-
-  if (playback) {
-    playback.catch(() => {});
-  }
+  if (playback) playback.catch(() => {});
 }
 
 function nextQuestion() {
-
+  /* Only move forward after answer or timeout */
   if (answers[current] === null) return;
 
   clearInterval(timer);
-  clearTimeout(advanceTimeout);
 
-  if (current < quiz.length - 1) {
-    current++;
-    loadQuestion();
-  } else {
-    showResult();
-  }
+  current++;
+
+  loadQuestion();
 }
 
 function togglePreview() {
-
   const preview = document.getElementById("preview");
 
   preview.style.display =
@@ -811,15 +757,13 @@ function togglePreview() {
 }
 
 function updatePreview() {
-
   const preview = document.getElementById("preview");
 
   if (preview.style.display !== "block") return;
 
   preview.innerHTML = "";
 
-  quiz.forEach((q, index) => {
-
+  quiz.forEach((q,index) => {
     const item = document.createElement("div");
     item.className = "preview-item";
 
@@ -836,14 +780,8 @@ function updatePreview() {
     item.appendChild(status);
 
     item.onclick = () => {
-
-      clearInterval(timer);
-      clearTimeout(advanceTimeout);
-
       current = index;
-
       preview.style.display = "none";
-
       loadQuestion();
     };
 
@@ -852,20 +790,22 @@ function updatePreview() {
 }
 
 function showResult() {
-
   clearInterval(timer);
-  clearTimeout(advanceTimeout);
 
   document.getElementById("quizArea").style.display = "none";
   document.getElementById("result").style.display = "block";
 
-  const correct = answers.filter((answer, index) =>
+  const correct = answers.filter((answer,index) =>
     answer === quiz[index].correctIndex
   ).length;
 
-  const wrong = answers.filter((answer, index) =>
-    answer !== null && answer !== quiz[index].correctIndex
+  const wrong = answers.filter((answer,index) =>
+    answer !== null &&
+    answer !== -1 &&
+    answer !== quiz[index].correctIndex
   ).length;
+
+  const skipped = answers.filter(answer => answer === -1).length;
 
   const percentage = Math.round((correct / quiz.length) * 100);
 
@@ -881,6 +821,9 @@ function showResult() {
   document.getElementById("wrongCount").textContent =
     `Wrong Answers: ${wrong}`;
 
+  document.getElementById("skippedCount").textContent =
+    `Time Out / Skipped: ${skipped}`;
+
   document.getElementById("resultMessage").textContent =
     percentage >= 80 ? "Excellent work! Keep it up." :
     percentage >= 60 ? "Good effort! Keep practising." :
@@ -888,9 +831,7 @@ function showResult() {
 }
 
 function restartQuiz() {
-
   clearInterval(timer);
-  clearTimeout(advanceTimeout);
 
   current = 0;
   score = 0;
