@@ -2,1486 +2,980 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080816">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
 
-  <title>Percentage Calculator – Marks, Discount & Percentage Change | Toolora AI</title>
-  <meta name="description" content="Use Toolora AI's free percentage calculator to calculate exam marks, find a percentage of a number, compare values, calculate discounts, percentage increase and reverse percentages.">
-  <meta name="keywords" content="percentage calculator, marks percentage calculator, exam percentage calculator, percentage calculator online, percentage increase calculator, percentage decrease calculator, discount calculator, reverse percentage calculator">
-  <meta name="author" content="Toolora AI">
-  <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="canonical" href="https://gamingsss-hub.github.io/percentage-calculator.html">
+<title>Percentage Calculator 2026 | Free Online Calculator – Toolora AI</title>
+<meta name="description" content="Use Toolora AI's free percentage calculator to calculate marks percentage, percentage increase, decrease, discounts and more. Fast, accurate and easy to use.">
+<meta name="keywords" content="percentage calculator, percentage calculator online, marks percentage calculator, percentage increase calculator, discount calculator">
+<link rel="canonical" href="https://gamingsss-hub.github.io/percentage-calculator.html">
 
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Free Online Percentage Calculator | Toolora AI">
-  <meta property="og:description" content="Calculate marks percentage, discounts, percentage changes and more with six free calculator modes.">
-  <meta property="og:url" content="https://gamingsss-hub.github.io/percentage-calculator.html">
-  <meta property="og:site_name" content="Toolora AI">
+<meta property="og:title" content="Percentage Calculator – Toolora AI">
+<meta property="og:description" content="Calculate percentages, marks, discounts and percentage changes for free.">
+<meta property="og:type" content="website">
 
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Percentage Calculator | Toolora AI">
-  <meta name="twitter:description" content="Calculate marks, percentages, discounts and percentage changes for free.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-  <link rel="icon" href="favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #e50914;
+  --red2: #ff2633;
+  --bg: #090909;
+  --card: #151515;
+  --border: #292929;
+  --text: #ffffff;
+  --muted: #a5a5a5;
+}
 
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Toolora AI Percentage Calculator",
-    "url": "https://gamingsss-hub.github.io/percentage-calculator.html",
-    "description": "A free online percentage calculator for exam marks, percentage of a number, percentage comparison, discounts, percentage change and reverse percentage.",
-    "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "Any",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "INR"
-    }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background:
+    radial-gradient(ellipse at 50% -15%, rgba(229,9,20,.23), transparent 45%),
+    #090909;
+  color: var(--text);
+  min-height: 100vh;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.navbar {
+  height: 75px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 7%;
+  border-bottom: 1px solid #242424;
+  background: rgba(8,8,8,.92);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(15px);
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.logo span { color: var(--red); }
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+  font-size: 13px;
+  color: #ccc;
+}
+
+.nav-links a:hover { color: var(--red2); }
+
+.home-btn {
+  background: var(--red);
+  padding: 10px 18px;
+  border-radius: 5px;
+  color: white !important;
+  font-weight: 700;
+}
+
+.hero {
+  text-align: center;
+  padding: 65px 20px 38px;
+}
+
+.hero-tag {
+  display: inline-block;
+  color: #ff6971;
+  background: rgba(229,9,20,.12);
+  border: 1px solid rgba(229,9,20,.35);
+  padding: 8px 15px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 6vw, 57px);
+  font-weight: 900;
+  letter-spacing: -2px;
+  line-height: 1.15;
+}
+
+.hero h1 span {
+  color: var(--red);
+  text-shadow: 0 0 35px rgba(229,9,20,.35);
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 650px;
+  margin: 17px auto 0;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.container {
+  width: min(1050px, 92%);
+  margin: auto;
+  padding-bottom: 65px;
+}
+
+.breadcrumbs {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  color: #888;
+  font-size: 12px;
+  margin: 10px 0 25px;
+}
+
+.breadcrumbs a { color: #ff6870; }
+.breadcrumbs span:last-child { color: #ddd; }
+
+.section-heading {
+  font-size: 21px;
+  font-weight: 800;
+  margin: 25px 0 17px;
+}
+
+.section-heading span { color: var(--red); }
+
+.calculator-layout {
+  display: grid;
+  grid-template-columns: 245px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.tabs {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 10px;
+  border-radius: 12px;
+}
+
+.tab {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: #aaa;
+  padding: 14px 12px;
+  border-radius: 7px;
+  text-align: left;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  transition: .2s;
+  margin-bottom: 4px;
+}
+
+.tab:hover {
+  background: #252525;
+  color: white;
+}
+
+.tab.active {
+  background: var(--red);
+  color: white;
+  box-shadow: 0 5px 20px rgba(229,9,20,.2);
+}
+
+.calculator {
+  background: linear-gradient(145deg, #191919, #101010);
+  border: 1px solid #303030;
+  border-radius: 14px;
+  padding: 28px;
+  min-height: 340px;
+}
+
+.calculator h2 {
+  font-size: 21px;
+  margin-bottom: 8px;
+}
+
+.calculator .description {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 17px;
+}
+
+.field label {
+  display: block;
+  font-size: 11px;
+  color: #ccc;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+.field input {
+  width: 100%;
+  background: #090909;
+  border: 1px solid #383838;
+  padding: 14px;
+  border-radius: 7px;
+  color: white;
+  outline: none;
+  font-size: 15px;
+  font-family: inherit;
+  transition: .2s;
+}
+
+.field input:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(229,9,20,.12);
+}
+
+.calculate-btn {
+  width: 100%;
+  border: none;
+  background: linear-gradient(100deg, #c9000b, #ed1420);
+  color: white;
+  padding: 15px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  margin-top: 22px;
+  transition: .2s;
+}
+
+.calculate-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(229,9,20,.25);
+}
+
+.result {
+  display: none;
+  margin-top: 22px;
+  padding: 20px;
+  border: 1px solid rgba(229,9,20,.45);
+  background: rgba(229,9,20,.08);
+  border-radius: 9px;
+  animation: appear .3s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.result-label {
+  color: #ff858b;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.result-value {
+  font-size: clamp(26px, 5vw, 36px);
+  font-weight: 900;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+.result-detail {
+  font-size: 12px;
+  color: #bbb;
+  line-height: 1.7;
+}
+
+.copy-btn {
+  margin-top: 13px;
+  background: #252525;
+  border: 1px solid #444;
+  color: white;
+  padding: 9px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.info-card {
+  background: #151515;
+  border: 1px solid #292929;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.info-card .icon {
+  color: var(--red);
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.info-card h3 {
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.info-card p {
+  font-size: 11px;
+  line-height: 1.7;
+  color: #999;
+}
+
+.content-card {
+  background: #141414;
+  border: 1px solid #292929;
+  padding: 25px;
+  border-radius: 12px;
+  margin-top: 18px;
+}
+
+.content-card h2 {
+  font-size: 20px;
+  margin-bottom: 14px;
+}
+
+.content-card h2 span { color: var(--red); }
+
+.content-card h3 {
+  font-size: 14px;
+  margin: 20px 0 8px;
+}
+
+.content-card p,
+.content-card li {
+  color: #aaa;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.content-card ul { padding-left: 20px; }
+
+.formula {
+  background: #090909;
+  border-left: 3px solid var(--red);
+  padding: 14px;
+  margin: 12px 0;
+  color: #ff777e;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+
+.history-list {
+  display: grid;
+  gap: 9px;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 7px;
+  background: #0b0b0b;
+  border: 1px solid #282828;
+  font-size: 11px;
+  color: #bbb;
+}
+
+.history-item strong { color: #ff646d; }
+
+.clear-btn {
+  background: transparent;
+  color: #ff646d;
+  border: 1px solid #64252a;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.faq-item {
+  border-bottom: 1px solid #303030;
+  padding: 15px 0;
+}
+
+.faq-item:last-child { border: none; }
+
+.faq-item summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.faq-item p {
+  margin-top: 10px;
+}
+
+.footer {
+  background: #050505;
+  border-top: 1px solid #282828;
+  padding: 30px 15px;
+  text-align: center;
+  color: #777;
+  font-size: 11px;
+  line-height: 2;
+}
+
+.footer strong { color: var(--red); }
+
+.footer a { color: #ccc; }
+
+@media(max-width:750px) {
+  .calculator-layout { grid-template-columns: 1fr; }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 5px;
   }
-  </script>
-
-  <style>
-    :root {
-      --bg: #080816;
-      --surface: #101126;
-      --surface-2: #171a35;
-      --surface-3: #202344;
-      --blue: #4f7cff;
-      --purple: #8b5cff;
-      --cyan: #00e5ff;
-      --white: #f7f8ff;
-      --muted: #a2a7c3;
-      --border: rgba(255,255,255,.09);
-      --green: #4ade80;
-      --red: #ff727e;
-      --radius: 18px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 90px;
-    }
-
-    body {
-      min-height: 100vh;
-      background:
-        radial-gradient(ellipse at 15% 0%, rgba(79,124,255,.16), transparent 36%),
-        radial-gradient(ellipse at 90% 12%, rgba(139,92,255,.15), transparent 32%),
-        var(--bg);
-      color: var(--white);
-      font-family: Inter, sans-serif;
-      line-height: 1.7;
-    }
-
-    button, input, select {
-      font: inherit;
-    }
-
-    a {
-      color: inherit;
-    }
-
-    button:focus-visible,
-    a:focus-visible,
-    input:focus-visible,
-    select:focus-visible {
-      outline: 3px solid var(--cyan);
-      outline-offset: 3px;
-    }
-
-    .navbar {
-      min-height: 70px;
-      padding: 14px max(5%, calc((100% - 1120px)/2));
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(8,8,22,.88);
-      backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .brand {
-      font-size: 22px;
-      font-weight: 900;
-      letter-spacing: -1px;
-      text-decoration: none;
-    }
-
-    .brand span {
-      background: linear-gradient(90deg,var(--blue),var(--cyan));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .nav-link {
-      color: #c9cbea;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .nav-link:hover {
-      color: var(--cyan);
-    }
-
-    .hero {
-      text-align: center;
-      max-width: 850px;
-      margin: auto;
-      padding: 65px 20px 38px;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
-      border: 1px solid rgba(79,124,255,.35);
-      border-radius: 30px;
-      color: #a9c0ff;
-      background: rgba(79,124,255,.1);
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      margin: 19px 0 15px;
-      font-size: clamp(34px,6vw,58px);
-      line-height: 1.12;
-      letter-spacing: -2px;
-      font-weight: 900;
-    }
-
-    h1 span {
-      background: linear-gradient(90deg,var(--blue),var(--purple),var(--cyan));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .hero p {
-      max-width: 690px;
-      margin: auto;
-      color: var(--muted);
-      font-size: 15px;
-    }
-
-    .container {
-      width: min(1000px,92%);
-      margin: 0 auto 60px;
-    }
-
-    .calculator {
-      padding: 28px;
-      background: linear-gradient(145deg,rgba(24,27,56,.96),rgba(13,14,32,.98));
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      box-shadow: 0 25px 80px rgba(0,0,0,.3);
-    }
-
-    .calculator-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-    }
-
-    .calculator-top h2 {
-      font-size: 19px;
-      font-weight: 800;
-    }
-
-    .free-label {
-      padding: 5px 11px;
-      border: 1px solid rgba(74,222,128,.25);
-      background: rgba(74,222,128,.08);
-      color: var(--green);
-      border-radius: 30px;
-      font-size: 11px;
-      font-weight: 800;
-    }
-
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(3,1fr);
-      gap: 9px;
-      margin-bottom: 25px;
-    }
-
-    .tab {
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,.04);
-      color: #b8bdd8;
-      border-radius: 11px;
-      padding: 13px 8px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: .2s;
-    }
-
-    .tab:hover {
-      border-color: var(--blue);
-      color: white;
-    }
-
-    .tab.active {
-      background: linear-gradient(100deg,var(--blue),var(--purple));
-      color: white;
-      border-color: transparent;
-      box-shadow: 0 7px 22px rgba(79,124,255,.22);
-    }
-
-    .calc-panel {
-      display: none;
-      animation: appear .25s ease;
-    }
-
-    .calc-panel.active {
-      display: block;
-    }
-
-    @keyframes appear {
-      from { opacity: 0; transform: translateY(7px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .calc-heading {
-      font-size: 23px;
-      font-weight: 900;
-      line-height: 1.3;
-    }
-
-    .calc-description {
-      color: var(--muted);
-      font-size: 13px;
-      margin: 7px 0 23px;
-    }
-
-    .field {
-      margin-bottom: 17px;
-    }
-
-    label {
-      display: block;
-      color: #e2e5fa;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 7px;
-    }
-
-    input, select {
-      width: 100%;
-      padding: 15px;
-      border: 1px solid rgba(255,255,255,.11);
-      background: #11142b;
-      color: white;
-      border-radius: 11px;
-      outline: none;
-      font-size: 15px;
-      transition: .2s;
-    }
-
-    input:focus, select:focus {
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(79,124,255,.15);
-    }
-
-    input::placeholder {
-      color: #707895;
-    }
-
-    select option {
-      background: #11142b;
-    }
-
-    .calc-btn {
-      width: 100%;
-      padding: 15px;
-      border: 0;
-      border-radius: 11px;
-      background: linear-gradient(100deg,var(--blue),var(--purple));
-      color: white;
-      font-size: 14px;
-      font-weight: 900;
-      cursor: pointer;
-      transition: .2s;
-    }
-
-    .calc-btn:hover {
-      filter: brightness(1.13);
-      transform: translateY(-2px);
-      box-shadow: 0 9px 25px rgba(79,124,255,.23);
-    }
-
-    .result-box {
-      display: none;
-      margin-top: 22px;
-      padding: 23px;
-      text-align: center;
-      border: 1px solid rgba(79,124,255,.3);
-      border-radius: 16px;
-      background: linear-gradient(145deg,#111630,#0d1025);
-    }
-
-    .result-box.show {
-      display: block;
-      animation: appear .25s ease;
-    }
-
-    .result-label {
-      color: #aeb7df;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-    }
-
-    .result-value {
-      margin: 8px 0;
-      font-size: clamp(34px,7vw,48px);
-      font-weight: 900;
-      line-height: 1.25;
-      overflow-wrap: anywhere;
-      background: linear-gradient(90deg,#70a1ff,#c09bff,#5ceaff);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .result-detail {
-      color: #bdc3df;
-      font-size: 13px;
-    }
-
-    .result-actions {
-      display: flex;
-      justify-content: center;
-      gap: 9px;
-      flex-wrap: wrap;
-      margin-top: 16px;
-    }
-
-    .small-btn {
-      padding: 9px 13px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      background: #202545;
-      color: white;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .small-btn:hover {
-      border-color: var(--blue);
-    }
-
-    .steps {
-      margin-top: 18px;
-      padding: 15px;
-      text-align: left;
-      background: rgba(255,255,255,.035);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-    }
-
-    .steps h3 {
-      font-size: 13px;
-      margin-bottom: 8px;
-    }
-
-    .steps p {
-      color: #aeb5d2;
-      font-size: 12px;
-      margin: 5px 0;
-      overflow-wrap: anywhere;
-    }
-
-    .error {
-      min-height: 21px;
-      color: var(--red);
-      font-size: 13px;
-      margin-top: 11px;
-    }
-
-    .history-card,.content-card {
-      margin-top: 24px;
-      padding: 25px;
-      background: rgba(18,20,43,.92);
-      border: 1px solid var(--border);
-      border-radius: 19px;
-    }
-
-    .history-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 15px;
-    }
-
-    .history-header h2 {
-      font-size: 18px;
-    }
-
-    .history-list {
-      display: grid;
-      gap: 9px;
-    }
-
-    .history-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 12px;
-      background: rgba(255,255,255,.035);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-    }
-
-    .history-info {
-      min-width: 0;
-    }
-
-    .history-info strong {
-      display: block;
-      font-size: 13px;
-      overflow-wrap: anywhere;
-    }
-
-    .history-info span {
-      color: var(--muted);
-      font-size: 11px;
-      overflow-wrap: anywhere;
-    }
-
-    .history-answer {
-      color: #83a9ff;
-      font-weight: 900;
-      font-size: 14px;
-      text-align: right;
-      overflow-wrap: anywhere;
-    }
-
-    .empty-history {
-      color: #9299b7;
-      text-align: center;
-      font-size: 13px;
-      padding: 18px;
-    }
-
-    .content-card h2 {
-      font-size: 22px;
-      margin-bottom: 12px;
-      letter-spacing: -.5px;
-    }
-
-    .content-card h3 {
-      font-size: 16px;
-      margin: 22px 0 8px;
-    }
-
-    .content-card p {
-      color: #adb3cf;
-      font-size: 14px;
-      margin-bottom: 12px;
-    }
-
-    .formula {
-      margin: 13px 0;
-      padding: 15px;
-      border-left: 3px solid var(--blue);
-      border-radius: 8px;
-      background: #0d1025;
-      color: #9ebaff;
-      font-weight: 800;
-      font-size: 14px;
-      overflow-wrap: anywhere;
-    }
-
-    .example-grid {
-      display: grid;
-      grid-template-columns: repeat(2,1fr);
-      gap: 12px;
-      margin-top: 16px;
-    }
-
-    .example {
-      padding: 15px;
-      background: #171a37;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-    }
-
-    .example strong {
-      display: block;
-      margin-bottom: 4px;
-      font-size: 14px;
-    }
-
-    .example span {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .faq {
-      padding: 16px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .faq:last-child {
-      border-bottom: 0;
-      padding-bottom: 0;
-    }
-
-    .faq h3 {
-      margin: 0 0 6px;
-      font-size: 15px;
-    }
-
-    .faq p {
-      margin: 0;
-    }
-
-    .related-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 15px;
-    }
-
-    .related-links a {
-      padding: 9px 13px;
-      border-radius: 9px;
-      background: #202545;
-      color: #dce4ff;
-      border: 1px solid var(--border);
-      text-decoration: none;
-      font-size: 12px;
-      transition: .2s;
-    }
-
-    .related-links a:hover {
-      border-color: var(--blue);
-      color: white;
-    }
-
-    footer {
-      padding: 26px 15px;
-      text-align: center;
-      color: #8289a8;
-      border-top: 1px solid var(--border);
-      font-size: 12px;
-    }
-
-    footer a {
-      color: #cbd4f5;
-      text-decoration: none;
-      margin: 0 8px;
-    }
-
-    @media(max-width:650px) {
-      .navbar {
-        padding: 13px 5%;
-      }
-
-      .hero {
-        padding: 48px 17px 28px;
-      }
-
-      h1 {
-        letter-spacing: -1.2px;
-      }
-
-      .container {
-        width: 94%;
-      }
-
-      .calculator {
-        padding: 17px;
-        border-radius: 17px;
-      }
-
-      .tabs {
-        grid-template-columns: repeat(2,1fr);
-      }
-
-      .tab {
-        padding: 13px 5px;
-      }
-
-      .content-card,.history-card {
-        padding: 19px;
-      }
-
-      .example-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media(prefers-reduced-motion:reduce) {
-      *,*::before,*::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-      }
-    }
-  </style>
+  .tab { margin: 0; }
+  .info-grid { grid-template-columns: 1fr; }
+}
+
+@media(max-width:500px) {
+  .navbar { padding: 0 5%; height: 65px; }
+  .logo { font-size: 21px; }
+  .nav-links { gap: 10px; font-size: 11px; }
+  .hero { padding-top: 48px; }
+  .hero h1 { letter-spacing: -1px; }
+  .calculator { padding: 19px; }
+  .fields { grid-template-columns: 1fr; }
+  .content-card { padding: 19px; }
+}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Percentage Calculator - Toolora AI",
+  "url": "https://gamingsss-hub.github.io/percentage-calculator.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "description": "Free online percentage calculator for marks, discounts, percentage increase, decrease and more.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://gamingsss-hub.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Percentage Calculator",
+      "item": "https://gamingsss-hub.github.io/percentage-calculator.html"
+    }
+  ]
+}
+</script>
 </head>
 
 <body>
 
 <header class="navbar">
-  <a href="index.html" class="brand">TOOLORA <span>AI</span></a>
-  <a href="index.html" class="nav-link">← Explore All Tools</a>
+  <a href="index.html" class="logo">TOOLORA<span> AI</span></a>
+  <nav class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="index.html#tools" class="home-btn">Explore Tools</a>
+  </nav>
 </header>
 
 <section class="hero">
-  <span class="eyebrow">✦ Free Online Math Tool</span>
+  <div class="hero-tag">FREE ONLINE CALCULATOR</div>
   <h1>Percentage <span>Calculator</span></h1>
-  <p>
-    Calculate exam marks percentage, find a percentage of any number,
-    compare values, calculate discounts, percentage increase or decrease,
-    and reverse percentages. Free, fast and easy to use.
-  </p>
+  <p>Calculate percentages, exam marks, discounts and percentage changes instantly with our free and easy-to-use online calculator.</p>
 </section>
 
 <main class="container">
 
-<section class="calculator" aria-label="Online percentage calculator">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="index.html">Home</a>
+    <span>›</span>
+    <span>Percentage Calculator</span>
+  </nav>
 
-  <div class="calculator-top">
-    <h2>Choose Your Calculator</h2>
-    <span class="free-label">100% FREE</span>
+  <h2 class="section-heading">Choose Your <span>Calculator</span></h2>
+
+  <div class="calculator-layout">
+
+    <aside class="tabs">
+      <button class="tab active" data-mode="marks">🎓 Marks Percentage</button>
+      <button class="tab" data-mode="of">📊 X% of a Number</button>
+      <button class="tab" data-mode="change">📈 Percentage Change</button>
+      <button class="tab" data-mode="discount">🏷️ Discount Calculator</button>
+      <button class="tab" data-mode="compare">⚖️ Percentage Comparison</button>
+      <button class="tab" data-mode="reverse">🔄 Reverse Percentage</button>
+    </aside>
+
+    <section class="calculator">
+      <h2 id="calcTitle">Marks Percentage Calculator</h2>
+      <p class="description" id="calcDescription">Calculate your exam percentage using obtained marks and total marks.</p>
+
+      <div class="fields" id="fields"></div>
+
+      <button class="calculate-btn" id="calculateBtn">CALCULATE RESULT →</button>
+
+      <div class="result" id="result" aria-live="polite">
+        <div class="result-label">Your Result</div>
+        <div class="result-value" id="resultValue"></div>
+        <div class="result-detail" id="resultDetail"></div>
+        <button class="copy-btn" id="copyBtn">COPY RESULT</button>
+      </div>
+    </section>
   </div>
 
-  <div class="tabs" role="tablist" aria-label="Calculator types">
-    <button class="tab active" id="tab-marks" type="button" role="tab" aria-selected="true" aria-controls="marks" data-tab="marks">Marks %</button>
-    <button class="tab" id="tab-of" type="button" role="tab" aria-selected="false" aria-controls="of-number" data-tab="of-number" tabindex="-1">X% of Number</button>
-    <button class="tab" id="tab-comparison" type="button" role="tab" aria-selected="false" aria-controls="comparison" data-tab="comparison" tabindex="-1">What %?</button>
-    <button class="tab" id="tab-change" type="button" role="tab" aria-selected="false" aria-controls="change" data-tab="change" tabindex="-1">Increase / Decrease</button>
-    <button class="tab" id="tab-discount" type="button" role="tab" aria-selected="false" aria-controls="discount" data-tab="discount" tabindex="-1">Discount</button>
-    <button class="tab" id="tab-reverse" type="button" role="tab" aria-selected="false" aria-controls="reverse" data-tab="reverse" tabindex="-1">Reverse %</button>
-  </div>
+  <h2 class="section-heading">Why Use <span>Toolora AI?</span></h2>
 
-  <!-- MARKS -->
-  <div class="calc-panel active" id="marks" role="tabpanel" aria-labelledby="tab-marks">
-    <h2 class="calc-heading">Exam Marks Percentage Calculator</h2>
-    <p class="calc-description">Find your exam percentage using obtained marks and total marks.</p>
-
-    <div class="field">
-      <label for="totalMarks">Total Marks</label>
-      <input id="totalMarks" type="number" min="0.000001" step="any" placeholder="Example: 500">
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="icon">⚡</div>
+      <h3>Instant Results</h3>
+      <p>Get accurate percentage calculations instantly without complicated steps.</p>
     </div>
-
-    <div class="field">
-      <label for="obtainedMarks">Obtained Marks</label>
-      <input id="obtainedMarks" type="number" min="0" step="any" placeholder="Example: 425">
+    <div class="info-card">
+      <div class="icon">🎯</div>
+      <h3>Multiple Calculations</h3>
+      <p>Calculate marks, discounts, percentage changes and reverse percentages in one place.</p>
     </div>
-
-    <button class="calc-btn" type="button" onclick="calculateMarks()">Calculate Marks Percentage</button>
-
-    <div class="result-box" id="marksResult" aria-live="polite">
-      <div class="result-label">Your Exam Percentage</div>
-      <div class="result-value" id="marksValue">0%</div>
-      <div class="result-detail" id="marksDetail"></div>
-      <div class="result-actions"><button class="small-btn" type="button" onclick="copyCurrentResult()">Copy Result</button></div>
-      <div class="steps" id="marksSteps"></div>
+    <div class="info-card">
+      <div class="icon">📱</div>
+      <h3>Mobile Friendly</h3>
+      <p>Use the calculator on mobile, tablet or desktop with a responsive interface.</p>
     </div>
-    <div class="error" id="marksError" role="alert"></div>
   </div>
 
-  <!-- PERCENTAGE OF NUMBER -->
-  <div class="calc-panel" id="of-number" role="tabpanel" aria-labelledby="tab-of" hidden>
-    <h2 class="calc-heading">Find X% of a Number</h2>
-    <p class="calc-description">Calculate any percentage of a number.</p>
+  <section class="content-card">
+    <h2>Percentage <span>Calculator Guide</span></h2>
+    <p>A percentage represents a number as a fraction of 100. It is commonly used in school marks, financial calculations, shopping discounts, statistics and everyday mathematics.</p>
 
-    <div class="field">
-      <label for="baseNumber">Enter Number</label>
-      <input id="baseNumber" type="number" step="any" placeholder="Example: 500">
+    <h3>1. How to Calculate Marks Percentage?</h3>
+    <p>Divide your obtained marks by the total marks and multiply the result by 100.</p>
+    <div class="formula">Percentage = (Obtained Marks ÷ Total Marks) × 100</div>
+    <p>Example: If you score 420 out of 500, your percentage is 84%.</p>
+
+    <h3>2. How to Calculate X% of a Number?</h3>
+    <div class="formula">Result = (Percentage ÷ 100) × Number</div>
+    <p>Example: 20% of 500 is 100.</p>
+
+    <h3>3. How to Calculate Percentage Increase or Decrease?</h3>
+    <div class="formula">Percentage Change = ((New Value − Old Value) ÷ Old Value) × 100</div>
+    <p>A positive result means an increase, while a negative result means a decrease.</p>
+
+    <h3>4. How to Calculate a Discount?</h3>
+    <div class="formula">Discount = Original Price × Discount Rate ÷ 100</div>
+    <p>Subtract the discount amount from the original price to get the final price.</p>
+
+    <h3>5. Common Uses of Percentages</h3>
+    <ul>
+      <li>Calculating school and college exam marks.</li>
+      <li>Finding shopping discounts and sale prices.</li>
+      <li>Calculating price increases and decreases.</li>
+      <li>Understanding statistics and survey results.</li>
+      <li>Comparing values and financial figures.</li>
+    </ul>
+  </section>
+
+  <section class="content-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px;">
+      <h2 style="margin:0;">Recent <span>Calculations</span></h2>
+      <button class="clear-btn" id="clearHistory">CLEAR HISTORY</button>
     </div>
-
-    <div class="field">
-      <label for="percentageValue">Enter Percentage (%)</label>
-      <input id="percentageValue" type="number" step="any" placeholder="Example: 20">
+    <div class="history-list" id="historyList">
+      <p style="color:#888;font-size:12px;">Your recent calculations will appear here.</p>
     </div>
+  </section>
 
-    <button class="calc-btn" type="button" onclick="calculateOfNumber()">Find Percentage</button>
+  <section class="content-card">
+    <h2>Frequently Asked <span>Questions</span></h2>
 
-    <div class="result-box" id="ofResult" aria-live="polite">
-      <div class="result-label">Calculated Result</div>
-      <div class="result-value" id="ofValue">0</div>
-      <div class="result-detail" id="ofDetail"></div>
-      <div class="result-actions"><button class="small-btn" type="button" onclick="copyCurrentResult()">Copy Result</button></div>
-      <div class="steps" id="ofSteps"></div>
-    </div>
-    <div class="error" id="ofError" role="alert"></div>
-  </div>
+    <details class="faq-item">
+      <summary>How do I calculate percentage easily?</summary>
+      <p>Divide the obtained value by the total value and multiply by 100. You can also use the calculator above for an instant result.</p>
+    </details>
 
-  <!-- COMPARISON -->
-  <div class="calc-panel" id="comparison" role="tabpanel" aria-labelledby="tab-comparison" hidden>
-    <h2 class="calc-heading">What Percentage Is One Number of Another?</h2>
-    <p class="calc-description">Find what percentage one number represents of another.</p>
+    <details class="faq-item">
+      <summary>How can I calculate my exam percentage?</summary>
+      <p>Enter your total obtained marks and maximum marks in the Marks Percentage Calculator. The result will show your percentage.</p>
+    </details>
 
-    <div class="field">
-      <label for="partValue">First Number / Part</label>
-      <input id="partValue" type="number" step="any" placeholder="Example: 50">
-    </div>
+    <details class="faq-item">
+      <summary>How do I calculate a 20% discount?</summary>
+      <p>Multiply the original price by 20 and divide by 100. Subtract the discount amount from the original price.</p>
+    </details>
 
-    <div class="field">
-      <label for="wholeValue">Second Number / Total</label>
-      <input id="wholeValue" type="number" step="any" placeholder="Example: 200">
-    </div>
+    <details class="faq-item">
+      <summary>Is this percentage calculator free?</summary>
+      <p>Yes. Toolora AI's percentage calculator is free to use and does not require registration.</p>
+    </details>
 
-    <button class="calc-btn" type="button" onclick="calculateComparison()">Calculate Percentage</button>
+    <details class="faq-item">
+      <summary>Can I use this calculator on my phone?</summary>
+      <p>Yes. The calculator is designed to work on smartphones, tablets and desktop computers.</p>
+    </details>
+  </section>
 
-    <div class="result-box" id="comparisonResult" aria-live="polite">
-      <div class="result-label">Percentage</div>
-      <div class="result-value" id="comparisonValue">0%</div>
-      <div class="result-detail" id="comparisonDetail"></div>
-      <div class="result-actions"><button class="small-btn" type="button" onclick="copyCurrentResult()">Copy Result</button></div>
-      <div class="steps" id="comparisonSteps"></div>
-    </div>
-    <div class="error" id="comparisonError" role="alert"></div>
-  </div>
-
-  <!-- CHANGE -->
-  <div class="calc-panel" id="change" role="tabpanel" aria-labelledby="tab-change" hidden>
-    <h2 class="calc-heading">Percentage Increase or Decrease Calculator</h2>
-    <p class="calc-description">Compare an original value with a new value.</p>
-
-    <div class="field">
-      <label for="oldValue">Original Value</label>
-      <input id="oldValue" type="number" step="any" placeholder="Example: 100">
-    </div>
-
-    <div class="field">
-      <label for="newValue">New Value</label>
-      <input id="newValue" type="number" step="any" placeholder="Example: 125">
-    </div>
-
-    <button class="calc-btn" type="button" onclick="calculateChange()">Calculate Percentage Change</button>
-
-    <div class="result-box" id="changeResult" aria-live="polite">
-      <div class="result-label">Percentage Change</div>
-      <div class="result-value" id="changeValue">0%</div>
-      <div class="result-detail" id="changeDetail"></div>
-      <div class="result-actions"><button class="small-btn" type="button" onclick="copyCurrentResult()">Copy Result</button></div>
-      <div class="steps" id="changeSteps"></div>
-    </div>
-    <div class="error" id="changeError" role="alert"></div>
-  </div>
-
-  <!-- DISCOUNT -->
-  <div class="calc-panel" id="discount" role="tabpanel" aria-labelledby="tab-discount" hidden>
-    <h2 class="calc-heading">Discount Calculator</h2>
-    <p class="calc-description">Find your discount amount and final price after a discount.</p>
-
-    <div class="field">
-      <label for="originalPrice">Original Price</label>
-      <input id="originalPrice" type="number" min="0" step="any" placeholder="Example: 2000">
-    </div>
-
-    <div class="field">
-      <label for="discountPercent">Discount Percentage (%)</label>
-      <input id="discountPercent" type="number" min="0" max="100" step="any" placeholder="Example: 25">
-    </div>
-
-    <button class="calc-btn" type="button" onclick="calculateDiscount()">Calculate Discount</button>
-
-    <div class="result-box" id="discountResult" aria-live="polite">
-      <div class="result-label">Final Price</div>
-      <div class="result-value" id="discountValue">0</div>
-      <div class="result-detail" id="discountDetail"></div>
-      <div class="result-actions"><button class="small-btn" type="button" onclick="copyCurrentResult()">Copy Result</button></div>
-      <div class="steps" id="discountSteps"></div>
-    </div>
-    <div class="error" id="discountError" role="alert"></div>
-  </div>
-
-  <!-- REVERSE -->
-  <div class="calc-panel" id="reverse" role="tabpanel" aria-labelledby="tab-reverse" hidden>
-    <h2 class="calc-heading">Reverse Percentage Calculator</h2>
-    <p class="calc-description">Find the original value before a percentage increase or decrease.</p>
-
-    <div class="field">
-      <label for="finalValue">Final Value</label>
-      <input id="finalValue" type="number" min="0" step="any" placeholder="Example: 800">
-    </div>
-
-    <div class="field">
-      <label for="reversePercent">Percentage Change (%)</label>
-      <input id="reversePercent" type="number" min="0" step="any" placeholder="Example: 20">
-    </div>
-
-    <div class="field">
-      <label for="reverseType">What happened to the original value?</label>
-      <select id="reverseType">
-        <option value="increase">It increased</option>
-        <option value="decrease">It decreased</option>
-      </select>
-    </div>
-
-    <button class="calc-btn" type="button" onclick="calculateReverse()">Find Original Value</button>
-
-    <div class="result-box" id="reverseResult" aria-live="polite">
-      <div class="result-label">Original Value</div>
-      <div class="result-value" id="reverseValue">0</div>
-      <div class="result-detail" id="reverseDetail"></div>
-      <div class="result-actions"><button class="small-btn" type="button" onclick="copyCurrentResult()">Copy Result</button></div>
-      <div class="steps" id="reverseSteps"></div>
-    </div>
-    <div class="error" id="reverseError" role="alert"></div>
-  </div>
-
-</section>
-
-<section class="history-card">
-  <div class="history-header">
-    <h2>Recent Calculations</h2>
-    <button class="small-btn" type="button" onclick="clearHistory()">Clear History</button>
-  </div>
-  <div class="history-list" id="historyList">
-    <div class="empty-history">Your recent calculations will appear here.</div>
-  </div>
-</section>
-
-<section class="content-card">
-  <h2>How to Calculate Percentage?</h2>
-  <p>
-    A percentage represents a number as a fraction of 100. The percentage
-    symbol is %. Percentages are commonly used in exam results, shopping
-    discounts, finance, statistics and everyday mathematics.
-  </p>
-
-  <h3>1. Exam Marks Percentage Formula</h3>
-  <div class="formula">Percentage = (Obtained Marks ÷ Total Marks) × 100</div>
-  <p>
-    Example: If you score 425 marks out of 500, divide 425 by 500 and
-    multiply by 100. Your percentage is 85%.
-  </p>
-
-  <h3>2. Find a Percentage of a Number</h3>
-  <div class="formula">Result = (Number × Percentage) ÷ 100</div>
-  <p>Example: 20% of 500 = (500 × 20) ÷ 100 = 100.</p>
-
-  <h3>3. Find What Percentage One Number Is of Another</h3>
-  <div class="formula">Percentage = (Part ÷ Whole) × 100</div>
-  <p>Example: 50 is what percentage of 200? (50 ÷ 200) × 100 = 25%.</p>
-
-  <h3>4. Percentage Increase or Decrease Formula</h3>
-  <div class="formula">Percentage Change = ((New Value − Original Value) ÷ Original Value) × 100</div>
-  <p>
-    A positive result means an increase and a negative result means a decrease.
-    For example, a change from 100 to 125 is a 25% increase.
-  </p>
-
-  <h3>5. Discount Formula</h3>
-  <div class="formula">
-    Discount = (Original Price × Discount %) ÷ 100<br>
-    Final Price = Original Price − Discount
-  </div>
-  <p>A 20% discount on 1,000 saves 200, making the final price 800.</p>
-
-  <h3>6. Reverse Percentage Formula</h3>
-  <div class="formula">
-    Original Before Increase = Final Value ÷ (1 + Percentage ÷ 100)<br><br>
-    Original Before Decrease = Final Value ÷ (1 − Percentage ÷ 100)
-  </div>
-  <p>
-    Example: If a value becomes 120 after a 20% increase, its original
-    value was 120 ÷ 1.20 = 100.
-  </p>
-</section>
-
-<section class="content-card">
-  <h2>Common Percentage Examples</h2>
-  <p>Use these examples to understand everyday percentage calculations.</p>
-
-  <div class="example-grid">
-    <div class="example"><strong>10% of 500</strong><span>Answer: 50</span></div>
-    <div class="example"><strong>20% of 500</strong><span>Answer: 100</span></div>
-    <div class="example"><strong>25% of 200</strong><span>Answer: 50</span></div>
-    <div class="example"><strong>450 out of 500</strong><span>Answer: 90%</span></div>
-    <div class="example"><strong>50 out of 200</strong><span>Answer: 25%</span></div>
-    <div class="example"><strong>100 to 125</strong><span>Answer: 25% increase</span></div>
-    <div class="example"><strong>20% off 1,000</strong><span>Final price: 800</span></div>
-    <div class="example"><strong>120 after 20% increase</strong><span>Original value: 100</span></div>
-  </div>
-</section>
-
-<section class="content-card">
-  <h2>Frequently Asked Questions</h2>
-
-  <div class="faq">
-    <h3>How do I calculate my exam marks percentage?</h3>
-    <p>Divide your obtained marks by total marks and multiply by 100. For example, 450 out of 500 is 90%.</p>
-  </div>
-
-  <div class="faq">
-    <h3>How do I find 20% of a number?</h3>
-    <p>Multiply the number by 20 and divide by 100. For example, 20% of 500 is 100.</p>
-  </div>
-
-  <div class="faq">
-    <h3>How do I calculate what percentage 50 is of 200?</h3>
-    <p>Divide 50 by 200 and multiply by 100. The result is 25%.</p>
-  </div>
-
-  <div class="faq">
-    <h3>How do I calculate percentage increase?</h3>
-    <p>Subtract the original value from the new value, divide the difference by the original value, and multiply by 100.</p>
-  </div>
-
-  <div class="faq">
-    <h3>How do I calculate a discount?</h3>
-    <p>Multiply the original price by the discount percentage and divide by 100. Subtract the discount amount from the original price.</p>
-  </div>
-
-  <div class="faq">
-    <h3>What is a reverse percentage?</h3>
-    <p>Reverse percentage helps you find the original value before a percentage increase or decrease.</p>
-  </div>
-
-  <div class="faq">
-    <h3>Can a percentage be more than 100%?</h3>
-    <p>Yes. A percentage can exceed 100% when the part is greater than the reference value.</p>
-  </div>
-
-  <div class="faq">
-    <h3>Is this percentage calculator free?</h3>
-    <p>Yes. Toolora AI's percentage calculator is free to use in your browser.</p>
-  </div>
-
-  <div class="faq">
-    <h3>Does this calculator work on mobile phones?</h3>
-    <p>Yes. It is designed for modern smartphones, tablets and desktop browsers.</p>
-  </div>
-</section>
-
-<section class="content-card">
-  <h2>Explore More Free Tools</h2>
-  <p>Try more useful calculators and learning tools from Toolora AI.</p>
-  <div class="related-links">
-    <a href="calculator.html">Basic Calculator</a>
-    <a href="formula-hub.html">Math Formula Hub</a>
-    <a href="unit-converter.html">Unit Converter</a>
-    <a href="index.html">Explore All Tools</a>
-  </div>
-</section>
+  <section class="content-card">
+    <h2>Explore More <span>Tools</span></h2>
+    <p>Discover other useful free tools on Toolora AI.</p>
+    <p style="margin-top:12px;">
+      <a href="calculator.html" style="color:#ff646d;">Scientific Calculator</a> &nbsp; • &nbsp;
+      <a href="formula-hub.html" style="color:#ff646d;">Formula Hub</a> &nbsp; • &nbsp;
+      <a href="index.html" style="color:#ff646d;">All Tools</a>
+    </p>
+  </section>
 
 </main>
 
-<footer>
-  <p>© 2026 Toolora AI. Free online tools for everyday tasks.</p>
-  <p style="margin-top:8px">
-    <a href="index.html">Home</a>
-    <a href="privacy.html">Privacy Policy</a>
+<footer class="footer">
+  <p><strong>TOOLORA AI</strong> — Smart Tools for Everyday Tasks</p>
+  <p>Free online calculators, educational resources and useful digital tools.</p>
+  <p>
+    <a href="index.html">Home</a> &nbsp;|&nbsp;
+    <a href="privacy-policy.html">Privacy Policy</a> &nbsp;|&nbsp;
+    <a href="about.html">About Us</a> &nbsp;|&nbsp;
     <a href="contact.html">Contact</a>
   </p>
+  <p>© 2026 Toolora AI. All Rights Reserved.</p>
 </footer>
 
 <script>
-"use strict";
+const configurations = {
+  marks: {
+    title: "Marks Percentage Calculator",
+    description: "Calculate your exam percentage using obtained marks and total marks.",
+    fields: [
+      ["Obtained Marks", "obtained", "e.g. 420"],
+      ["Total Marks", "total", "e.g. 500"]
+    ]
+  },
+  of: {
+    title: "Percentage of a Number",
+    description: "Find any percentage of a given number.",
+    fields: [
+      ["Percentage (%)", "percent", "e.g. 20"],
+      ["Number", "number", "e.g. 500"]
+    ]
+  },
+  change: {
+    title: "Percentage Increase / Decrease",
+    description: "Find the percentage change between two values.",
+    fields: [
+      ["Old Value", "old", "e.g. 100"],
+      ["New Value", "new", "e.g. 150"]
+    ]
+  },
+  discount: {
+    title: "Discount Calculator",
+    description: "Calculate your discount amount and final selling price.",
+    fields: [
+      ["Original Price", "price", "e.g. 2000"],
+      ["Discount (%)", "discount", "e.g. 25"]
+    ]
+  },
+  compare: {
+    title: "Percentage Comparison",
+    description: "Find what percentage one number is of another.",
+    fields: [
+      ["First Number", "first", "e.g. 50"],
+      ["Second Number", "second", "e.g. 200"]
+    ]
+  },
+  reverse: {
+    title: "Reverse Percentage Calculator",
+    description: "Find the original number when you know a percentage and its value.",
+    fields: [
+      ["Known Value", "known", "e.g. 50"],
+      ["Percentage (%)", "percent", "e.g. 25"]
+    ]
+  }
+};
 
-// TAB SYSTEM
-const tabs = [...document.querySelectorAll(".tab")];
-const panels = [...document.querySelectorAll(".calc-panel")];
+let currentMode = "marks";
+let latestResult = "";
 
-function activateTab(tab, moveFocus = false) {
-  const target = tab.dataset.tab;
+const fieldsBox = document.getElementById("fields");
+const resultBox = document.getElementById("result");
 
-  tabs.forEach(item => {
-    const active = item === tab;
-    item.classList.toggle("active", active);
-    item.setAttribute("aria-selected", String(active));
-    item.tabIndex = active ? 0 : -1;
+function renderCalculator(mode) {
+  currentMode = mode;
+  const config = configurations[mode];
+
+  document.getElementById("calcTitle").textContent = config.title;
+  document.getElementById("calcDescription").textContent = config.description;
+
+  fieldsBox.innerHTML = config.fields.map(field => `
+    <div class="field">
+      <label for="${field[1]}">${field[0]}</label>
+      <input
+        id="${field[1]}"
+        type="number"
+        step="any"
+        inputmode="decimal"
+        placeholder="${field[2]}"
+      >
+    </div>
+  `).join("");
+
+  resultBox.style.display = "none";
+
+  document.querySelectorAll(".tab").forEach(button => {
+    button.classList.toggle("active", button.dataset.mode === mode);
   });
-
-  panels.forEach(panel => {
-    const active = panel.id === target;
-    panel.classList.toggle("active", active);
-    panel.hidden = !active;
-  });
-
-  if (moveFocus) tab.focus();
 }
 
-tabs.forEach((tab, index) => {
-  tab.addEventListener("click", () => activateTab(tab));
-
-  tab.addEventListener("keydown", event => {
-    let next = index;
-
-    if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
-    else if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
-    else if (event.key === "Home") next = 0;
-    else if (event.key === "End") next = tabs.length - 1;
-    else return;
-
-    event.preventDefault();
-    activateTab(tabs[next], true);
+document.querySelectorAll(".tab").forEach(button => {
+  button.addEventListener("click", () => {
+    renderCalculator(button.dataset.mode);
   });
 });
 
-// HELPERS
-let currentCopyText = "";
-const HISTORY_KEY = "toolora_percentage_history";
+function getNumber(id) {
+  const input = document.getElementById(id);
+  const value = input.value.trim();
 
-function numberFrom(id) {
-  const raw = document.getElementById(id).value.trim();
-  if (raw === "") return null;
+  if (value === "") {
+    input.focus();
+    throw new Error("Please fill in all fields.");
+  }
 
-  const number = Number(raw);
-  return Number.isFinite(number) ? number : null;
+  const number = Number(value);
+
+  if (!Number.isFinite(number)) {
+    input.focus();
+    throw new Error("Please enter a valid number.");
+  }
+
+  return number;
 }
 
-function fmt(number) {
-  if (!Number.isFinite(number)) return "—";
-
-  const rounded = Number(number.toFixed(6));
-
-  return new Intl.NumberFormat("en-IN", {
+function formatNumber(number) {
+  return Number(number.toFixed(6)).toLocaleString("en-IN", {
     maximumFractionDigits: 6
-  }).format(rounded);
-}
-
-function startCalculation(boxId, errorId) {
-  document.getElementById(boxId).classList.remove("show");
-  document.getElementById(errorId).textContent = "";
-}
-
-function showError(id, message) {
-  document.getElementById(id).textContent = message;
-}
-
-function showResult(config) {
-  document.getElementById(config.valueId).textContent = config.value;
-  document.getElementById(config.detailId).textContent = config.detail;
-
-  const steps = document.getElementById(config.stepsId);
-  steps.replaceChildren();
-
-  const heading = document.createElement("h3");
-  heading.textContent = "Step-by-Step Solution";
-  steps.appendChild(heading);
-
-  config.steps.forEach(line => {
-    const p = document.createElement("p");
-    p.textContent = line;
-    steps.appendChild(p);
-  });
-
-  document.getElementById(config.boxId).classList.add("show");
-
-  currentCopyText =
-    config.title + "\n" +
-    "Result: " + config.value + "\n" +
-    config.detail;
-
-  addHistory(config.title, config.value, config.detail);
-}
-
-function validResult(value, errorId) {
-  if (!Number.isFinite(value)) {
-    showError(errorId, "The result is too large to calculate.");
-    return false;
-  }
-  return true;
-}
-
-// 1. MARKS
-function calculateMarks() {
-  startCalculation("marksResult", "marksError");
-
-  const total = numberFrom("totalMarks");
-  const obtained = numberFrom("obtainedMarks");
-
-  if (total === null || obtained === null) {
-    showError("marksError", "Please enter both total marks and obtained marks.");
-    return;
-  }
-
-  if (total <= 0 || obtained < 0 || obtained > total) {
-    showError("marksError", "Obtained marks must be between zero and total marks. Total marks must be greater than zero.");
-    return;
-  }
-
-  const percentage = (obtained / total) * 100;
-  if (!validResult(percentage, "marksError")) return;
-
-  showResult({
-    boxId: "marksResult",
-    valueId: "marksValue",
-    detailId: "marksDetail",
-    stepsId: "marksSteps",
-    title: "Exam Marks Percentage",
-    value: fmt(percentage) + "%",
-    detail: fmt(obtained) + " out of " + fmt(total) + " marks",
-    steps: [
-      "Formula: (Obtained Marks ÷ Total Marks) × 100",
-      "(" + fmt(obtained) + " ÷ " + fmt(total) + ") × 100",
-      "Your percentage = " + fmt(percentage) + "%"
-    ]
   });
 }
 
-// 2. PERCENTAGE OF A NUMBER
-function calculateOfNumber() {
-  startCalculation("ofResult", "ofError");
-
-  const number = numberFrom("baseNumber");
-  const percentage = numberFrom("percentageValue");
-
-  if (number === null || percentage === null) {
-    showError("ofError", "Please enter a valid number and percentage.");
-    return;
-  }
-
-  const answer = number * percentage / 100;
-  if (!validResult(answer, "ofError")) return;
-
-  showResult({
-    boxId: "ofResult",
-    valueId: "ofValue",
-    detailId: "ofDetail",
-    stepsId: "ofSteps",
-    title: "Percentage of a Number",
-    value: fmt(answer),
-    detail: fmt(percentage) + "% of " + fmt(number),
-    steps: [
-      "Formula: (Number × Percentage) ÷ 100",
-      "(" + fmt(number) + " × " + fmt(percentage) + ") ÷ 100",
-      "Answer = " + fmt(answer)
-    ]
-  });
-}
-
-// 3. COMPARISON
-function calculateComparison() {
-  startCalculation("comparisonResult", "comparisonError");
-
-  const part = numberFrom("partValue");
-  const whole = numberFrom("wholeValue");
-
-  if (part === null || whole === null) {
-    showError("comparisonError", "Please enter both numbers.");
-    return;
-  }
-
-  if (whole === 0) {
-    showError("comparisonError", "The total or second number cannot be zero.");
-    return;
-  }
-
-  const percentage = (part / whole) * 100;
-  if (!validResult(percentage, "comparisonError")) return;
-
-  showResult({
-    boxId: "comparisonResult",
-    valueId: "comparisonValue",
-    detailId: "comparisonDetail",
-    stepsId: "comparisonSteps",
-    title: "Percentage Comparison",
-    value: fmt(percentage) + "%",
-    detail: fmt(part) + " is " + fmt(percentage) + "% of " + fmt(whole),
-    steps: [
-      "Formula: (Part ÷ Whole) × 100",
-      "(" + fmt(part) + " ÷ " + fmt(whole) + ") × 100",
-      "Answer = " + fmt(percentage) + "%"
-    ]
-  });
-}
-
-// 4. INCREASE / DECREASE
-function calculateChange() {
-  startCalculation("changeResult", "changeError");
-
-  const oldValue = numberFrom("oldValue");
-  const newValue = numberFrom("newValue");
-
-  if (oldValue === null || newValue === null) {
-    showError("changeError", "Please enter both the original and new values.");
-    return;
-  }
-
-  if (oldValue === 0) {
-    showError("changeError", "The original value cannot be zero for percentage change.");
-    return;
-  }
-
-  const difference = newValue - oldValue;
-  const change = difference / Math.abs(oldValue) * 100;
-
-  if (!validResult(change, "changeError")) return;
-
-  const description = change > 0
-    ? "Increase from " + fmt(oldValue) + " to " + fmt(newValue)
-    : change < 0
-      ? "Decrease from " + fmt(oldValue) + " to " + fmt(newValue)
-      : "There is no change in value.";
-
-  showResult({
-    boxId: "changeResult",
-    valueId: "changeValue",
-    detailId: "changeDetail",
-    stepsId: "changeSteps",
-    title: "Percentage Increase / Decrease",
-    value: (change > 0 ? "+" : "") + fmt(change) + "%",
-    detail: description,
-    steps: [
-      "Difference = New Value − Original Value",
-      fmt(newValue) + " − " + fmt(oldValue) + " = " + fmt(difference),
-      "Percentage Change = (Difference ÷ |Original Value|) × 100",
-      "(" + fmt(difference) + " ÷ " + fmt(Math.abs(oldValue)) + ") × 100",
-      "Percentage change = " + fmt(change) + "%"
-    ]
-  });
-}
-
-// 5. DISCOUNT
-function calculateDiscount() {
-  startCalculation("discountResult", "discountError");
-
-  const price = numberFrom("originalPrice");
-  const discount = numberFrom("discountPercent");
-
-  if (price === null || discount === null) {
-    showError("discountError", "Please enter the original price and discount percentage.");
-    return;
-  }
-
-  if (price < 0 || discount < 0 || discount > 100) {
-    showError("discountError", "Price cannot be negative. Discount must be between 0% and 100%.");
-    return;
-  }
-
-  const amount = price * discount / 100;
-  const finalPrice = price - amount;
-
-  if (!validResult(finalPrice, "discountError")) return;
-
-  showResult({
-    boxId: "discountResult",
-    valueId: "discountValue",
-    detailId: "discountDetail",
-    stepsId: "discountSteps",
-    title: "Discount Calculator",
-    value: fmt(finalPrice),
-    detail: "You save " + fmt(amount) + " (" + fmt(discount) + "% off)",
-    steps: [
-      "Discount = (Original Price × Discount %) ÷ 100",
-      "(" + fmt(price) + " × " + fmt(discount) + ") ÷ 100 = " + fmt(amount),
-      "Final Price = Original Price − Discount",
-      fmt(price) + " − " + fmt(amount) + " = " + fmt(finalPrice)
-    ]
-  });
-}
-
-// 6. REVERSE PERCENTAGE
-function calculateReverse() {
-  startCalculation("reverseResult", "reverseError");
-
-  const finalValue = numberFrom("finalValue");
-  const percentage = numberFrom("reversePercent");
-  const type = document.getElementById("reverseType").value;
-
-  if (finalValue === null || percentage === null) {
-    showError("reverseError", "Please enter the final value and percentage.");
-    return;
-  }
-
-  if (finalValue < 0 || percentage < 0) {
-    showError("reverseError", "Please enter non-negative values.");
-    return;
-  }
-
-  if (type === "decrease" && percentage >= 100) {
-    showError("reverseError", "For a decrease, the percentage must be less than 100%.");
-    return;
-  }
-
-  const multiplier = type === "increase"
-    ? 1 + percentage / 100
-    : 1 - percentage / 100;
-
-  const original = finalValue / multiplier;
-
-  if (!validResult(original, "reverseError")) return;
-
-  showResult({
-    boxId: "reverseResult",
-    valueId: "reverseValue",
-    detailId: "reverseDetail",
-    stepsId: "reverseSteps",
-    title: "Reverse Percentage",
-    value: fmt(original),
-    detail: "Original value before a " + fmt(percentage) + "% " + type,
-    steps: [
-      type === "increase"
-        ? "Original = Final Value ÷ (1 + Percentage ÷ 100)"
-        : "Original = Final Value ÷ (1 − Percentage ÷ 100)",
-      "Multiplier = " + fmt(multiplier),
-      "Original = " + fmt(finalValue) + " ÷ " + fmt(multiplier),
-      "Original value = " + fmt(original)
-    ]
-  });
-}
-
-// COPY
-async function copyCurrentResult() {
-  if (!currentCopyText) return;
-
+function calculate() {
   try {
-    if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(currentCopyText);
-    } else {
-      const area = document.createElement("textarea");
-      area.value = currentCopyText;
-      area.style.position = "fixed";
-      area.style.opacity = "0";
-      document.body.appendChild(area);
-      area.select();
+    let value, detail, historyText;
 
-      const copied = document.execCommand("copy");
-      area.remove();
+    switch(currentMode) {
+      case "marks": {
+        const obtained = getNumber("obtained");
+        const total = getNumber("total");
 
-      if (!copied) throw new Error("Copy failed");
+        if (total <= 0 || obtained < 0 || obtained > total) {
+          throw new Error("Obtained marks must be between 0 and total marks, and total marks must be greater than zero.");
+        }
+
+        value = (obtained / total) * 100;
+        detail = `${formatNumber(obtained)} out of ${formatNumber(total)} marks.`;
+        historyText = `${formatNumber(obtained)} / ${formatNumber(total)} marks`;
+        break;
+      }
+
+      case "of": {
+        const percent = getNumber("percent");
+        const number = getNumber("number");
+
+        if (percent < 0) throw new Error("Percentage cannot be negative.");
+
+        value = (percent / 100) * number;
+        detail = `${formatNumber(percent)}% of ${formatNumber(number)}.`;
+        historyText = `${formatNumber(percent)}% of ${formatNumber(number)}`;
+        break;
+      }
+
+      case "change": {
+        const oldValue = getNumber("old");
+        const newValue = getNumber("new");
+
+        if (oldValue === 0) throw new Error("Old value cannot be zero.");
+
+        value = ((newValue - oldValue) / Math.abs(oldValue)) * 100;
+        detail = value > 0 ? "Percentage increase." :
+                 value < 0 ? "Percentage decrease." :
+                 "There is no percentage change.";
+        historyText = `From ${formatNumber(oldValue)} to ${formatNumber(newValue)}`;
+        break;
+      }
+
+      case "discount": {
+        const price = getNumber("price");
+        const discount = getNumber("discount");
+
+        if (price < 0 || discount < 0 || discount > 100) {
+          throw new Error("Enter a non-negative price and a discount between 0 and 100.");
+        }
+
+        const saved = (price * discount) / 100;
+        value = price - saved;
+        detail = `You save ${formatNumber(saved)}. Final price: ${formatNumber(value)}.`;
+        historyText = `${formatNumber(discount)}% discount on ${formatNumber(price)}`;
+        break;
+      }
+
+      case "compare": {
+        const first = getNumber("first");
+        const second = getNumber("second");
+
+        if (second === 0) throw new Error("Second number cannot be zero.");
+
+        value = (first / second) * 100;
+        detail = `${formatNumber(first)} is ${formatNumber(value)}% of ${formatNumber(second)}.`;
+        historyText = `${formatNumber(first)} compared with ${formatNumber(second)}`;
+        break;
+      }
+
+      case "reverse": {
+        const known = getNumber("known");
+        const percent = getNumber("percent");
+
+        if (percent === 0) throw new Error("Percentage cannot be zero.");
+
+        value = (known * 100) / percent;
+        detail = `${formatNumber(percent)}% of ${formatNumber(value)} is ${formatNumber(known)}.`;
+        historyText = `${formatNumber(known)} is ${formatNumber(percent)}%`;
+        break;
+      }
     }
 
-    showCopyFeedback("Copied!");
-  } catch (error) {
-    showCopyFeedback("Copy unavailable");
+    let output = formatNumber(value);
+
+    if (currentMode === "marks" || currentMode === "change" || currentMode === "compare") {
+      output += "%";
+    } else if (currentMode === "discount") {
+      output = "₹" + output;
+    }
+
+    document.getElementById("resultValue").textContent = output;
+    document.getElementById("resultDetail").textContent = detail;
+    resultBox.style.display = "block";
+
+    latestResult = `${configurations[currentMode].title}\nResult: ${output}\n${detail}`;
+    saveHistory(historyText, output);
+
+  } catch(error) {
+    alert(error.message);
   }
 }
 
-function showCopyFeedback(message) {
-  document.querySelectorAll(".result-box.show .small-btn").forEach(button => {
-    const previous = button.textContent;
-    button.textContent = message;
+document.getElementById("calculateBtn").addEventListener("click", calculate);
 
+document.getElementById("copyBtn").addEventListener("click", async () => {
+  if (!latestResult) return;
+
+  try {
+    await navigator.clipboard.writeText(latestResult);
+    document.getElementById("copyBtn").textContent = "COPIED ✓";
     setTimeout(() => {
-      button.textContent = previous;
+      document.getElementById("copyBtn").textContent = "COPY RESULT";
     }, 1500);
-  });
-}
+  } catch {
+    alert("Copy is not available in this browser. Please select and copy the result manually.");
+  }
+});
 
-// HISTORY
 function getHistory() {
   try {
-    const saved = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
-    return Array.isArray(saved) ? saved : [];
+    return JSON.parse(localStorage.getItem("toolora_percentage_history") || "[]");
   } catch {
     return [];
   }
 }
 
-function addHistory(title, value, detail) {
+function saveHistory(calculation, result) {
   const history = getHistory();
 
   history.unshift({
-    title,
-    value,
-    detail,
-    time: new Date().toLocaleString()
+    calculation,
+    result,
+    date: new Date().toLocaleDateString()
   });
 
-  try {
-    localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(0,10)));
-  } catch {
-    // Calculator continues to work if browser storage is unavailable.
-  }
+  localStorage.setItem(
+    "toolora_percentage_history",
+    JSON.stringify(history.slice(0, 8))
+  );
 
   renderHistory();
 }
 
 function renderHistory() {
-  const list = document.getElementById("historyList");
   const history = getHistory();
-
-  list.replaceChildren();
+  const list = document.getElementById("historyList");
 
   if (!history.length) {
-    const empty = document.createElement("div");
-    empty.className = "empty-history";
-    empty.textContent = "Your recent calculations will appear here.";
-    list.appendChild(empty);
+    list.innerHTML = '<p style="color:#888;font-size:12px;">Your recent calculations will appear here.</p>';
     return;
   }
 
-  history.forEach(item => {
-    const row = document.createElement("div");
-    row.className = "history-item";
-
-    const info = document.createElement("div");
-    info.className = "history-info";
-
-    const title = document.createElement("strong");
-    title.textContent = item.title || "Calculation";
-
-    const detail = document.createElement("span");
-    detail.textContent = (item.detail || "") + " • " + (item.time || "");
-
-    const answer = document.createElement("div");
-    answer.className = "history-answer";
-    answer.textContent = item.value || "";
-
-    info.append(title, detail);
-    row.append(info, answer);
-    list.appendChild(row);
-  });
+  list.innerHTML = history.map(item => `
+    <div class="history-item">
+      <div>
+        <div>${escapeHTML(item.calculation)}</div>
+        <small>${escapeHTML(item.date)}</small>
+      </div>
+      <strong>${escapeHTML(item.result)}</strong>
+    </div>
+  `).join("");
 }
 
-function clearHistory() {
-  try {
-    localStorage.removeItem(HISTORY_KEY);
-  } catch {
-    // Ignore storage errors.
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+document.getElementById("clearHistory").addEventListener("click", () => {
+  if (confirm("Clear all recent calculations?")) {
+    localStorage.removeItem("toolora_percentage_history");
+    renderHistory();
   }
-
-  renderHistory();
-}
-
-// ENTER KEY SUPPORT
-document.querySelectorAll(".calc-panel input").forEach(input => {
-  input.addEventListener("keydown", event => {
-    if (event.key === "Enter") {
-      input.closest(".calc-panel").querySelector(".calc-btn").click();
-    }
-  });
 });
 
-document.querySelectorAll(".calc-panel select").forEach(select => {
-  select.addEventListener("keydown", event => {
-    if (event.key === "Enter") {
-      select.closest(".calc-panel").querySelector(".calc-btn").click();
-    }
-  });
-});
-
+renderCalculator("marks");
 renderHistory();
 </script>
 
