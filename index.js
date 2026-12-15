@@ -277,6 +277,7 @@ document.addEventListener("DOMContentLoaded", () => {
             keywords: [
                 "reaction",
                 "chess",
+                "block-puzzle",
                 "memory",
                 "pattern-memory",
                 "aim-trainer",
