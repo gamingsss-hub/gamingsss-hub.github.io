@@ -1,245 +1,1249 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport"
-content="width=device-width,initial-scale=1.0">
 
-<title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090608">
 
-Movies Quiz 2026 | Hollywood • Bollywood • Movie Trivia | QuizEmpire
+<title>Movies Quiz 2026 | Hollywood, Bollywood & Movie Trivia | Toolora AI</title>
 
+<meta name="description" content="Play free Movies Quiz 2026 on Toolora AI. Explore Hollywood movie trivia, famous films, animated movies, actors and exciting cinema challenges. Test your movie knowledge online.">
 
-</title>
-<meta
-name="description"
+<meta name="keywords" content="Movies Quiz 2026, Movie Trivia, Hollywood Quiz, Bollywood Quiz, Famous Movies Quiz, Animation Quiz, Cinema Quiz, Movie Knowledge Test, Film Trivia Online, Toolora AI">
 
-content="Play Movies Quiz 2026 with Hollywood, Bollywood, famous films, actors and fun movie trivia questions for free on QuizEmpire.">
+<meta name="robots" content="index, follow, max-image-preview:large">
 
-<meta
-name="keywords"
+<link rel="canonical" href="https://gamingsss-hub.github.io/movies.html">
 
-content="Movies Quiz, Movie Quiz, Hollywood Quiz, Bollywood Quiz, Movie Trivia 2026">
-  <link rel="icon" href="favicon.png"><style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Movies Quiz 2026 | Hollywood & Cinema Trivia - Toolora AI">
+<meta property="og:description" content="Challenge your movie knowledge with Hollywood, famous films, animation and cinema trivia quizzes.">
+<meta property="og:url" content="https://gamingsss-hub.github.io/movies.html">
+<meta property="og:site_name" content="Toolora AI">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Movies Quiz 2026 - Toolora AI">
+<meta name="twitter:description" content="Explore free movie trivia and cinema challenges online.">
+
+<link rel="icon" href="favicon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--bg:#090608;
+--panel:#151014;
+--gold:#f5c76b;
+--gold2:#ffdf9a;
+--red:#ed3348;
+--muted:#b0a4a9;
+--border:rgba(245,199,107,.18);
+}
 
 *{
 margin:0;
 padding:0;
 box-sizing:border-box;
-font-family:Poppins,sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
 }
 
 body{
-
+font-family:'Outfit',sans-serif;
 background:
-linear-gradient(
-135deg,
-#190404,
-#111827,
-#2a0808,
-#070b15
-);
-
-color:white;
-
-padding:20px;
-
+radial-gradient(ellipse at 50% 0%,rgba(135,20,39,.28),transparent 42%),
+radial-gradient(ellipse at 100% 45%,rgba(91,17,39,.12),transparent 40%),
+#090608;
+color:#fff;
 min-height:100vh;
+overflow-x:hidden;
+}
 
+a{
+text-decoration:none;
+color:inherit;
 }
 
 .container{
-
-max-width:1350px;
-
+width:min(1180px,92%);
 margin:auto;
-
 }
 
-.logo{
+/* NAVBAR */
 
-font-size:68px;
+.navbar{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:21px 0;
+border-bottom:1px solid rgba(255,255,255,.08);
+}
 
+.brand{
+font-size:25px;
 font-weight:900;
+letter-spacing:-1px;
+}
 
+.brand span{
+color:var(--gold);
+}
+
+.nav-links{
+display:flex;
+align-items:center;
+gap:25px;
+}
+
+.nav-links a{
+font-size:14px;
+color:#bdb2b5;
+transition:.3s;
+}
+
+.nav-links a:hover{
+color:var(--gold);
+}
+
+.nav-btn{
+background:linear-gradient(135deg,#f5c76b,#d99b39);
+color:#170d0b!important;
+padding:11px 19px;
+border-radius:10px;
+font-weight:800;
+}
+
+/* BREADCRUMB */
+
+.breadcrumb{
+padding:20px 0;
+font-size:13px;
+color:#8e8186;
+}
+
+.breadcrumb a:hover{
+color:var(--gold);
+}
+
+/* CINEMATIC HERO */
+
+.hero{
+position:relative;
+overflow:hidden;
 text-align:center;
-
+padding:90px 20px 75px;
+border:1px solid rgba(245,199,107,.13);
+border-radius:28px;
 background:
-linear-gradient(
-90deg,
-#facc15,
-#f97316,
-#ef4444
-);
+linear-gradient(180deg,rgba(10,5,9,.25),rgba(10,5,9,.92)),
+radial-gradient(ellipse at 50% 25%,rgba(177,34,57,.43),transparent 65%),
+linear-gradient(135deg,#321019,#150b13 55%,#080608);
+box-shadow:0 25px 90px rgba(0,0,0,.4);
+}
 
+.hero:before{
+content:"";
+position:absolute;
+width:400px;
+height:400px;
+border-radius:50%;
+background:rgba(244,176,77,.10);
+filter:blur(100px);
+top:-200px;
+left:50%;
+transform:translateX(-50%);
+pointer-events:none;
+}
+
+.hero-content{
+position:relative;
+z-index:1;
+}
+
+.hero-tag{
+display:inline-block;
+padding:9px 18px;
+border:1px solid rgba(245,199,107,.35);
+border-radius:50px;
+background:rgba(245,199,107,.07);
+color:var(--gold2);
+font-size:12px;
+font-weight:800;
+letter-spacing:2px;
+}
+
+.hero h1{
+font-size:clamp(43px,7vw,82px);
+font-weight:900;
+line-height:1.08;
+letter-spacing:-2px;
+margin-top:25px;
+}
+
+.hero h1 span{
+background:linear-gradient(90deg,#fff0c6,#f5c76b,#ed3348);
 -webkit-background-clip:text;
-
 -webkit-text-fill-color:transparent;
-
-margin-top:20px;
-
 }
 
-.sub{
+.hero p{
+max-width:730px;
+margin:23px auto 0;
+color:#c9b9bf;
+font-size:16px;
+line-height:1.9;
+}
 
+.hero-buttons{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:15px;
+margin-top:33px;
+}
+
+.btn{
+padding:15px 25px;
+border-radius:12px;
+font-size:14px;
+font-weight:800;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+transition:.3s;
+}
+
+.btn-primary{
+background:linear-gradient(135deg,#f5c76b,#d89b43);
+color:#1b0d0c;
+box-shadow:0 8px 30px rgba(245,199,107,.16);
+}
+
+.btn-primary:hover{
+transform:translateY(-4px);
+box-shadow:0 12px 35px rgba(245,199,107,.3);
+}
+
+.btn-outline{
+background:rgba(255,255,255,.04);
+border:1px solid rgba(255,255,255,.2);
+}
+
+.btn-outline:hover{
+border-color:var(--gold);
+color:var(--gold);
+}
+
+/* HERO BOTTOM LABELS */
+
+.hero-labels{
+display:flex;
+justify-content:center;
+gap:12px;
+flex-wrap:wrap;
+margin-top:37px;
+}
+
+.hero-labels span{
+padding:9px 14px;
+border-radius:8px;
+background:rgba(255,255,255,.055);
+border:1px solid rgba(255,255,255,.09);
+color:#d6c8ce;
+font-size:12px;
+}
+
+/* STATS */
+
+.stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:16px;
+max-width:850px;
+margin:30px auto 65px;
+}
+
+.stat{
 text-align:center;
-
-font-size:20px;
-
-color:#fde68a;
-
-margin-top:10px;
-
+padding:22px 10px;
+border:1px solid #34232a;
+background:linear-gradient(145deg,#1c1117,#100c10);
+border-radius:17px;
 }
+
+.stat h2{
+color:var(--gold);
+font-size:25px;
+}
+
+.stat p{
+color:#a99ba1;
+font-size:13px;
+margin-top:6px;
+}
+
+/* SECTION */
+
+.section{
+padding:35px 0 65px;
+}
+
+.section-heading{
+text-align:center;
+margin-bottom:36px;
+}
+
+.section-heading .small{
+font-size:12px;
+font-weight:900;
+letter-spacing:2px;
+color:var(--gold);
+text-transform:uppercase;
+}
+
+.section-heading h2{
+font-size:clamp(28px,4vw,42px);
+font-weight:900;
+margin-top:12px;
+}
+
+.section-heading p{
+max-width:690px;
+margin:12px auto 0;
+color:#a99da2;
+font-size:15px;
+line-height:1.8;
+}
+
+/* MOVIE CATEGORY CARDS */
 
 .cards{
-
 display:grid;
-
-grid-template-columns:
-repeat(
-auto-fit,
-minmax(280px,1fr)
-);
-
-gap:28px;
-
-margin-top:50px;
-
+grid-template-columns:repeat(4,1fr);
+gap:19px;
 }
 
 .card{
+position:relative;
+overflow:hidden;
+min-height:300px;
+display:flex;
+flex-direction:column;
+justify-content:flex-end;
+padding:25px;
+border-radius:21px;
+border:1px solid rgba(255,255,255,.12);
+background:linear-gradient(155deg,#35121d,#1b1017 55%,#0e0b0e);
+transition:.4s;
+}
 
-background:
-linear-gradient(
-145deg,
-#4c0519,
-#1e293b
-);
+.card:before{
+content:"";
+position:absolute;
+width:170px;
+height:170px;
+right:-60px;
+top:-60px;
+border-radius:50%;
+background:rgba(245,199,107,.13);
+filter:blur(50px);
+transition:.4s;
+}
 
-padding:35px;
-
-border-radius:30px;
-
-text-decoration:none;
-
-color:white;
-
-border:
-1px solid
-rgba(
-250,
-204,
-21,
-0.18
-);
-
-transition:.35s;
-
+.card:after{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(180deg,transparent 20%,rgba(0,0,0,.15) 45%,rgba(0,0,0,.75));
+pointer-events:none;
 }
 
 .card:hover{
-
-transform:
-translateY(-10px);
-
-box-shadow:
-0 0 35px
-rgba(
-250,
-204,
-21,
-0.35
-);
-
+transform:translateY(-9px);
+border-color:var(--gold);
+box-shadow:0 18px 45px rgba(0,0,0,.4);
 }
 
-.title{
-
-font-size:34px;
-
-margin-bottom:12px;
-
-color:#fde68a;
-
+.card:hover:before{
+background:rgba(245,199,107,.23);
 }
 
-.desc{
+.card-content{
+position:relative;
+z-index:2;
+}
 
-color:#fed7aa;
+.card-number{
+font-size:11px;
+font-weight:800;
+letter-spacing:2px;
+color:var(--gold);
+margin-bottom:13px;
+}
 
+.card-icon{
+font-size:43px;
+margin-bottom:17px;
+filter:drop-shadow(0 5px 12px rgba(0,0,0,.5));
+}
+
+.card h3{
+font-size:23px;
+margin-bottom:10px;
+}
+
+.card p{
+color:#c5b6bd;
+font-size:13px;
 line-height:1.8;
-
 }
 
-.about{
-
-margin-top:45px;
-
-padding:35px;
-
-border-radius:30px;
-
-background:
-linear-gradient(
-145deg,
-#3b0a0a,
-#182338
-);
-
-}
-
-.back{
-
+.card-link{
+margin-top:20px;
 display:inline-block;
+font-size:13px;
+font-weight:800;
+color:var(--gold2);
+}
 
-margin-top:35px;
+.card-link span{
+margin-left:6px;
+transition:.3s;
+}
 
-padding:16px 34px;
+.card:hover .card-link span{
+margin-left:12px;
+}
 
+/* FEATURE SECTION */
+
+.feature-box{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:35px;
+align-items:center;
+padding:40px;
+border-radius:25px;
+border:1px solid rgba(245,199,107,.16);
 background:
-linear-gradient(
-90deg,
-#facc15,
-#f97316
-);
+radial-gradient(ellipse at 0% 0%,rgba(148,27,49,.18),transparent 55%),
+linear-gradient(135deg,#1c1016,#100c10);
+}
 
-color:black;
+.feature-box h2{
+font-size:32px;
+margin:13px 0;
+}
 
-font-weight:bold;
+.feature-box p{
+font-size:15px;
+line-height:1.9;
+color:#b7a8ae;
+}
 
-border-radius:18px;
+.feature-list{
+display:grid;
+gap:14px;
+}
 
-text-decoration:none;
+.feature-item{
+display:flex;
+align-items:center;
+gap:13px;
+padding:16px;
+background:rgba(255,255,255,.035);
+border:1px solid rgba(255,255,255,.08);
+border-radius:13px;
+color:#ddd0d5;
+font-size:14px;
+}
+
+.feature-item span{
+font-size:19px;
+}
+
+/* ABOUT CONTENT */
+
+.content-box{
+padding:35px;
+border-radius:22px;
+border:1px solid #35232b;
+background:linear-gradient(145deg,#191015,#100c10);
+}
+
+.content-box h2{
+font-size:27px;
+margin-bottom:17px;
+}
+
+.content-box h3{
+font-size:19px;
+margin:26px 0 10px;
+color:var(--gold);
+}
+
+.content-box p{
+color:#b2a4aa;
+font-size:15px;
+line-height:1.95;
+margin-bottom:12px;
+}
+
+/* FAQ */
+
+.faq-list{
+max-width:850px;
+margin:auto;
+display:grid;
+gap:13px;
+}
+
+.faq-item{
+background:#171015;
+border:1px solid #34232a;
+border-radius:13px;
+overflow:hidden;
+}
+
+.faq-item summary{
+padding:20px;
+cursor:pointer;
+font-weight:700;
+font-size:15px;
+list-style:none;
+display:flex;
+justify-content:space-between;
+gap:15px;
+}
+
+.faq-item summary::-webkit-details-marker{
+display:none;
+}
+
+.faq-item summary:after{
+content:"+";
+color:var(--gold);
+font-size:22px;
+}
+
+.faq-item[open] summary:after{
+content:"−";
+}
+
+.faq-item p{
+padding:0 20px 20px;
+font-size:14px;
+color:#b2a4aa;
+line-height:1.9;
+}
+
+/* RELATED LINKS */
+
+.related{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:13px;
+margin-top:25px;
+}
+
+.related a{
+padding:12px 18px;
+border-radius:10px;
+border:1px solid #38272d;
+background:#171015;
+font-size:13px;
+transition:.3s;
+}
+
+.related a:hover{
+border-color:var(--gold);
+color:var(--gold);
+}
+
+/* DISCLAIMER */
+
+.disclaimer{
+margin-top:30px;
+padding:17px 20px;
+border-left:3px solid var(--gold);
+border-radius:5px;
+background:rgba(245,199,107,.05);
+color:#a99da2;
+font-size:13px;
+line-height:1.9;
+}
+
+/* FOOTER */
+
+footer{
+margin-top:40px;
+padding:35px 0;
+border-top:1px solid #30232a;
+text-align:center;
+color:#968990;
+font-size:13px;
+line-height:2;
+}
+
+footer a{
+color:var(--gold);
+}
+
+footer a:hover{
+text-decoration:underline;
+}
+
+@media(max-width:950px){
+
+.cards{
+grid-template-columns:repeat(2,1fr);
+}
 
 }
 
-</style></head><body><div class="container"><div class="logo">🎬 MOVIES QUIZ
+@media(max-width:600px){
 
-</div><div class="sub">Hollywood • Famous Movies • Animation • Challenge
+.container{
+width:92%;
+}
 
-</div><div class="cards"><a href="hollywood.html" class="card"><div class="title">🍿 Hollywood
+.navbar{
+padding:17px 0;
+}
 
-</div><div class="desc">Movie Quiz
+.brand{
+font-size:21px;
+}
 
-</div></a><a href="famous-movies.html" class="card"><div class="title">🎭 Famous Movies
+.nav-links{
+gap:11px;
+}
 
-</div><div class="desc">Cinema Quiz
+.nav-links a{
+font-size:11px;
+}
 
-</div></a><a href="animation.html" class="card"><div class="title">🎞️ Animation
+.nav-btn{
+padding:9px 11px;
+}
 
-</div><div class="desc">Animated Movies
+.hero{
+padding:65px 16px 45px;
+border-radius:19px;
+}
 
-</div></a><a href="movie-test.html" class="card"><div class="title">🏆 Movie Challenge
+.hero h1{
+font-size:43px;
+letter-spacing:-1.5px;
+}
 
-</div><div class="desc">Mixed Test
+.hero p{
+font-size:14px;
+}
 
-</div></a></div><div class="about"><h2>🎥 About Movies
+.hero-labels{
+gap:8px;
+}
 
-</h2><br><p>Explore cinema, animation and famous movies.
+.hero-labels span{
+font-size:11px;
+}
 
-Test your movie knowledge with premium challenges.
+.stats{
+gap:8px;
+margin-bottom:40px;
+}
 
-</p></div><div style="text-align:center;"><a
-href="index.html"
-class="back">
+.stat{
+padding:17px 5px;
+}
 
-🏠 Back To Home
+.stat h2{
+font-size:19px;
+}
 
-</a></div></div></body></html>
+.stat p{
+font-size:10px;
+}
+
+.cards{
+grid-template-columns:1fr;
+gap:14px;
+}
+
+.card{
+min-height:245px;
+padding:24px;
+}
+
+.feature-box{
+grid-template-columns:1fr;
+padding:23px;
+}
+
+.feature-box h2{
+font-size:26px;
+}
+
+.content-box{
+padding:23px;
+}
+
+.content-box h2{
+font-size:23px;
+}
+
+.faq-item summary{
+font-size:14px;
+}
+
+}
+
+</style>
+
+<!-- STRUCTURED DATA -->
+
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"CollectionPage",
+ "name":"Movies Quiz 2026 - Toolora AI",
+ "url":"https://gamingsss-hub.github.io/movies.html",
+ "description":"Free movie trivia, Hollywood quizzes, famous movie challenges and animation quizzes.",
+ "isPartOf":{
+  "@type":"WebSite",
+  "name":"Toolora AI",
+  "url":"https://gamingsss-hub.github.io/"
+ },
+ "mainEntity":{
+  "@type":"ItemList",
+  "itemListElement":[
+   {
+    "@type":"ListItem",
+    "position":1,
+    "name":"Hollywood Quiz",
+    "url":"https://gamingsss-hub.github.io/hollywood.html"
+   },
+   {
+    "@type":"ListItem",
+    "position":2,
+    "name":"Famous Movies Quiz",
+    "url":"https://gamingsss-hub.github.io/famous-movies.html"
+   },
+   {
+    "@type":"ListItem",
+    "position":3,
+    "name":"Animation Quiz",
+    "url":"https://gamingsss-hub.github.io/animation.html"
+   },
+   {
+    "@type":"ListItem",
+    "position":4,
+    "name":"Movie Challenge",
+    "url":"https://gamingsss-hub.github.io/movie-test.html"
+   }
+  ]
+ }
+}
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+<a href="index.html" class="brand">
+TOOLORA<span> AI.</span>
+</a>
+
+<div class="nav-links">
+<a href="index.html">Home</a>
+<a href="#categories">Categories</a>
+<a href="#about">About</a>
+<a href="#faq">FAQ</a>
+<a href="#categories" class="nav-btn">Play Now</a>
+</div>
+
+</nav>
+
+<!-- BREADCRUMB -->
+
+<div class="breadcrumb">
+<a href="index.html">Home</a> /
+<span style="color:#f5c76b;">Movies Quiz</span>
+</div>
+
+<!-- CINEMATIC HERO -->
+
+<header class="hero">
+
+<div class="hero-content">
+
+<div class="hero-tag">
+🎬 THE ULTIMATE CINEMA EXPERIENCE • 2026
+</div>
+
+<h1>
+Lights. Camera.<br>
+<span>Movie Challenge.</span>
+</h1>
+
+<p>
+Welcome to Toolora AI Movies Quiz 2026! Explore the world
+of cinema with Hollywood trivia, famous movie questions,
+animated film challenges and exciting movie knowledge tests.
+How well do you know your favourite movies?
+</p>
+
+<div class="hero-buttons">
+
+<a href="#categories" class="btn btn-primary">
+🎬 Explore Movie Quizzes
+</a>
+
+<a href="movie-test.html" class="btn btn-outline">
+🏆 Start Movie Challenge
+</a>
+
+</div>
+
+<div class="hero-labels">
+<span>🍿 Hollywood</span>
+<span>🎭 Famous Films</span>
+<span>🎞️ Animation</span>
+<span>🏆 Trivia Challenge</span>
+</div>
+
+</div>
+
+</header>
+
+<!-- STATS -->
+
+<div class="stats">
+
+<div class="stat">
+<h2>🎬 Cinema</h2>
+<p>Movie Knowledge</p>
+</div>
+
+<div class="stat">
+<h2>🌟 Trivia</h2>
+<p>Film Questions</p>
+</div>
+
+<div class="stat">
+<h2>🏆 Challenge</h2>
+<p>Test Your Knowledge</p>
+</div>
+
+</div>
+
+<!-- CATEGORIES -->
+
+<section class="section" id="categories">
+
+<div class="section-heading">
+
+<div class="small">Choose Your Genre</div>
+
+<h2>Explore Movie Quiz Categories</h2>
+
+<p>
+From blockbuster movies to animated adventures,
+choose your favourite category and explore cinema trivia.
+</p>
+
+</div>
+
+<div class="cards">
+
+<a href="hollywood.html" class="card">
+
+<div class="card-content">
+
+<div class="card-number">01 / HOLLYWOOD</div>
+
+<div class="card-icon">🍿</div>
+
+<h3>Hollywood Quiz</h3>
+
+<p>
+Explore Hollywood cinema, popular films,
+famous characters and movie trivia questions.
+</p>
+
+<div class="card-link">
+Explore Hollywood <span>→</span>
+</div>
+
+</div>
+
+</a>
+
+<a href="famous-movies.html" class="card">
+
+<div class="card-content">
+
+<div class="card-number">02 / CLASSIC CINEMA</div>
+
+<div class="card-icon">🎭</div>
+
+<h3>Famous Movies</h3>
+
+<p>
+Test your knowledge of memorable films,
+iconic characters and well-known movie stories.
+</p>
+
+<div class="card-link">
+Explore Famous Movies <span>→</span>
+</div>
+
+</div>
+
+</a>
+
+<a href="animation.html" class="card">
+
+<div class="card-content">
+
+<div class="card-number">03 / ANIMATION</div>
+
+<div class="card-icon">🎞️</div>
+
+<h3>Animation Quiz</h3>
+
+<p>
+Discover animated films, memorable characters
+and fun animation-related trivia.
+</p>
+
+<div class="card-link">
+Explore Animation <span>→</span>
+</div>
+
+</div>
+
+</a>
+
+<a href="movie-test.html" class="card">
+
+<div class="card-content">
+
+<div class="card-number">04 / ULTIMATE TEST</div>
+
+<div class="card-icon">🏆</div>
+
+<h3>Movie Challenge</h3>
+
+<p>
+Take a mixed movie trivia challenge covering
+different areas of cinema and film knowledge.
+</p>
+
+<div class="card-link">
+Start Challenge <span>→</span>
+</div>
+
+</div>
+
+</a>
+
+</div>
+
+</section>
+
+<!-- WHY CHOOSE -->
+
+<section class="section">
+
+<div class="feature-box">
+
+<div>
+
+<div class="small" style="color:#f5c76b;font-weight:900;letter-spacing:2px;">
+THE CINEMA QUIZ EXPERIENCE
+</div>
+
+<h2>How Much Do You Know About Movies?</h2>
+
+<p>
+Movies bring together storytelling, memorable characters,
+music and unforgettable moments. Our movie quiz collection
+offers a fun way to explore cinema trivia and test what
+you know about films from different genres.
+</p>
+
+</div>
+
+<div class="feature-list">
+
+<div class="feature-item">
+<span>🍿</span> Hollywood movie trivia
+</div>
+
+<div class="feature-item">
+<span>🎭</span> Famous film knowledge
+</div>
+
+<div class="feature-item">
+<span>🎞️</span> Animated movie challenges
+</div>
+
+<div class="feature-item">
+<span>🏆</span> Mixed cinema quiz practice
+</div>
+
+<div class="feature-item">
+<span>⭐</span> Interactive quiz experience
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ABOUT / SEO CONTENT -->
+
+<section class="section" id="about">
+
+<div class="content-box">
+
+<h2>About Movies Quiz 2026</h2>
+
+<p>
+Movies Quiz 2026 by Toolora AI is an online collection
+of movie trivia and cinema knowledge challenges.
+It brings together different quiz categories covering
+Hollywood movies, famous films, animated cinema
+and mixed movie questions.
+</p>
+
+<h3>What Is a Movie Trivia Quiz?</h3>
+
+<p>
+A movie trivia quiz is a fun question-based activity
+that tests your knowledge of films, actors, characters,
+storylines and cinema-related facts. Questions can cover
+different genres, movie eras and styles of filmmaking.
+</p>
+
+<h3>Explore Hollywood Movie Trivia</h3>
+
+<p>
+Hollywood cinema features a wide variety of films,
+including action, comedy, adventure, drama and science
+fiction. The Hollywood quiz category lets you explore
+questions about popular films and movie-related knowledge.
+</p>
+
+<h3>Test Your Knowledge of Famous Movies</h3>
+
+<p>
+Famous movies are remembered for their storytelling,
+characters and memorable scenes. Movie trivia challenges
+can help you revisit your cinema knowledge and discover
+interesting facts about well-known films.
+</p>
+
+<h3>Enjoy Animated Movie Quizzes</h3>
+
+<p>
+Animated films introduce imaginative worlds,
+creative characters and entertaining stories.
+The animation category gives you an opportunity
+to explore trivia related to animated cinema.
+</p>
+
+<h3>Why Play Movie Quizzes?</h3>
+
+<p>
+Movie quizzes are a fun entertainment activity for
+film enthusiasts, students and casual viewers.
+They encourage memory recall, attention to detail
+and curiosity about cinema and storytelling.
+</p>
+
+<h3>How to Play on Toolora AI</h3>
+
+<p>
+Select any movie quiz category from the collection.
+Open the quiz, read each question and choose your answer.
+Complete the available questions and review your
+performance at the end of the challenge.
+</p>
+
+</div>
+
+</section>
+
+<!-- FAQ -->
+
+<section class="section" id="faq">
+
+<div class="section-heading">
+
+<div class="small">Got Questions?</div>
+
+<h2>Movies Quiz FAQs</h2>
+
+<p>
+Learn more about our online movie trivia and cinema quizzes.
+</p>
+
+</div>
+
+<div class="faq-list">
+
+<details class="faq-item">
+<summary>What is Movies Quiz 2026?</summary>
+<p>
+Movies Quiz 2026 is an online collection of movie
+trivia and cinema knowledge practice challenges
+covering Hollywood, famous films and animation.
+</p>
+</details>
+
+<details class="faq-item">
+<summary>Can I play movie quizzes for free?</summary>
+<p>
+Yes. You can explore the available movie quiz categories
+on Toolora AI and enjoy the quizzes without a quiz
+subscription.
+</p>
+</details>
+
+<details class="faq-item">
+<summary>What categories are available?</summary>
+<p>
+The collection includes Hollywood Quiz, Famous Movies,
+Animation Quiz and the mixed Movie Challenge.
+</p>
+</details>
+
+<details class="faq-item">
+<summary>Are these quizzes suitable for movie fans?</summary>
+<p>
+Yes. Movie enthusiasts and casual viewers can try
+the trivia questions to explore their cinema knowledge
+and enjoy movie-related challenges.
+</p>
+</details>
+
+<details class="faq-item">
+<summary>Can I test my knowledge of animated movies?</summary>
+<p>
+Yes. Visit the Animation Quiz category to explore
+questions about animated films and their characters.
+</p>
+</details>
+
+<details class="faq-item">
+<summary>How can I improve my movie quiz score?</summary>
+<p>
+Read each question carefully, think about the movie
+or character being described and review your answers
+after completing the quiz.
+</p>
+</details>
+
+</div>
+
+</section>
+
+<!-- RELATED PAGES -->
+
+<section class="section">
+
+<div class="section-heading">
+
+<div class="small">Discover More</div>
+
+<h2>Explore More on Toolora AI</h2>
+
+<p>
+Find more free quizzes, educational challenges
+and useful online tools.
+</p>
+
+</div>
+
+<div class="related">
+
+<a href="index.html">🏠 Home</a>
+
+<a href="iq.html">🧠 IQ Quiz</a>
+
+<a href="english.html">📚 English Quiz</a>
+
+<a href="country-capitals.html">🌍 World Capitals Quiz</a>
+
+<a href="army.html">🎖️ Army Quiz</a>
+
+<a href="technology.html">💻 Technology Quiz</a>
+
+<a href="calculator.html">🧮 Calculator</a>
+
+<a href="percentage-calculator.html">📊 Percentage Calculator</a>
+
+</div>
+
+<div class="disclaimer">
+<strong style="color:#f5c76b;">Disclaimer:</strong>
+Toolora AI movie quizzes are independently provided
+for entertainment and educational purposes.
+They are not affiliated with or officially endorsed
+by any film studio, movie franchise or entertainment company.
+All movie names and characters belong to their respective owners.
+</div>
+
+</section>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="container">
+
+<strong style="font-size:20px;color:white;">
+TOOLORA<span style="color:#f5c76b;"> AI.</span>
+</strong>
+
+<p>
+Explore Movies, Play Quizzes and Discover More.
+</p>
+
+<p>
+© 2026 Toolora AI. All Rights Reserved.
+</p>
+
+<p>
+<a href="index.html">Home</a> |
+<a href="#categories">Movie Quizzes</a> |
+<a href="#about">About</a> |
+<a href="#faq">FAQs</a>
+</p>
+
+</div>
+
+</footer>
+
+</body>
+</html>
