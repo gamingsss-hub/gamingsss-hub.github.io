@@ -1,850 +1,788 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Police Maths Quiz 2026 | Constable • SI Arithmetic • Practice Test | Quiz Empire</title>
+<meta name="theme-color" content="#080816">
 
-<meta
-name="description"
-content="Prepare for Police Maths Quiz 2026 with Quiz Empire. Practice arithmetic, number system, percentage, ratio and important maths questions for Constable and SI exams.">
+<title>Police Maths Quiz 2026 | Police Exam Mathematics Practice</title>
+<meta name="description" content="Practice police exam mathematics with 25 MCQs, percentage, profit and loss, ratio, average, time and work, speed and distance questions. Free online police maths mock test.">
+<meta name="keywords" content="police maths quiz, police exam maths questions, police maths mock test, constable maths practice, police mathematics MCQ 2026">
 
-<meta
-name="keywords"
-content="Police Maths Quiz 2026, Police Constable Maths, SI Maths Questions, Arithmetic Practice Test, Police Exam Maths, Number System Quiz, Quiz Empire Maths">
- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9899839569140080"
-     crossorigin="anonymous"></script> 
+<link rel="canonical" href="https://gamingsss-hub.github.io/police-maths.html">
+
+<meta property="og:title" content="Police Maths Quiz 2026 | QuizEmpire">
+<meta property="og:description" content="Test your mathematics skills with 25 police exam practice questions.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gamingsss-hub.github.io/police-maths.html">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-
+:root{
+ --bg:#080816;
+ --card:#111329;
+ --card2:#171a35;
+ --primary:#8b5cf6;
+ --secondary:#ec4899;
+ --cyan:#22d3ee;
+ --text:#f8f8ff;
+ --muted:#a4a6c5;
+ --green:#22c55e;
+ --red:#ef4444;
+ --border:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box;margin:0;padding:0}
 body{
-margin:0;
-font-family:Poppins,sans-serif;
-
-background:
-radial-gradient(circle at top,#1e3a8a,#050816 55%),
-linear-gradient(135deg,#020617,#0f172a);
-
-display:flex;
-justify-content:center;
-align-items:center;
-
-min-height:100vh;
-
-color:white;
-
-overflow:hidden;
+ font-family:'Outfit',sans-serif;
+ background:
+ radial-gradient(circle at 10% 5%,rgba(139,92,246,.18),transparent 32%),
+ radial-gradient(circle at 90% 20%,rgba(236,72,153,.12),transparent 30%),
+ var(--bg);
+ color:var(--text);
+ min-height:100vh;
+ overflow-x:hidden;
 }
-
-body::before{
-content:"";
-position:fixed;
-inset:0;
-
-background:
-radial-gradient(#38bdf822 1px,transparent 1px);
-
-background-size:35px 35px;
-
-opacity:.3;
-
-pointer-events:none;
+button{font-family:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.topbar{
+ width:100%;
+ padding:17px 6%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid var(--border);
+ background:rgba(8,8,22,.78);
+ backdrop-filter:blur(15px);
 }
-
-.box{
-
-width:95%;
-max-width:820px;
-
-background:
-rgba(17,24,39,.82);
-
-backdrop-filter:
-blur(20px);
-
-border:
-1px solid rgba(255,255,255,.08);
-
-padding:30px;
-
-border-radius:32px;
-
-box-shadow:
-0 0 60px #0ea5e922,
-0 0 120px #1d4ed822;
-
-position:relative;
-
-overflow:hidden;
+.logo{
+ font-size:23px;
+ font-weight:800;
+ letter-spacing:-.7px;
 }
-
-.box::before{
-
-content:"";
-
-position:absolute;
-
-width:250px;
-height:250px;
-
-background:
-radial-gradient(
-#06b6d4,
-transparent
-);
-
-top:-120px;
-right:-120px;
-
-opacity:.25;
+.logo span{color:var(--secondary)}
+.back{
+ color:var(--muted);
+ font-size:14px;
+ border:1px solid var(--border);
+ padding:9px 15px;
+ border-radius:10px;
 }
-
-.top{
-
-display:flex;
-
-justify-content:space-between;
-
-align-items:center;
-
-gap:10px;
-
-margin-bottom:25px;
+.back:hover{color:white;border-color:var(--primary)}
+.container{
+ width:min(950px,92%);
+ margin:35px auto 60px;
 }
-
-.top div{
-
-background:
-rgba(255,255,255,.05);
-
-padding:12px 18px;
-
-border-radius:16px;
-
-border:
-1px solid rgba(255,255,255,.08);
-
-font-weight:700;
-
-color:#67e8f9;
-
-min-width:100px;
+.hero{text-align:center;margin-bottom:25px}
+.tag{
+ display:inline-block;
+ padding:7px 14px;
+ border-radius:30px;
+ color:#e9d5ff;
+ background:rgba(139,92,246,.13);
+ border:1px solid rgba(139,92,246,.3);
+ font-size:12px;
+ font-weight:700;
+ letter-spacing:1px;
+ margin-bottom:14px;
 }
-
-#q{
-
-font-size:30px;
-
-line-height:1.5;
-
-margin-bottom:25px;
-
-color:#fff;
-
-text-shadow:
-0 0 20px #38bdf855;
+.hero h1{
+ font-size:clamp(27px,5vw,43px);
+ font-weight:800;
+ letter-spacing:-1px;
 }
-
+.hero h1 span{
+ background:linear-gradient(90deg,#a78bfa,#f472b6);
+ -webkit-background-clip:text;
+ color:transparent;
+}
+.hero p{
+ color:var(--muted);
+ margin-top:9px;
+ font-size:14px;
+}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:12px;
+ margin-bottom:18px;
+}
+.stat{
+ background:rgba(255,255,255,.045);
+ border:1px solid var(--border);
+ border-radius:14px;
+ padding:14px 10px;
+ text-align:center;
+}
+.stat strong{
+ display:block;
+ font-size:22px;
+ color:#d8b4fe;
+}
+.stat small{color:var(--muted);font-size:11px}
+.quiz-card{
+ background:linear-gradient(145deg,rgba(24,26,54,.97),rgba(13,14,33,.98));
+ border:1px solid rgba(167,139,250,.2);
+ border-radius:22px;
+ padding:25px;
+ box-shadow:0 20px 70px rgba(0,0,0,.3);
+}
+.quiz-top{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ margin-bottom:17px;
+}
+.question-count{
+ color:#c4b5fd;
+ font-size:14px;
+ font-weight:700;
+}
+.timer{
+ display:flex;
+ align-items:center;
+ gap:7px;
+ padding:9px 14px;
+ background:rgba(236,72,153,.1);
+ border:1px solid rgba(236,72,153,.25);
+ border-radius:10px;
+ color:#f9a8d4;
+ font-weight:800;
+}
+.timer.danger{
+ color:#fca5a5;
+ border-color:rgba(239,68,68,.5);
+ animation:pulse .7s infinite alternate;
+}
+@keyframes pulse{to{opacity:.55}}
+.progress-track{
+ width:100%;
+ height:7px;
+ border-radius:20px;
+ background:rgba(255,255,255,.08);
+ overflow:hidden;
+ margin-bottom:25px;
+}
+.progress-fill{
+ height:100%;
+ width:0%;
+ background:linear-gradient(90deg,var(--primary),var(--secondary));
+ border-radius:20px;
+ transition:width .3s;
+}
+.question{
+ font-size:clamp(19px,3vw,25px);
+ line-height:1.45;
+ font-weight:700;
+ margin-bottom:22px;
+}
+.options{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
 .option{
-
-background:
-linear-gradient(
-135deg,
-#0f172a,
-#1e293b
-);
-
-padding:18px;
-
-margin-top:14px;
-
-border-radius:18px;
-
-cursor:pointer;
-
-font-size:18px;
-
-border:
-1px solid transparent;
-
-transition:.25s;
+ text-align:left;
+ padding:16px;
+ border:1px solid var(--border);
+ background:rgba(255,255,255,.035);
+ border-radius:13px;
+ color:#ededff;
+ font-size:15px;
+ font-weight:500;
+ transition:.2s;
+ min-height:58px;
 }
-
-.option:hover{
-
-transform:
-translateX(8px);
-
-border-color:#22d3ee;
-
-background:
-linear-gradient(
-135deg,
-#0ea5e922,
-#1e293b
-);
-
-box-shadow:
-0 0 30px #06b6d433;
+.option:hover:not(:disabled){
+ border-color:var(--primary);
+ background:rgba(139,92,246,.12);
+ transform:translateY(-2px);
 }
-
-.correct{
-
-background:
-linear-gradient(
-135deg,
-#16a34a,
-#22c55e
-)!important;
-
-color:white;
+.option.correct{
+ background:rgba(34,197,94,.13);
+ border-color:var(--green);
+ color:#86efac;
 }
-
-.wrong{
-
-background:
-linear-gradient(
-135deg,
-#dc2626,
-#ef4444
-)!important;
-
-color:white;
+.option.wrong{
+ background:rgba(239,68,68,.13);
+ border-color:var(--red);
+ color:#fca5a5;
 }
-
-button{
-
-margin-top:20px;
-
-padding:14px 24px;
-
-border:none;
-
-border-radius:16px;
-
-background:
-linear-gradient(
-90deg,
-#06b6d4,
-#2563eb
-);
-
-color:white;
-
-font-weight:900;
-
-cursor:pointer;
-
-transition:.3s;
+.option:disabled{cursor:default}
+.feedback{
+ display:none;
+ margin-top:17px;
+ padding:13px 15px;
+ border-radius:12px;
+ font-size:14px;
+ line-height:1.5;
 }
-
-button:hover{
-
-transform:
-scale(1.05);
-
-box-shadow:
-0 0 35px #38bdf8;
+.feedback.show{display:block}
+.feedback.good{
+ background:rgba(34,197,94,.1);
+ color:#86efac;
+ border:1px solid rgba(34,197,94,.25);
 }
-
-.previewBox{
-
-position:absolute;
-
-top:90px;
-
-left:0;
-right:0;
-
-background:
-rgba(2,6,23,.95);
-
-backdrop-filter:
-blur(20px);
-
-border:
-1px solid #38bdf855;
-
-max-height:350px;
-
-overflow:auto;
-
-padding:16px;
-
-border-radius:22px;
-
-display:none;
-
-z-index:999;
+.feedback.bad{
+ background:rgba(239,68,68,.1);
+ color:#fca5a5;
+ border:1px solid rgba(239,68,68,.25);
 }
-
-.previewItem{
-
-padding:12px;
-
-margin:10px 0;
-
-background:
-linear-gradient(
-90deg,
-#111827,
-#172554
-);
-
-border-radius:14px;
-
-cursor:pointer;
-
-font-size:14px;
-
-transition:.25s;
+.controls{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ margin-top:22px;
 }
-
-.previewItem:hover{
-
-transform:translateX(6px);
-
-background:
-linear-gradient(
-90deg,
-#0ea5e922,
-#1e293b
-);
+.btn{
+ border:0;
+ border-radius:11px;
+ padding:12px 22px;
+ font-size:14px;
+ font-weight:700;
+ color:white;
+ background:linear-gradient(110deg,var(--primary),#a855f7);
+ transition:.2s;
 }
-
-#ansBox{
-
-margin-top:18px;
-
-font-size:18px;
-
-color:#22c55e;
-
-text-shadow:
-0 0 15px #22c55e;
+.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.btn.secondary{
+ background:rgba(255,255,255,.07);
+ border:1px solid var(--border);
 }
-
-.pop{
-
-position:fixed;
-
-top:30px;
-
-right:30px;
-
-padding:14px 20px;
-
-border-radius:14px;
-
-font-weight:900;
-
-box-shadow:
-0 0 30px rgba(0,0,0,.5);
-
-animation:fade .9s;
+.preview{
+ margin-top:22px;
+ padding:20px;
+ background:rgba(255,255,255,.025);
+ border:1px solid var(--border);
+ border-radius:16px;
 }
-
-@keyframes fade{
-
-0%{
-opacity:0;
-transform:translateY(-20px);
+.preview-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:14px;
 }
-
-50%{
-opacity:1;
+.preview-head h3{font-size:15px}
+.preview-head span{font-size:12px;color:var(--muted)}
+.question-grid{
+ display:grid;
+ grid-template-columns:repeat(10,1fr);
+ gap:9px;
 }
-
-100%{
-opacity:0;
-transform:translateY(-40px);
+.q-number{
+ aspect-ratio:1;
+ border-radius:9px;
+ border:1px solid var(--border);
+ color:var(--muted);
+ background:rgba(255,255,255,.04);
+ font-size:12px;
+ font-weight:700;
 }
-
+.q-number.active{
+ background:rgba(139,92,246,.25);
+ border-color:var(--primary);
+ color:white;
 }
-
-::-webkit-scrollbar{
-width:8px;
+.q-number.done{background:rgba(34,197,94,.13);border-color:var(--green);color:#86efac}
+.q-number.skipped{background:rgba(239,68,68,.1);border-color:var(--red);color:#fca5a5}
+.legend{
+ display:flex;
+ flex-wrap:wrap;
+ gap:15px;
+ margin-top:14px;
+ color:var(--muted);
+ font-size:11px;
 }
-
-::-webkit-scrollbar-thumb{
-background:#06b6d4;
-border-radius:20px;
+.legend span{display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:#8b5cf6}
+.dot.green{background:var(--green)}
+.dot.red{background:var(--red)}
+.result{
+ display:none;
+ text-align:center;
+ padding:35px 20px;
 }
-
-/* PHONE OPTIMIZED SIZE */
-
-.box{
-
-width:94%;
-
-max-width:520px;
-
-padding:18px;
-
-border-radius:22px;
-
+.result.show{display:block}
+.result-icon{font-size:55px;margin-bottom:12px}
+.result h2{font-size:30px;margin-bottom:8px}
+.result>p{color:var(--muted);margin-bottom:25px}
+.result-score{
+ font-size:54px;
+ font-weight:800;
+ color:#d8b4fe;
+ margin:10px 0;
 }
-
-.top{
-
-gap:6px;
-
-margin-bottom:16px;
-
+.result-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:12px;
+ margin:25px 0;
 }
-
-.top div{
-
-padding:8px 12px;
-
-font-size:13px;
-
-min-width:auto;
-
-border-radius:12px;
-
+.result-box{
+ padding:17px 8px;
+ border:1px solid var(--border);
+ background:rgba(255,255,255,.04);
+ border-radius:13px;
 }
-
-#q{
-
-font-size:21px;
-
-line-height:1.45;
-
-margin-bottom:18px;
-
+.result-box strong{display:block;font-size:23px}
+.result-box small{color:var(--muted);font-size:11px}
+.info{
+ margin-top:25px;
+ padding:20px;
+ background:rgba(255,255,255,.025);
+ border:1px solid var(--border);
+ border-radius:15px;
 }
-
-.option{
-
-padding:14px;
-
-font-size:15px;
-
-border-radius:14px;
-
-margin-top:10px;
-
+.info h2{font-size:18px;margin-bottom:9px}
+.info p,.info li{font-size:13px;color:var(--muted);line-height:1.8}
+.info ul{padding-left:19px}
+footer{
+ text-align:center;
+ padding:25px 15px;
+ color:#777995;
+ font-size:12px;
+ border-top:1px solid var(--border);
 }
-
-button{
-
-padding:11px 18px;
-
-font-size:14px;
-
-border-radius:12px;
-
-}
-
-.previewBox{
-
-top:72px;
-
-max-height:240px;
-
-padding:10px;
-
-border-radius:16px;
-
-}
-
-.previewItem{
-
-padding:10px;
-
-font-size:12px;
-
-margin:6px 0;
-
-}
-
-#ansBox{
-
-font-size:15px;
-
-margin-top:12px;
-
-}
-
-.pop{
-
-top:14px;
-
-right:14px;
-
-padding:10px 14px;
-
-font-size:13px;
-
-}
-
-@media(max-width:480px){
-
-body{
-
-padding:10px;
-
-align-items:flex-start;
-
-}
-
-.box{
-
-margin-top:12px;
-
-}
-
-#q{
-
-font-size:18px;
-
-}
-
-.option{
-
-font-size:14px;
-
-padding:12px;
-
-}
-
+@media(max-width:600px){
+ .topbar{padding:14px 4%}
+ .logo{font-size:19px}
+ .container{margin-top:25px}
+ .stats{gap:7px}
+ .stat{padding:11px 5px}
+ .stat strong{font-size:19px}
+ .stat small{font-size:10px}
+ .quiz-card{padding:17px}
+ .options{grid-template-columns:1fr}
+ .option{padding:14px}
+ .question-grid{grid-template-columns:repeat(5,1fr)}
+ .q-number{max-height:43px}
+ .controls .btn{padding:12px 15px}
+ .result-grid{gap:7px}
 }
 </style>
 </head>
 
 <body>
 
-<div class="box">
+<header class="topbar">
+ <a class="logo" href="index.html">Quiz<span>Empire</span></a>
+ <a class="back" href="police.html">← Police Hub</a>
+</header>
 
-<div class="top">
-<div id="sec">START</div>
-<div>Score: <span id="score">0</span></div>
-<div id="timer">⏳ 15</div>
+<main class="container">
+
+<section class="hero">
+ <div class="tag">POLICE EXAM PREPARATION</div>
+ <h1>Police <span>Maths Challenge</span></h1>
+ <p>Improve your calculation speed with 25 exam-style mathematics questions.</p>
+</section>
+
+<div class="stats">
+ <div class="stat"><strong id="score">0</strong><small>YOUR SCORE</small></div>
+ <div class="stat"><strong>25</strong><small>QUESTIONS</small></div>
+ <div class="stat"><strong>15s</strong><small>PER QUESTION</small></div>
+ <div class="stat"><strong id="answered">0</strong><small>ATTEMPTED</small></div>
 </div>
 
-<h2 id="q"></h2>
-<div id="opt"></div>
+<section class="quiz-card" id="quizArea">
 
-<div id="ansBox" style="margin-top:10px;color:#22c55e;font-weight:bold;"></div>
+ <div id="quizContent">
+  <div class="quiz-top">
+   <div class="question-count" id="questionCount">QUESTION 1 / 25</div>
+   <div class="timer" id="timer">⏱ <span id="time">15</span>s</div>
+  </div>
 
-<button onclick="togglePreview()">👁 Preview</button>
-<div class="previewBox" id="preview"></div>
+  <div class="progress-track">
+   <div class="progress-fill" id="progress"></div>
+  </div>
 
-</div>
+  <div class="question" id="question">Loading question...</div>
+  <div class="options" id="options"></div>
+  <div class="feedback" id="feedback"></div>
 
-<audio id="ok" src="https://assets.mixkit.co/active_storage/sfx/2018/2018-preview.mp3"></audio>
-<audio id="no" src="https://assets.mixkit.co/active_storage/sfx/2955/2955-preview.mp3"></audio>
+  <div class="controls">
+   <button class="btn secondary" id="skipBtn" onclick="skipQuestion()">Skip Question</button>
+   <button class="btn" id="nextBtn" onclick="nextQuestion()" disabled>Next →</button>
+  </div>
+
+  <div class="preview">
+   <div class="preview-head">
+    <h3>Question Navigator</h3>
+    <span>Tap to jump</span>
+   </div>
+   <div class="question-grid" id="questionGrid"></div>
+   <div class="legend">
+    <span><i class="dot"></i> Current</span>
+    <span><i class="dot green"></i> Answered</span>
+    <span><i class="dot red"></i> Skipped / Timeout</span>
+   </div>
+  </div>
+ </div>
+
+ <div class="result" id="result">
+  <div class="result-icon">🏆</div>
+  <h2>Quiz Completed!</h2>
+  <p>Your Police Maths Challenge result</p>
+  <div class="result-score" id="finalScore">0/25</div>
+  <div style="color:var(--muted);font-size:13px">Final Score</div>
+
+  <div class="result-grid">
+   <div class="result-box">
+    <strong id="correctCount" style="color:#86efac">0</strong>
+    <small>Correct</small>
+   </div>
+   <div class="result-box">
+    <strong id="wrongCount" style="color:#fca5a5">0</strong>
+    <small>Wrong</small>
+   </div>
+   <div class="result-box">
+    <strong id="accuracy">0%</strong>
+    <small>Accuracy</small>
+   </div>
+  </div>
+
+  <p id="resultMessage"></p>
+  <button class="btn" onclick="restartQuiz()">↻ Restart Quiz</button>
+  <a href="police.html" class="btn secondary" style="display:inline-block;margin:8px">Police Hub</a>
+ </div>
+
+</section>
+
+<section class="info">
+ <h2>About Police Mathematics Practice</h2>
+ <p>
+  This free online police maths quiz helps candidates practise common
+  quantitative aptitude topics through multiple-choice questions.
+  Use it to improve accuracy, calculation speed and exam preparation.
+ </p>
+ <br>
+ <h2>Topics Covered</h2>
+ <ul>
+  <li>Percentage and profit & loss</li>
+  <li>Ratio, proportion and average</li>
+  <li>Simple interest and number system</li>
+  <li>Time, work and speed, distance</li>
+  <li>Fractions and basic arithmetic</li>
+ </ul>
+</section>
+
+</main>
+
+<footer>
+ © 2026 QuizEmpire. Free Police Exam Practice.
+</footer>
+
+<audio id="ok" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2018/2018-preview.mp3"></audio>
+<audio id="no" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2955/2955-preview.mp3"></audio>
 
 <script>
+const questions = [
+ {q:"What is 25% of 240?",o:["50","60","70","80"],a:1,e:"25% of 240 = 240 × 25 / 100 = 60."},
+ {q:"A number is increased from 80 to 100. What is the percentage increase?",o:["20%","25%","30%","15%"],a:1,e:"Increase = 20. Percentage = (20/80) × 100 = 25%."},
+ {q:"The average of 10, 20, 30, 40 and 50 is:",o:["25","30","35","40"],a:1,e:"Average = 150 ÷ 5 = 30."},
+ {q:"If the cost price is ₹400 and selling price is ₹500, find the profit percentage.",o:["20%","25%","30%","15%"],a:1,e:"Profit = ₹100. Profit % = (100/400) × 100 = 25%."},
+ {q:"Simplify the ratio 24 : 36.",o:["2 : 3","3 : 4","4 : 5","1 : 2"],a:0,e:"Divide both terms by 12. The ratio is 2 : 3."},
+ {q:"What is the simple interest on ₹2,000 at 5% per annum for 2 years?",o:["₹100","₹150","₹200","₹250"],a:2,e:"SI = P × R × T / 100 = 2000 × 5 × 2 / 100 = ₹200."},
+ {q:"A train travels 120 km in 2 hours. Find its average speed.",o:["40 km/h","50 km/h","60 km/h","70 km/h"],a:2,e:"Speed = Distance / Time = 120 / 2 = 60 km/h."},
+ {q:"What is the value of 15 × 12?",o:["160","170","180","190"],a:2,e:"15 × 12 = 180."},
+ {q:"Find the LCM of 12 and 18.",o:["24","30","36","48"],a:2,e:"The smallest number divisible by both 12 and 18 is 36."},
+ {q:"What is 3/4 of 200?",o:["100","125","150","175"],a:2,e:"200 × 3/4 = 150."},
+ {q:"If 5 workers complete a job in 12 days, how many days will 10 workers take at the same rate?",o:["4 days","5 days","6 days","8 days"],a:2,e:"Workers and days are inversely proportional. 5 × 12 / 10 = 6 days."},
+ {q:"A product is bought for ₹800 and sold for ₹720. Find the loss percentage.",o:["5%","10%","12%","15%"],a:1,e:"Loss = ₹80. Loss % = (80/800) × 100 = 10%."},
+ {q:"What is the square of 17?",o:["279","289","299","309"],a:1,e:"17 × 17 = 289."},
+ {q:"Find the value of 144 ÷ 12 + 8.",o:["18","19","20","21"],a:2,e:"144 ÷ 12 = 12. Then 12 + 8 = 20."},
+ {q:"If 40% of a number is 80, what is the number?",o:["160","180","200","220"],a:2,e:"Number = 80 × 100 / 40 = 200."},
+ {q:"Find the next number: 5, 10, 20, 40, __",o:["60","70","80","90"],a:2,e:"Each number is multiplied by 2. Next = 80."},
+ {q:"The perimeter of a square is 48 cm. Find its side.",o:["10 cm","12 cm","14 cm","16 cm"],a:1,e:"Side = Perimeter / 4 = 48 / 4 = 12 cm."},
+ {q:"What is 0.75 expressed as a percentage?",o:["7.5%","25%","50%","75%"],a:3,e:"0.75 × 100 = 75%."},
+ {q:"A man covers 150 km in 3 hours. How much distance will he cover in 5 hours at the same speed?",o:["200 km","225 km","250 km","275 km"],a:2,e:"Speed = 50 km/h. Distance in 5 hours = 250 km."},
+ {q:"Find the HCF of 24 and 36.",o:["6","8","12","18"],a:2,e:"The highest common factor of 24 and 36 is 12."},
+ {q:"What is 18% of 500?",o:["80","85","90","95"],a:2,e:"500 × 18 / 100 = 90."},
+ {q:"If 8 pens cost ₹96, what is the cost of 5 pens?",o:["₹50","₹55","₹60","₹65"],a:2,e:"One pen costs ₹12. Five pens cost ₹60."},
+ {q:"A number divided by 8 gives 15. Find the number.",o:["100","110","120","130"],a:2,e:"Number = 15 × 8 = 120."},
+ {q:"Find the area of a rectangle with length 12 cm and breadth 5 cm.",o:["50 cm²","55 cm²","60 cm²","65 cm²"],a:2,e:"Area = Length × Breadth = 12 × 5 = 60 cm²."},
+ {q:"The sum of three consecutive numbers is 36. Find the middle number.",o:["10","11","12","13"],a:2,e:"The numbers are 11, 12 and 13. The middle number is 12."}
+];
 
-let quiz=[];
+let current=0;
+let score=0;
+let correct=0;
+let wrong=0;
+let answered=0;
+let timeLeft=15;
+let timerInterval=null;
+let locked=false;
+let results=Array(questions.length).fill(null);
+let shuffledQuestions=[];
 
-function add(sec,arr){
-arr.forEach(q=>{
-quiz.push({sec,q:q.q,o:q.o,c:q.c});
-});
+const $=id=>document.getElementById(id);
+
+function shuffle(array){
+ const arr=[...array];
+ for(let i=arr.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [arr[i],arr[j]]=[arr[j],arr[i]];
+ }
+ return arr;
 }
 
-
-/* ================= MATH 25 REAL ================= */
-add("MATH",[
-{
-q:"√1764=?",
-o:["42","44","46","48"],
-c:0
-},
-
-{
-q:"25% of 640=?",
-o:["160","150","180","140"],
-c:0
-},
-
-{
-q:"HCF of 36 and 48?",
-o:["12","6","18","24"],
-c:0
-},
-
-{
-q:"LCM of 15 and 20?",
-o:["60","30","45","90"],
-c:0
-},
-
-{
-q:"Cube root of 2197?",
-o:["13","11","15","17"],
-c:0
-},
-
-{
-q:"Simple Interest of ₹1000 at 10% for 2 years?",
-o:["200","100","300","250"],
-c:0
-},
-
-{
-q:"Average of 10,20,30,40?",
-o:["25","20","30","35"],
-c:0
-},
-
-{
-q:"12×15=?",
-o:["180","160","170","190"],
-c:0
-},
-
-{
-q:"2⁶=?",
-o:["64","32","16","128"],
-c:0
-},
-
-{
-q:"Area of rectangle?",
-o:["l×b","2(l+b)","b²","l²"],
-c:0
-},
-
-{
-q:"Perimeter of square?",
-o:["4a","a²","2a","6a"],
-c:0
-},
-
-{
-q:"1/4 as percentage?",
-o:["25%","20%","50%","75%"],
-c:0
-},
-
-{
-q:"Ratio 18:24=?",
-o:["3:4","2:3","4:5","1:2"],
-c:0
-},
-
-{
-q:"15% of 200=?",
-o:["30","40","20","25"],
-c:0
-},
-
-{
-q:"Distance=?",
-o:["Speed×Time","Time÷Speed","Speed÷Distance","None"],
-c:0
-},
-
-{
-q:"√625=?",
-o:["25","20","30","35"],
-c:0
-},
-
-{
-q:"(a+b)²=?",
-o:["a²+2ab+b²","a²+b²","2ab","a²-b²"],
-c:0
-},
-
-{
-q:"Profit=SP−?",
-o:["CP","MP","Loss","Discount"],
-c:0
-},
-
-{
-q:"Value of π?",
-o:["3.14","3","4","2"],
-c:0
-},
-
-{
-q:"3/5=?",
-o:["60%","40%","50%","80%"],
-c:0
-},
-
-{
-q:"20% of 300=?",
-o:["60","50","70","80"],
-c:0
-},
-
-{
-q:"1000÷25=?",
-o:["40","50","30","20"],
-c:0
-},
-
-{
-q:"Time=Distance÷?",
-o:["Speed","Area","Height","Weight"],
-c:0
-},
-
-{
-q:"Square of 18?",
-o:["324","364","284","300"],
-c:0
-},
-
-{
-q:"Triangle angle sum?",
-o:["180°","360°","90°","270°"],
-c:0
-}
-]);
-
-
-/* SHUFFLE */
-quiz.forEach(q=>{
-let correct=q.o[q.c];
-for(let i=q.o.length-1;i>0;i--){
-let j=Math.floor(Math.random()*i);
-[q.o[i],q.o[j]]=[q.o[j],q.o[i]];
-}
-q.c=q.o.indexOf(correct);
-});
-
-let i=0,score=0,timer,time=15;
-
-function load(){
-if(i>=quiz.length){
-document.body.innerHTML=`<h1>Finished</h1><h2>Score: ${score}</h2>`;
-return;
+function prepareQuestions(){
+ shuffledQuestions=questions.map(item=>{
+  const options=item.o.map((text,index)=>({text,correct:index===item.a}));
+  return {...item,shuffledOptions:shuffle(options)};
+ });
 }
 
-let q=quiz[i];
-document.getElementById("sec").innerText=q.sec;
-document.getElementById("q").innerText=q.q;
-document.getElementById("score").innerText=score;
-
-let box=document.getElementById("opt");
-box.innerHTML="";
-
-q.o.forEach((op,idx)=>{
-let d=document.createElement("div");
-d.className="option";
-d.innerText=op;
-d.onclick=()=>check(idx);
-box.appendChild(d);
-});
-
-startTimer();
+function playSound(type){
+ const audio=$(type);
+ if(!audio)return;
+ audio.pause();
+ audio.currentTime=0;
+ const play=audio.play();
+ if(play && typeof play.catch==="function")play.catch(()=>{});
 }
 
 function startTimer(){
-clearInterval(timer);
-time=15;
-timer=setInterval(()=>{
-time--;
-document.getElementById("timer").innerText="⏳ "+time;
-if(time<=0) next();
-},1000);
+ clearInterval(timerInterval);
+ timeLeft=30;
+ $("time").textContent=timeLeft;
+ $("timer").classList.remove("danger");
+
+ timerInterval=setInterval(()=>{
+  if(locked)return;
+  timeLeft--;
+  $("time").textContent=timeLeft;
+
+  if(timeLeft<=5)$("timer").classList.add("danger");
+
+  if(timeLeft<=0){
+   clearInterval(timerInterval);
+   handleTimeout();
+  }
+ },1000);
 }
 
-function pop(msg,color){
-let d=document.createElement("div");
-d.className="pop";
-d.style.background=color;
-d.innerText=msg;
-document.body.appendChild(d);
-setTimeout(()=>d.remove(),800);
+function renderGrid(){
+ const grid=$("questionGrid");
+ grid.innerHTML="";
+
+ results.forEach((result,index)=>{
+  const button=document.createElement("button");
+  button.className="q-number";
+  button.textContent=index+1;
+
+  if(index===current)button.classList.add("active");
+  if(result==="correct")button.classList.add("done");
+  if(result==="wrong" || result==="timeout" || result==="skipped")button.classList.add("skipped");
+
+  button.onclick=()=>jumpTo(index);
+  grid.appendChild(button);
+ });
 }
 
-function check(ans){
+function renderQuestion(){
+ if(current>=questions.length){
+  finishQuiz();
+  return;
+ }
 
-clearInterval(timer);
+ locked=false;
+ const q=shuffledQuestions[current];
 
-let q=quiz[i];
-let correctText=q.o[q.c];
+ $("questionCount").textContent=`QUESTION ${current+1} / ${questions.length}`;
+ $("question").textContent=q.q;
+ $("progress").style.width=((current+1)/questions.length*100)+"%";
+ $("feedback").className="feedback";
+ $("feedback").textContent="";
+ $("nextBtn").disabled=true;
+ $("nextBtn").textContent=current===questions.length-1?"Finish Quiz":"Next →";
+ $("skipBtn").disabled=false;
 
-let opt=document.querySelectorAll(".option");
+ const options=$("options");
+ options.innerHTML="";
 
-opt.forEach(o=>o.style.pointerEvents="none");
+ q.shuffledOptions.forEach((option,index)=>{
+  const button=document.createElement("button");
+  button.className="option";
+  button.textContent=String.fromCharCode(65+index)+". "+option.text;
+  button.onclick=()=>selectAnswer(index);
+  options.appendChild(button);
+ });
 
-if(ans===q.c){
-
-score++;
-
-document.getElementById("ok").play();
-
-pop("+1 Correct ✔","green");
-
-opt[ans].classList.add("correct");
-
-}else{
-
-score--;
-
-document.getElementById("no").play();
-
-pop("-1 Wrong ❌","red");
-
-opt[ans].classList.add("wrong");
-
-opt[q.c].classList.add("correct");
-
+ renderGrid();
+ startTimer();
+ updateStats();
 }
 
-document.getElementById("score").innerText=score;
+function selectAnswer(index){
+ if(locked)return;
 
-/* show answer */
+ locked=true;
+ clearInterval(timerInterval);
 
-document.getElementById("ansBox").innerHTML=
-"✅ Correct Answer: "+correctText;
+ const q=shuffledQuestions[current];
+ const selected=q.shuffledOptions[index];
+ const buttons=[...$("options").children];
 
-setTimeout(()=>{
+ buttons.forEach((button,i)=>{
+  button.disabled=true;
+  if(q.shuffledOptions[i].correct)button.classList.add("correct");
+ });
 
-document.getElementById("ansBox").innerHTML="";
+ if(selected.correct){
+  score++;
+  correct++;
+  results[current]="correct";
+  playSound("ok");
+  $("feedback").className="feedback show good";
+  $("feedback").textContent="✓ Correct Answer! "+q.e;
+ }else{
+  score--;
+  wrong++;
+  results[current]="wrong";
+  playSound("no");
+  $("feedback").className="feedback show bad";
+  const correctOption=q.shuffledOptions.findIndex(x=>x.correct);
+  $("feedback").textContent="✕ Incorrect. Correct answer: "+q.shuffledOptions[correctOption].text+". "+q.e;
+  buttons[index].classList.add("wrong");
+ }
 
-i++;
-
-load();
-
-},1500);
-
+ answered++;
+ $("nextBtn").disabled=false;
+ $("skipBtn").disabled=true;
+ updateStats();
+ renderGrid();
 }
 
-function togglePreview(){
+function handleTimeout(){
+ if(locked)return;
+ locked=true;
+ wrong++;
+ answered++;
+ results[current]="timeout";
 
-let p=document.getElementById("preview");
+ const q=shuffledQuestions[current];
+ const buttons=[...$("options").children];
 
-if(p.style.display==="block"){
-p.style.display="none";
-return;
+ buttons.forEach((button,i)=>{
+  button.disabled=true;
+  if(q.shuffledOptions[i].correct)button.classList.add("correct");
+ });
+
+ playSound("no");
+ $("feedback").className="feedback show bad";
+ const correctOption=q.shuffledOptions.findIndex(x=>x.correct);
+ $("feedback").textContent="⏰ Time's up! Correct answer: "+q.shuffledOptions[correctOption].text+". "+q.e;
+
+ $("nextBtn").disabled=false;
+ $("skipBtn").disabled=true;
+ updateStats();
+ renderGrid();
 }
 
-p.style.display="block";
-p.innerHTML="";
+function skipQuestion(){
+ if(locked)return;
 
-quiz.forEach((q,idx)=>{
+ clearInterval(timerInterval);
+ locked=true;
+ results[current]="skipped";
 
-let d=document.createElement("div");
+ const q=shuffledQuestions[current];
+ const buttons=[...$("options").children];
 
-d.className="previewItem";
+ buttons.forEach((button,i)=>{
+  button.disabled=true;
+  if(q.shuffledOptions[i].correct)button.classList.add("correct");
+ });
 
-d.innerText=(idx+1)+". "+q.q;
+ $("feedback").className="feedback show bad";
+ const correctOption=q.shuffledOptions.findIndex(x=>x.correct);
+ $("feedback").textContent="Question skipped. Correct answer: "+q.shuffledOptions[correctOption].text+". "+q.e;
 
-d.onclick=()=>{
-i=idx;
-load();
-p.style.display="none";
-};
-
-p.appendChild(d);
-
-});
-
+ $("nextBtn").disabled=false;
+ $("skipBtn").disabled=true;
+ renderGrid();
 }
-  
-load();
 
+function nextQuestion(){
+ if(!locked)return;
+ clearInterval(timerInterval);
+
+ if(current===questions.length-1){
+  finishQuiz();
+  return;
+ }
+
+ current++;
+ renderQuestion();
+}
+
+function jumpTo(index){
+ if(index===current)return;
+
+ clearInterval(timerInterval);
+
+ // An unanswered question left by navigation is marked as skipped.
+ if(!locked){
+  results[current]="skipped";
+  locked=true;
+ }
+
+ current=index;
+ renderQuestion();
+}
+
+function updateStats(){
+ $("score").textContent=score;
+ $("answered").textContent=answered;
+}
+
+function finishQuiz(){
+ clearInterval(timerInterval);
+ $("quizContent").style.display="none";
+ $("result").classList.add("show");
+
+ const accuracy=answered?Math.round((correct/answered)*100):0;
+
+ $("finalScore").textContent=score+"/25";
+ $("correctCount").textContent=correct;
+ $("wrongCount").textContent=wrong;
+ $("accuracy").textContent=accuracy+"%";
+
+ let message="Keep practising to improve your score!";
+ if(accuracy>=90)message="Outstanding! Excellent mathematics performance.";
+ else if(accuracy>=75)message="Great work! You have a strong understanding.";
+ else if(accuracy>=50)message="Good effort! Keep practising regularly.";
+ else message="Keep learning and try the challenge again.";
+
+ $("resultMessage").textContent=message;
+}
+
+function restartQuiz(){
+ current=0;
+ score=0;
+ correct=0;
+ wrong=0;
+ answered=0;
+ locked=false;
+ results=Array(questions.length).fill(null);
+
+ $("quizContent").style.display="block";
+ $("result").classList.remove("show");
+
+ prepareQuestions();
+ updateStats();
+ renderQuestion();
+}
+
+prepareQuestions();
+renderQuestion();
 </script>
 
 </body>
