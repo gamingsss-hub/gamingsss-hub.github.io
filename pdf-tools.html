@@ -4,342 +4,847 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<meta name="color-scheme" content="dark">
 
-<title>Free PDF Tools Online | PDF Editor & Manager - Toolora AI</title>
+<title>Free PDF Tools Online – Merge, Split, Rotate & Edit PDF | Toolora AI</title>
 
-<meta name="description" content="Free online PDF tools by Toolora AI. Merge, split, extract, delete and rotate PDF pages or add text watermarks. Edit and manage PDF files directly in your browser.">
+<meta name="description" content="Use free online PDF tools by Toolora AI. Merge multiple PDFs, split documents, extract or delete pages, rotate PDF pages and add text watermarks. Process PDF files privately in your browser without uploading them.">
 
-<meta name="keywords" content="PDF tools, free PDF editor, online PDF editor, merge PDF, split PDF, extract PDF pages, delete PDF pages, rotate PDF, PDF manager, PDF watermark, manage PDF online, Toolora AI">
+<meta name="keywords" content="free PDF tools online, merge PDF online, split PDF, PDF page extractor, delete PDF pages, rotate PDF online, PDF watermark tool, PDF editor online free, PDF manager, Toolora AI">
 
 <meta name="author" content="Toolora AI">
-<meta name="robots" content="index,follow">
-<meta name="theme-color" content="#080d18">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#080808">
+
+<link rel="canonical" href="https://gamingsss-hub.github.io/pdf-tools.html">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Free PDF Tools Online - Toolora AI">
-<meta property="og:description" content="Merge, split, rotate, extract and manage PDF files online for free.">
+<meta property="og:title" content="Free PDF Tools Online – Toolora AI">
+<meta property="og:description" content="Merge, split, extract, delete and rotate PDF pages or add text watermarks with free browser-based PDF tools.">
 <meta property="og:url" content="https://gamingsss-hub.github.io/pdf-tools.html">
 <meta property="og:site_name" content="Toolora AI">
 
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free PDF Tools Online | Toolora AI">
+<meta name="twitter:description" content="Manage PDF documents with free online PDF tools. Merge, split, rotate and more.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@graph":[
+  {
+   "@type":"WebApplication",
+   "name":"Toolora AI PDF Tools",
+   "url":"https://gamingsss-hub.github.io/pdf-tools.html",
+   "applicationCategory":"UtilitiesApplication",
+   "operatingSystem":"Any",
+   "browserRequirements":"Requires JavaScript and a modern browser",
+   "description":"Free browser-based PDF tools to merge, split, extract, delete, rotate PDF pages and add text watermarks.",
+   "offers":{
+    "@type":"Offer",
+    "price":"0",
+    "priceCurrency":"USD"
+   },
+   "featureList":[
+    "Merge PDF files",
+    "Split PDF documents",
+    "Extract PDF pages",
+    "Delete PDF pages",
+    "Rotate PDF pages",
+    "Add text watermarks"
+   ]
+  },
+  {
+   "@type":"BreadcrumbList",
+   "itemListElement":[
+    {
+     "@type":"ListItem",
+     "position":1,
+     "name":"Home",
+     "item":"https://gamingsss-hub.github.io/"
+    },
+    {
+     "@type":"ListItem",
+     "position":2,
+     "name":"PDF Tools",
+     "item":"https://gamingsss-hub.github.io/pdf-tools.html"
+    }
+   ]
+  },
+  {
+   "@type":"FAQPage",
+   "mainEntity":[
+    {
+     "@type":"Question",
+     "name":"Can I use these PDF tools for free?",
+     "acceptedAnswer":{
+      "@type":"Answer",
+      "text":"Yes. The PDF tools on Toolora AI are available free of charge and work directly in your browser."
+     }
+    },
+    {
+     "@type":"Question",
+     "name":"Are my PDF files uploaded to a server?",
+     "acceptedAnswer":{
+      "@type":"Answer",
+      "text":"PDF processing takes place locally in your browser. Your PDF documents are not intentionally uploaded to Toolora AI servers."
+     }
+    },
+    {
+     "@type":"Question",
+     "name":"How do I merge multiple PDF files?",
+     "acceptedAnswer":{
+      "@type":"Answer",
+      "text":"Select Merge PDF, choose at least two PDF files and process them to download one combined document."
+     }
+    },
+    {
+     "@type":"Question",
+     "name":"Can I extract specific PDF pages?",
+     "acceptedAnswer":{
+      "@type":"Answer",
+      "text":"Yes. Enter page numbers or ranges such as 1-3,5,7 to extract selected pages into a new PDF."
+     }
+    },
+    {
+     "@type":"Question",
+     "name":"Do I need to install software?",
+     "acceptedAnswer":{
+      "@type":"Answer",
+      "text":"No installation is required. Use a modern browser with JavaScript enabled."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+:root{
+ --bg:#080808;
+ --surface:#111;
+ --surface2:#171717;
+ --surface3:#202020;
+ --border:#292929;
+ --red:#e50914;
+ --red2:#ff2634;
+ --text:#fff;
+ --muted:#a3a3a3;
+ --green:#22c55e;
+ --radius:18px;
 }
 
-body {
-    font-family: 'Outfit', sans-serif;
-    background: #080d18;
-    color: #fff;
-    min-height: 100vh;
-    padding: 20px;
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
 }
 
-.navbar {
-    max-width: 1150px;
-    margin: auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px 0 35px;
+html{
+ scroll-behavior:smooth;
 }
 
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    font-size: 23px;
-    font-weight: 800;
+body{
+ font-family:'Outfit',sans-serif;
+ background:var(--bg);
+ color:var(--text);
+ min-height:100vh;
+ padding:0 18px;
+ overflow-x:hidden;
 }
 
-.logo-icon {
-    background: linear-gradient(135deg,#2563eb,#06b6d4);
-    padding: 11px;
-    border-radius: 12px;
+button,input,select{
+ font:inherit;
 }
 
-.back {
-    color: white;
-    text-decoration: none;
-    background: #19253a;
-    padding: 10px 17px;
-    border-radius: 10px;
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible{
+ outline:2px solid var(--red2);
+ outline-offset:3px;
 }
 
-.container {
-    max-width: 1100px;
-    margin: auto;
+.navbar{
+ max-width:1160px;
+ margin:auto;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:22px 0;
+ border-bottom:1px solid #222;
 }
 
-.hero {
-    text-align: center;
-    padding: 35px 10px 45px;
+.logo{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ font-size:24px;
+ font-weight:900;
+ letter-spacing:-.7px;
 }
 
-.badge {
-    display: inline-block;
-    background: #142b45;
-    color: #38bdf8;
-    border: 1px solid #23476b;
-    padding: 8px 17px;
-    border-radius: 30px;
-    font-size: 13px;
-    margin-bottom: 20px;
+.logo-icon{
+ width:43px;
+ height:43px;
+ display:grid;
+ place-items:center;
+ background:linear-gradient(135deg,#e50914,#850009);
+ border-radius:13px;
+ font-size:23px;
+ box-shadow:0 5px 22px #e5091438;
 }
 
-.hero h1 {
-    font-size: clamp(32px,6vw,49px);
-    margin-bottom: 13px;
+.logo span span{
+ color:var(--red);
 }
 
-.hero p {
-    color: #9ba9bc;
-    line-height: 1.7;
-    max-width: 620px;
-    margin: auto;
+.back{
+ text-decoration:none;
+ color:white;
+ background:#1b1b1b;
+ border:1px solid #333;
+ padding:11px 19px;
+ border-radius:10px;
+ font-size:14px;
+ font-weight:600;
+ transition:.25s;
 }
 
-.tools-grid {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 17px;
-    margin-bottom: 35px;
+.back:hover{
+ background:var(--red);
+ border-color:var(--red);
 }
 
-.tool-card {
-    background: #111a2a;
-    border: 1px solid #26354a;
-    border-radius: 19px;
-    padding: 23px;
-    transition: .25s;
+.container{
+ max-width:1100px;
+ margin:auto;
 }
 
-.tool-card:hover {
-    transform: translateY(-4px);
-    border-color: #3b82f6;
+.hero{
+ text-align:center;
+ padding:65px 10px 48px;
 }
 
-.tool-icon {
-    width: 48px;
-    height: 48px;
-    display: grid;
-    place-items: center;
-    background: #1c3150;
-    color: #60a5fa;
-    border-radius: 13px;
-    font-size: 22px;
-    margin-bottom: 17px;
+.badge{
+ display:inline-flex;
+ align-items:center;
+ gap:8px;
+ background:#24090b;
+ color:#ff626b;
+ border:1px solid #66151b;
+ padding:9px 17px;
+ border-radius:30px;
+ font-size:12px;
+ font-weight:700;
+ margin-bottom:21px;
+ letter-spacing:.5px;
 }
 
-.tool-card h3 {
-    font-size: 19px;
-    margin-bottom: 8px;
+.hero h1{
+ font-size:clamp(34px,6vw,55px);
+ line-height:1.13;
+ font-weight:900;
+ letter-spacing:-1.5px;
+ margin-bottom:17px;
 }
 
-.tool-card p {
-    color: #94a3b8;
-    font-size: 13px;
-    line-height: 1.6;
-    min-height: 42px;
+.hero h1 span{
+ color:var(--red);
 }
 
-.tool-card button {
-    width: 100%;
-    margin-top: 17px;
-    border: none;
-    background: linear-gradient(135deg,#2563eb,#0891b2);
-    color: white;
-    padding: 12px;
-    border-radius: 10px;
-    font-family: inherit;
-    font-weight: 600;
-    font-size: 14px;
-    cursor: pointer;
+.hero p{
+ color:var(--muted);
+ line-height:1.8;
+ max-width:670px;
+ margin:auto;
+ font-size:15px;
 }
 
-.editor {
-    display: none;
-    background: #111a2a;
-    border: 1px solid #2b3c54;
-    padding: 25px;
-    border-radius: 20px;
-    margin-bottom: 35px;
+.hero-trust{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:17px;
+ margin-top:24px;
+ color:#aaa;
+ font-size:12px;
 }
 
-.editor h2 {
-    font-size: 24px;
-    margin-bottom: 8px;
+.hero-trust span{
+ display:flex;
+ align-items:center;
+ gap:6px;
 }
 
-.editor-desc {
-    color: #94a3b8;
-    font-size: 14px;
-    margin-bottom: 22px;
+.hero-trust b{
+ color:var(--green);
 }
 
-.drop-zone {
-    border: 2px dashed #365477;
-    background: #0b1423;
-    border-radius: 15px;
-    padding: 35px 15px;
-    text-align: center;
-    cursor: pointer;
-    transition: .2s;
+.section-heading{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ margin:10px 0 18px;
 }
 
-.drop-zone:hover {
-    border-color: #38bdf8;
-    background: #12243a;
+.section-heading h2{
+ font-size:23px;
+ font-weight:800;
 }
 
-.drop-zone .big-icon {
-    font-size: 36px;
-    color: #38bdf8;
-    margin-bottom: 13px;
+.section-heading span{
+ color:#777;
+ font-size:12px;
 }
 
-.drop-zone p {
-    color: #9ba9bc;
-    font-size: 13px;
-    margin-top: 7px;
+.tools-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:17px;
+ margin-bottom:40px;
 }
 
-input[type=file] {
-    display: none;
+.tool-card{
+ position:relative;
+ overflow:hidden;
+ background:linear-gradient(145deg,#171717,#101010);
+ border:1px solid #292929;
+ border-radius:19px;
+ padding:24px;
+ transition:transform .25s,border-color .25s,box-shadow .25s;
 }
 
-.file-list {
-    margin-top: 15px;
-    display: grid;
-    gap: 8px;
+.tool-card:before{
+ content:"";
+ position:absolute;
+ width:100px;
+ height:100px;
+ right:-50px;
+ top:-55px;
+ background:#e50914;
+ opacity:.07;
+ filter:blur(35px);
 }
 
-.file-item {
-    background: #1b293d;
-    padding: 12px;
-    border-radius: 9px;
-    font-size: 13px;
-    color: #dbeafe;
-    word-break: break-all;
+.tool-card:hover{
+ transform:translateY(-5px);
+ border-color:#8d252a;
+ box-shadow:0 12px 30px #0008;
 }
 
-.fields {
-    margin-top: 18px;
-    display: grid;
-    gap: 13px;
+.tool-icon{
+ width:50px;
+ height:50px;
+ display:grid;
+ place-items:center;
+ background:#2b1012;
+ border:1px solid #52191d;
+ color:#ff525c;
+ border-radius:14px;
+ font-size:23px;
+ margin-bottom:18px;
 }
 
-.fields label {
-    font-size: 14px;
-    color: #cbd5e1;
+.tool-card h3{
+ font-size:19px;
+ margin-bottom:9px;
+ font-weight:800;
 }
 
-.fields input {
-    width: 100%;
-    padding: 13px;
-    margin-top: 8px;
-    background: #0b1423;
-    border: 1px solid #334155;
-    border-radius: 10px;
-    outline: none;
-    color: white;
-    font-family: inherit;
+.tool-card p{
+ color:#999;
+ font-size:13px;
+ line-height:1.7;
+ min-height:44px;
 }
 
-.action-row {
-    display: flex;
-    gap: 10px;
-    margin-top: 20px;
-    flex-wrap: wrap;
+.tool-card button{
+ width:100%;
+ margin-top:20px;
+ border:none;
+ background:linear-gradient(135deg,#e50914,#a6000a);
+ color:white;
+ padding:13px;
+ border-radius:10px;
+ font-weight:700;
+ font-size:14px;
+ cursor:pointer;
+ transition:.2s;
 }
 
-.action-btn {
-    border: none;
-    padding: 13px 20px;
-    border-radius: 10px;
-    font-family: inherit;
-    font-weight: 600;
-    cursor: pointer;
+.tool-card button:hover{
+ background:linear-gradient(135deg,#ff2634,#d0000c);
+ box-shadow:0 5px 18px #e5091440;
 }
 
-.process-btn {
-    background: linear-gradient(135deg,#2563eb,#0891b2);
-    color: white;
+.editor{
+ display:none;
+ background:linear-gradient(145deg,#151515,#101010);
+ border:1px solid #383838;
+ padding:28px;
+ border-radius:21px;
+ margin-bottom:40px;
+ scroll-margin-top:20px;
+ animation:appear .3s ease;
 }
 
-.reset-btn {
-    background: #25354b;
-    color: white;
+@keyframes appear{
+ from{opacity:0;transform:translateY(12px)}
+ to{opacity:1;transform:translateY(0)}
 }
 
-.action-btn:disabled {
-    opacity: .5;
-    cursor: not-allowed;
+.editor-header{
+ display:flex;
+ justify-content:space-between;
+ align-items:flex-start;
+ gap:15px;
+ margin-bottom:22px;
 }
 
-.status {
-    margin-top: 17px;
-    color: #38bdf8;
-    font-size: 14px;
-    line-height: 1.6;
-    overflow-wrap: anywhere;
+.editor h2{
+ font-size:25px;
+ font-weight:800;
 }
 
-.info {
-    background: #111a2a;
-    border: 1px solid #26354a;
-    padding: 23px;
-    border-radius: 17px;
-    margin-bottom: 30px;
+.editor-desc{
+ color:#999;
+ font-size:13px;
+ margin-top:7px;
+ line-height:1.6;
 }
 
-.info h3 {
-    margin-bottom: 12px;
+.close-editor{
+ border:1px solid #444;
+ background:#222;
+ color:#ddd;
+ width:37px;
+ height:37px;
+ border-radius:10px;
+ cursor:pointer;
+ font-size:18px;
+ flex-shrink:0;
 }
 
-.info p {
-    color: #94a3b8;
-    font-size: 14px;
-    line-height: 1.8;
+.drop-zone{
+ display:block;
+ border:2px dashed #613034;
+ background:#100d0e;
+ border-radius:15px;
+ padding:38px 15px;
+ text-align:center;
+ cursor:pointer;
+ transition:.2s;
 }
 
-.footer {
-    text-align: center;
-    color: #64748b;
-    padding: 30px 0;
-    font-size: 13px;
+.drop-zone:hover,
+.drop-zone.dragover{
+ border-color:var(--red);
+ background:#1b1011;
 }
 
-@media(max-width:750px) {
-    .tools-grid {
-        grid-template-columns: repeat(2,1fr);
-    }
+.big-icon{
+ font-size:38px;
+ margin-bottom:13px;
 }
 
-@media(max-width:480px) {
-    body { padding: 13px; }
+.drop-zone h3{
+ font-size:17px;
+}
 
-    .tools-grid {
-        grid-template-columns: 1fr;
-    }
+.drop-zone p{
+ color:#888;
+ font-size:12px;
+ margin-top:8px;
+}
 
-    .tool-card {
-        padding: 20px;
-    }
+.drop-zone strong{
+ color:#ff6069;
+}
 
-    .editor {
-        padding: 16px;
-    }
+input[type=file]{
+ display:none;
+}
 
-    .action-btn {
-        flex: 1;
-    }
+.file-list{
+ margin-top:15px;
+ display:grid;
+ gap:9px;
+}
+
+.file-item{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ background:#202020;
+ border:1px solid #303030;
+ padding:12px;
+ border-radius:10px;
+ font-size:12px;
+ color:#ddd;
+ overflow-wrap:anywhere;
+}
+
+.file-details{
+ min-width:0;
+}
+
+.file-details small{
+ display:block;
+ color:#858585;
+ margin-top:4px;
+}
+
+.remove-file{
+ border:0;
+ background:#3b1518;
+ color:#ff6c74;
+ width:30px;
+ height:30px;
+ border-radius:8px;
+ cursor:pointer;
+ flex-shrink:0;
+}
+
+.fields{
+ margin-top:20px;
+ display:grid;
+ gap:15px;
+}
+
+.fields label{
+ display:block;
+ font-size:13px;
+ color:#ddd;
+ font-weight:600;
+}
+
+.fields input,
+.fields select{
+ width:100%;
+ padding:13px;
+ margin-top:9px;
+ background:#0b0b0b;
+ border:1px solid #383838;
+ border-radius:10px;
+ outline:none;
+ color:white;
+}
+
+.fields input:focus,
+.fields select:focus{
+ border-color:var(--red);
+}
+
+.field-help{
+ color:#888;
+ font-size:11px;
+ margin-top:7px;
+ line-height:1.6;
+ font-weight:400;
+}
+
+.action-row{
+ display:flex;
+ gap:11px;
+ margin-top:22px;
+ flex-wrap:wrap;
+}
+
+.action-btn{
+ border:none;
+ padding:13px 22px;
+ border-radius:10px;
+ font-weight:700;
+ cursor:pointer;
+ transition:.2s;
+}
+
+.process-btn{
+ background:linear-gradient(135deg,#e50914,#ad000a);
+ color:white;
+ min-width:160px;
+}
+
+.process-btn:hover:not(:disabled){
+ transform:translateY(-2px);
+ box-shadow:0 5px 18px #e5091450;
+}
+
+.reset-btn{
+ background:#292929;
+ color:white;
+}
+
+.action-btn:disabled{
+ opacity:.5;
+ cursor:not-allowed;
+}
+
+.status{
+ margin-top:17px;
+ color:#ff646d;
+ font-size:13px;
+ line-height:1.7;
+ overflow-wrap:anywhere;
+}
+
+.status.success{
+ color:#4ade80;
+}
+
+.status.error{
+ color:#ff646d;
+}
+
+.progress-wrap{
+ display:none;
+ height:5px;
+ background:#292929;
+ border-radius:10px;
+ overflow:hidden;
+ margin-top:14px;
+}
+
+.progress-bar{
+ height:100%;
+ width:0;
+ background:linear-gradient(90deg,#e50914,#ff5963);
+ transition:width .25s;
+}
+
+.info{
+ background:#131313;
+ border:1px solid #292929;
+ padding:26px;
+ border-radius:18px;
+ margin-bottom:22px;
+}
+
+.info h3{
+ font-size:19px;
+ margin-bottom:12px;
+}
+
+.info p{
+ color:#999;
+ font-size:13px;
+ line-height:1.9;
+}
+
+.info strong{
+ color:#ddd;
+}
+
+.info-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+ margin-top:19px;
+}
+
+.info-item{
+ background:#1c1c1c;
+ padding:16px;
+ border-radius:12px;
+}
+
+.info-item b{
+ display:block;
+ color:#fff;
+ font-size:13px;
+ margin-bottom:6px;
+}
+
+.info-item span{
+ color:#999;
+ font-size:11px;
+ line-height:1.6;
+}
+
+.content-section{
+ margin:35px 0;
+}
+
+.content-section h2{
+ font-size:23px;
+ margin-bottom:13px;
+}
+
+.content-section>p{
+ color:#999;
+ font-size:13px;
+ line-height:1.9;
+}
+
+.steps{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+ margin-top:18px;
+}
+
+.step{
+ background:#141414;
+ border:1px solid #292929;
+ border-radius:13px;
+ padding:19px;
+}
+
+.step-number{
+ color:var(--red);
+ font-size:22px;
+ font-weight:900;
+ margin-bottom:10px;
+}
+
+.step h3{
+ font-size:14px;
+ margin-bottom:7px;
+}
+
+.step p{
+ color:#929292;
+ font-size:12px;
+ line-height:1.7;
+}
+
+.faq{
+ margin:35px 0;
+}
+
+.faq h2{
+ font-size:24px;
+ margin-bottom:17px;
+}
+
+.faq-item{
+ background:#131313;
+ border:1px solid #292929;
+ border-radius:12px;
+ margin-bottom:10px;
+ overflow:hidden;
+}
+
+.faq-question{
+ width:100%;
+ background:transparent;
+ color:white;
+ border:0;
+ padding:17px;
+ display:flex;
+ justify-content:space-between;
+ gap:15px;
+ text-align:left;
+ font-size:14px;
+ font-weight:700;
+ cursor:pointer;
+}
+
+.faq-question span:last-child{
+ color:var(--red);
+ font-size:19px;
+}
+
+.faq-answer{
+ display:none;
+ padding:0 17px 17px;
+ color:#999;
+ font-size:13px;
+ line-height:1.8;
+}
+
+.faq-item.active .faq-answer{
+ display:block;
+}
+
+.faq-item.active .faq-question span:last-child{
+ transform:rotate(45deg);
+}
+
+.related{
+ margin:35px 0;
+}
+
+.related h2{
+ font-size:22px;
+ margin-bottom:15px;
+}
+
+.related-links{
+ display:flex;
+ flex-wrap:wrap;
+ gap:10px;
+}
+
+.related-links a{
+ color:#ddd;
+ background:#191919;
+ border:1px solid #303030;
+ padding:10px 15px;
+ border-radius:9px;
+ font-size:12px;
+ text-decoration:none;
+ transition:.2s;
+}
+
+.related-links a:hover{
+ border-color:var(--red);
+ color:#ff626b;
+}
+
+.footer{
+ border-top:1px solid #252525;
+ text-align:center;
+ color:#777;
+ padding:27px 0;
+ font-size:12px;
+ line-height:1.8;
+}
+
+.footer a{
+ color:#aaa;
+ text-decoration:none;
+}
+
+.footer a:hover{
+ color:var(--red);
+}
+
+@media(max-width:750px){
+ .tools-grid{
+  grid-template-columns:repeat(2,1fr);
+ }
+ .info-grid,.steps{
+  grid-template-columns:1fr;
+ }
+}
+
+@media(max-width:480px){
+ body{padding:0 13px}
+ .navbar{padding:16px 0}
+ .logo{font-size:20px}
+ .logo-icon{width:39px;height:39px}
+ .back{padding:9px 12px;font-size:12px}
+ .hero{padding:48px 5px 35px}
+ .hero p{font-size:13px}
+ .hero-trust{gap:10px;font-size:10px}
+ .tools-grid{grid-template-columns:1fr;gap:12px}
+ .tool-card{padding:20px}
+ .editor{padding:17px}
+ .action-btn{flex:1}
+ .section-heading h2{font-size:19px}
+ .info{padding:19px}
 }
 </style>
 </head>
@@ -347,125 +852,306 @@ input[type=file] {
 <body>
 
 <header class="navbar">
-    <div class="logo">
-        <div class="logo-icon">📄</div>
-        <span>Toolora AI</span>
-    </div>
-
-    <a href="index.html" class="back">← Home</a>
+ <a href="index.html" class="logo" style="text-decoration:none;color:white">
+  <div class="logo-icon">📄</div>
+  <span>Toolora <span>AI</span></span>
+ </a>
+ <a href="index.html" class="back">← Home</a>
 </header>
 
 <main class="container">
 
 <section class="hero">
-    <div class="badge">⚡ Free Online PDF Workspace</div>
+ <div class="badge">⚡ FREE ONLINE PDF WORKSPACE</div>
 
-    <h1>PDF Tools & Editor</h1>
+ <h1>Powerful <span>PDF Tools</span> Online</h1>
 
-    <p>
-        Merge, split, extract, rotate and manage your PDF files
-        with simple browser-based tools. No account required.
-    </p>
+ <p>
+  Manage your PDF documents with simple browser-based tools.
+  Merge files, extract pages, delete unwanted content, rotate documents
+  and add custom text watermarks without installing software.
+ </p>
+
+ <div class="hero-trust">
+  <span><b>✓</b> Free to use</span>
+  <span><b>✓</b> No registration</span>
+  <span><b>✓</b> Browser processing</span>
+ </div>
 </section>
+
+<div class="section-heading">
+ <h2>Choose Your PDF Tool</h2>
+ <span>6 available tools</span>
+</div>
 
 <section class="tools-grid">
 
-    <div class="tool-card">
-        <div class="tool-icon">📚</div>
-        <h3>Merge PDF</h3>
-        <p>Combine multiple PDF files into one document.</p>
-        <button onclick="openTool('merge')">Use Tool</button>
-    </div>
+ <article class="tool-card">
+  <div class="tool-icon">📚</div>
+  <h3>Merge PDF</h3>
+  <p>Combine two or more PDF documents into one organized file.</p>
+  <button onclick="openTool('merge')">Merge PDF →</button>
+ </article>
 
-    <div class="tool-card">
-        <div class="tool-icon">✂️</div>
-        <h3>Split PDF</h3>
-        <p>Extract a selected page range into a new PDF.</p>
-        <button onclick="openTool('split')">Use Tool</button>
-    </div>
+ <article class="tool-card">
+  <div class="tool-icon">✂️</div>
+  <h3>Split PDF</h3>
+  <p>Extract a specific page range and create a separate PDF document.</p>
+  <button onclick="openTool('split')">Split PDF →</button>
+ </article>
 
-    <div class="tool-card">
-        <div class="tool-icon">📑</div>
-        <h3>Extract Pages</h3>
-        <p>Save selected pages as a separate PDF.</p>
-        <button onclick="openTool('extract')">Use Tool</button>
-    </div>
+ <article class="tool-card">
+  <div class="tool-icon">📑</div>
+  <h3>Extract Pages</h3>
+  <p>Choose individual pages or multiple ranges to create a new PDF.</p>
+  <button onclick="openTool('extract')">Extract Pages →</button>
+ </article>
 
-    <div class="tool-card">
-        <div class="tool-icon">🗑️</div>
-        <h3>Delete Pages</h3>
-        <p>Remove unwanted pages from your PDF.</p>
-        <button onclick="openTool('delete')">Use Tool</button>
-    </div>
+ <article class="tool-card">
+  <div class="tool-icon">🗑️</div>
+  <h3>Delete Pages</h3>
+  <p>Remove unwanted pages while keeping the remaining document intact.</p>
+  <button onclick="openTool('delete')">Delete Pages →</button>
+ </article>
 
-    <div class="tool-card">
-        <div class="tool-icon">🔄</div>
-        <h3>Rotate PDF</h3>
-        <p>Rotate all pages clockwise or anticlockwise.</p>
-        <button onclick="openTool('rotate')">Use Tool</button>
-    </div>
+ <article class="tool-card">
+  <div class="tool-icon">🔄</div>
+  <h3>Rotate PDF</h3>
+  <p>Correct document orientation by rotating all pages in your PDF.</p>
+  <button onclick="openTool('rotate')">Rotate PDF →</button>
+ </article>
 
-    <div class="tool-card">
-        <div class="tool-icon">💧</div>
-        <h3>Text Watermark</h3>
-        <p>Add a text watermark to every PDF page.</p>
-        <button onclick="openTool('watermark')">Use Tool</button>
-    </div>
+ <article class="tool-card">
+  <div class="tool-icon">💧</div>
+  <h3>Text Watermark</h3>
+  <p>Apply a custom text watermark to every page of your document.</p>
+  <button onclick="openTool('watermark')">Add Watermark →</button>
+ </article>
 
 </section>
 
 <section class="editor" id="editor">
 
-    <h2 id="editorTitle">PDF Editor</h2>
+ <div class="editor-header">
+  <div>
+   <h2 id="editorTitle">PDF Editor</h2>
+   <p class="editor-desc" id="editorDesc">Select your PDF files to begin.</p>
+  </div>
+  <button class="close-editor" onclick="closeEditor()" aria-label="Close editor">×</button>
+ </div>
 
-    <p class="editor-desc" id="editorDesc">
-        Select your PDF files to begin.
-    </p>
+ <label class="drop-zone" id="dropZone" for="pdfInput">
+  <div class="big-icon">📂</div>
+  <h3>Choose PDF Files</h3>
+  <p>Drag and drop your PDF files here or <strong>browse device</strong></p>
+  <p>Supported format: PDF</p>
+ </label>
 
-    <label class="drop-zone" for="pdfInput">
-        <div class="big-icon">📂</div>
-        <h3>Select PDF Files</h3>
-        <p>Click here to browse your device</p>
-        <p>PDF files only</p>
-    </label>
+ <input type="file" id="pdfInput" accept=".pdf,application/pdf" multiple>
 
-    <input type="file" id="pdfInput" accept="application/pdf,.pdf" multiple>
+ <div class="file-list" id="fileList"></div>
 
-    <div class="file-list" id="fileList"></div>
+ <div class="fields" id="fields"></div>
 
-    <div class="fields" id="fields"></div>
+ <div class="progress-wrap" id="progressWrap">
+  <div class="progress-bar" id="progressBar"></div>
+ </div>
 
-    <div class="action-row">
-        <button class="action-btn process-btn" id="processBtn">
-            Process PDF
-        </button>
+ <div class="action-row">
+  <button class="action-btn process-btn" id="processBtn">Process PDF →</button>
+  <button class="action-btn reset-btn" id="resetBtn">Reset</button>
+ </div>
 
-        <button class="action-btn reset-btn" onclick="resetEditor()">
-            Reset
-        </button>
-    </div>
-
-    <div class="status" id="status" aria-live="polite"></div>
+ <div class="status" id="status" role="status" aria-live="polite"></div>
 
 </section>
 
 <section class="info">
-    <h3>🔒 Your Privacy Matters</h3>
-    <p>
-        PDF processing takes place locally in your browser using
-        the PDF-Lib library. Your selected PDF files are not
-        intentionally uploaded to a Toolora AI server.
-        Avoid using this page for sensitive documents on shared devices.
-    </p>
+ <h3>🔒 Private PDF Processing</h3>
+ <p>
+  Your selected PDF documents are processed locally in your browser using
+  the PDF-Lib JavaScript library. The files are not intentionally uploaded
+  to Toolora AI servers. The library itself is loaded from a third-party
+  CDN, so an internet connection is required to load the processing engine.
+  For highly confidential documents, use a trusted device and browser.
+ </p>
+
+ <div class="info-grid">
+  <div class="info-item">
+   <b>🔐 Browser Processing</b>
+   <span>Document operations run locally in your browser.</span>
+  </div>
+  <div class="info-item">
+   <b>⚡ No Installation</b>
+   <span>Use the tools directly from a modern web browser.</span>
+  </div>
+  <div class="info-item">
+   <b>📥 Direct Download</b>
+   <span>Save the processed PDF directly to your device.</span>
+  </div>
+ </div>
+</section>
+
+<section class="content-section">
+ <h2>How to Use the Online PDF Tools</h2>
+ <p>
+  Toolora AI makes everyday PDF document management straightforward.
+  Select a tool, provide your document and configure the required options.
+  Your processed PDF is generated directly in your browser.
+ </p>
+
+ <div class="steps">
+  <div class="step">
+   <div class="step-number">01</div>
+   <h3>Select a PDF Tool</h3>
+   <p>Choose merge, split, extract, delete, rotate or watermark depending on your task.</p>
+  </div>
+  <div class="step">
+   <div class="step-number">02</div>
+   <h3>Upload Your Document</h3>
+   <p>Select PDF files from your device and enter page numbers or other required settings.</p>
+  </div>
+  <div class="step">
+   <div class="step-number">03</div>
+   <h3>Process and Download</h3>
+   <p>Click Process PDF and save the newly generated document to your device.</p>
+  </div>
+ </div>
+</section>
+
+<section class="content-section">
+ <h2>What Can You Do With These PDF Tools?</h2>
+ <p>
+  PDF documents are commonly used for reports, educational notes, forms,
+  invoices and business documents. Different editing tasks require
+  different operations. Merge PDF helps combine separate documents,
+  while Split PDF and Extract Pages create smaller documents from selected
+  sections. Delete Pages removes unwanted content, and Rotate PDF corrects
+  page orientation. The Text Watermark tool can add ownership labels,
+  document names or other custom text across your pages.
+  These tools are designed for straightforward document organization
+  without requiring desktop PDF editing software.
+ </p>
+</section>
+
+<section class="faq">
+ <h2>Frequently Asked Questions</h2>
+
+ <div class="faq-item">
+  <button class="faq-question" aria-expanded="false">
+   <span>Are Toolora AI PDF tools free?</span>
+   <span>+</span>
+  </button>
+  <div class="faq-answer">
+   Yes. All six PDF operations on this page are available free of charge.
+   No account or registration is required.
+  </div>
+ </div>
+
+ <div class="faq-item">
+  <button class="faq-question" aria-expanded="false">
+   <span>Are my PDF documents uploaded online?</span>
+   <span>+</span>
+  </button>
+  <div class="faq-answer">
+   The PDF operations run locally in your browser. Your selected documents
+   are not intentionally uploaded to Toolora AI servers. The processing
+   library is loaded from a third-party CDN.
+  </div>
+ </div>
+
+ <div class="faq-item">
+  <button class="faq-question" aria-expanded="false">
+   <span>How can I merge multiple PDF files?</span>
+   <span>+</span>
+  </button>
+  <div class="faq-answer">
+   Select Merge PDF, choose at least two documents and click Process PDF.
+   The selected files are combined in the order in which they appear.
+  </div>
+ </div>
+
+ <div class="faq-item">
+  <button class="faq-question" aria-expanded="false">
+   <span>How do I select specific pages?</span>
+   <span>+</span>
+  </button>
+  <div class="faq-answer">
+   Enter page numbers using comma-separated values and ranges.
+   For example, 1-3,5,7 selects pages 1, 2, 3, 5 and 7.
+  </div>
+ </div>
+
+ <div class="faq-item">
+  <button class="faq-question" aria-expanded="false">
+   <span>Can I delete all pages from a PDF?</span>
+   <span>+</span>
+  </button>
+  <div class="faq-answer">
+   No. At least one page must remain in the output document.
+   This prevents the creation of an empty PDF.
+  </div>
+ </div>
+
+ <div class="faq-item">
+  <button class="faq-question" aria-expanded="false">
+   <span>Do I need to install a PDF application?</span>
+   <span>+</span>
+  </button>
+  <div class="faq-answer">
+   No. A modern browser with JavaScript enabled is sufficient.
+   An internet connection is needed to load the PDF processing library.
+  </div>
+ </div>
+
+ <div class="faq-item">
+  <button class="faq-question" aria-expanded="false">
+   <span>Can I use these tools on mobile?</span>
+   <span>+</span>
+  </button>
+  <div class="faq-answer">
+   Yes. The interface is responsive and can be used on supported mobile
+   browsers as well as desktop devices. Processing larger files may
+   require additional device memory.
+  </div>
+ </div>
+
+ <div class="faq-item">
+  <button class="faq-question" aria-expanded="false">
+   <span>Does adding a watermark password-protect my PDF?</span>
+   <span>+</span>
+  </button>
+  <div class="faq-answer">
+   No. A text watermark adds visible text to PDF pages. It does not encrypt
+   the document or prevent other people from editing or copying it.
+  </div>
+ </div>
+
+</section>
+
+<section class="related">
+ <h2>Explore More on Toolora AI</h2>
+ <div class="related-links">
+  <a href="index.html">Home</a>
+  <a href="formula-hub.html">Formula Hub</a>
+  <a href="percentage-calculator.html">Percentage Calculator</a>
+  <a href="calculator.html">Online Calculator</a>
+  <a href="country-capitals.html">Country Capitals Quiz</a>
+  <a href="guess-the-flag.html">Guess The Flag</a>
+ </div>
 </section>
 
 </main>
 
 <footer class="footer">
-    © 2026 Toolora AI. All Rights Reserved.
+ <p>© 2026 <strong>Toolora AI</strong>. All Rights Reserved.</p>
+ <p>Free online utilities and productivity tools.</p>
+ <p><a href="index.html">Home</a> · <a href="pdf-tools.html">PDF Tools</a></p>
 </footer>
 
 <script>
+"use strict";
+
 const { PDFDocument, degrees, rgb, StandardFonts } = PDFLib;
 
 const editor = document.getElementById("editor");
@@ -476,335 +1162,496 @@ const fileList = document.getElementById("fileList");
 const fields = document.getElementById("fields");
 const statusBox = document.getElementById("status");
 const processBtn = document.getElementById("processBtn");
+const resetBtn = document.getElementById("resetBtn");
+const dropZone = document.getElementById("dropZone");
+const progressWrap = document.getElementById("progressWrap");
+const progressBar = document.getElementById("progressBar");
 
 let currentTool = "";
 let selectedFiles = [];
+let isProcessing = false;
 
 const toolInfo = {
-    merge: {
-        title: "Merge PDF Files",
-        desc: "Select two or more PDF files to combine them."
-    },
-    split: {
-        title: "Split PDF",
-        desc: "Enter the page range you want to save."
-    },
-    extract: {
-        title: "Extract PDF Pages",
-        desc: "Select specific pages to extract."
-    },
-    delete: {
-        title: "Delete PDF Pages",
-        desc: "Enter the page numbers you want to remove."
-    },
-    rotate: {
-        title: "Rotate PDF",
-        desc: "Rotate every page in your document."
-    },
-    watermark: {
-        title: "Add Text Watermark",
-        desc: "Add your own text to every page."
-    }
+ merge:{
+  title:"Merge PDF Files",
+  desc:"Select two or more PDF documents. They will be combined in the order displayed."
+ },
+ split:{
+  title:"Split PDF",
+  desc:"Create a new PDF using the pages or page range you select."
+ },
+ extract:{
+  title:"Extract PDF Pages",
+  desc:"Choose specific pages to extract into a separate PDF."
+ },
+ delete:{
+  title:"Delete PDF Pages",
+  desc:"Remove selected pages while keeping the remaining pages."
+ },
+ rotate:{
+  title:"Rotate PDF",
+  desc:"Rotate all pages of your selected document."
+ },
+ watermark:{
+  title:"Add Text Watermark",
+  desc:"Add custom text to every page of your PDF."
+ }
 };
 
-function openTool(type) {
-    currentTool = type;
-    selectedFiles = [];
-
-    editor.style.display = "block";
-
-    editorTitle.textContent = toolInfo[type].title;
-    editorDesc.textContent = toolInfo[type].desc;
-
-    pdfInput.multiple = type === "merge";
-
-    pdfInput.value = "";
-    fileList.innerHTML = "";
-    fields.innerHTML = "";
-    statusBox.textContent = "";
-
-    if (type === "split" || type === "extract" || type === "delete") {
-        fields.innerHTML = `
-            <label>
-                Page numbers / range
-                <input id="pageRange" type="text"
-                placeholder="Example: 1-3,5,7">
-            </label>
-        `;
-    }
-
-    if (type === "rotate") {
-        fields.innerHTML = `
-            <label>
-                Rotation
-                <select id="rotation"
-                style="width:100%;padding:13px;margin-top:8px;background:#0b1423;color:white;border:1px solid #334155;border-radius:10px;">
-                    <option value="90">90° Clockwise</option>
-                    <option value="180">180°</option>
-                    <option value="270">270° Clockwise</option>
-                </select>
-            </label>
-        `;
-    }
-
-    if (type === "watermark") {
-        fields.innerHTML = `
-            <label>
-                Watermark Text
-                <input id="watermarkText" type="text"
-                placeholder="Enter watermark text">
-            </label>
-        `;
-    }
-
-    editor.scrollIntoView({ behavior: "smooth" });
+function setStatus(message,type=""){
+ statusBox.textContent = message;
+ statusBox.className = "status " + type;
 }
 
-pdfInput.addEventListener("change", function() {
-    selectedFiles = Array.from(pdfInput.files);
+function setProgress(value){
+ progressWrap.style.display = "block";
+ progressBar.style.width = Math.max(0,Math.min(100,value)) + "%";
+}
 
-    fileList.innerHTML = "";
+function openTool(type){
+ if(isProcessing || !toolInfo[type]) return;
 
-    selectedFiles.forEach(file => {
-        const item = document.createElement("div");
-        item.className = "file-item";
-        item.textContent = "📄 " + file.name;
-        fileList.appendChild(item);
-    });
+ currentTool = type;
+ selectedFiles = [];
 
-    statusBox.textContent =
-        selectedFiles.length + " PDF file(s) selected.";
+ editor.style.display = "block";
+
+ editorTitle.textContent = toolInfo[type].title;
+ editorDesc.textContent = toolInfo[type].desc;
+
+ pdfInput.multiple = type === "merge";
+ pdfInput.value = "";
+
+ fileList.innerHTML = "";
+ fields.innerHTML = "";
+ setStatus("");
+
+ progressWrap.style.display = "none";
+ progressBar.style.width = "0%";
+
+ if(["split","extract","delete"].includes(type)){
+  fields.innerHTML = `
+   <label>
+    Page numbers / range
+    <input id="pageRange" type="text" placeholder="Example: 1-3,5,7" autocomplete="off">
+    <div class="field-help">
+     Use commas for separate pages and hyphens for ranges.
+     Example: 1-3,5,7
+    </div>
+   </label>
+  `;
+ }
+
+ if(type === "rotate"){
+  fields.innerHTML = `
+   <label>
+    Rotation
+    <select id="rotation">
+     <option value="90">90° Clockwise</option>
+     <option value="180">180°</option>
+     <option value="270">270° Clockwise</option>
+    </select>
+   </label>
+  `;
+ }
+
+ if(type === "watermark"){
+  fields.innerHTML = `
+   <label>
+    Watermark Text
+    <input id="watermarkText" type="text" maxlength="100" placeholder="Enter your watermark text">
+    <div class="field-help">The watermark is added to every page.</div>
+   </label>
+  `;
+ }
+
+ editor.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function closeEditor(){
+ if(isProcessing) return;
+ resetEditor();
+ editor.style.display = "none";
+ currentTool = "";
+}
+
+function renderFiles(){
+ fileList.innerHTML = "";
+
+ selectedFiles.forEach((file,index)=>{
+  const item = document.createElement("div");
+  item.className = "file-item";
+
+  const details = document.createElement("div");
+  details.className = "file-details";
+
+  const name = document.createElement("strong");
+  name.textContent = "📄 " + file.name;
+
+  const size = document.createElement("small");
+  size.textContent = formatSize(file.size);
+
+  details.appendChild(name);
+  details.appendChild(size);
+
+  item.appendChild(details);
+
+  if(currentTool === "merge"){
+   const remove = document.createElement("button");
+   remove.type = "button";
+   remove.className = "remove-file";
+   remove.textContent = "×";
+   remove.setAttribute("aria-label","Remove " + file.name);
+
+   remove.addEventListener("click",()=>{
+    if(isProcessing) return;
+    selectedFiles.splice(index,1);
+    renderFiles();
+    setStatus(selectedFiles.length + " PDF file(s) selected.");
+   });
+
+   item.appendChild(remove);
+  }
+
+  fileList.appendChild(item);
+ });
+}
+
+function formatSize(bytes){
+ if(bytes < 1024) return bytes + " B";
+ if(bytes < 1024*1024) return (bytes/1024).toFixed(1) + " KB";
+ return (bytes/(1024*1024)).toFixed(2) + " MB";
+}
+
+function isPDF(file){
+ return file && (
+  file.type === "application/pdf" ||
+  /\.pdf$/i.test(file.name)
+ );
+}
+
+function addFiles(files){
+ if(isProcessing) return;
+
+ const incoming = Array.from(files);
+
+ const valid = incoming.filter(isPDF);
+ const invalidCount = incoming.length - valid.length;
+
+ if(currentTool !== "merge"){
+  selectedFiles = [];
+ }
+
+ valid.forEach(file=>{
+  if(currentTool !== "merge" || !selectedFiles.some(existing=>existing.name===file.name && existing.size===file.size && existing.lastModified===file.lastModified)){
+   selectedFiles.push(file);
+  }
+ });
+
+ if(currentTool === "merge" && selectedFiles.length > 20){
+  selectedFiles = selectedFiles.slice(0,20);
+  setStatus("Maximum 20 PDF files allowed for one merge operation.","error");
+ }else if(invalidCount){
+  setStatus(invalidCount + " unsupported file(s) skipped. Please select PDF files only.","error");
+ }else{
+  setStatus(selectedFiles.length + " PDF file(s) selected.","success");
+ }
+
+ renderFiles();
+ pdfInput.value = "";
+}
+
+pdfInput.addEventListener("change",function(){
+ addFiles(this.files);
 });
 
-function parsePages(value, total) {
-    if (!value.trim()) {
-        throw new Error("Please enter page numbers.");
-    }
-
-    const pages = new Set();
-
-    const parts = value.split(",");
-
-    for (const part of parts) {
-        const item = part.trim();
-
-        if (/^\d+$/.test(item)) {
-            const page = Number(item);
-
-            if (page < 1 || page > total) {
-                throw new Error("Page number is outside the document.");
-            }
-
-            pages.add(page - 1);
-
-        } else if (/^\d+\s*-\s*\d+$/.test(item)) {
-            const [start, end] = item.split("-").map(Number);
-
-            if (
-                start < 1 ||
-                end > total ||
-                start > end
-            ) {
-                throw new Error("Invalid page range.");
-            }
-
-            for (let i = start; i <= end; i++) {
-                pages.add(i - 1);
-            }
-
-        } else {
-            throw new Error("Invalid format. Example: 1-3,5,7");
-        }
-    }
-
-    return [...pages].sort((a,b) => a-b);
-}
-
-async function readPDF(file) {
-    if (!file || file.type !== "application/pdf") {
-        throw new Error("Please select a valid PDF file.");
-    }
-
-    const bytes = await file.arrayBuffer();
-
-    return await PDFDocument.load(bytes);
-}
-
-async function downloadPDF(pdfDoc, name) {
-    const bytes = await pdfDoc.save();
-
-    const blob = new Blob([bytes], {
-        type: "application/pdf"
-    });
-
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-
-    link.href = url;
-    link.download = name;
-    link.click();
-
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-processBtn.addEventListener("click", async function() {
-
-    if (!selectedFiles.length) {
-        statusBox.textContent = "Please select a PDF file first.";
-        return;
-    }
-
-    processBtn.disabled = true;
-    processBtn.textContent = "Processing...";
-    statusBox.textContent = "Please wait...";
-
-    try {
-
-        if (currentTool === "merge") {
-
-            if (selectedFiles.length < 2) {
-                throw new Error("Select at least two PDF files.");
-            }
-
-            const merged = await PDFDocument.create();
-
-            for (const file of selectedFiles) {
-                const source = await readPDF(file);
-                const pages = await merged.copyPages(
-                    source,
-                    source.getPageIndices()
-                );
-
-                pages.forEach(page => merged.addPage(page));
-            }
-
-            await downloadPDF(merged, "merged.pdf");
-        }
-
-        else {
-
-            const source = await readPDF(selectedFiles[0]);
-            const total = source.getPageCount();
-
-            if (currentTool === "split") {
-
-                const pages = parsePages(
-                    document.getElementById("pageRange").value,
-                    total
-                );
-
-                const output = await PDFDocument.create();
-                const copied = await output.copyPages(source, pages);
-
-                copied.forEach(page => output.addPage(page));
-
-                await downloadPDF(output, "split.pdf");
-            }
-
-            if (currentTool === "extract") {
-
-                const pages = parsePages(
-                    document.getElementById("pageRange").value,
-                    total
-                );
-
-                const output = await PDFDocument.create();
-                const copied = await output.copyPages(source, pages);
-
-                copied.forEach(page => output.addPage(page));
-
-                await downloadPDF(output, "extracted-pages.pdf");
-            }
-
-            if (currentTool === "delete") {
-
-                const pages = parsePages(
-                    document.getElementById("pageRange").value,
-                    total
-                );
-
-                if (pages.length >= total) {
-                    throw new Error("You cannot delete every page.");
-                }
-
-                pages.sort((a,b) => b-a).forEach(index => {
-                    source.removePage(index);
-                });
-
-                await downloadPDF(source, "edited.pdf");
-            }
-
-            if (currentTool === "rotate") {
-
-                const angle = Number(
-                    document.getElementById("rotation").value
-                );
-
-                source.getPages().forEach(page => {
-                    const existing = page.getRotation().angle;
-                    page.setRotation(degrees((existing + angle) % 360));
-                });
-
-                await downloadPDF(source, "rotated.pdf");
-            }
-
-            if (currentTool === "watermark") {
-
-                const text = document.getElementById("watermarkText").value.trim();
-
-                if (!text) {
-                    throw new Error("Enter watermark text first.");
-                }
-
-                const font = await source.embedFont(StandardFonts.Helvetica);
-
-                source.getPages().forEach(page => {
-
-                    const { width, height } = page.getSize();
-
-                    page.drawText(text, {
-                        x: 40,
-                        y: height / 2,
-                        size: 28,
-                        font: font,
-                        color: rgb(0.5, 0.5, 0.5),
-                        opacity: 0.35,
-                        rotate: degrees(35)
-                    });
-
-                });
-
-                await downloadPDF(source, "watermarked.pdf");
-            }
-
-        }
-
-        statusBox.textContent =
-            "✓ Done! Your PDF download has started.";
-
-    } catch (error) {
-
-        console.error(error);
-
-        statusBox.textContent =
-            "Error: " + (error.message || "Unable to process PDF.");
-
-    } finally {
-
-        processBtn.disabled = false;
-        processBtn.textContent = "Process PDF";
-
-    }
-
+["dragenter","dragover"].forEach(eventName=>{
+ dropZone.addEventListener(eventName,event=>{
+  event.preventDefault();
+  dropZone.classList.add("dragover");
+ });
 });
 
-function resetEditor() {
-    selectedFiles = [];
-    pdfInput.value = "";
-    fileList.innerHTML = "";
-    fields.innerHTML = "";
-    statusBox.textContent = "";
+["dragleave","drop"].forEach(eventName=>{
+ dropZone.addEventListener(eventName,event=>{
+  event.preventDefault();
+  dropZone.classList.remove("dragover");
+ });
+});
+
+dropZone.addEventListener("drop",event=>{
+ addFiles(event.dataTransfer.files);
+});
+
+function parsePages(value,total){
+ if(!value.trim()){
+  throw new Error("Please enter page numbers or a page range.");
+ }
+
+ const pages = new Set();
+ const parts = value.split(",");
+
+ if(parts.length > total){
+  throw new Error("Too many page entries.");
+ }
+
+ for(const part of parts){
+  const item = part.trim();
+
+  if(/^\d+$/.test(item)){
+   const page = Number(item);
+
+   if(page < 1 || page > total){
+    throw new Error("Page number must be between 1 and " + total + ".");
+   }
+
+   pages.add(page-1);
+
+  }else if(/^\d+\s*-\s*\d+$/.test(item)){
+   const [start,end] = item.split("-").map(Number);
+
+   if(start < 1 || end > total || start > end){
+    throw new Error("Invalid page range. Document contains " + total + " pages.");
+   }
+
+   for(let i=start;i<=end;i++){
+    pages.add(i-1);
+   }
+
+  }else{
+   throw new Error("Invalid format. Use an example like 1-3,5,7.");
+  }
+ }
+
+ return [...pages].sort((a,b)=>a-b);
 }
+
+async function readPDF(file){
+ if(!file || !isPDF(file)){
+  throw new Error("Please select a valid PDF file.");
+ }
+
+ const bytes = await file.arrayBuffer();
+
+ try{
+  return await PDFDocument.load(bytes,{
+   ignoreEncryption:false
+  });
+ }catch(error){
+  throw new Error("Unable to read " + file.name + ". The PDF may be damaged, encrypted or unsupported.");
+ }
+}
+
+async function downloadPDF(pdfDoc,name){
+ const bytes = await pdfDoc.save();
+
+ const blob = new Blob([bytes],{
+  type:"application/pdf"
+ });
+
+ const url = URL.createObjectURL(blob);
+ const link = document.createElement("a");
+
+ link.href = url;
+ link.download = name;
+
+ document.body.appendChild(link);
+ link.click();
+ link.remove();
+
+ setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+
+function safeFilename(name){
+ return name.replace(/[<>:"/\\|?*\x00-\x1F]/g,"_").replace(/\.pdf$/i,"").slice(0,90);
+}
+
+async function processPDF(){
+ if(isProcessing) return;
+
+ if(!selectedFiles.length){
+  setStatus("Please select a PDF file first.","error");
+  return;
+ }
+
+ if(currentTool === "merge" && selectedFiles.length < 2){
+  setStatus("Select at least two PDF files to merge.","error");
+  return;
+ }
+
+ isProcessing = true;
+ processBtn.disabled = true;
+ resetBtn.disabled = true;
+ pdfInput.disabled = true;
+ processBtn.textContent = "Processing...";
+
+ setStatus("Preparing your PDF document...");
+
+ try{
+
+  if(currentTool === "merge"){
+   const merged = await PDFDocument.create();
+
+   for(let i=0;i<selectedFiles.length;i++){
+    setProgress((i/selectedFiles.length)*85);
+
+    const source = await readPDF(selectedFiles[i]);
+
+    const pages = await merged.copyPages(
+     source,
+     source.getPageIndices()
+    );
+
+    pages.forEach(page=>merged.addPage(page));
+   }
+
+   if(merged.getPageCount()===0){
+    throw new Error("The selected documents contain no pages.");
+   }
+
+   await downloadPDF(merged,"toolora-merged.pdf");
+  }
+
+  else{
+
+   const source = await readPDF(selectedFiles[0]);
+   const total = source.getPageCount();
+
+   if(total===0){
+    throw new Error("This PDF contains no pages.");
+   }
+
+   const filename = safeFilename(selectedFiles[0].name);
+
+   if(currentTool === "split" || currentTool === "extract"){
+
+    const pages = parsePages(
+     document.getElementById("pageRange").value,
+     total
+    );
+
+    const output = await PDFDocument.create();
+
+    const copied = await output.copyPages(source,pages);
+
+    copied.forEach(page=>output.addPage(page));
+
+    const outputName = currentTool === "split"
+     ? filename + "-split.pdf"
+     : filename + "-extracted.pdf";
+
+    await downloadPDF(output,outputName);
+   }
+
+   if(currentTool === "delete"){
+
+    const pages = parsePages(
+     document.getElementById("pageRange").value,
+     total
+    );
+
+    if(pages.length>=total){
+     throw new Error("You cannot delete every page. Keep at least one page.");
+    }
+
+    pages.sort((a,b)=>b-a).forEach(index=>{
+     source.removePage(index);
+    });
+
+    await downloadPDF(source,filename+"-edited.pdf");
+   }
+
+   if(currentTool === "rotate"){
+
+    const angle = Number(
+     document.getElementById("rotation").value
+    );
+
+    if(![90,180,270].includes(angle)){
+     throw new Error("Please select a valid rotation angle.");
+    }
+
+    source.getPages().forEach(page=>{
+     const existing = page.getRotation().angle;
+     page.setRotation(degrees((existing+angle)%360));
+    });
+
+    await downloadPDF(source,filename+"-rotated.pdf");
+   }
+
+   if(currentTool === "watermark"){
+
+    const watermarkText = document.getElementById("watermarkText").value.trim();
+
+    if(!watermarkText){
+     throw new Error("Please enter your watermark text.");
+    }
+
+    const font = await source.embedFont(StandardFonts.Helvetica);
+
+    source.getPages().forEach(page=>{
+     const {width,height} = page.getSize();
+
+     const fontSize = Math.max(16,Math.min(32,width/18));
+
+     const textWidth = font.widthOfTextAtSize(watermarkText,fontSize);
+
+     page.drawText(watermarkText,{
+      x:Math.max(20,(width-textWidth)/2),
+      y:height/2,
+      size:fontSize,
+      font:font,
+      color:rgb(0.5,0.5,0.5),
+      opacity:0.30,
+      rotate:degrees(35)
+     });
+    });
+
+    await downloadPDF(source,filename+"-watermarked.pdf");
+   }
+  }
+
+  setProgress(100);
+  setStatus("✓ PDF processed successfully! Your download has started.","success");
+
+ }catch(error){
+  console.error("PDF processing error:",error);
+
+  setStatus("Error: "+(error.message || "Unable to process this PDF. Please try another document."),"error");
+
+ }finally{
+  isProcessing = false;
+  processBtn.disabled = false;
+  resetBtn.disabled = false;
+  pdfInput.disabled = false;
+  processBtn.textContent = "Process PDF →";
+ }
+}
+
+function resetEditor(){
+ if(isProcessing) return;
+
+ selectedFiles = [];
+ pdfInput.value = "";
+ fileList.innerHTML = "";
+ fields.innerHTML = "";
+ statusBox.textContent = "";
+ statusBox.className = "status";
+ progressWrap.style.display = "none";
+ progressBar.style.width = "0%";
+}
+
+processBtn.addEventListener("click",processPDF);
+resetBtn.addEventListener("click",resetEditor);
+
+document.querySelectorAll(".faq-question").forEach(button=>{
+ button.addEventListener("click",()=>{
+  const item = button.closest(".faq-item");
+  const active = item.classList.toggle("active");
+
+  button.setAttribute("aria-expanded",String(active));
+ });
+});
 </script>
 
 </body>
