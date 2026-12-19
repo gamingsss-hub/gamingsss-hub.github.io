@@ -3,77 +3,93 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1220">
+
 <title>SSC CGL Mock Test 2026 | Full Practice Exam | GK • Maths • English | Quiz Empire</title>
 
-<meta
-name="description"
-content="Take free SSC CGL Mock Test 2026 with Quiz Empire. Full-length practice exam covering English, Maths and General Knowledge. Improve your SSC CGL preparation with online tests.">
+<meta name="description" content="Take a free SSC CGL Mock Test 2026 with Quiz Empire. Practice General Knowledge, Maths, Reasoning and English questions with instant answers and a 15-second timer.">
+<meta name="keywords" content="SSC CGL Mock Test 2026, SSC Full Practice Exam, SSC CGL Online Test, SSC English Maths GK Test, SSC Exam Preparation, Mock Test SSC CGL, Quiz Empire SSC CGL">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://gamingsss-hub.github.io/">
 
-<meta
-name="keywords"
-content="SSC CGL Mock Test 2026, SSC Full Practice Exam, SSC CGL Online Test, SSC English Maths GK Test, SSC Exam Preparation, Mock Test SSC CGL, Quiz Empire SSC CGL">
- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9899839569140080"
-     crossorigin="anonymous"></script> 
+<meta property="og:title" content="SSC CGL Mock Test 2026 | Quiz Empire">
+<meta property="og:description" content="Practice SSC CGL GK, Maths, Reasoning and English questions online for free.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gamingsss-hub.github.io/">
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9899839569140080" crossorigin="anonymous"></script>
 
 <style>
+*{box-sizing:border-box}
 body{
 margin:0;
-font-family:Arial;
+font-family:Arial,sans-serif;
 background:#0b1220;
 display:flex;
 justify-content:center;
 align-items:center;
-height:100vh;
+min-height:100vh;
+padding:15px;
 color:white;
 }
-
 .box{
-width:95%;
+width:100%;
 max-width:750px;
 background:#1e293b;
-padding:20px;
+padding:22px;
 border-radius:15px;
 text-align:center;
 position:relative;
+box-shadow:0 10px 35px rgba(0,0,0,.35);
 }
-
 .top{
 display:flex;
 justify-content:space-between;
+align-items:center;
+gap:8px;
 color:#fbbf24;
-margin-bottom:10px;
+margin-bottom:18px;
 font-weight:bold;
+font-size:14px;
 }
-
+#q{
+font-size:23px;
+line-height:1.5;
+min-height:65px;
+margin:15px 0;
+}
 .option{
 background:#111827;
-padding:12px;
-margin-top:10px;
+padding:14px;
+margin-top:11px;
 border-radius:8px;
 cursor:pointer;
-transition:0.2s;
+transition:.2s;
+text-align:left;
+border:1px solid #334155;
 }
-
-.option:hover{background:#00e6ff;color:black;}
-
-.correct{background:#22c55e !important;}
-.wrong{background:#ef4444 !important;}
-
+.option:hover{
+background:#00e6ff;
+color:#000;
+}
+.correct{background:#16a34a!important;color:white!important;border-color:#16a34a}
+.wrong{background:#dc2626!important;color:white!important;border-color:#dc2626}
 button{
-margin-top:10px;
-padding:8px 12px;
+margin:10px 5px 0;
+padding:10px 15px;
 border:none;
 border-radius:8px;
 background:#00e6ff;
+color:#06111d;
 font-weight:bold;
 cursor:pointer;
 }
-
+button:hover{background:#67f1ff}
 .previewBox{
 position:absolute;
-top:60px;
-left:0;
-right:0;
+top:65px;
+left:10px;
+right:10px;
 background:#0f172a;
 max-height:300px;
 overflow:auto;
@@ -81,398 +97,232 @@ display:none;
 padding:10px;
 border-radius:10px;
 z-index:999;
+border:1px solid #475569;
 }
-
 .previewItem{
-padding:6px;
+padding:10px;
 margin:5px 0;
 background:#111827;
 cursor:pointer;
 border-radius:6px;
-font-size:12px;
+font-size:13px;
+text-align:left;
 }
-
+.previewItem:hover{background:#334155}
 .pop{
 position:fixed;
 top:20px;
 right:20px;
-padding:10px;
+padding:12px 18px;
 border-radius:8px;
-animation:fade 1s;
+font-weight:bold;
+z-index:2000;
+animation:fade .8s;
 }
-@keyframes fade{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
+@keyframes fade{
+0%{opacity:0;transform:translateY(-8px)}
+20%{opacity:1;transform:translateY(0)}
+80%{opacity:1}
+100%{opacity:0}
+}
+#ansBox{
+margin-top:15px;
+color:#4ade80;
+font-weight:bold;
+min-height:22px;
+}
+.progress{
+height:7px;
+background:#334155;
+border-radius:10px;
+overflow:hidden;
+margin:12px 0 18px;
+}
+#progressBar{
+height:100%;
+width:0;
+background:#00e6ff;
+transition:width .3s;
+}
+#result{
+display:none;
+}
+.resultScore{
+font-size:35px;
+color:#00e6ff;
+font-weight:bold;
+margin:15px;
+}
+@media(max-width:480px){
+.box{padding:16px}
+#q{font-size:19px}
+.top{font-size:12px}
+.option{padding:13px;font-size:14px}
+}
 </style>
 </head>
 
 <body>
 
-<div class="box">
+<div class="box" id="quizBox">
 
 <div class="top">
-<div id="sec">START</div>
+<div id="sec">MOCK TEST</div>
 <div>Score: <span id="score">0</span></div>
 <div id="timer">⏳ 15</div>
 </div>
 
-<h2 id="q"></h2>
+<div class="progress">
+<div id="progressBar"></div>
+</div>
+
+<div id="questionNumber">Question 1</div>
+<h2 id="q">Loading question...</h2>
 <div id="opt"></div>
 
-<div id="ansBox" style="margin-top:10px;color:#22c55e;font-weight:bold;"></div>
+<div id="ansBox"></div>
 
-<button onclick="togglePreview()">👁 Preview</button>
+<button onclick="togglePreview()">👁 Preview Questions</button>
 <div class="previewBox" id="preview"></div>
+
+<div id="result">
+<h2>🎉 Test Completed!</h2>
+<div class="resultScore" id="finalScore"></div>
+<p id="resultDetails"></p>
+<button onclick="restartQuiz()">🔄 Restart Test</button>
+</div>
 
 </div>
 
-<audio id="ok" src="https://assets.mixkit.co/active_storage/sfx/2018/2018-preview.mp3"></audio>
-<audio id="no" src="https://assets.mixkit.co/active_storage/sfx/2955/2955-preview.mp3"></audio>
+<audio id="ok" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2018/2018-preview.mp3"></audio>
+<audio id="no" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2955/2955-preview.mp3"></audio>
 
 <script>
+"use strict";
 
-let quiz=[];
+const quiz=[];
 
 function add(sec,arr){
 arr.forEach(q=>{
-quiz.push({sec,q:q.q,o:q.o,c:q.c});
+quiz.push({sec,q:q.q,o:[...q.o],c:q.c});
 });
 }
 
-
-/* ================= MOCKTEST 25 REAL ================= */
-add("MOCKTEST",[
-{
-q:"Article 14 relates to?",
-o:["Equality","Speech","Life","Religion"],
-c:0
-},
-
-{
-q:"25% of 480=?",
-o:["120","100","150","90"],
-c:0
-},
-
-{
-q:"Series: 2 4 8 16 ?",
-o:["32","24","30","36"],
-c:0
-},
-
-{
-q:"Synonym of Honest?",
-o:["Truthful","Lazy","Weak","Cold"],
-c:0
-},
-
-{
-q:"Who founded Brahmo Samaj?",
-o:["Raja Ram Mohan Roy","Tagore","Patel","Nehru"],
-c:0
-},
-
-{
-q:"√1600=?",
-o:["40","50","30","60"],
-c:0
-},
-
-{
-q:"Dog:Puppy :: Cat:?",
-o:["Kitten","Cub","Tiger","Baby"],
-c:0
-},
-
-{
-q:"Choose article: ___ hour",
-o:["An","A","The","No"],
-c:0
-},
-
-{
-q:"Capital of Australia?",
-o:["Canberra","Sydney","Melbourne","Perth"],
-c:0
-},
-
-{
-q:"15% of 300=?",
-o:["45","35","50","55"],
-c:0
-},
-
-{
-q:"Odd one out?",
-o:["Bus","Car","Train","Apple"],
-c:3
-},
-
-{
-q:"Antonym of Ancient?",
-o:["Modern","Old","Historic","Past"],
-c:0
-},
-
-{
-q:"Indian Constitution adopted on?",
-o:["26 Nov 1949","26 Jan 1950","15 Aug 1947","2 Oct 1948"],
-c:0
-},
-
-{
-q:"Cube root of 1728=?",
-o:["12","10","14","16"],
-c:0
-},
-
-{
-q:"Series: A C E G ?",
-o:["I","H","J","K"],
-c:0
-},
-
-{
-q:"Plural of Child?",
-o:["Children","Childs","Child"],
-c:0
-},
-
-{
-q:"UNO established in?",
-o:["1945","1947","1950","1939"],
-c:0
-},
-
-{
-q:"Ratio 18:24=?",
-o:["3:4","2:3","4:5","5:6"],
-c:0
-},
-
-{
-q:"Coding CAT=DBU BAT=?",
-o:["CBU","CAU","DBT","DAU"],
-c:0
-},
-
-{
-q:"Past tense of Go?",
-o:["Went","Gone","Going","Goes"],
-c:0
-},
-
-{
-q:"ISRO HQ?",
-o:["Bengaluru","Delhi","Mumbai","Hyderabad"],
-c:0
-},
-
-{
-q:"40% of 500=?",
-o:["200","150","250","300"],
-c:0
-},
-
-{
-q:"Book:Read :: Food:?",
-o:["Eat","Cook","Write","Draw"],
-c:0
-},
-
-{
-q:"One who writes books?",
-o:["Author","Doctor","Pilot","Farmer"],
-c:0
-},
-
-{
-q:"Who discovered sea route to India?",
-o:["Vasco da Gama","Cook","Columbus","Newton"],
-c:0
-},
-
-{
-q:"Average of 10 20 30=?",
-o:["20","15","25","30"],
-c:0
-},
-
-{
-q:"Series: 1 4 9 16 ?",
-o:["25","20","36","49"],
-c:0
-},
-
-{
-q:"He ___ a student",
-o:["is","are","am","were"],
-c:0
-},
-
-{
-q:"National Animal?",
-o:["Tiger","Lion","Horse","Elephant"],
-c:0
-},
-
-{
-q:"180÷12=?",
-o:["15","12","18","20"],
-c:0
-},
-
-{
-q:"Mirror time of 5:30?",
-o:["6:30","7:30","8:30","9:30"],
-c:0
-},
-
-{
-q:"Meaning of Rapid?",
-o:["Fast","Slow","Cold","Weak"],
-c:0
-},
-
-{
-q:"Article 32 relates to?",
-o:["Remedies","Speech","Life","Religion"],
-c:0
-},
-
-{
-q:"2³×2²=?",
-o:["32","16","64","24"],
-c:0
-},
-
-{
-q:"Series: Z X V T ?",
-o:["R","Q","S","P"],
-c:0
-},
-
-{
-q:"Choose correct spelling",
-o:["Government","Goverment","Governmant","Govarnment"],
-c:0
-},
-
-{
-q:"Operation Flood related to?",
-o:["Milk","River","Army","Power"],
-c:0
-},
-
-{
-q:"Area of Circle?",
-o:["πr²","2πr","a²","l×b"],
-c:0
-},
-
-{
-q:"Pen:Write :: Knife:?",
-o:["Cut","Eat","Draw","Read"],
-c:0
-},
-
-{
-q:"Article before umbrella?",
-o:["An","A","The","No"],
-c:0
-},
-
-{
-q:"Largest state of India?",
-o:["Rajasthan","UP","MP","Gujarat"],
-c:0
-},
-
-{
-q:"1/8 as percentage?",
-o:["12.5%","15%","10%","20%"],
-c:0
-},
-
-{
-q:"Series: 3 6 12 24 ?",
-o:["48","36","50","42"],
-c:0
-},
-
-{
-q:"Synonym of Smart?",
-o:["Intelligent","Weak","Slow","Cold"],
-c:0
-},
-
-{
-q:"Currency of Japan?",
-o:["Yen","Dollar","Euro","Won"],
-c:0
-},
-
-{
-q:"Square of 35=?",
-o:["1225","1125","1325","1025"],
-c:0
-},
-
-{
-q:"Odd one?",
-o:["Apple","Banana","Potato","Mango"],
-c:2
-},
-
-{
-q:"Opposite of Victory?",
-o:["Defeat","Success","Gain","Win"],
-c:0
-},
-
-{
-q:"Who gave Inquilab Zindabad?",
-o:["Bhagat Singh","Gandhi","Patel","Nehru"],
-c:0
-},
-
-{
-q:"Triangle angle sum?",
-o:["180°","360°","90°","270°"],
-c:0
-}
+add("MOCK TEST",[
+{q:"Article 14 relates to?",o:["Equality","Speech","Life","Religion"],c:0},
+{q:"25% of 480 = ?",o:["120","100","150","90"],c:0},
+{q:"Series: 2, 4, 8, 16, ?",o:["32","24","30","36"],c:0},
+{q:"Synonym of Honest?",o:["Truthful","Lazy","Weak","Cold"],c:0},
+{q:"Who founded Brahmo Samaj?",o:["Raja Ram Mohan Roy","Tagore","Patel","Nehru"],c:0},
+{q:"√1600 = ?",o:["40","50","30","60"],c:0},
+{q:"Dog : Puppy :: Cat : ?",o:["Kitten","Cub","Tiger","Baby"],c:0},
+{q:"Choose the correct article: ___ hour",o:["An","A","The","No article"],c:0},
+{q:"Capital of Australia?",o:["Canberra","Sydney","Melbourne","Perth"],c:0},
+{q:"15% of 300 = ?",o:["45","35","50","55"],c:0},
+{q:"Find the odd one out.",o:["Bus","Car","Train","Apple"],c:3},
+{q:"Antonym of Ancient?",o:["Modern","Old","Historic","Past"],c:0},
+{q:"Indian Constitution was adopted on?",o:["26 November 1949","26 January 1950","15 August 1947","2 October 1948"],c:0},
+{q:"Cube root of 1728 = ?",o:["12","10","14","16"],c:0},
+{q:"Series: A, C, E, G, ?",o:["I","H","J","K"],c:0},
+{q:"Plural of Child?",o:["Children","Childs","Childes","Child"],c:0},
+{q:"UNO was established in?",o:["1945","1947","1950","1939"],c:0},
+{q:"Simplify the ratio 18:24.",o:["3:4","2:3","4:5","5:6"],c:0},
+{q:"If CAT = DBU, then BAT = ?",o:["CBU","CAU","DBT","DAU"],c:0},
+{q:"Past tense of Go?",o:["Went","Gone","Going","Goes"],c:0},
+{q:"Where is ISRO headquarters?",o:["Bengaluru","Delhi","Mumbai","Hyderabad"],c:0},
+{q:"40% of 500 = ?",o:["200","150","250","300"],c:0},
+{q:"Book : Read :: Food : ?",o:["Eat","Cook","Write","Draw"],c:0},
+{q:"One who writes books is called?",o:["Author","Doctor","Pilot","Farmer"],c:0},
+{q:"Who discovered the sea route to India?",o:["Vasco da Gama","James Cook","Columbus","Newton"],c:0},
+{q:"Average of 10, 20 and 30 = ?",o:["20","15","25","30"],c:0},
+{q:"Series: 1, 4, 9, 16, ?",o:["25","20","36","49"],c:0},
+{q:"He ___ a student.",o:["is","are","am","were"],c:0},
+{q:"What is the national animal of India?",o:["Tiger","Lion","Horse","Elephant"],c:0},
+{q:"180 ÷ 12 = ?",o:["15","12","18","20"],c:0},
+{q:"Mirror image time of 5:30 is?",o:["6:30","7:30","8:30","9:30"],c:0},
+{q:"Meaning of Rapid?",o:["Fast","Slow","Cold","Weak"],c:0},
+{q:"Article 32 relates to?",o:["Constitutional Remedies","Speech","Life","Religion"],c:0},
+{q:"2³ × 2² = ?",o:["32","16","64","24"],c:0},
+{q:"Series: Z, X, V, T, ?",o:["R","Q","S","P"],c:0},
+{q:"Choose the correct spelling.",o:["Government","Goverment","Governmant","Govarnment"],c:0},
+{q:"Operation Flood is related to?",o:["Milk production","Rivers","Army","Power"],c:0},
+{q:"What is the area of a circle?",o:["πr²","2πr","a²","l × b"],c:0},
+{q:"Pen : Write :: Knife : ?",o:["Cut","Eat","Draw","Read"],c:0},
+{q:"Choose the correct article before umbrella.",o:["An","A","The","No article"],c:0},
+{q:"Largest state of India by area?",o:["Rajasthan","Uttar Pradesh","Madhya Pradesh","Gujarat"],c:0},
+{q:"1/8 expressed as a percentage is?",o:["12.5%","15%","10%","20%"],c:0},
+{q:"Series: 3, 6, 12, 24, ?",o:["48","36","50","42"],c:0},
+{q:"Synonym of Smart?",o:["Intelligent","Weak","Slow","Cold"],c:0},
+{q:"Currency of Japan?",o:["Yen","Dollar","Euro","Won"],c:0},
+{q:"Square of 35 = ?",o:["1225","1125","1325","1025"],c:0},
+{q:"Find the odd one out.",o:["Apple","Banana","Potato","Mango"],c:2},
+{q:"Opposite of Victory?",o:["Defeat","Success","Gain","Win"],c:0},
+{q:"Who popularised the slogan 'Inquilab Zindabad'?",o:["Bhagat Singh","Mahatma Gandhi","Sardar Patel","Jawaharlal Nehru"],c:0},
+{q:"Sum of the interior angles of a triangle?",o:["180°","360°","90°","270°"],c:0}
 ]);
 
-
-/* SHUFFLE */
+/* Shuffle options while preserving correct answers */
+function shuffleOptions(){
 quiz.forEach(q=>{
-let correct=q.o[q.c];
-for(let i=q.o.length-1;i>0;i--){
-let j=Math.floor(Math.random()*i);
-[q.o[i],q.o[j]]=[q.o[j],q.o[i]];
+const correct=q.o[q.c];
+for(let j=q.o.length-1;j>0;j--){
+const k=Math.floor(Math.random()*(j+1));
+[q.o[j],q.o[k]]=[q.o[k],q.o[j]];
 }
 q.c=q.o.indexOf(correct);
 });
+}
 
-let i=0,score=0,timer,time=15;
+/* Shuffle question order */
+function shuffleQuestions(){
+for(let j=quiz.length-1;j>0;j--){
+const k=Math.floor(Math.random()*(j+1));
+[quiz[j],quiz[k]]=[quiz[k],quiz[j]];
+}
+}
+
+shuffleOptions();
+shuffleQuestions();
+
+let current=0;
+let score=0;
+let correctCount=0;
+let wrongCount=0;
+let time=15;
+let timer=null;
+let answered=false;
+
+const $=id=>document.getElementById(id);
 
 function load(){
-if(i>=quiz.length){
-document.body.innerHTML=`<h1>Finished</h1><h2>Score: ${score}</h2>`;
+clearInterval(timer);
+
+if(current>=quiz.length){
+finishQuiz();
 return;
 }
 
-let q=quiz[i];
-document.getElementById("sec").innerText=q.sec;
-document.getElementById("q").innerText=q.q;
-document.getElementById("score").innerText=score;
+answered=false;
+time=15;
 
-let box=document.getElementById("opt");
+const q=quiz[current];
+
+$("sec").innerText=q.sec;
+$("q").innerText=q.q;
+$("score").innerText=score;
+$("timer").innerText="⏳ 15";
+$("questionNumber").innerText="Question "+(current+1)+" of "+quiz.length;
+$("progressBar").style.width=(current/quiz.length*100)+"%";
+$("ansBox").innerText="";
+
+const box=$("opt");
 box.innerHTML="";
 
 q.o.forEach((op,idx)=>{
-let d=document.createElement("div");
+const d=document.createElement("div");
 d.className="option";
-d.innerText=op;
-d.onclick=()=>check(idx);
+d.innerText=String.fromCharCode(65+idx)+". "+op;
+d.addEventListener("click",()=>check(idx));
 box.appendChild(d);
 });
 
@@ -482,79 +332,79 @@ startTimer();
 function startTimer(){
 clearInterval(timer);
 time=15;
+$("timer").innerText="⏳ 15";
+
 timer=setInterval(()=>{
 time--;
-document.getElementById("timer").innerText="⏳ "+time;
-if(time<=0) next();
+$("timer").innerText="⏳ "+time;
+
+if(time<=0){
+clearInterval(timer);
+if(!answered) check(-1);
+}
 },1000);
 }
 
 function pop(msg,color){
-let d=document.createElement("div");
+const d=document.createElement("div");
 d.className="pop";
 d.style.background=color;
 d.innerText=msg;
 document.body.appendChild(d);
-setTimeout(()=>d.remove(),800);
+setTimeout(()=>d.remove(),850);
+}
+
+function playSound(id){
+const audio=$(id);
+if(!audio)return;
+audio.currentTime=0;
+audio.play().catch(()=>{});
 }
 
 function check(ans){
+if(answered)return;
 
+answered=true;
 clearInterval(timer);
 
-let q=quiz[i];
-let correctText=q.o[q.c];
+const q=quiz[current];
+const correctText=q.o[q.c];
+const options=document.querySelectorAll(".option");
 
-let opt=document.querySelectorAll(".option");
-
-opt.forEach(o=>o.style.pointerEvents="none");
+options.forEach(o=>o.style.pointerEvents="none");
 
 if(ans===q.c){
-
 score++;
-
-document.getElementById("ok").play();
-
-pop("+1 Correct ✔","green");
-
-opt[ans].classList.add("correct");
-
+correctCount++;
+playSound("ok");
+pop("+1 Correct ✔","#15803d");
+options[ans].classList.add("correct");
 }else{
-
 score--;
+wrongCount++;
+playSound("no");
 
-document.getElementById("no").play();
-
-pop("-1 Wrong ❌","red");
-
-opt[ans].classList.add("wrong");
-
-opt[q.c].classList.add("correct");
-
+if(ans===-1){
+pop("Time's Up! ⏰","#b91c1c");
+}else{
+pop("-1 Wrong ❌","#b91c1c");
+options[ans].classList.add("wrong");
 }
 
-document.getElementById("score").innerText=score;
+options[q.c].classList.add("correct");
+}
 
-/* show answer */
-
-document.getElementById("ansBox").innerHTML=
-"✅ Correct Answer: "+correctText;
+$("score").innerText=score;
+$("ansBox").innerText="✅ Correct Answer: "+correctText;
 
 setTimeout(()=>{
-
-document.getElementById("ansBox").innerHTML="";
-
-i++;
-
+current++;
 load();
-
 },1500);
-
 }
 
 function togglePreview(){
-
-let p=document.getElementById("preview");
+const p=$("preview");
 
 if(p.style.display==="block"){
 p.style.display="none";
@@ -565,27 +415,65 @@ p.style.display="block";
 p.innerHTML="";
 
 quiz.forEach((q,idx)=>{
-
-let d=document.createElement("div");
-
+const d=document.createElement("div");
 d.className="previewItem";
-
 d.innerText=(idx+1)+". "+q.q;
 
-d.onclick=()=>{
-i=idx;
-load();
+if(idx===current){
+d.style.border="1px solid #00e6ff";
+}
+
+d.addEventListener("click",()=>{
+if(idx===current){
 p.style.display="none";
-};
-
-p.appendChild(d);
-
+return;
+}
+pop("Preview only — continue the test","#334155");
 });
 
+p.appendChild(d);
+});
 }
-  
-load();
 
+function finishQuiz(){
+clearInterval(timer);
+
+$("progressBar").style.width="100%";
+$("questionNumber").innerText="Test Completed";
+$("q").style.display="none";
+$("opt").style.display="none";
+$("ansBox").style.display="none";
+$("preview").style.display="none";
+$("result").style.display="block";
+
+$("finalScore").innerText=score+" Points";
+$("resultDetails").innerText=
+"Total Questions: "+quiz.length+
+" | Correct: "+correctCount+
+" | Wrong/Skipped: "+wrongCount+
+" | Accuracy: "+Math.round(correctCount/quiz.length*100)+"%";
+
+$("timer").innerText="🏁 Finished";
+}
+
+function restartQuiz(){
+current=0;
+score=0;
+correctCount=0;
+wrongCount=0;
+
+$("q").style.display="block";
+$("opt").style.display="block";
+$("ansBox").style.display="block";
+$("result").style.display="none";
+$("preview").style.display="none";
+
+shuffleOptions();
+shuffleQuestions();
+load();
+}
+
+load();
 </script>
 
 </body>
