@@ -1,834 +1,1094 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>
+<meta name="theme-color" content="#090909">
 
-Hollywood Quiz 2026 | Movies • Actors • Film Trivia | QuizEmpire
+<title>Hollywood Quiz 2026 – Movies, Actors & Film Trivia | QuizEmpire</title>
+<meta name="description" content="Play Hollywood Quiz 2026 with 25 exciting questions about famous movies, actors, directors, Marvel, Oscars and film trivia. Test your entertainment knowledge for free on QuizEmpire.">
+<meta name="keywords" content="Hollywood Quiz 2026, Movie Quiz, Hollywood Movies Quiz, Film Trivia, Actor Quiz, Marvel Quiz, Oscar Quiz, Entertainment GK, Cinema Quiz">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://gamingsss-hub.github.io/hollywood.html">
 
-</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hollywood Quiz 2026 | QuizEmpire">
+<meta property="og:description" content="Challenge yourself with 25 Hollywood movie, actor and film trivia questions.">
+<meta property="og:url" content="https://gamingsss-hub.github.io/hollywood.html">
+<meta property="og:site_name" content="QuizEmpire">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Hollywood Quiz 2026 | QuizEmpire">
+<meta name="twitter:description" content="Play a free Hollywood movie and actor trivia quiz with 25 questions.">
 
- <meta
-name="description"
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9899839569140080" crossorigin="anonymous"></script>
 
-content="Play Hollywood Quiz 2026 with famous movies, actors, film trivia and fun entertainment questions for free on QuizEmpire.">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Quiz",
+  "name":"Hollywood Quiz 2026",
+  "description":"A 25-question entertainment quiz about Hollywood movies, actors, directors and film trivia.",
+  "educationalLevel":"General Knowledge",
+  "inLanguage":"en",
+  "url":"https://gamingsss-hub.github.io/hollywood.html",
+  "about":{"@type":"Thing","name":"Hollywood films and cinema"}
+}
+</script>
 
-<meta
-name="keywords"
-
-content="Hollywood Quiz, Movie Quiz, Hollywood Movies Quiz, Film Trivia, Entertainment Quiz 2026">
-
- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9899839569140080"
-     crossorigin="anonymous"></script> 
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"BreadcrumbList",
+  "itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Home","item":"https://gamingsss-hub.github.io/"},
+    {"@type":"ListItem","position":2,"name":"Hollywood Quiz","item":"https://gamingsss-hub.github.io/hollywood.html"}
+  ]
+}
+</script>
 
 <style>
-
+:root{
+  --bg:#090909;
+  --panel:#151515;
+  --red:#e50914;
+  --red2:#ff5964;
+  --text:#f5f5f5;
+  --muted:#aaa;
+  --green:#22c55e;
+  --border:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box}
 body{
-margin:0;
-font-family:Poppins,sans-serif;
-
-background:
-radial-gradient(circle at top,#1e3a8a,#050816 55%),
-linear-gradient(135deg,#020617,#0f172a);
-
-display:flex;
-justify-content:center;
-align-items:center;
-
-min-height:100vh;
-
-color:white;
-
-overflow:hidden;
+  margin:0;
+  min-height:100vh;
+  padding:22px 14px 40px;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(ellipse at top,#351015 0%,transparent 45%),
+    linear-gradient(135deg,#090909,#101010 55%,#16090b);
 }
-
-body::before{
-content:"";
-position:fixed;
-inset:0;
-
-background:
-radial-gradient(#38bdf822 1px,transparent 1px);
-
-background-size:35px 35px;
-
-opacity:.3;
-
-pointer-events:none;
+button{font:inherit}
+.page{width:100%;max-width:850px;margin:auto}
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:22px;
 }
-
-.box{
-
-width:95%;
-max-width:820px;
-
-background:
-rgba(17,24,39,.82);
-
-backdrop-filter:
-blur(20px);
-
-border:
-1px solid rgba(255,255,255,.08);
-
-padding:30px;
-
-border-radius:32px;
-
-box-shadow:
-0 0 60px #0ea5e922,
-0 0 120px #1d4ed822;
-
-position:relative;
-
-overflow:hidden;
+.brand{
+  color:white;
+  text-decoration:none;
+  font-size:20px;
+  font-weight:900;
+  letter-spacing:1px;
 }
-
-.box::before{
-
-content:"";
-
-position:absolute;
-
-width:250px;
-height:250px;
-
-background:
-radial-gradient(
-#06b6d4,
-transparent
-);
-
-top:-120px;
-right:-120px;
-
-opacity:.25;
+.brand span{color:var(--red)}
+.nav-link{
+  color:#ddd;
+  text-decoration:none;
+  font-size:13px;
+  border:1px solid var(--border);
+  padding:9px 13px;
+  border-radius:8px;
 }
-
+.nav-link:hover{border-color:var(--red)}
+.hero{text-align:center;margin:25px 0 22px}
+.eyebrow{
+  color:#ff6670;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+h1{
+  font-size:clamp(27px,5vw,42px);
+  line-height:1.15;
+  margin:12px 0;
+}
+h1 span{color:var(--red2)}
+.hero p{
+  max-width:620px;
+  margin:0 auto;
+  color:var(--muted);
+  line-height:1.7;
+  font-size:14px;
+}
+.quiz-card{
+  position:relative;
+  background:linear-gradient(145deg,#191919,#111);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:clamp(17px,4vw,30px);
+  box-shadow:0 20px 60px rgba(0,0,0,.35);
+}
 .top{
-
-display:flex;
-
-justify-content:space-between;
-
-align-items:center;
-
-gap:10px;
-
-margin-bottom:25px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:20px;
 }
-
-.top div{
-
-background:
-rgba(255,255,255,.05);
-
-padding:12px 18px;
-
-border-radius:16px;
-
-border:
-1px solid rgba(255,255,255,.08);
-
-font-weight:700;
-
-color:#67e8f9;
-
-min-width:100px;
+.pill{
+  background:#252525;
+  color:#ff737c;
+  border:1px solid rgba(229,9,20,.25);
+  border-radius:30px;
+  padding:8px 12px;
+  font-size:12px;
+  font-weight:bold;
 }
-
-#q{
-
-font-size:30px;
-
-line-height:1.5;
-
-margin-bottom:25px;
-
-color:#fff;
-
-text-shadow:
-0 0 20px #38bdf855;
+.score-pill{color:#fff}
+.progress-info{
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:9px;
 }
-
+.progress-track{
+  height:7px;
+  background:#303030;
+  border-radius:20px;
+  overflow:hidden;
+  margin-bottom:24px;
+}
+.progress-fill{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,var(--red),#ff6b72);
+  border-radius:20px;
+  transition:width .3s;
+}
+.question{
+  font-size:clamp(18px,3vw,24px);
+  line-height:1.45;
+  margin:0 0 20px;
+}
+.options{display:grid;gap:11px}
 .option{
-
-background:
-linear-gradient(
-135deg,
-#0f172a,
-#1e293b
-);
-
-padding:18px;
-
-margin-top:14px;
-
-border-radius:18px;
-
-cursor:pointer;
-
-font-size:18px;
-
-border:
-1px solid transparent;
-
-transition:.25s;
+  width:100%;
+  background:#222;
+  color:#f5f5f5;
+  border:1px solid #353535;
+  border-radius:11px;
+  padding:15px;
+  text-align:left;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  line-height:1.4;
+  transition:.2s;
 }
-
-.option:hover{
-
-transform:
-translateX(8px);
-
-border-color:#22d3ee;
-
-background:
-linear-gradient(
-135deg,
-#0ea5e922,
-#1e293b
-);
-
-box-shadow:
-0 0 30px #06b6d433;
+.option:hover:not(:disabled){
+  background:#321518;
+  border-color:var(--red);
+  transform:translateY(-1px);
 }
-
-.correct{
-
-background:
-linear-gradient(
-135deg,
-#16a34a,
-#22c55e
-)!important;
-
-color:white;
+.option:disabled{cursor:default}
+.option-letter{
+  width:28px;
+  height:28px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  background:#353535;
+  border-radius:7px;
+  font-weight:bold;
+  font-size:12px;
 }
-
-.wrong{
-
-background:
-linear-gradient(
-135deg,
-#dc2626,
-#ef4444
-)!important;
-
-color:white;
+.option.correct{
+  background:rgba(34,197,94,.15)!important;
+  border-color:var(--green)!important;
+  color:#8df0ae!important;
 }
-
-button{
-
-margin-top:20px;
-
-padding:14px 24px;
-
-border:none;
-
-border-radius:16px;
-
-background:
-linear-gradient(
-90deg,
-#06b6d4,
-#2563eb
-);
-
-color:white;
-
-font-weight:900;
-
-cursor:pointer;
-
-transition:.3s;
+.option.wrong{
+  background:rgba(239,68,68,.13)!important;
+  border-color:#ef4444!important;
+  color:#ff9a9a!important;
 }
-
-button:hover{
-
-transform:
-scale(1.05);
-
-box-shadow:
-0 0 35px #38bdf8;
+.option.correct .option-letter{background:#166534;color:white}
+.option.wrong .option-letter{background:#991b1b;color:white}
+.feedback{
+  min-height:50px;
+  margin-top:17px;
+  padding:12px;
+  border-radius:9px;
+  background:#202020;
+  color:#ddd;
+  font-size:13px;
+  line-height:1.6;
+  display:none;
 }
-
-.previewBox{
-
-position:absolute;
-
-top:90px;
-
-left:0;
-right:0;
-
-background:
-rgba(2,6,23,.95);
-
-backdrop-filter:
-blur(20px);
-
-border:
-1px solid #38bdf855;
-
-max-height:350px;
-
-overflow:auto;
-
-padding:16px;
-
-border-radius:22px;
-
-display:none;
-
-z-index:999;
+.feedback.show{display:block}
+.feedback.good{border-left:3px solid var(--green)}
+.feedback.bad{border-left:3px solid #ef4444}
+.controls{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:22px;
 }
-
-.previewItem{
-
-padding:12px;
-
-margin:10px 0;
-
-background:
-linear-gradient(
-90deg,
-#111827,
-#172554
-);
-
-border-radius:14px;
-
-cursor:pointer;
-
-font-size:14px;
-
-transition:.25s;
+.btn{
+  border:0;
+  border-radius:9px;
+  padding:11px 16px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.2s;
 }
-
-.previewItem:hover{
-
-transform:translateX(6px);
-
-background:
-linear-gradient(
-90deg,
-#0ea5e922,
-#1e293b
-);
+.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.btn-primary{background:var(--red);color:white}
+.btn-secondary{
+  background:#292929;
+  color:#eee;
+  border:1px solid var(--border);
 }
-
-#ansBox{
-
-margin-top:18px;
-
-font-size:18px;
-
-color:#22c55e;
-
-text-shadow:
-0 0 15px #22c55e;
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.timer{display:flex;align-items:center;gap:6px;color:#fff}
+.timer.warning{color:#ff5b65}
+.preview{
+  display:none;
+  margin-top:17px;
+  background:#101010;
+  border:1px solid var(--border);
+  padding:14px;
+  border-radius:12px;
+  max-height:310px;
+  overflow-y:auto;
 }
-
-.pop{
-
-position:fixed;
-
-top:30px;
-
-right:30px;
-
-padding:14px 20px;
-
-border-radius:14px;
-
-font-weight:900;
-
-box-shadow:
-0 0 30px rgba(0,0,0,.5);
-
-animation:fade .9s;
+.preview.show{display:block}
+.preview h3{font-size:14px;margin:0 0 12px}
+.preview-item{
+  width:100%;
+  text-align:left;
+  background:#202020;
+  border:1px solid transparent;
+  color:#ddd;
+  padding:10px;
+  margin:5px 0;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:12px;
+  line-height:1.5;
 }
-
-@keyframes fade{
-
-0%{
-opacity:0;
-transform:translateY(-20px);
+.preview-item:hover{border-color:var(--red)}
+.preview-item.current{border-color:var(--red);color:white}
+.preview-item.answered{opacity:.7}
+.start-screen,.result-screen{text-align:center;padding:15px 5px}
+.start-icon{font-size:54px;margin-bottom:10px}
+.start-screen h2,.result-screen h2{font-size:27px;margin:8px 0}
+.start-screen p,.result-screen p{
+  color:var(--muted);
+  line-height:1.7;
+  font-size:14px;
 }
-
-50%{
-opacity:1;
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin:22px 0;
 }
-
-100%{
-opacity:0;
-transform:translateY(-40px);
+.stat{
+  background:#222;
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:15px 8px;
 }
-
+.stat strong{
+  display:block;
+  font-size:23px;
+  color:#ff6973;
+  margin-bottom:5px;
 }
-
-::-webkit-scrollbar{
-width:8px;
+.stat span{font-size:11px;color:var(--muted)}
+.result-message{color:#eee!important;font-weight:bold}
+.review{ text-align:left;margin-top:22px}
+.review h3{font-size:16px}
+.review-item{
+  background:#202020;
+  border:1px solid var(--border);
+  padding:12px;
+  border-radius:9px;
+  margin:8px 0;
+  font-size:12px;
+  line-height:1.7;
 }
-
-::-webkit-scrollbar-thumb{
-background:#06b6d4;
-border-radius:20px;
+.review-item strong{color:#ff7a82}
+.toast{
+  position:fixed;
+  top:18px;
+  right:18px;
+  z-index:2000;
+  background:#222;
+  color:white;
+  border:1px solid var(--border);
+  padding:12px 16px;
+  border-radius:9px;
+  box-shadow:0 8px 30px #0008;
+  animation:toastIn .2s ease;
+  font-size:13px;
 }
-
-/* PHONE OPTIMIZED SIZE */
-
-.box{
-
-width:94%;
-
-max-width:520px;
-
-padding:18px;
-
-border-radius:22px;
-
+@keyframes toastIn{
+  from{opacity:0;transform:translateY(-8px)}
+  to{opacity:1;transform:translateY(0)}
 }
-
-.top{
-
-gap:6px;
-
-margin-bottom:16px;
-
+.info-section{
+  background:#151515;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:22px;
+  margin-top:22px;
 }
-
-.top div{
-
-padding:8px 12px;
-
-font-size:13px;
-
-min-width:auto;
-
-border-radius:12px;
-
+.info-section h2{font-size:20px;margin-top:0}
+.info-section p,.info-section li{
+  color:#bdbdbd;
+  line-height:1.8;
+  font-size:13px;
 }
-
-#q{
-
-font-size:21px;
-
-line-height:1.45;
-
-margin-bottom:18px;
-
+.info-section ul{padding-left:20px}
+.faq-item{border-top:1px solid var(--border);padding:13px 0}
+.faq-item h3{font-size:14px;margin:0 0 7px}
+.faq-item p{margin:0}
+.related-links{display:flex;flex-wrap:wrap;gap:10px}
+.related-links a{
+  color:#ff858c;
+  text-decoration:none;
+  background:#242424;
+  border:1px solid var(--border);
+  padding:9px 12px;
+  border-radius:8px;
+  font-size:12px;
 }
-
-.option{
-
-padding:14px;
-
-font-size:15px;
-
-border-radius:14px;
-
-margin-top:10px;
-
+.related-links a:hover{border-color:var(--red)}
+footer{
+  text-align:center;
+  color:#777;
+  font-size:12px;
+  padding:25px 10px 0;
+  line-height:1.8;
 }
-
-button{
-
-padding:11px 18px;
-
-font-size:14px;
-
-border-radius:12px;
-
-}
-
-.previewBox{
-
-top:72px;
-
-max-height:240px;
-
-padding:10px;
-
-border-radius:16px;
-
-}
-
-.previewItem{
-
-padding:10px;
-
-font-size:12px;
-
-margin:6px 0;
-
-}
-
-#ansBox{
-
-font-size:15px;
-
-margin-top:12px;
-
-}
-
-.pop{
-
-top:14px;
-
-right:14px;
-
-padding:10px 14px;
-
-font-size:13px;
-
-}
-
-@media(max-width:480px){
-
-body{
-
-padding:10px;
-
-align-items:flex-start;
-
-}
-
-.box{
-
-margin-top:12px;
-
-}
-
-#q{
-
-font-size:18px;
-
-}
-
-.option{
-
-font-size:14px;
-
-padding:12px;
-
-}
-
+footer a{color:#aaa;text-decoration:none}
+@media(max-width:520px){
+  body{padding:15px 10px 30px}
+  .hero{margin:20px 0}
+  .top{gap:8px}
+  .pill{font-size:11px;padding:7px 9px}
+  .option{padding:13px 11px}
+  .controls .btn{flex:1}
+  .stats{gap:7px}
+  .stat{padding:12px 5px}
+  .stat strong{font-size:20px}
 }
 </style>
 </head>
 
 <body>
+<div class="page">
 
-<div class="box">
+<nav>
+  <a class="brand" href="index.html">QUIZ <span>EMPIRE</span></a>
+  <a class="nav-link" href="index.html">← Home</a>
+</nav>
 
-<div class="top">
-<div id="sec">START</div>
-<div>Score: <span id="score">0</span></div>
-<div id="timer">⏳ 15</div>
+<header class="hero">
+  <div class="eyebrow">Movies • Stars • Entertainment</div>
+  <h1>Hollywood <span>Quiz 2026</span></h1>
+  <p>Think you know Hollywood? Challenge yourself with famous films, legendary actors, directors, superhero movies and cinema trivia.</p>
+</header>
+
+<main class="quiz-card">
+
+  <section class="start-screen" id="startScreen">
+    <div class="start-icon">🎬</div>
+    <h2>Lights, Camera, Quiz!</h2>
+    <p>Answer 25 Hollywood entertainment questions. Each question has a 15-second timer. Correct answers earn +1 point and incorrect answers deduct 1 point.</p>
+
+    <div class="stats">
+      <div class="stat"><strong>25</strong><span>Questions</span></div>
+      <div class="stat"><strong>15s</strong><span>Per Question</span></div>
+      <div class="stat"><strong>4</strong><span>Options</span></div>
+    </div>
+
+    <button class="btn btn-primary" onclick="startQuiz()">🎬 Start Quiz</button>
+  </section>
+
+  <section id="quizScreen" hidden>
+    <div class="top">
+      <div class="pill" id="sectionLabel">HOLLYWOOD</div>
+      <div class="pill score-pill">⭐ Score: <span id="score">0</span></div>
+      <div class="pill timer" id="timer">⏳ 15s</div>
+    </div>
+
+    <div class="progress-info">
+      <span id="questionNumber">Question 1 of 25</span>
+      <span id="progressPercent">4% completed</span>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <h2 class="question" id="question"></h2>
+    <div class="options" id="options"></div>
+
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+
+    <div class="controls">
+      <button class="btn btn-secondary" id="previewBtn" onclick="togglePreview()">👁 Preview</button>
+      <button class="btn btn-secondary" id="skipBtn" onclick="skipQuestion()">Skip →</button>
+      <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" hidden>Next Question →</button>
+    </div>
+
+    <div class="preview" id="preview">
+      <h3>📋 Question Navigator</h3>
+      <div id="previewList"></div>
+    </div>
+  </section>
+
+  <section class="result-screen" id="resultScreen" hidden>
+    <div class="start-icon" id="resultIcon">🏆</div>
+    <h2>Quiz Completed!</h2>
+    <p class="result-message" id="resultMessage"></p>
+
+    <div class="stats">
+      <div class="stat"><strong id="finalScore">0</strong><span>Final Score</span></div>
+      <div class="stat"><strong id="correctCount">0</strong><span>Correct</span></div>
+      <div class="stat"><strong id="accuracy">0%</strong><span>Accuracy</span></div>
+    </div>
+
+    <p id="bestScoreText"></p>
+
+    <button class="btn btn-primary" onclick="restartQuiz()">🔄 Play Again</button>
+    <button class="btn btn-secondary" onclick="showReview()">📖 Review Answers</button>
+
+    <div class="review" id="review" hidden>
+      <h3>📚 Answer Review</h3>
+      <div id="reviewList"></div>
+    </div>
+  </section>
+
+</main>
+
+<section class="info-section">
+  <h2>About the Hollywood Quiz</h2>
+  <p>Hollywood is one of the world's best-known centres of film production. Its movies have introduced memorable characters, stories and cinematic experiences to audiences around the globe.</p>
+  <p>This free Hollywood Quiz contains 25 multiple-choice questions about famous films, actors, directors, superhero franchises and major cinema awards. It is designed for movie fans and anyone who enjoys entertainment trivia.</p>
+
+  <h2>Topics Covered</h2>
+  <ul>
+    <li>Popular Hollywood movies and iconic characters.</li>
+    <li>Actors, actresses and famous film roles.</li>
+    <li>Movie directors and filmmaking.</li>
+    <li>Marvel, superhero films and fantasy franchises.</li>
+    <li>Academy Awards and cinema history.</li>
+  </ul>
+</section>
+
+<section class="info-section">
+  <h2>Frequently Asked Questions</h2>
+
+  <div class="faq-item">
+    <h3>1. Is the Hollywood Quiz free?</h3>
+    <p>Yes. You can play all 25 Hollywood movie trivia questions for free.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>2. How many questions are included?</h3>
+    <p>The quiz includes 25 multiple-choice questions about films, actors, directors and entertainment.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>3. How much time do I get for each question?</h3>
+    <p>You have 15 seconds to answer each question.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>4. Does the quiz show the correct answer?</h3>
+    <p>Yes. After you answer or the timer expires, the correct answer and a short explanation are displayed.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>5. Can I play the Hollywood Quiz again?</h3>
+    <p>Yes. Select Play Again on the result screen to start a new round with shuffled questions and options.</p>
+  </div>
+</section>
+
+<section class="info-section">
+  <h2>Explore More Quizzes</h2>
+  <div class="related-links">
+    <a href="music.html">🎵 Music Quiz</a>
+    <a href="sports.html">🏆 Sports Quiz</a>
+    <a href="technology.html">💻 Technology Quiz</a>
+    <a href="science.html">🔬 Science Quiz</a>
+    <a href="general-knowledge.html">🌍 General Knowledge</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 QuizEmpire. Learn something new every day.</p>
+  <a href="index.html">Home</a>
+</footer>
+
 </div>
 
-<h2 id="q"></h2>
-<div id="opt"></div>
-
-<div id="ansBox" style="margin-top:10px;color:#22c55e;font-weight:bold;"></div>
-
-<button onclick="togglePreview()">👁 Preview</button>
-<div class="previewBox" id="preview"></div>
-
-</div>
-
-<audio id="ok" src="https://assets.mixkit.co/active_storage/sfx/2018/2018-preview.mp3"></audio>
-<audio id="no" src="https://assets.mixkit.co/active_storage/sfx/2955/2955-preview.mp3"></audio>
+<!-- ORIGINAL SOUND URLS: PRESERVED EXACTLY -->
+<audio id="ok" src="https://assets.mixkit.co/active_storage/sfx/2018/2018-preview.mp3" preload="auto"></audio>
+<audio id="no" src="https://assets.mixkit.co/active_storage/sfx/2955/2955-preview.mp3" preload="auto"></audio>
 
 <script>
+"use strict";
+
+const originalQuestions = [
+{
+q:"Which film won the Academy Award for Best Picture at the 70th Oscars ceremony in 1998?",
+o:["Titanic","Avatar","Gladiator","Jaws"],
+c:0,
+e:"Titanic won Best Picture at the 70th Academy Awards ceremony in 1998."
+},
+{
+q:"Who played Tony Stark, also known as Iron Man, in the Marvel Cinematic Universe?",
+o:["Chris Evans","Robert Downey Jr.","Tom Holland","Chris Hemsworth"],
+c:1,
+e:"Robert Downey Jr. portrayed Tony Stark in the Marvel Cinematic Universe."
+},
+{
+q:"Who directed the original Avatar film released in 2009?",
+o:["James Cameron","Christopher Nolan","Steven Spielberg","Ridley Scott"],
+c:0,
+e:"James Cameron wrote and directed the 2009 science-fiction film Avatar."
+},
+{
+q:"Which film features the characters Batman and the Joker?",
+o:["Titanic","The Dark Knight","Frozen","Cars"],
+c:1,
+e:"The Dark Knight features Batman and the Joker, played by Christian Bale and Heath Ledger."
+},
+{
+q:"Who played Jack Dawson in the 1997 film Titanic?",
+o:["Brad Pitt","Leonardo DiCaprio","Tom Cruise","Johnny Depp"],
+c:1,
+e:"Leonardo DiCaprio played Jack Dawson opposite Kate Winslet in Titanic."
+},
+{
+q:"Which film franchise is associated with the phrase 'May the Force be with you'?",
+o:["Star Wars","Harry Potter","Avatar","Frozen"],
+c:0,
+e:"The phrase is one of the best-known lines associated with the Star Wars universe."
+},
+{
+q:"Which film was the highest-grossing movie worldwide before Avatar surpassed it?",
+o:["Titanic","Joker","Avengers: Endgame","Frozen"],
+c:0,
+e:"Titanic held the worldwide box-office record before Avatar surpassed it in 2010."
+},
+{
+q:"Who directed the science-fiction film Interstellar?",
+o:["James Cameron","Christopher Nolan","Stanley Kubrick","Quentin Tarantino"],
+c:1,
+e:"Christopher Nolan directed Interstellar, released in 2014."
+},
+{
+q:"Which movie franchise features dinosaurs brought back through genetic engineering?",
+o:["Jaws","Jurassic Park","Cars","Avatar"],
+c:1,
+e:"Jurassic Park centres on a theme park featuring genetically engineered dinosaurs."
+},
+{
+q:"Which actor portrayed Steve Rogers, also known as Captain America, in the MCU?",
+o:["Chris Evans","Chris Pratt","Tom Holland","Chris Hemsworth"],
+c:0,
+e:"Chris Evans played Captain America in several Marvel Cinematic Universe films."
+},
+{
+q:"Which movie series features the fictional school Hogwarts?",
+o:["Harry Potter","Avatar","Titanic","The Dark Knight"],
+c:0,
+e:"Hogwarts School of Witchcraft and Wizardry is central to the Harry Potter series."
+},
+{
+q:"Which film introduced audiences to the fictional moon Pandora and its Na'vi inhabitants?",
+o:["Avatar","Frozen","Cars","Jaws"],
+c:0,
+e:"James Cameron's Avatar takes place largely on the fictional moon Pandora."
+},
+{
+q:"Who plays Peter Parker in the Marvel Cinematic Universe's Spider-Man films?",
+o:["Tom Holland","Brad Pitt","Will Smith","Robert Downey Jr."],
+c:0,
+e:"Tom Holland portrays Peter Parker in the MCU Spider-Man films."
+},
+{
+q:"Which Christopher Nolan film explores dreams within dreams?",
+o:["Inception","Titanic","Avatar","Cars"],
+c:0,
+e:"Inception follows a team that enters people's dreams to influence their thoughts."
+},
+{
+q:"Who directed the 1997 film Titanic?",
+o:["James Cameron","Christopher Nolan","Steven Spielberg","Ridley Scott"],
+c:0,
+e:"James Cameron wrote and directed the 1997 romantic disaster film Titanic."
+},
+{
+q:"Which Marvel film is set largely in the fictional African nation of Wakanda?",
+o:["Black Panther","Batman","Avatar","Cars"],
+c:0,
+e:"Black Panther follows T'Challa and the technologically advanced nation of Wakanda."
+},
+{
+q:"The Academy Awards, commonly called the Oscars, primarily recognise achievements in which industry?",
+o:["Film industry","Cricket","Football","Space exploration"],
+c:0,
+e:"The Academy Awards honour artistic and technical achievements in cinema."
+},
+{
+q:"Which animated film features the character Elsa?",
+o:["Frozen","Avatar","Titanic","Cars"],
+c:0,
+e:"Elsa is one of the central characters in Disney's animated film Frozen."
+},
+{
+q:"Which actor is widely known for playing Wolverine in the X-Men film series?",
+o:["Hugh Jackman","Tom Cruise","Robert Downey Jr.","Leonardo DiCaprio"],
+c:0,
+e:"Hugh Jackman portrayed Wolverine in multiple X-Men films."
+},
+{
+q:"Which superhero film series features the villain Thanos?",
+o:["Avengers","Titanic","Cars","Frozen"],
+c:0,
+e:"Thanos is a major antagonist in the Marvel Avengers film storyline."
+},
+{
+q:"Who directed the original Jurassic Park film released in 1993?",
+o:["Steven Spielberg","Christopher Nolan","James Cameron","Stanley Kubrick"],
+c:0,
+e:"Steven Spielberg directed Jurassic Park, which was released in 1993."
+},
+{
+q:"Which film features Heath Ledger's famous portrayal of the Joker?",
+o:["The Dark Knight","Avatar","Frozen","Cars"],
+c:0,
+e:"Heath Ledger portrayed the Joker in Christopher Nolan's The Dark Knight."
+},
+{
+q:"Which 1997 film tells a fictional love story aboard the RMS Titanic?",
+o:["Titanic","Avatar","Interstellar","Jaws"],
+c:0,
+e:"Titanic tells a fictional romance against the backdrop of the historical ship's voyage."
+},
+{
+q:"Which film features the blue alien species known as the Na'vi?",
+o:["Avatar","Joker","Cars","Frozen"],
+c:0,
+e:"The Na'vi are the native inhabitants of Pandora in the Avatar film series."
+},
+{
+q:"Hollywood is most widely associated with which industry?",
+o:["Film and entertainment industry","Football","Space research","Book publishing"],
+c:0,
+e:"Hollywood is a district of Los Angeles widely associated with the American film and entertainment industry."
+}
+];
 
 let quiz=[];
+let current=0;
+let score=0;
+let correctTotal=0;
+let timerInterval=null;
+let timeLeft=15;
+let answered=false;
+let answerHistory=[];
 
-function add(sec,arr){
-arr.forEach(q=>{
-quiz.push({sec,q:q.q,o:q.o,c:q.c});
-});
+const $=id=>document.getElementById(id);
+
+function shuffle(array){
+  const result=[...array];
+  for(let i=result.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [result[i],result[j]]=[result[j],result[i]];
+  }
+  return result;
 }
 
-
-/* ================= HOLLYWOOD 25 REAL ================= */
-add("HOLLYWOOD",[
-{
-q:"Which movie won Best Picture Oscar in 1998?",
-o:["Titanic","Avatar","Gladiator","Jaws"],
-c:0
-},
-{
-q:"Who played Iron Man in MCU?",
-o:["Chris Evans","Robert Downey Jr.","Tom Holland","Chris Hemsworth"],
-c:1
-},
-{
-q:"Director of Avatar?",
-o:["James Cameron","Christopher Nolan","Spielberg","Ridley Scott"],
-c:0
-},
-{
-q:"Which movie features Joker and Batman?",
-o:["Titanic","The Dark Knight","Frozen","Cars"],
-c:1
-},
-{
-q:"Who played Jack in Titanic?",
-o:["Brad Pitt","Leonardo DiCaprio","Tom Cruise","Johnny Depp"],
-c:1
-},
-{
-q:"Which movie says 'May the Force be with you'?",
-o:["Star Wars","Harry Potter","Avatar","Frozen"],
-c:0
-},
-{
-q:"Highest grossing movie for many years before Avatar?",
-o:["Titanic","Joker","Endgame","Frozen"],
-c:0
-},
-{
-q:"Who directed Interstellar?",
-o:["James Cameron","Christopher Nolan","Kubrick","Tarantino"],
-c:1
-},
-{
-q:"Movie featuring dinosaurs?",
-o:["Jaws","Jurassic Park","Cars","Avatar"],
-c:1
-},
-{
-q:"Who played Captain America?",
-o:["Chris Evans","Chris Pratt","Tom Holland","Hemsworth"],
-c:0
-},
-{
-q:"Which movie includes Hogwarts?",
-o:["Harry Potter","Avatar","Titanic","Joker"],
-c:0
-},
-{
-q:"Movie with blue alien world Pandora?",
-o:["Avatar","Frozen","Cars","Jaws"],
-c:0
-},
-{
-q:"Who played Spider-Man in MCU?",
-o:["Tom Holland","Brad Pitt","Will Smith","Downey"],
-c:0
-},
-{
-q:"Movie about dreams inside dreams?",
-o:["Inception","Titanic","Avatar","Cars"],
-c:0
-},
-{
-q:"Who directed Titanic?",
-o:["James Cameron","Nolan","Spielberg","Scott"],
-c:0
-},
-{
-q:"Movie featuring Wakanda?",
-o:["Black Panther","Batman","Avatar","Cars"],
-c:0
-},
-{
-q:"Oscar award mainly related to?",
-o:["Movies","Cricket","Football","Music only"],
-c:0
-},
-{
-q:"Movie with character Elsa?",
-o:["Frozen","Avatar","Titanic","Cars"],
-c:0
-},
-{
-q:"Which actor played Wolverine for many years?",
-o:["Hugh Jackman","Tom Cruise","Downey","DiCaprio"],
-c:0
-},
-{
-q:"Movie featuring Thanos?",
-o:["Avengers","Titanic","Cars","Frozen"],
-c:0
-},
-{
-q:"Who directed Jurassic Park?",
-o:["Spielberg","Nolan","Cameron","Kubrick"],
-c:0
-},
-{
-q:"Movie with clown villain Joker?",
-o:["The Dark Knight","Avatar","Frozen","Cars"],
-c:0
-},
-{
-q:"Which movie is about a sinking ship?",
-o:["Titanic","Avatar","Interstellar","Jaws"],
-c:0
-},
-{
-q:"Movie with Na'vi species?",
-o:["Avatar","Joker","Cars","Frozen"],
-c:0
-},
-{
-q:"Hollywood is mainly associated with?",
-o:["Film industry","Football","Space","Books"],
-c:0
-}
-]);
-
-
-/* SHUFFLE */
-quiz.forEach(q=>{
-let correct=q.o[q.c];
-for(let i=q.o.length-1;i>0;i--){
-let j=Math.floor(Math.random()*i);
-[q.o[i],q.o[j]]=[q.o[j],q.o[i]];
-}
-q.c=q.o.indexOf(correct);
-});
-
-let i=0,score=0,timer,time=15;
-
-function load(){
-if(i>=quiz.length){
-document.body.innerHTML=`<h1>Finished</h1><h2>Score: ${score}</h2>`;
-return;
+function prepareQuiz(){
+  quiz=shuffle(originalQuestions).map(item=>{
+    const options=item.o.map((text,index)=>({
+      text,
+      correct:index===item.c
+    }));
+    const shuffledOptions=shuffle(options);
+    return{
+      q:item.q,
+      o:shuffledOptions.map(x=>x.text),
+      c:shuffledOptions.findIndex(x=>x.correct),
+      e:item.e
+    };
+  });
 }
 
-let q=quiz[i];
-document.getElementById("sec").innerText=q.sec;
-document.getElementById("q").innerText=q.q;
-document.getElementById("score").innerText=score;
+function playSound(id){
+  const audio=$(id);
+  if(!audio)return;
+  audio.currentTime=0;
+  const promise=audio.play();
+  if(promise&&typeof promise.catch==="function"){
+    promise.catch(()=>{});
+  }
+}
 
-let box=document.getElementById("opt");
-box.innerHTML="";
+function showToast(message){
+  const old=document.querySelector(".toast");
+  if(old)old.remove();
 
-q.o.forEach((op,idx)=>{
-let d=document.createElement("div");
-d.className="option";
-d.innerText=op;
-d.onclick=()=>check(idx);
-box.appendChild(d);
-});
+  const toast=document.createElement("div");
+  toast.className="toast";
+  toast.textContent=message;
+  document.body.appendChild(toast);
 
-startTimer();
+  setTimeout(()=>toast.remove(),1800);
+}
+
+function startQuiz(){
+  prepareQuiz();
+  current=0;
+  score=0;
+  correctTotal=0;
+  answerHistory=[];
+
+  $("startScreen").hidden=true;
+  $("resultScreen").hidden=true;
+  $("quizScreen").hidden=false;
+  $("preview").classList.remove("show");
+
+  loadQuestion();
+}
+
+function loadQuestion(){
+  clearInterval(timerInterval);
+  answered=false;
+  timeLeft=15;
+
+  const q=quiz[current];
+
+  $("sectionLabel").textContent="HOLLYWOOD";
+  $("question").textContent=q.q;
+  $("score").textContent=score;
+  $("questionNumber").textContent=`Question ${current+1} of ${quiz.length}`;
+
+  const percent=Math.round(((current+1)/quiz.length)*100);
+  $("progressPercent").textContent=percent+"% completed";
+  $("progressFill").style.width=percent+"%";
+
+  $("feedback").className="feedback";
+  $("feedback").textContent="";
+  $("nextBtn").hidden=true;
+  $("skipBtn").hidden=false;
+
+  const options=$("options");
+  options.innerHTML="";
+
+  const letters=["A","B","C","D"];
+
+  q.o.forEach((option,index)=>{
+    const button=document.createElement("button");
+    button.type="button";
+    button.className="option";
+
+    const letter=document.createElement("span");
+    letter.className="option-letter";
+    letter.textContent=letters[index];
+
+    const text=document.createElement("span");
+    text.textContent=option;
+
+    button.append(letter,text);
+    button.addEventListener("click",()=>checkAnswer(index));
+    options.appendChild(button);
+  });
+
+  updatePreview();
+  startTimer();
 }
 
 function startTimer(){
-clearInterval(timer);
-time=15;
-timer=setInterval(()=>{
-time--;
-document.getElementById("timer").innerText="⏳ "+time;
-if(time<=0) next();
-},1000);
+  clearInterval(timerInterval);
+  timeLeft=15;
+  updateTimer();
+
+  timerInterval=setInterval(()=>{
+    timeLeft--;
+    updateTimer();
+
+    if(timeLeft<=0){
+      clearInterval(timerInterval);
+      handleTimeout();
+    }
+  },1000);
 }
 
-function pop(msg,color){
-let d=document.createElement("div");
-d.className="pop";
-d.style.background=color;
-d.innerText=msg;
-document.body.appendChild(d);
-setTimeout(()=>d.remove(),800);
+function updateTimer(){
+  $("timer").textContent="⏳ "+timeLeft+"s";
+  $("timer").classList.toggle("warning",timeLeft<=5);
 }
 
-function check(ans){
-
-clearInterval(timer);
-
-let q=quiz[i];
-let correctText=q.o[q.c];
-
-let opt=document.querySelectorAll(".option");
-
-opt.forEach(o=>o.style.pointerEvents="none");
-
-if(ans===q.c){
-
-score++;
-
-document.getElementById("ok").play();
-
-pop("+1 Correct ✔","green");
-
-opt[ans].classList.add("correct");
-
-}else{
-
-score--;
-
-document.getElementById("no").play();
-
-pop("-1 Wrong ❌","red");
-
-opt[ans].classList.add("wrong");
-
-opt[q.c].classList.add("correct");
-
+function lockOptions(){
+  document.querySelectorAll(".option").forEach(button=>{
+    button.disabled=true;
+  });
 }
 
-document.getElementById("score").innerText=score;
+function checkAnswer(selected){
+  if(answered)return;
 
-/* show answer */
+  answered=true;
+  clearInterval(timerInterval);
 
-document.getElementById("ansBox").innerHTML=
-"✅ Correct Answer: "+correctText;
+  const q=quiz[current];
+  const isCorrect=selected===q.c;
+  const options=document.querySelectorAll(".option");
 
-setTimeout(()=>{
+  lockOptions();
 
-document.getElementById("ansBox").innerHTML="";
+  if(isCorrect){
+    score++;
+    correctTotal++;
+    playSound("ok");
+    options[selected].classList.add("correct");
+  }else{
+    score--;
+    playSound("no");
+    options[selected].classList.add("wrong");
+    options[q.c].classList.add("correct");
+  }
 
-i++;
+  $("score").textContent=score;
 
-load();
+  const feedback=$("feedback");
+  feedback.className="feedback show "+(isCorrect?"good":"bad");
+  feedback.textContent=(isCorrect?"✅ Correct Answer! +1 point. ":"❌ Incorrect Answer! -1 point. ")+q.e;
 
-},1500);
+  answerHistory[current]={
+    question:q.q,
+    selected:q.o[selected],
+    correct:q.o[q.c],
+    isCorrect,
+    explanation:q.e
+  };
 
+  $("skipBtn").hidden=true;
+  $("nextBtn").hidden=false;
+  $("nextBtn").textContent=current===quiz.length-1?"View Results →":"Next Question →";
+
+  updatePreview();
+}
+
+function handleTimeout(){
+  if(answered)return;
+
+  answered=true;
+  const q=quiz[current];
+
+  lockOptions();
+  document.querySelectorAll(".option")[q.c].classList.add("correct");
+
+  $("feedback").className="feedback show bad";
+  $("feedback").textContent="⏰ Time's up! Correct answer: "+q.o[q.c]+". "+q.e;
+
+  answerHistory[current]={
+    question:q.q,
+    selected:"Not answered",
+    correct:q.o[q.c],
+    isCorrect:false,
+    explanation:q.e
+  };
+
+  $("skipBtn").hidden=true;
+  $("nextBtn").hidden=false;
+  $("nextBtn").textContent=current===quiz.length-1?"View Results →":"Next Question →";
+
+  updatePreview();
+}
+
+function skipQuestion(){
+  if(answered)return;
+
+  clearInterval(timerInterval);
+  answered=true;
+
+  const q=quiz[current];
+
+  lockOptions();
+  document.querySelectorAll(".option")[q.c].classList.add("correct");
+
+  $("feedback").className="feedback show";
+  $("feedback").textContent="⏭ Question skipped. Correct answer: "+q.o[q.c]+". "+q.e;
+
+  answerHistory[current]={
+    question:q.q,
+    selected:"Skipped",
+    correct:q.o[q.c],
+    isCorrect:false,
+    explanation:q.e
+  };
+
+  $("skipBtn").hidden=true;
+  $("nextBtn").hidden=false;
+  $("nextBtn").textContent=current===quiz.length-1?"View Results →":"Next Question →";
+
+  updatePreview();
+}
+
+function nextQuestion(){
+  if(!answered)return;
+
+  if(current<quiz.length-1){
+    current++;
+    loadQuestion();
+  }else{
+    finishQuiz();
+  }
 }
 
 function togglePreview(){
-
-let p=document.getElementById("preview");
-
-if(p.style.display==="block"){
-p.style.display="none";
-return;
+  $("preview").classList.toggle("show");
+  updatePreview();
 }
 
-p.style.display="block";
-p.innerHTML="";
+function updatePreview(){
+  const list=$("previewList");
+  list.innerHTML="";
 
-quiz.forEach((q,idx)=>{
+  quiz.forEach((q,index)=>{
+    const button=document.createElement("button");
+    button.type="button";
+    button.className="preview-item";
 
-let d=document.createElement("div");
+    if(index===current)button.classList.add("current");
+    if(answerHistory[index])button.classList.add("answered");
 
-d.className="previewItem";
+    const status=answerHistory[index]
+      ?(answerHistory[index].isCorrect?" ✓":" •")
+      :"";
 
-d.innerText=(idx+1)+". "+q.q;
+    button.textContent=`${index+1}. ${q.q}${status}`;
 
-d.onclick=()=>{
-i=idx;
-load();
-p.style.display="none";
-};
+    button.addEventListener("click",()=>{
+      if(index===current){
+        $("preview").classList.remove("show");
+        return;
+      }
 
-p.appendChild(d);
+      if(answerHistory[index]){
+        showToast("This question has already been completed.");
+        return;
+      }
 
+      clearInterval(timerInterval);
+      current=index;
+      $("preview").classList.remove("show");
+      loadQuestion();
+    });
+
+    list.appendChild(button);
+  });
+}
+
+function finishQuiz(){
+  clearInterval(timerInterval);
+
+  $("quizScreen").hidden=true;
+  $("resultScreen").hidden=false;
+
+  const attempted=answerHistory.filter(Boolean).length;
+  const accuracy=attempted?Math.round((correctTotal/attempted)*100):0;
+
+  $("finalScore").textContent=score;
+  $("correctCount").textContent=correctTotal;
+  $("accuracy").textContent=accuracy+"%";
+
+  let message="";
+  let icon="🎬";
+
+  if(accuracy>=85){
+    message="Outstanding! You are a Hollywood Movie Expert.";
+    icon="🏆";
+  }else if(accuracy>=65){
+    message="Great work! Your movie knowledge is impressive.";
+    icon="🌟";
+  }else if(accuracy>=40){
+    message="Good effort! Keep exploring the world of cinema.";
+    icon="🍿";
+  }else{
+    message="Keep practising. There are many more movies to discover!";
+    icon="🎥";
+  }
+
+  $("resultMessage").textContent=message;
+  $("resultIcon").textContent=icon;
+
+  let best=Number(localStorage.getItem("quizEmpireHollywoodBest")||0);
+
+  if(score>best){
+    best=score;
+    localStorage.setItem("quizEmpireHollywoodBest",String(best));
+    $("bestScoreText").textContent="🎉 New personal best: "+best+" points!";
+  }else{
+    $("bestScoreText").textContent="🏅 Your best score: "+best+" points";
+  }
+
+  $("review").hidden=true;
+}
+
+function showReview(){
+  const review=$("review");
+  review.hidden=!review.hidden;
+
+  if(review.hidden)return;
+
+  const list=$("reviewList");
+  list.innerHTML="";
+
+  answerHistory.forEach((item,index)=>{
+    if(!item)return;
+
+    const card=document.createElement("div");
+    card.className="review-item";
+
+    const question=document.createElement("strong");
+    question.textContent=(index+1)+". "+item.question;
+
+    const selected=document.createElement("div");
+    selected.textContent="Your answer: "+item.selected;
+
+    const correct=document.createElement("div");
+    correct.textContent="Correct answer: "+item.correct;
+
+    const explanation=document.createElement("div");
+    explanation.textContent="Explanation: "+item.explanation;
+
+    card.append(question,selected,correct,explanation);
+    list.appendChild(card);
+  });
+}
+
+function restartQuiz(){
+  $("resultScreen").hidden=true;
+  $("startScreen").hidden=false;
+  $("review").hidden=true;
+  $("preview").classList.remove("show");
+  clearInterval(timerInterval);
+}
+
+window.addEventListener("beforeunload",()=>{
+  clearInterval(timerInterval);
 });
-
-}
-  
-load();
-
 </script>
-
 </body>
 </html>
