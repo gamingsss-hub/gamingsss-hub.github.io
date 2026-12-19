@@ -1,1558 +1,1344 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080817">
-
-<title>Free YouTube Thumbnail Maker Online | Toolora AI</title>
-<meta name="description" content="Create stunning YouTube thumbnails online for free with Toolora AI. Use templates, upload photos, add stylish text, stickers, shapes and download high-quality 1280x720 PNG thumbnails.">
-<meta name="keywords" content="YouTube thumbnail maker, free thumbnail creator, YouTube thumbnail editor, thumbnail design online, 1280x720 thumbnail maker, Toolora AI">
+<title>Free YouTube Thumbnail Maker Online – Advanced Thumbnail Editor | Toolora AI</title>
+<meta name="description" content="Create professional YouTube thumbnails online for free with Toolora AI. Use templates, upload photos, add text, shapes, stickers, effects, filters, gradients and download HD thumbnails.">
+<meta name="keywords" content="free YouTube thumbnail maker, thumbnail editor online, thumbnail creator, YouTube thumbnail design, gaming thumbnail maker, 1280x720 thumbnail, Toolora AI">
 <meta name="author" content="Toolora AI">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://gamingsss-hub.github.io/youtube-thumbnail-studio.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Free YouTube Thumbnail Maker | Toolora AI">
-<meta property="og:description" content="Design eye-catching YouTube thumbnails with templates, text, images, stickers and shapes. Free online editor.">
+<meta property="og:title" content="Free YouTube Thumbnail Maker – Toolora AI">
+<meta property="og:description" content="Create stunning YouTube thumbnails with templates, text, images, stickers and professional editing features.">
 <meta property="og:url" content="https://gamingsss-hub.github.io/youtube-thumbnail-studio.html">
 <meta property="og:site_name" content="Toolora AI">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="YouTube Thumbnail Studio - Toolora AI">
-<meta name="twitter:description" content="Create professional YouTube thumbnails online for free.">
+<meta name="twitter:title" content="YouTube Thumbnail Studio | Toolora AI">
+<meta name="twitter:description" content="Design and download professional YouTube thumbnails for free.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&family=Bebas+Neue&family=Anton&family=Oswald:wght@400;500;600;700&family=Montserrat:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 
 <script type="application/ld+json">
 {
-  "@context":"https://schema.org",
-  "@type":"WebApplication",
-  "name":"Toolora AI YouTube Thumbnail Studio",
-  "url":"https://gamingsss-hub.github.io/youtube-thumbnail-studio.html",
-  "applicationCategory":"DesignApplication",
-  "operatingSystem":"Any",
-  "description":"A free online YouTube thumbnail maker with templates, image uploads, text editing, shapes, stickers and PNG export.",
-  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
+ "@context":"https://schema.org",
+ "@type":"WebApplication",
+ "name":"Toolora AI YouTube Thumbnail Studio",
+ "url":"https://gamingsss-hub.github.io/youtube-thumbnail-studio.html",
+ "applicationCategory":"DesignApplication",
+ "operatingSystem":"Any",
+ "description":"Free browser-based YouTube thumbnail editor with templates, image uploads, text editing, shapes, filters, stickers, project saving and HD export.",
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}
 }
 </script>
 
 <style>
 :root{
-  --bg:#080817;
-  --panel:#111126;
-  --panel2:#17172f;
-  --border:rgba(255,255,255,.09);
-  --muted:#9293ad;
-  --text:#f5f5ff;
-  --blue:#5277ff;
-  --purple:#9b5cff;
-  --cyan:#00d9ff;
-  --danger:#ff5578;
+ --bg:#080817;--panel:#111126;--panel2:#191932;
+ --border:rgba(255,255,255,.09);--muted:#9696b0;
+ --text:#f5f5ff;--blue:#5277ff;--purple:#9b5cff;
+ --cyan:#00d9ff;--danger:#ff5578;--green:#35d6a0;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  margin:0;
-  background:
-    radial-gradient(circle at 15% 0%,rgba(93,74,255,.13),transparent 28%),
-    radial-gradient(circle at 90% 10%,rgba(0,217,255,.08),transparent 25%),
-    var(--bg);
-  color:var(--text);
-  font-family:"DM Sans",sans-serif;
+ margin:0;background:
+ radial-gradient(circle at 15% 0%,rgba(93,74,255,.13),transparent 28%),
+ radial-gradient(circle at 90% 10%,rgba(0,217,255,.07),transparent 25%),var(--bg);
+ color:var(--text);font-family:"DM Sans",sans-serif
 }
-button,input,select{font:inherit}
+button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 a{color:inherit;text-decoration:none}
 .topbar{
-  height:70px;padding:0 5%;display:flex;align-items:center;
-  justify-content:space-between;border-bottom:1px solid var(--border);
-  background:rgba(8,8,23,.86);backdrop-filter:blur(18px);
-  position:sticky;top:0;z-index:20;
+ height:66px;padding:0 4%;display:flex;align-items:center;
+ justify-content:space-between;border-bottom:1px solid var(--border);
+ background:rgba(8,8,23,.9);backdrop-filter:blur(18px);
+ position:sticky;top:0;z-index:30
 }
-.brand{display:flex;align-items:center;gap:11px;font-family:Outfit,sans-serif;font-weight:800;font-size:21px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Outfit;font-weight:900;font-size:21px}
 .brand-icon{
-  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
-  background:linear-gradient(135deg,var(--blue),var(--purple));font-size:19px;
-  box-shadow:0 5px 25px #7655ff55;
+ width:37px;height:37px;border-radius:12px;display:grid;place-items:center;
+ background:linear-gradient(135deg,var(--blue),var(--purple));font-size:19px
 }
-.brand span span{color:#a98aff}
-.navlinks{display:flex;align-items:center;gap:24px;color:#b7b7cc;font-size:13px}
-.navlinks a:hover{color:white}
-.home-link{
-  padding:10px 16px;border:1px solid var(--border);border-radius:10px;
-  background:#ffffff08;font-size:13px
+.brand span span{color:#aa8aff}
+.navlinks{display:flex;gap:23px;color:#b7b7cc;font-size:12px}
+.home-link,.tool-btn,.action-btn,.small-btn{
+ border:1px solid var(--border);background:#ffffff08;color:#eee;
+ padding:9px 12px;border-radius:9px;font-size:11px;font-weight:700
 }
-.hero{text-align:center;padding:37px 16px 24px}
+.home-link:hover,.tool-btn:hover,.action-btn:hover,.small-btn:hover{background:#ffffff17;border-color:#987aff}
+.hero{text-align:center;padding:35px 15px 23px}
 .eyebrow{
-  display:inline-flex;gap:8px;align-items:center;padding:7px 12px;
-  border:1px solid #8b67ff55;border-radius:30px;background:#8b67ff12;
-  color:#c8b5ff;font-size:11px;font-weight:800;letter-spacing:1.3px
+ display:inline-block;padding:7px 13px;border:1px solid #8b67ff55;
+ border-radius:30px;background:#8b67ff12;color:#c8b5ff;
+ font-size:10px;font-weight:900;letter-spacing:1.4px
 }
-.hero h1{
-  font-family:Outfit,sans-serif;font-size:clamp(29px,4.5vw,48px);
-  line-height:1.1;margin:16px 0 10px;letter-spacing:-1.5px
-}
+.hero h1{font-family:Outfit;font-size:clamp(29px,4.5vw,47px);line-height:1.1;margin:15px 0 9px}
 .gradient-text{background:linear-gradient(90deg,#8ba5ff,#c18aff,#51e5ff);color:transparent;background-clip:text}
-.hero p{color:var(--muted);max-width:680px;margin:0 auto;font-size:14px;line-height:1.7}
-.features-strip{
-  display:flex;justify-content:center;gap:22px;flex-wrap:wrap;
-  margin-top:17px;color:#b5b6ce;font-size:11px
-}
-.features-strip span{display:flex;gap:6px;align-items:center}
-.app-shell{max-width:1500px;margin:0 auto;padding:0 18px 45px}
+.hero p{color:var(--muted);max-width:700px;margin:auto;font-size:13px;line-height:1.7}
+.features-strip{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:16px;color:#b5b6ce;font-size:10px}
+.app-shell{max-width:1600px;margin:auto;padding:0 15px 45px}
 .toolbar{
-  display:flex;justify-content:space-between;align-items:center;gap:12px;
-  padding:12px 14px;background:#111126;border:1px solid var(--border);
-  border-radius:15px 15px 0 0;flex-wrap:wrap
+ display:flex;justify-content:space-between;align-items:center;gap:9px;
+ padding:11px 13px;background:#111126;border:1px solid var(--border);
+ border-radius:14px 14px 0 0;flex-wrap:wrap
 }
-.toolbar-left,.toolbar-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.tool-btn,.action-btn{
-  border:1px solid var(--border);background:#ffffff08;color:#e8e8f8;
-  padding:9px 12px;border-radius:9px;font-size:12px;font-weight:700;
-  transition:.2s
-}
-.tool-btn:hover,.action-btn:hover{background:#ffffff16;border-color:#8b7aff88}
+.toolbar-left,.toolbar-right{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
 .tool-btn.active{background:#7656ff24;border-color:#9b7bff;color:#d9caff}
 .primary-btn{
-  border:0;background:linear-gradient(110deg,#526fff,#9858ff);
-  color:white;padding:10px 17px;border-radius:9px;font-weight:800;font-size:12px;
-  box-shadow:0 5px 20px #7755ff38
+ border:0;background:linear-gradient(110deg,#526fff,#9858ff);
+ color:white;padding:10px 16px;border-radius:9px;font-weight:800;font-size:11px
 }
-.primary-btn:hover{filter:brightness(1.13);transform:translateY(-1px)}
+.primary-btn:hover{filter:brightness(1.15);transform:translateY(-1px)}
 .workspace{
-  display:grid;grid-template-columns:230px minmax(0,1fr) 260px;
-  min-height:650px;border:1px solid var(--border);border-top:0;
-  border-radius:0 0 15px 15px;overflow:hidden;background:#0d0d20
+ display:grid;grid-template-columns:235px minmax(0,1fr) 275px;
+ min-height:690px;border:1px solid var(--border);border-top:0;
+ border-radius:0 0 14px 14px;overflow:hidden;background:#0d0d20
 }
-.sidebar{background:#111126;padding:17px 14px;min-width:0}
+.sidebar{background:#111126;padding:15px 13px;min-width:0}
 .left-sidebar{border-right:1px solid var(--border)}
 .right-sidebar{border-left:1px solid var(--border)}
 .panel-title{
-  font-family:Outfit,sans-serif;font-size:14px;font-weight:800;
-  display:flex;align-items:center;justify-content:space-between;margin:0 0 13px
+ font-family:Outfit;font-size:14px;font-weight:800;
+ display:flex;align-items:center;justify-content:space-between;margin:0 0 11px
 }
-.panel-subtitle{font-size:10px;color:var(--muted);margin:-6px 0 13px}
-.section{padding-bottom:18px;margin-bottom:17px;border-bottom:1px solid var(--border)}
-.section:last-child{border-bottom:0}
-.template-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.panel-subtitle{font-size:10px;color:var(--muted);margin:-5px 0 12px;line-height:1.5}
+.section{padding-bottom:16px;margin-bottom:15px;border-bottom:1px solid var(--border)}
+.section:last-child{border:0}
+.template-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .template{
-  border:1px solid var(--border);border-radius:9px;overflow:hidden;
-  background:#1a1a34;text-align:left;padding:0;color:white
+ border:1px solid var(--border);border-radius:9px;overflow:hidden;
+ background:#1a1a34;text-align:left;padding:0;color:white
 }
 .template:hover{border-color:#9b7bff;transform:translateY(-2px)}
 .template-preview{
-  height:64px;display:flex;align-items:center;justify-content:center;
-  text-align:center;font-family:Outfit,sans-serif;font-weight:900;
-  font-size:12px;padding:5px;line-height:1.05;overflow:hidden
+ height:61px;display:flex;align-items:center;justify-content:center;
+ text-align:center;font-family:Outfit;font-weight:900;font-size:12px;
+ padding:5px;line-height:1.05;overflow:hidden
 }
-.template small{display:block;padding:7px 6px;color:#c3c3d6;font-size:10px}
+.template small{display:block;padding:6px;color:#c3c3d6;font-size:9px}
 .upload-zone{
-  border:1px dashed #7770b6;border-radius:11px;padding:17px 8px;
-  text-align:center;background:#7656ff0b;cursor:pointer
+ display:block;border:1px dashed #7770b6;border-radius:11px;padding:15px 8px;
+ text-align:center;background:#7656ff0b;cursor:pointer
 }
-.upload-zone:hover{background:#7656ff1b;border-color:#b5a0ff}
-.upload-zone .upload-icon{font-size:25px}
-.upload-zone strong{display:block;font-size:12px;margin:7px 0 3px}
-.upload-zone small{font-size:10px;color:var(--muted)}
-.field{margin-bottom:12px}
+.upload-zone:hover{background:#7656ff1b}
+.upload-zone strong{display:block;font-size:11px;margin:7px 0 3px}
+.upload-zone small{font-size:9px;color:var(--muted)}
+.field{margin-bottom:10px}
 .field label{
-  display:flex;justify-content:space-between;gap:8px;
-  color:#c7c7dc;font-size:11px;font-weight:700;margin-bottom:6px
+ display:flex;justify-content:space-between;align-items:center;gap:7px;
+ color:#c7c7dc;font-size:10px;font-weight:700;margin-bottom:5px
 }
-.field input[type="text"],.field input[type="number"],.field select,.field textarea{
-  width:100%;border:1px solid var(--border);border-radius:8px;
-  background:#09091a;color:white;padding:10px;font-size:12px;outline:none
+.field input[type="text"],.field input[type="number"],.field input[type="url"],
+.field select,.field textarea{
+ width:100%;border:1px solid var(--border);border-radius:8px;
+ background:#09091a;color:white;padding:9px;font-size:11px;outline:none
 }
 .field input:focus,.field select:focus,.field textarea:focus{border-color:#9073ff}
 .field input[type="color"]{
-  width:100%;height:35px;padding:3px;border:1px solid var(--border);
-  border-radius:8px;background:#09091a
+ width:100%;height:32px;padding:3px;border:1px solid var(--border);
+ border-radius:8px;background:#09091a
 }
 .field input[type="range"]{width:100%;accent-color:#9b72ff}
 .field input[type="checkbox"]{accent-color:#8c68ff}
-.field-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.small-btn{
-  padding:8px 10px;border:1px solid var(--border);border-radius:8px;
-  background:#ffffff08;color:#eee;font-size:11px;font-weight:700
-}
-.small-btn:hover{background:#ffffff18}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.small-btn{padding:8px 9px;font-size:10px}
 .small-btn.full{width:100%}
-.button-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.button-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sticker-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.sticker{border:1px solid var(--border);background:#ffffff08;border-radius:8px;font-size:20px;padding:7px 2px}
+.sticker:hover{background:#ffffff18}
+.color-swatches{display:flex;gap:7px;flex-wrap:wrap}
+.swatch{width:23px;height:23px;border-radius:50%;border:2px solid #ffffff44;cursor:pointer}
+.swatch:hover{outline:2px solid white}
 .canvas-area{
-  min-width:0;display:flex;flex-direction:column;align-items:center;
-  justify-content:center;padding:25px 20px;gap:15px;
-  background-color:#0a0a19;
-  background-image:radial-gradient(#ffffff0d 1px,transparent 1px);
-  background-size:17px 17px;
+ min-width:0;display:flex;flex-direction:column;align-items:center;
+ justify-content:center;padding:22px 17px;gap:13px;background-color:#0a0a19;
+ background-image:radial-gradient(#ffffff0d 1px,transparent 1px);background-size:17px 17px
 }
-.canvas-heading{
-  width:100%;display:flex;justify-content:space-between;align-items:center;
-  color:#aaaac2;font-size:11px;gap:10px
-}
+.canvas-heading{width:100%;display:flex;justify-content:space-between;align-items:center;color:#aaaac2;font-size:10px;gap:10px}
 .canvas-wrap{
-  width:100%;max-width:850px;position:relative;
-  border:1px solid #7772a3;border-radius:4px;
-  box-shadow:0 18px 65px #0009;background:#17172c;
-  overflow:hidden;line-height:0
+ width:100%;max-width:900px;position:relative;border:1px solid #7772a3;
+ box-shadow:0 18px 65px #0009;background:#17172c;overflow:hidden;line-height:0
 }
 #designCanvas{display:block;width:100%;height:auto;touch-action:none}
-.canvas-hint{font-size:10px;color:#85859e;text-align:center;line-height:1.5}
-.canvas-bottom{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
-.canvas-bottom select{
-  background:#15152b;color:#ddd;border:1px solid var(--border);
-  padding:8px;border-radius:8px;font-size:11px
-}
-.empty-state{
-  text-align:center;color:#aaa;line-height:1.6;font-size:12px;
-  padding:10px
-}
-.layers-list{display:flex;flex-direction:column;gap:6px}
+.canvas-hint{font-size:9px;color:#85859e;text-align:center;line-height:1.6}
+.canvas-bottom{display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:center}
+.canvas-bottom select{background:#15152b;color:#ddd;border:1px solid var(--border);padding:8px;border-radius:8px;font-size:10px}
+.layers-list{display:flex;flex-direction:column;gap:5px;max-height:220px;overflow:auto}
 .layer-item{
-  padding:9px 8px;border:1px solid var(--border);border-radius:8px;
-  background:#ffffff06;display:flex;justify-content:space-between;
-  align-items:center;gap:7px;font-size:11px;cursor:pointer
+ padding:8px;border:1px solid var(--border);border-radius:8px;
+ background:#ffffff06;display:flex;justify-content:space-between;align-items:center;
+ gap:6px;font-size:10px;cursor:pointer
 }
 .layer-item.selected{border-color:#9b7bff;background:#8b67ff19}
+.layer-item.locked{opacity:.65}
 .layer-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.layer-delete{color:#ff8197;border:0;background:transparent;font-size:15px}
+.layer-actions{display:flex;gap:3px}
+.layer-actions button{border:0;background:transparent;color:#bbb;padding:2px;font-size:12px}
+.layer-actions button:hover{color:white}
 .hidden{display:none!important}
-.color-swatches{display:flex;gap:7px;flex-wrap:wrap}
-.swatch{
-  width:23px;height:23px;border-radius:50%;border:2px solid #ffffff44;
-  cursor:pointer
-}
-.swatch:hover{outline:2px solid white}
-.sticker-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
-.sticker{
-  border:1px solid var(--border);background:#ffffff08;border-radius:8px;
-  font-size:21px;padding:7px 2px
-}
-.sticker:hover{background:#ffffff18}
-.notice{
-  font-size:10px;color:#a8a8c0;line-height:1.6;
-  padding:10px;background:#ffffff07;border-radius:8px
-}
-.export-row{display:flex;gap:7px}
-.export-row select{flex:1;min-width:0}
-.export-row button{flex:1}
+.notice{font-size:9px;color:#a8a8c0;line-height:1.6;padding:9px;background:#ffffff07;border-radius:8px}
 .toast{
-  position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);
-  background:#262344;border:1px solid #8872ff;color:white;
-  padding:11px 16px;border-radius:10px;font-size:12px;
-  opacity:0;pointer-events:none;transition:.25s;z-index:99;
-  box-shadow:0 10px 35px #0008
+ position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);
+ background:#262344;border:1px solid #8872ff;color:white;padding:11px 16px;
+ border-radius:10px;font-size:11px;opacity:0;pointer-events:none;
+ transition:.25s;z-index:99;box-shadow:0 10px 35px #0008
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
-.content-section{max-width:1050px;margin:55px auto;padding:0 20px}
-.content-section h2{
-  font-family:Outfit,sans-serif;font-size:27px;margin:0 0 13px
+.content-section{max-width:1050px;margin:50px auto;padding:0 20px}
+.content-section h2{font-family:Outfit;font-size:26px;margin:0 0 12px}
+.content-section p,.content-section li{color:#a8a8bf;font-size:12px;line-height:1.8}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.info-card{background:#111126;border:1px solid var(--border);border-radius:13px;padding:17px}
+.info-card .icon{font-size:22px}
+.info-card h3{font-family:Outfit;font-size:14px;margin:9px 0 5px}
+.info-card p{font-size:10px;margin:0}
+.faq-item{border-bottom:1px solid var(--border);padding:14px 0}
+.faq-item summary{cursor:pointer;font-size:12px;font-weight:700}
+.faq-item p{margin:9px 0 0}
+.related-links{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.related-links a{padding:9px 12px;border:1px solid var(--border);background:#ffffff07;border-radius:9px;font-size:11px;color:#c7c5e7}
+.footer{border-top:1px solid var(--border);padding:23px 5%;color:#85859f;font-size:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.modal{
+ position:fixed;inset:0;background:#000b;display:none;place-items:center;
+ z-index:100;padding:18px
 }
-.content-section p,.content-section li{
-  color:#a8a8bf;font-size:13px;line-height:1.8
-}
-.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:22px}
-.info-card{
-  background:#111126;border:1px solid var(--border);border-radius:13px;
-  padding:18px
-}
-.info-card .icon{font-size:23px}
-.info-card h3{font-family:Outfit,sans-serif;font-size:15px;margin:10px 0 6px}
-.info-card p{font-size:11px;margin:0}
-.faq-item{border-bottom:1px solid var(--border);padding:15px 0}
-.faq-item summary{cursor:pointer;font-size:13px;font-weight:700}
-.faq-item p{margin:10px 0 0}
-.related-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.related-links a{
-  padding:10px 13px;border:1px solid var(--border);
-  background:#ffffff07;border-radius:9px;font-size:12px;color:#c7c5e7
-}
-.related-links a:hover{border-color:#9876ff;color:white}
-.footer{
-  border-top:1px solid var(--border);padding:25px 5%;
-  color:#85859f;font-size:11px;display:flex;justify-content:space-between;
-  gap:15px;flex-wrap:wrap
-}
+.modal.show{display:grid}
+.modal-card{background:#15152b;border:1px solid var(--border);border-radius:15px;padding:20px;max-width:700px;width:100%;max-height:90vh;overflow:auto}
+.modal-card h2{font-family:Outfit;margin-top:0}
+.preview-image{width:100%;height:auto;border-radius:8px}
 @media(max-width:1100px){
-  .workspace{grid-template-columns:205px minmax(0,1fr)}
-  .right-sidebar{grid-column:1/-1;border-left:0;border-top:1px solid var(--border)}
-  .right-sidebar .section-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+ .workspace{grid-template-columns:205px minmax(0,1fr)}
+ .right-sidebar{grid-column:1/-1;border-left:0;border-top:1px solid var(--border)}
+ .right-sidebar .section-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
 }
 @media(max-width:700px){
-  .topbar{height:60px;padding:0 15px}
-  .navlinks{display:none}
-  .hero{padding:28px 14px 20px}
-  .features-strip{gap:10px}
-  .app-shell{padding:0 8px 30px}
-  .workspace{display:flex;flex-direction:column}
-  .left-sidebar,.right-sidebar{border:0}
-  .left-sidebar{border-bottom:1px solid var(--border)}
-  .template-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .template-preview{height:48px;font-size:9px}
-  .template small{font-size:9px}
-  .canvas-area{padding:18px 10px}
-  .right-sidebar{border-top:1px solid var(--border)}
-  .right-sidebar .section-wrap{display:block}
-  .toolbar{padding:10px}
-  .tool-btn,.action-btn{padding:8px 9px;font-size:10px}
-  .info-grid{grid-template-columns:1fr}
-  .content-section{margin:38px auto}
+ .topbar{height:58px;padding:0 12px}.navlinks{display:none}
+ .hero{padding:25px 12px 18px}.features-strip{gap:9px}
+ .app-shell{padding:0 6px 25px}
+ .workspace{display:flex;flex-direction:column}
+ .left-sidebar,.right-sidebar{border:0}
+ .left-sidebar{border-bottom:1px solid var(--border)}
+ .template-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .template-preview{height:44px;font-size:9px}
+ .template small{font-size:8px}
+ .canvas-area{padding:15px 7px}
+ .right-sidebar{border-top:1px solid var(--border)}
+ .right-sidebar .section-wrap{display:block}
+ .toolbar{padding:9px}
+ .tool-btn,.home-link{padding:7px 8px;font-size:9px}
+ .primary-btn{padding:9px 10px;font-size:9px}
+ .info-grid{grid-template-columns:1fr}
+ .content-section{margin:35px auto}
 }
 </style>
 </head>
 
 <body>
-
 <header class="topbar">
-  <a class="brand" href="index.html" aria-label="Toolora AI home">
-    <span class="brand-icon">✦</span>
-    <span>Toolora <span>AI</span></span>
-  </a>
-  <nav class="navlinks" aria-label="Main navigation">
-    <a href="index.html">Home</a>
-    <a href="index.html#tools">AI Tools</a>
-    <a href="index.html#utilities">Utilities</a>
-    <a href="index.html#games">Games</a>
-  </nav>
-  <a class="home-link" href="index.html">← All Tools</a>
+ <a class="brand" href="index.html"><span class="brand-icon">✦</span><span>Toolora <span>AI</span></span></a>
+ <nav class="navlinks" aria-label="Main navigation">
+  <a href="index.html">Home</a><a href="index.html#tools">AI Tools</a>
+  <a href="index.html#utilities">Utilities</a><a href="index.html#games">Games</a>
+ </nav>
+ <a class="home-link" href="index.html">← All Tools</a>
 </header>
 
 <section class="hero">
-  <div class="eyebrow">✦ FREE CREATIVE TOOL</div>
-  <h1>YouTube <span class="gradient-text">Thumbnail Studio</span></h1>
-  <p>Create scroll-stopping YouTube thumbnails with your own photos, bold typography, gradients, stickers and ready-made layouts. Design and download directly in your browser.</p>
-  <div class="features-strip">
-    <span>✓ Free to use</span>
-    <span>✓ No sign-up</span>
-    <span>✓ 1280 × 720 HD</span>
-    <span>✓ No watermark</span>
-  </div>
+ <div class="eyebrow">✦ ADVANCED FREE CREATIVE TOOL</div>
+ <h1>YouTube <span class="gradient-text">Thumbnail Studio</span></h1>
+ <p>Design professional thumbnails with powerful editing tools. Add photos, text, shapes, stickers, gradients, effects and more. Your designs stay in your browser.</p>
+ <div class="features-strip">
+  <span>✓ Free editor</span><span>✓ No sign-up</span><span>✓ HD export</span>
+  <span>✓ No watermark</span><span>✓ Project backup</span>
+ </div>
 </section>
 
 <main class="app-shell">
-  <div class="toolbar">
-    <div class="toolbar-left">
-      <button class="tool-btn" id="undoBtn" title="Undo (Ctrl+Z)">↶ Undo</button>
-      <button class="tool-btn" id="redoBtn" title="Redo (Ctrl+Y)">↷ Redo</button>
-      <button class="tool-btn" id="resetBtn">Reset</button>
-    </div>
-    <div class="toolbar-right">
-      <button class="tool-btn" id="previewBtn">Preview</button>
-      <button class="tool-btn" id="saveProjectBtn">Save Project</button>
-      <button class="primary-btn" id="downloadBtn">⬇ Download Thumbnail</button>
-    </div>
+<div class="toolbar">
+ <div class="toolbar-left">
+  <button class="tool-btn" id="undoBtn" title="Ctrl+Z">↶ Undo</button>
+  <button class="tool-btn" id="redoBtn" title="Ctrl+Y">↷ Redo</button>
+  <button class="tool-btn" id="resetBtn">New</button>
+  <button class="tool-btn" id="gridBtn">▦ Grid</button>
+  <button class="tool-btn" id="snapBtn">Snap: OFF</button>
+ </div>
+ <div class="toolbar-right">
+  <button class="tool-btn" id="importProjectBtn">Import Project</button>
+  <button class="tool-btn" id="previewBtn">Preview</button>
+  <button class="tool-btn" id="saveProjectBtn">Save Project</button>
+  <button class="primary-btn" id="downloadBtn">⬇ Download HD</button>
+  <input type="file" id="projectUpload" accept=".json,application/json" hidden>
+ </div>
+</div>
+
+<div class="workspace">
+<aside class="sidebar left-sidebar">
+
+<div class="section">
+ <h2 class="panel-title">Templates <span>✦</span></h2>
+ <p class="panel-subtitle">One-click professional layouts</p>
+ <div class="template-grid">
+  <button class="template" data-template="gaming"><div class="template-preview" style="background:linear-gradient(135deg,#ff512f,#8e0e00)">EPIC<br>GAME!</div><small>Gaming</small></button>
+  <button class="template" data-template="tech"><div class="template-preview" style="background:linear-gradient(135deg,#091b4a,#087ca7)">NEW<br>TECH</div><small>Technology</small></button>
+  <button class="template" data-template="vlog"><div class="template-preview" style="background:linear-gradient(135deg,#ff9a44,#fc6076)">MY<br>VLOG</div><small>Vlog</small></button>
+  <button class="template" data-template="tutorial"><div class="template-preview" style="background:linear-gradient(135deg,#00b09b,#96c93d)">HOW TO<br>DO IT</div><small>Tutorial</small></button>
+  <button class="template" data-template="news"><div class="template-preview" style="background:linear-gradient(135deg,#161616,#b31217)">BREAKING<br>NEWS</div><small>News</small></button>
+  <button class="template" data-template="fitness"><div class="template-preview" style="background:linear-gradient(135deg,#141e30,#ff512f)">LEVEL<br>UP</div><small>Fitness</small></button>
+  <button class="template" data-template="travel"><div class="template-preview" style="background:linear-gradient(135deg,#134e5e,#71b280)">TRAVEL<br>DIARY</div><small>Travel</small></button>
+  <button class="template" data-template="minimal"><div class="template-preview" style="background:linear-gradient(135deg,#232526,#414345)">THE<br>STORY</div><small>Minimal</small></button>
+  <button class="template" data-template="education"><div class="template-preview" style="background:linear-gradient(135deg,#42275a,#734b6d)">LEARN<br>FAST</div><small>Education</small></button>
+  <button class="template" data-template="reaction"><div class="template-preview" style="background:linear-gradient(135deg,#f12711,#f5af19)">OMG!<br>WHAT?</div><small>Reaction</small></button>
+  <button class="template" data-template="podcast"><div class="template-preview" style="background:linear-gradient(135deg,#141e30,#243b55)">THE<br>PODCAST</div><small>Podcast</small></button>
+  <button class="template" data-template="food"><div class="template-preview" style="background:linear-gradient(135deg,#cb2d3e,#ef473a)">TASTY<br>FOOD</div><small>Food</small></button>
+ </div>
+</div>
+
+<div class="section">
+ <h2 class="panel-title">Add Elements</h2>
+ <div class="button-grid">
+  <button class="small-btn" id="addTextBtn">＋ Text</button>
+  <button class="small-btn" id="addHeadingBtn">＋ Heading</button>
+  <button class="small-btn" id="addSubheadingBtn">＋ Subtitle</button>
+  <button class="small-btn" id="addShapeBtn">＋ Rectangle</button>
+  <button class="small-btn" id="addCircleBtn">＋ Circle</button>
+  <button class="small-btn" id="addTriangleBtn">＋ Triangle</button>
+  <button class="small-btn" id="addLineBtn">＋ Line</button>
+  <button class="small-btn" id="addEmojiBtn">＋ Sticker</button>
+ </div>
+</div>
+
+<div class="section">
+ <h2 class="panel-title">Upload Images</h2>
+ <label class="upload-zone" for="imageUpload">
+  <div style="font-size:24px">📁</div><strong>Upload one or more photos</strong>
+  <small>JPG · PNG · WEBP · Maximum 15 MB each</small>
+ </label>
+ <input type="file" id="imageUpload" accept="image/png,image/jpeg,image/webp" multiple hidden>
+ <button class="small-btn full" id="setBackgroundBtn" style="margin-top:8px">Set last uploaded as background</button>
+ <button class="small-btn full" id="removeBgImageBtn" style="margin-top:6px">Remove background photo</button>
+ <p class="panel-subtitle" style="margin-top:8px">Photos are edited locally in your browser.</p>
+</div>
+
+<div class="section">
+ <h2 class="panel-title">Stickers & Emojis</h2>
+ <div class="sticker-grid">
+  <button class="sticker" data-emoji="🔥">🔥</button><button class="sticker" data-emoji="⚡">⚡</button>
+  <button class="sticker" data-emoji="💥">💥</button><button class="sticker" data-emoji="⭐">⭐</button>
+  <button class="sticker" data-emoji="😱">😱</button><button class="sticker" data-emoji="😂">😂</button>
+  <button class="sticker" data-emoji="❤️">❤️</button><button class="sticker" data-emoji="👑">👑</button>
+  <button class="sticker" data-emoji="🎮">🎮</button><button class="sticker" data-emoji="🚀">🚀</button>
+  <button class="sticker" data-emoji="💯">💯</button><button class="sticker" data-emoji="❗">❗</button>
+  <button class="sticker" data-emoji="💎">💎</button><button class="sticker" data-emoji="🏆">🏆</button>
+  <button class="sticker" data-emoji="🎯">🎯</button><button class="sticker" data-emoji="🤯">🤯</button>
+  <button class="sticker" data-emoji="📢">📢</button><button class="sticker" data-emoji="💰">💰</button>
+  <button class="sticker" data-emoji="✨">✨</button><button class="sticker" data-emoji="🚨">🚨</button>
+ </div>
+</div>
+
+<div class="section">
+ <h2 class="panel-title">Background Studio</h2>
+ <div class="field"><label for="bgColor1">Color 1</label><input type="color" id="bgColor1" value="#121b4d"></div>
+ <div class="field"><label for="bgColor2">Color 2</label><input type="color" id="bgColor2" value="#8b35d6"></div>
+ <div class="field"><label for="gradientDirection">Gradient type</label>
+  <select id="gradientDirection">
+   <option value="diagonal">Diagonal</option><option value="horizontal">Horizontal</option>
+   <option value="vertical">Vertical</option><option value="radial">Radial</option>
+  </select>
+ </div>
+ <div class="field"><label for="bgAngle">Gradient angle <span id="bgAngleValue">45°</span></label><input type="range" id="bgAngle" min="0" max="360" value="45"></div>
+ <button class="small-btn full" id="applyGradientBtn">Apply Gradient</button>
+ <div style="margin-top:10px" class="field"><label>Quick background colors</label>
+  <div class="color-swatches">
+   <button class="swatch" style="background:#151a55" data-bg="#151a55"></button>
+   <button class="swatch" style="background:#ed213a" data-bg="#ed213a"></button>
+   <button class="swatch" style="background:#11998e" data-bg="#11998e"></button>
+   <button class="swatch" style="background:#ff8008" data-bg="#ff8008"></button>
+   <button class="swatch" style="background:#000000" data-bg="#000000"></button>
+   <button class="swatch" style="background:#ffffff" data-bg="#ffffff"></button>
+   <button class="swatch" style="background:#6a11cb" data-bg="#6a11cb"></button>
+   <button class="swatch" style="background:#00c6ff" data-bg="#00c6ff"></button>
   </div>
+ </div>
+</div>
 
-  <div class="workspace">
+<div class="section">
+ <h2 class="panel-title">Background Effects</h2>
+ <div class="field"><label for="bgOverlay">Dark overlay <span id="bgOverlayValue">0%</span></label><input type="range" id="bgOverlay" min="0" max="90" value="0"></div>
+ <div class="field"><label for="bgBlur">Background blur <span id="bgBlurValue">0</span></label><input type="range" id="bgBlur" min="0" max="20" value="0"></div>
+ <div class="field"><label for="bgPattern">Pattern overlay</label>
+  <select id="bgPattern"><option value="none">None</option><option value="dots">Dots</option><option value="lines">Diagonal lines</option><option value="grid">Grid</option></select>
+ </div>
+ <button class="small-btn full" id="clearBgEffectsBtn">Clear Background Effects</button>
+</div>
 
-    <!-- LEFT TOOL PANEL -->
-    <aside class="sidebar left-sidebar">
-      <div class="section">
-        <h2 class="panel-title">Templates <span>✦</span></h2>
-        <p class="panel-subtitle">Start with a ready-made layout</p>
-        <div class="template-grid">
-          <button class="template" data-template="gaming">
-            <div class="template-preview" style="background:linear-gradient(135deg,#ff512f,#8e0e00)">EPIC<br>GAME!</div>
-            <small>Gaming</small>
-          </button>
-          <button class="template" data-template="tech">
-            <div class="template-preview" style="background:linear-gradient(135deg,#091b4a,#087ca7)">NEW<br>TECH</div>
-            <small>Technology</small>
-          </button>
-          <button class="template" data-template="vlog">
-            <div class="template-preview" style="background:linear-gradient(135deg,#ff9a44,#fc6076)">MY<br>VLOG</div>
-            <small>Vlog</small>
-          </button>
-          <button class="template" data-template="tutorial">
-            <div class="template-preview" style="background:linear-gradient(135deg,#00b09b,#96c93d)">HOW TO<br>DO IT</div>
-            <small>Tutorial</small>
-          </button>
-          <button class="template" data-template="news">
-            <div class="template-preview" style="background:linear-gradient(135deg,#161616,#b31217)">BREAKING<br>NEWS</div>
-            <small>News</small>
-          </button>
-          <button class="template" data-template="fitness">
-            <div class="template-preview" style="background:linear-gradient(135deg,#141e30,#ff512f)">LEVEL<br>UP</div>
-            <small>Fitness</small>
-          </button>
-          <button class="template" data-template="travel">
-            <div class="template-preview" style="background:linear-gradient(135deg,#134e5e,#71b280)">TRAVEL<br>DIARY</div>
-            <small>Travel</small>
-          </button>
-          <button class="template" data-template="minimal">
-            <div class="template-preview" style="background:linear-gradient(135deg,#232526,#414345)">THE<br>STORY</div>
-            <small>Minimal</small>
-          </button>
-        </div>
-      </div>
+</aside>
 
-      <div class="section">
-        <h2 class="panel-title">Add Elements</h2>
-        <div class="button-grid">
-          <button class="small-btn" id="addTextBtn">＋ Add Text</button>
-          <button class="small-btn" id="addHeadingBtn">＋ Heading</button>
-          <button class="small-btn" id="addShapeBtn">＋ Shape</button>
-          <button class="small-btn" id="addEmojiBtn">＋ Sticker</button>
-        </div>
-      </div>
+<section class="canvas-area">
+ <div class="canvas-heading"><span>DESIGN CANVAS</span><span id="canvasDimensions">1280 × 720 px · 16:9</span></div>
+ <div class="canvas-wrap"><canvas id="designCanvas" width="1280" height="720" aria-label="YouTube thumbnail editor canvas"></canvas></div>
+ <div class="canvas-hint">Click an element to select · Drag to move · Use corner settings to customize<br>Keyboard: Delete to remove · Ctrl+Z undo · Ctrl+Y redo · Ctrl+D duplicate</div>
+ <div class="canvas-bottom">
+  <span style="font-size:10px;color:#aaa">Canvas:</span>
+  <select id="canvasPreset">
+   <option value="youtube">YouTube Thumbnail · 1280×720</option>
+   <option value="square">Square · 1080×1080</option>
+   <option value="story">Story · 1080×1920</option>
+   <option value="wide">Wide · 1920×1080</option>
+   <option value="custom">Custom · 1280×720</option>
+  </select>
+  <button class="small-btn" id="customSizeBtn">Custom Size</button>
+  <button class="small-btn" id="fitCanvasBtn">Fit</button>
+  <button class="small-btn" id="zoomOutBtn">−</button>
+  <span id="zoomLabel" style="font-size:10px;color:#bbb">100%</span>
+  <button class="small-btn" id="zoomInBtn">＋</button>
+ </div>
+</section>
 
-      <div class="section">
-        <h2 class="panel-title">Upload Images</h2>
-        <label class="upload-zone" for="imageUpload">
-          <div class="upload-icon">📁</div>
-          <strong>Upload your photo</strong>
-          <small>JPG, PNG, WEBP · Use your own images</small>
-        </label>
-        <input type="file" id="imageUpload" accept="image/png,image/jpeg,image/webp" hidden>
-        <button class="small-btn full" id="setBackgroundBtn" style="margin-top:9px">Set uploaded image as background</button>
-        <p class="panel-subtitle" style="margin:9px 0 0">Images are processed in your browser. Very large images may use more device memory.</p>
-      </div>
+<aside class="sidebar right-sidebar">
+<div class="section-wrap">
 
-      <div class="section">
-        <h2 class="panel-title">Stickers</h2>
-        <div class="sticker-grid">
-          <button class="sticker" data-emoji="🔥">🔥</button>
-          <button class="sticker" data-emoji="⚡">⚡</button>
-          <button class="sticker" data-emoji="💥">💥</button>
-          <button class="sticker" data-emoji="⭐">⭐</button>
-          <button class="sticker" data-emoji="😱">😱</button>
-          <button class="sticker" data-emoji="😂">😂</button>
-          <button class="sticker" data-emoji="❤️">❤️</button>
-          <button class="sticker" data-emoji="👑">👑</button>
-          <button class="sticker" data-emoji="🎮">🎮</button>
-          <button class="sticker" data-emoji="🚀">🚀</button>
-          <button class="sticker" data-emoji="💯">💯</button>
-          <button class="sticker" data-emoji="❗">❗</button>
-        </div>
-      </div>
+<div class="section">
+ <h2 class="panel-title">Edit Selected</h2>
+ <p class="panel-subtitle" id="selectionLabel">Select an element on the canvas</p>
+ <div id="noSelection" style="text-align:center;color:#aaa;line-height:1.7;font-size:11px;padding:12px">
+  <div style="font-size:27px">✦</div>Select text, image, sticker or shape to edit.
+ </div>
 
-      <div class="section">
-        <h2 class="panel-title">Background</h2>
-        <div class="field">
-          <label for="bgColor1">Gradient color 1</label>
-          <input type="color" id="bgColor1" value="#121b4d">
-        </div>
-        <div class="field">
-          <label for="bgColor2">Gradient color 2</label>
-          <input type="color" id="bgColor2" value="#8b35d6">
-        </div>
-        <div class="field">
-          <label for="gradientDirection">Gradient style</label>
-          <select id="gradientDirection">
-            <option value="diagonal">Diagonal</option>
-            <option value="horizontal">Horizontal</option>
-            <option value="vertical">Vertical</option>
-            <option value="radial">Radial</option>
-          </select>
-        </div>
-        <button class="small-btn full" id="applyGradientBtn">Apply Gradient</button>
-        <button class="small-btn full" id="clearBackgroundBtn" style="margin-top:7px">Remove Background Image</button>
-      </div>
-    </aside>
-
-    <!-- CANVAS -->
-    <section class="canvas-area">
-      <div class="canvas-heading">
-        <span>DESIGN CANVAS</span>
-        <span>1280 × 720 px · 16:9</span>
-      </div>
-
-      <div class="canvas-wrap">
-        <canvas id="designCanvas" width="1280" height="720" aria-label="YouTube thumbnail editing canvas"></canvas>
-      </div>
-
-      <div class="canvas-hint">
-        Select an element and drag it to move. Use the right panel to edit it.<br>
-        Keyboard: Delete to remove · Ctrl+Z to undo · Ctrl+Y to redo
-      </div>
-
-      <div class="canvas-bottom">
-        <span style="font-size:11px;color:#aaa">Canvas:</span>
-        <select id="canvasPreset">
-          <option value="youtube">YouTube Thumbnail · 1280×720</option>
-          <option value="square">Square · 1080×1080</option>
-          <option value="story">Story · 1080×1920</option>
-        </select>
-        <button class="small-btn" id="fitCanvasBtn">Fit to Screen</button>
-      </div>
-    </section>
-
-    <!-- RIGHT EDIT PANEL -->
-    <aside class="sidebar right-sidebar">
-      <div class="section-wrap">
-
-        <div class="section">
-          <h2 class="panel-title">Edit Selected</h2>
-          <p class="panel-subtitle" id="selectionLabel">Select an element on the canvas</p>
-
-          <div id="noSelection" class="empty-state">
-            <div style="font-size:27px">✦</div>
-            Select text, image, sticker or shape to edit its properties.
-          </div>
-
-          <div id="textControls" class="hidden">
-            <div class="field">
-              <label for="textValue">Text content</label>
-              <input type="text" id="textValue" placeholder="Type your text">
-            </div>
-            <div class="field">
-              <label for="fontFamily">Font style</label>
-              <select id="fontFamily">
-                <option value="Outfit">Outfit</option>
-                <option value="Arial">Arial</option>
-                <option value="Impact">Impact</option>
-                <option value="Georgia">Georgia</option>
-                <option value="Trebuchet MS">Trebuchet MS</option>
-                <option value="Verdana">Verdana</option>
-                <option value="DM Sans">DM Sans</option>
-                <option value="Courier New">Courier New</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="fontSize">Font size <span id="fontSizeValue">90 px</span></label>
-              <input type="range" id="fontSize" min="15" max="220" value="90">
-            </div>
-            <div class="field-row">
-              <div class="field">
-                <label for="textColor">Text color</label>
-                <input type="color" id="textColor" value="#ffffff">
-              </div>
-              <div class="field">
-                <label for="outlineColor">Outline color</label>
-                <input type="color" id="outlineColor" value="#000000">
-              </div>
-            </div>
-            <div class="field">
-              <label for="outlineWidth">Outline thickness <span id="outlineValue">5</span></label>
-              <input type="range" id="outlineWidth" min="0" max="18" value="5">
-            </div>
-            <div class="field">
-              <label for="textAlign">Text alignment</label>
-              <select id="textAlign">
-                <option value="center">Center</option>
-                <option value="left">Left</option>
-                <option value="right">Right</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="textRotation">Rotation <span id="rotationValue">0°</span></label>
-              <input type="range" id="textRotation" min="-45" max="45" value="0">
-            </div>
-            <div class="field">
-              <label><input type="checkbox" id="boldText" checked> Bold text</label>
-              <label><input type="checkbox" id="italicText"> Italic text</label>
-              <label><input type="checkbox" id="shadowText" checked> Text shadow</label>
-            </div>
-          </div>
-
-          <div id="shapeControls" class="hidden">
-            <div class="field">
-              <label for="shapeColor">Shape color</label>
-              <input type="color" id="shapeColor" value="#ffcc00">
-            </div>
-            <div class="field">
-              <label for="shapeOpacity">Opacity <span id="shapeOpacityValue">100%</span></label>
-              <input type="range" id="shapeOpacity" min="10" max="100" value="100">
-            </div>
-          </div>
-
-          <div id="imageControls" class="hidden">
-            <div class="field">
-              <label for="imageOpacity">Image opacity <span id="imageOpacityValue">100%</span></label>
-              <input type="range" id="imageOpacity" min="10" max="100" value="100">
-            </div>
-            <div class="field">
-              <label for="imageRotation">Rotation <span id="imageRotationValue">0°</span></label>
-              <input type="range" id="imageRotation" min="-180" max="180" value="0">
-            </div>
-            <button class="small-btn full" id="imageFitBtn">Fit image inside canvas</button>
-          </div>
-
-          <div id="emojiControls" class="hidden">
-            <div class="field">
-              <label for="emojiSize">Sticker size <span id="emojiSizeValue">110 px</span></label>
-              <input type="range" id="emojiSize" min="25" max="260" value="110">
-            </div>
-          </div>
-
-          <div id="commonControls" class="hidden">
-            <div class="field">
-              <label for="elementRotation">Rotation <span id="elementRotationValue">0°</span></label>
-              <input type="range" id="elementRotation" min="-180" max="180" value="0">
-            </div>
-            <div class="field">
-              <label for="elementScale">Size <span id="elementScaleValue">100%</span></label>
-              <input type="range" id="elementScale" min="30" max="200" value="100">
-            </div>
-            <div class="button-grid">
-              <button class="small-btn" id="bringForwardBtn">Bring Forward ↑</button>
-              <button class="small-btn" id="sendBackwardBtn">Send Backward ↓</button>
-              <button class="small-btn" id="duplicateBtn">Duplicate</button>
-              <button class="small-btn" id="deleteBtn" style="color:#ff8197">Delete</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="section">
-          <h2 class="panel-title">Layers</h2>
-          <p class="panel-subtitle">Choose an element to edit it</p>
-          <div id="layersList" class="layers-list">
-            <div class="empty-state">No elements added yet.</div>
-          </div>
-        </div>
-
-        <div class="section">
-          <h2 class="panel-title">Export Settings</h2>
-          <div class="field">
-            <label for="exportFormat">File format</label>
-            <select id="exportFormat">
-              <option value="png">PNG · Best quality</option>
-              <option value="jpeg">JPG · Smaller file</option>
-            </select>
-          </div>
-          <div class="field" id="qualityField">
-            <label for="jpgQuality">JPG quality <span id="qualityValue">92%</span></label>
-            <input type="range" id="jpgQuality" min="50" max="100" value="92">
-          </div>
-          <button class="primary-btn" style="width:100%" id="exportBtn">⬇ Export Design</button>
-          <p class="notice" style="margin-top:10px">Your design is rendered locally in your browser. Exported images do not include editor controls.</p>
-        </div>
-
-      </div>
-    </aside>
+ <div id="textControls" class="hidden">
+  <div class="field"><label for="textValue">Text content</label><textarea id="textValue" rows="2" placeholder="Type your text"></textarea></div>
+  <div class="field"><label for="fontFamily">Font family</label>
+   <select id="fontFamily">
+    <option value="Outfit">Outfit</option><option value="Bebas Neue">Bebas Neue</option>
+    <option value="Anton">Anton</option><option value="Oswald">Oswald</option>
+    <option value="Montserrat">Montserrat</option><option value="Arial">Arial</option>
+    <option value="Impact">Impact</option><option value="Georgia">Georgia</option>
+    <option value="Trebuchet MS">Trebuchet MS</option><option value="Verdana">Verdana</option>
+    <option value="DM Sans">DM Sans</option><option value="Courier New">Courier New</option>
+   </select>
   </div>
+  <div class="field"><label for="fontSize">Font size <span id="fontSizeValue">90 px</span></label><input type="range" id="fontSize" min="10" max="250" value="90"></div>
+  <div class="field-row">
+   <div class="field"><label for="textColor">Text color</label><input type="color" id="textColor" value="#ffffff"></div>
+   <div class="field"><label for="outlineColor">Outline</label><input type="color" id="outlineColor" value="#000000"></div>
+  </div>
+  <div class="field"><label for="outlineWidth">Outline thickness <span id="outlineValue">5</span></label><input type="range" id="outlineWidth" min="0" max="25" value="5"></div>
+  <div class="field"><label for="textAlign">Alignment</label><select id="textAlign"><option value="center">Center</option><option value="left">Left</option><option value="right">Right</option></select></div>
+  <div class="field"><label for="textRotation">Rotation <span id="rotationValue">0°</span></label><input type="range" id="textRotation" min="-180" max="180" value="0"></div>
+  <div class="field"><label for="letterSpacing">Letter spacing <span id="letterSpacingValue">0</span></label><input type="range" id="letterSpacing" min="-5" max="25" value="0"></div>
+  <div class="field"><label for="lineSpacing">Line spacing <span id="lineSpacingValue">1.1</span></label><input type="range" id="lineSpacing" min="8" max="20" value="11"></div>
+  <div class="field"><label for="textOpacity">Text opacity <span id="textOpacityValue">100%</span></label><input type="range" id="textOpacity" min="10" max="100" value="100"></div>
+  <div class="field">
+   <label><input type="checkbox" id="boldText" checked> Bold</label>
+   <label><input type="checkbox" id="italicText"> Italic</label>
+   <label><input type="checkbox" id="shadowText" checked> Shadow</label>
+  </div>
+  <div class="field"><label for="shadowColor">Shadow color</label><input type="color" id="shadowColor" value="#000000"></div>
+  <div class="field"><label for="shadowBlur">Shadow blur <span id="shadowBlurValue">14</span></label><input type="range" id="shadowBlur" min="0" max="50" value="14"></div>
+  <div class="field"><label for="textBackground">Text background</label><input type="color" id="textBackground" value="#000000"></div>
+  <label style="font-size:10px;color:#bbb;display:flex;gap:6px;align-items:center;margin-bottom:10px"><input type="checkbox" id="textBgEnabled"> Enable text background</label>
+ </div>
+
+ <div id="shapeControls" class="hidden">
+  <div class="field"><label for="shapeColor">Fill color</label><input type="color" id="shapeColor" value="#ffcc00"></div>
+  <div class="field"><label for="shapeStroke">Border color</label><input type="color" id="shapeStroke" value="#ffffff"></div>
+  <div class="field"><label for="shapeStrokeWidth">Border width <span id="shapeStrokeWidthValue">0</span></label><input type="range" id="shapeStrokeWidth" min="0" max="30" value="0"></div>
+  <div class="field"><label for="shapeOpacity">Opacity <span id="shapeOpacityValue">100%</span></label><input type="range" id="shapeOpacity" min="10" max="100" value="100"></div>
+  <div class="field"><label for="shapeWidth">Width <span id="shapeWidthValue">300</span></label><input type="range" id="shapeWidth" min="20" max="1000" value="300"></div>
+  <div class="field"><label for="shapeHeight">Height <span id="shapeHeightValue">100</span></label><input type="range" id="shapeHeight" min="10" max="700" value="100"></div>
+  <div class="field"><label for="cornerRadius">Corner radius <span id="cornerRadiusValue">0</span></label><input type="range" id="cornerRadius" min="0" max="100" value="0"></div>
+ </div>
+
+ <div id="imageControls" class="hidden">
+  <div class="field"><label for="imageOpacity">Opacity <span id="imageOpacityValue">100%</span></label><input type="range" id="imageOpacity" min="0" max="100" value="100"></div>
+  <div class="field"><label for="imageRotation">Rotation <span id="imageRotationValue">0°</span></label><input type="range" id="imageRotation" min="-180" max="180" value="0"></div>
+  <div class="field"><label for="imageWidth">Width <span id="imageWidthValue">300</span></label><input type="range" id="imageWidth" min="30" max="1280" value="300"></div>
+  <div class="field"><label for="imageHeight">Height <span id="imageHeightValue">200</span></label><input type="range" id="imageHeight" min="30" max="720" value="200"></div>
+  <div class="field"><label for="imageFilter">Image filter</label>
+   <select id="imageFilter">
+    <option value="none">Original</option><option value="grayscale(100%)">Black & White</option>
+    <option value="sepia(100%)">Sepia</option><option value="saturate(180%)">Vibrant</option>
+    <option value="contrast(150%)">High Contrast</option><option value="brightness(120%)">Bright</option>
+    <option value="blur(2px)">Soft Blur</option>
+   </select>
+  </div>
+  <button class="small-btn full" id="imageFitBtn">Fit image inside canvas</button>
+  <button class="small-btn full" id="imageCoverBtn" style="margin-top:6px">Fill canvas with image</button>
+ </div>
+
+ <div id="emojiControls" class="hidden">
+  <div class="field"><label for="emojiValue">Sticker emoji</label><input type="text" id="emojiValue" maxlength="8"></div>
+  <div class="field"><label for="emojiSize">Sticker size <span id="emojiSizeValue">110 px</span></label><input type="range" id="emojiSize" min="20" max="350" value="110"></div>
+ </div>
+
+ <div id="commonControls" class="hidden">
+  <div class="field"><label for="elementRotation">Rotation <span id="elementRotationValue">0°</span></label><input type="range" id="elementRotation" min="-180" max="180" value="0"></div>
+  <div class="field"><label for="elementScale">Scale <span id="elementScaleValue">100%</span></label><input type="range" id="elementScale" min="10" max="300" value="100"></div>
+  <div class="field-row">
+   <div class="field"><label for="positionX">Position X</label><input type="number" id="positionX"></div>
+   <div class="field"><label for="positionY">Position Y</label><input type="number" id="positionY"></div>
+  </div>
+  <div class="button-grid">
+   <button class="small-btn" id="bringForwardBtn">Bring Forward ↑</button>
+   <button class="small-btn" id="sendBackwardBtn">Send Backward ↓</button>
+   <button class="small-btn" id="duplicateBtn">Duplicate</button>
+   <button class="small-btn" id="lockBtn">Lock Layer</button>
+   <button class="small-btn" id="centerXBtn">Center X</button>
+   <button class="small-btn" id="centerYBtn">Center Y</button>
+   <button class="small-btn" id="flipHBtn">Flip H</button>
+   <button class="small-btn" id="flipVBtn">Flip V</button>
+   <button class="small-btn" id="deleteBtn" style="color:#ff8197">Delete</button>
+  </div>
+ </div>
+</div>
+
+<div class="section">
+ <h2 class="panel-title">Layers <span id="layerCount">0</span></h2>
+ <p class="panel-subtitle">Select, lock, reorder and delete layers</p>
+ <div id="layersList" class="layers-list"><div style="color:#999;font-size:10px">No elements added yet.</div></div>
+</div>
+
+<div class="section">
+ <h2 class="panel-title">Export Studio</h2>
+ <div class="field"><label for="exportFormat">Format</label>
+  <select id="exportFormat"><option value="png">PNG · High quality</option><option value="jpeg">JPG · Compressed</option><option value="webp">WEBP · Modern</option></select>
+ </div>
+ <div class="field" id="qualityField"><label for="jpgQuality">Quality <span id="qualityValue">92%</span></label><input type="range" id="jpgQuality" min="40" max="100" value="92"></div>
+ <div class="field"><label for="exportScale">Export resolution</label>
+  <select id="exportScale"><option value="1">Original size</option><option value="1.5">1.5× HD</option><option value="2">2× Ultra HD</option></select>
+ </div>
+ <button class="primary-btn" style="width:100%" id="exportBtn">⬇ Export Design</button>
+ <p class="notice" style="margin-top:9px">Export is generated locally. Selection borders and editor controls are excluded.</p>
+</div>
+
+<div class="section">
+ <h2 class="panel-title">Quick Actions</h2>
+ <div class="button-grid">
+  <button class="small-btn" id="saveLocalBtn">Save in Browser</button>
+  <button class="small-btn" id="loadLocalBtn">Load Saved</button>
+  <button class="small-btn" id="clearSelectionBtn">Deselect</button>
+  <button class="small-btn" id="deleteAllBtn">Clear Layers</button>
+ </div>
+</div>
+
+</div>
+</aside>
+</div>
 </main>
 
 <section class="content-section">
-  <h2>Create professional YouTube thumbnails for free</h2>
-  <p>
-    Toolora AI YouTube Thumbnail Studio is a browser-based thumbnail design tool.
-    Start with a template or a blank canvas, upload your own image, add attention-grabbing
-    text, use stickers and shapes, adjust colors and download your design.
-    The editor uses a 16:9 canvas at 1280 × 720 pixels, a common size for YouTube thumbnails.
-  </p>
-
-  <div class="info-grid">
-    <article class="info-card">
-      <div class="icon">🖼️</div>
-      <h3>Use Your Own Images</h3>
-      <p>Upload JPG, PNG or WEBP images and place them on your thumbnail or use one as the background.</p>
-    </article>
-    <article class="info-card">
-      <div class="icon">✍️</div>
-      <h3>Customize Typography</h3>
-      <p>Add headings, change fonts, colors, outlines, shadows, alignment and text size.</p>
-    </article>
-    <article class="info-card">
-      <div class="icon">⚡</div>
-      <h3>Download Your Design</h3>
-      <p>Export your finished thumbnail as a PNG or JPG image directly from your browser.</p>
-    </article>
-  </div>
+ <h2>Create professional YouTube thumbnails for free</h2>
+ <p>Toolora AI YouTube Thumbnail Studio is a browser-based graphic design editor for creators. Start with ready-made templates or a blank canvas, upload your own images, add text, stickers and shapes, customize colors and effects, organize layers and export your finished thumbnail. Your project can also be saved as a JSON file and imported later.</p>
+ <div class="info-grid">
+  <article class="info-card"><div class="icon">🖼️</div><h3>Image Editing</h3><p>Upload multiple photos, resize, rotate, flip, adjust opacity and apply image filters.</p></article>
+  <article class="info-card"><div class="icon">✍️</div><h3>Typography Studio</h3><p>Customize fonts, text size, outline, shadow, alignment, spacing, colors and backgrounds.</p></article>
+  <article class="info-card"><div class="icon">🎨</div><h3>Background Designer</h3><p>Create colorful gradients, add image backgrounds, overlays, patterns and blur effects.</p></article>
+  <article class="info-card"><div class="icon">🧩</div><h3>Layer Management</h3><p>Manage, duplicate, lock, reorder and delete individual design elements.</p></article>
+  <article class="info-card"><div class="icon">⚡</div><h3>Ready-made Templates</h3><p>Choose layouts for gaming, technology, tutorials, news, travel, education and more.</p></article>
+  <article class="info-card"><div class="icon">⬇️</div><h3>HD Export</h3><p>Download your thumbnail in PNG, JPG or WEBP format with adjustable quality.</p></article>
+ </div>
 </section>
 
 <section class="content-section">
-  <h2>How to make a YouTube thumbnail</h2>
-  <ol>
-    <li>Choose a template or start with the blank canvas.</li>
-    <li>Upload a photo from your device if you want to use one.</li>
-    <li>Add a heading or text and customize its appearance.</li>
-    <li>Use stickers, shapes and background colors to complete your design.</li>
-    <li>Select PNG or JPG and click Export Design.</li>
-  </ol>
-  <p>
-    For best results, use a clear focal image, readable text and strong contrast.
-    Keep important words and subjects away from the extreme edges of the thumbnail.
-  </p>
+ <h2>How to make a YouTube thumbnail</h2>
+ <ol>
+  <li>Choose a ready-made template or select a canvas size.</li>
+  <li>Upload your own images and add them to the design.</li>
+  <li>Add a headline, subtitle, shapes and stickers.</li>
+  <li>Customize typography, image filters, background and layer positions.</li>
+  <li>Preview the design and export it in your preferred image format.</li>
+ </ol>
+ <p>For a clear thumbnail, use a strong focal image, readable text, good contrast and a simple layout. Keep important content away from the edges.</p>
 </section>
 
 <section class="content-section">
-  <h2>Frequently asked questions</h2>
-  <details class="faq-item">
-    <summary>Is Toolora YouTube Thumbnail Studio free?</summary>
-    <p>Yes. The editor is free to use and does not require an account or paid API key.</p>
-  </details>
-  <details class="faq-item">
-    <summary>What is the thumbnail size?</summary>
-    <p>The default canvas is 1280 × 720 pixels with a 16:9 aspect ratio. You can also choose square and story canvas presets.</p>
-  </details>
-  <details class="faq-item">
-    <summary>Can I upload my own photo?</summary>
-    <p>Yes. You can upload JPG, PNG or WEBP images and add them to your design or set them as the background.</p>
-  </details>
-  <details class="faq-item">
-    <summary>Can I download my thumbnail without a watermark?</summary>
-    <p>Yes. The exported image is generated from your canvas and does not add a Toolora watermark.</p>
-  </details>
-  <details class="faq-item">
-    <summary>Are my uploaded photos sent to a server?</summary>
-    <p>This editor processes uploaded images locally in your browser. The page loads fonts from Google Fonts; the image editing and export functions run on your device.</p>
-  </details>
-  <details class="faq-item">
-    <summary>Can I use any image I find online?</summary>
-    <p>Only use images you own, have permission to use, or that are appropriately licensed. You are responsible for the rights to the content in your thumbnail.</p>
-  </details>
+ <h2>Frequently asked questions</h2>
+ <details class="faq-item"><summary>Is Toolora AI Thumbnail Studio free?</summary><p>Yes. You can use the editor without an account or subscription.</p></details>
+ <details class="faq-item"><summary>What is the recommended YouTube thumbnail size?</summary><p>The default canvas is 1280 × 720 pixels with a 16:9 aspect ratio. Other sizes are available too.</p></details>
+ <details class="faq-item"><summary>Can I upload multiple images?</summary><p>Yes. You can upload multiple JPG, PNG or WEBP images and add them as separate layers.</p></details>
+ <details class="faq-item"><summary>Can I save my thumbnail project?</summary><p>Yes. Download a project JSON file and import it later to continue editing. You can also save a project in your browser.</p></details>
+ <details class="faq-item"><summary>Can I download without a watermark?</summary><p>Yes. The exported image does not add a Toolora watermark.</p></details>
+ <details class="faq-item"><summary>Are uploaded photos sent to a server?</summary><p>Image editing and export run locally in your browser. The page loads fonts from Google Fonts.</p></details>
+ <details class="faq-item"><summary>Can I use images found online?</summary><p>Only use images you own, have permission to use, or that are appropriately licensed. You are responsible for the rights to the content in your thumbnail.</p></details>
 </section>
 
 <section class="content-section">
-  <h2>Explore more free Toolora tools</h2>
-  <p>Discover more tools and utilities from Toolora AI.</p>
-  <div class="related-links">
-    <a href="index.html">Toolora AI Home</a>
-    <a href="universal-translator.html">Universal Translator</a>
-    <a href="qr-code-generator.html">QR Code Generator</a>
-    <a href="qr-scanner.html">QR Code Scanner</a>
-  </div>
+ <h2>Explore more free Toolora tools</h2>
+ <p>Discover more utilities and creative tools from Toolora AI.</p>
+ <div class="related-links">
+  <a href="index.html">Toolora AI Home</a>
+  <a href="universal-translator.html">Universal Translator</a>
+  <a href="qr-code-generator.html">QR Code Generator</a>
+  <a href="qr-scanner.html">QR Code Scanner</a>
+  <a href="percentage-calculator.html">Percentage Calculator</a>
+ </div>
 </section>
 
 <footer class="footer">
-  <span>© <span id="year"></span> Toolora AI. All rights reserved.</span>
-  <span>Free online creative tools · Made for creators</span>
+ <span>© <span id="year"></span> Toolora AI. All rights reserved.</span>
+ <span>Free online creative tools · Made for creators</span>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<div class="modal" id="previewModal">
+ <div class="modal-card">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+   <h2>Thumbnail Preview</h2><button class="small-btn" id="closePreview">✕ Close</button>
+  </div>
+  <img class="preview-image" id="previewImage" alt="Your thumbnail preview">
+ </div>
+</div>
+
 <script>
-(() => {
+(()=>{
 "use strict";
 
-const canvas = document.getElementById("designCanvas");
-const ctx = canvas.getContext("2d");
-const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id);
+const canvas=$("designCanvas");
+const ctx=canvas.getContext("2d");
+let objects=[],selectedId=null,nextId=1;
+let background={type:"gradient",color1:"#121b4d",color2:"#8b35d6",direction:"diagonal",angle:45,image:null,overlay:0,blur:0,pattern:"none"};
+let uploadedImage=null,history=[],historyIndex=-1;
+let dragging=false,dragOffset={x:0,y:0},toastTimer=null;
+let showGrid=false,snapEnabled=false,zoom=100;
+let currentCanvas={width:1280,height:720};
 
-let objects = [];
-let selectedId = null;
-let background = {
-  type:"gradient",
-  color1:"#121b4d",
-  color2:"#8b35d6",
-  direction:"diagonal",
-  image:null
-};
-let uploadedImage = null;
-let history = [];
-let historyIndex = -1;
-let dragging = false;
-let dragOffset = {x:0,y:0};
-let nextId = 1;
-let currentCanvas = {width:1280,height:720};
-let toastTimer;
+$("year").textContent=new Date().getFullYear();
 
-$("year").textContent = new Date().getFullYear();
-
-function notify(message){
-  const toast = $("toast");
-  toast.textContent = message;
-  toast.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove("show"),2400);
+function notify(msg){
+ const t=$("toast");t.textContent=msg;t.classList.add("show");
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2300);
 }
-
-function makeId(){ return nextId++; }
-
-function selected(){
-  return objects.find(o => o.id === selectedId) || null;
+function id(){return nextId++}
+function selected(){return objects.find(o=>o.id===selectedId)||null}
+function cloneObj(o){
+ const c={...o};
+ return c;
 }
-
-function cloneState(){
-  return JSON.stringify({
-    objects:objects.map(o => ({...o})),
-    background:{...background},
-    selectedId,
-    currentCanvas:{...currentCanvas}
-  });
+function stateSnapshot(){
+ return {
+  objects:objects.map(cloneObj),
+  background:{...background},
+  selectedId,currentCanvas:{...currentCanvas},nextId
+ };
 }
-
 function saveHistory(){
-  const state = cloneState();
-  if(historyIndex < history.length - 1) history = history.slice(0,historyIndex+1);
-  history.push(state);
-  if(history.length > 35) history.shift();
-  historyIndex = history.length - 1;
-  updateUndoButtons();
+ const s=JSON.stringify(stateSnapshot());
+ if(historyIndex<history.length-1)history=history.slice(0,historyIndex+1);
+ history.push(s);
+ if(history.length>45)history.shift();
+ historyIndex=history.length-1;
+ updateUndoButtons();
 }
-
-function restoreHistory(index){
-  if(index < 0 || index >= history.length) return;
-  historyIndex = index;
-  const state = JSON.parse(history[index]);
-  objects = state.objects;
-  background = state.background;
-  selectedId = state.selectedId;
-  currentCanvas = state.currentCanvas || {width:1280,height:720};
-  canvas.width = currentCanvas.width;
-  canvas.height = currentCanvas.height;
-  syncBackgroundControls();
-  draw();
-  updateLayers();
-  updateInspector();
-  updateUndoButtons();
+function restore(index){
+ if(index<0||index>=history.length)return;
+ const s=JSON.parse(history[index]);
+ historyIndex=index;objects=s.objects;background=s.background;
+ selectedId=s.selectedId;currentCanvas=s.currentCanvas;nextId=s.nextId||nextId;
+ canvas.width=currentCanvas.width;canvas.height=currentCanvas.height;
+ $("canvasPreset").value=currentCanvas.width===1280&&currentCanvas.height===720?"youtube":"custom";
+ syncBackgroundUI();draw();updateLayers();updateInspector();updateUndoButtons();
 }
-
 function updateUndoButtons(){
-  $("undoBtn").disabled = historyIndex <= 0;
-  $("redoBtn").disabled = historyIndex >= history.length-1;
-  $("undoBtn").style.opacity = historyIndex <= 0 ? ".4" : "1";
-  $("redoBtn").style.opacity = historyIndex >= history.length-1 ? ".4" : "1";
+ $("undoBtn").disabled=historyIndex<=0;$("redoBtn").disabled=historyIndex>=history.length-1;
+ $("undoBtn").style.opacity=historyIndex<=0?".4":"1";
+ $("redoBtn").style.opacity=historyIndex>=history.length-1?".4":"1";
 }
-
+function addObject(o){
+ o.id=id();o.scale=o.scale||100;o.rotation=o.rotation||0;o.opacity=o.opacity===undefined?100:o.opacity;
+ o.flipH=o.flipH||false;o.flipV=o.flipV||false;o.locked=false;
+ objects.push(o);selectedId=o.id;saveHistory();draw();updateLayers();updateInspector();
+}
+function addText(text="YOUR TEXT",size=85){
+ addObject({type:"text",text,x:canvas.width/2,y:canvas.height/2,font:"Outfit",fontSize:size,color:"#ffffff",outlineColor:"#111111",outlineWidth:5,align:"center",bold:true,italic:false,shadow:true,shadowColor:"#000000",shadowBlur:14,letterSpacing:0,lineSpacing:1.1,textBgEnabled:false,textBackground:"#000000",scale:100,rotation:0,opacity:100});
+}
+function addShape(shape="rect"){
+ addObject({type:"shape",shape,x:canvas.width/2,y:canvas.height/2,width:300,height:100,color:"#ffcc00",stroke:"#ffffff",strokeWidth:0,cornerRadius:0,opacity:100,scale:100,rotation:0});
+}
+function addEmoji(emoji="🔥"){
+ addObject({type:"emoji",emoji,x:canvas.width*.75,y:canvas.height*.45,size:110,scale:100,rotation:0,opacity:100});
+}
 function gradient(){
-  const w=canvas.width,h=canvas.height;
-  if(background.direction === "radial"){
-    const g=ctx.createRadialGradient(w*.5,h*.5,10,w*.5,h*.5,Math.max(w,h)*.7);
-    g.addColorStop(0,background.color1);
-    g.addColorStop(1,background.color2);
-    return g;
-  }
-  if(background.direction === "horizontal"){
-    const g=ctx.createLinearGradient(0,0,w,0);
-    g.addColorStop(0,background.color1);g.addColorStop(1,background.color2);
-    return g;
-  }
-  if(background.direction === "vertical"){
-    const g=ctx.createLinearGradient(0,0,0,h);
-    g.addColorStop(0,background.color1);g.addColorStop(1,background.color2);
-    return g;
-  }
-  const g=ctx.createLinearGradient(0,0,w,h);
-  g.addColorStop(0,background.color1);g.addColorStop(1,background.color2);
-  return g;
+ const w=canvas.width,h=canvas.height;
+ if(background.direction==="radial"){
+  const g=ctx.createRadialGradient(w*.5,h*.5,10,w*.5,h*.5,Math.max(w,h)*.7);
+  g.addColorStop(0,background.color1);g.addColorStop(1,background.color2);return g;
+ }
+ const rad=(background.angle||45)*Math.PI/180;
+ const cx=w/2,cy=h/2,dx=Math.cos(rad)*w/2,dy=Math.sin(rad)*h/2;
+ const g=ctx.createLinearGradient(cx-dx,cy-dy,cx+dx,cy+dy);
+ g.addColorStop(0,background.color1);g.addColorStop(1,background.color2);return g;
 }
-
+function drawImageCover(img,x,y,w,h){
+ const scale=Math.max(w/img.width,h/img.height);
+ const sw=w/scale,sh=h/scale;
+ ctx.drawImage(img,(img.width-sw)/2,(img.height-sh)/2,sw,sh,x,y,w,h);
+}
 function drawBackground(){
-  ctx.save();
+ ctx.save();
+ if(background.image){
+  ctx.filter=background.blur?"blur("+background.blur+"px)":"none";
+  drawImageCover(background.image,0,0,canvas.width,canvas.height);
+  ctx.filter="none";
+ }else{
   ctx.fillStyle=background.type==="solid"?background.color1:gradient();
   ctx.fillRect(0,0,canvas.width,canvas.height);
-
-  if(background.image){
-    drawImageCover(background.image,0,0,canvas.width,canvas.height);
-  }
-
-  // subtle color glow
-  const glow=ctx.createRadialGradient(canvas.width*.78,canvas.height*.18,5,canvas.width*.78,canvas.height*.18,canvas.width*.65);
-  glow.addColorStop(0,"rgba(255,255,255,.10)");
-  glow.addColorStop(1,"rgba(255,255,255,0)");
-  ctx.fillStyle=glow;
+ }
+ if(background.overlay>0){
+  ctx.fillStyle="rgba(0,0,0,"+(background.overlay/100)+")";
   ctx.fillRect(0,0,canvas.width,canvas.height);
+ }
+ if(background.pattern!=="none"){
+  ctx.save();ctx.globalAlpha=.13;ctx.strokeStyle="#ffffff";ctx.fillStyle="#ffffff";ctx.lineWidth=2;
+  if(background.pattern==="dots"){
+   for(let x=10;x<canvas.width;x+=35)for(let y=10;y<canvas.height;y+=35){ctx.beginPath();ctx.arc(x,y,2,0,Math.PI*2);ctx.fill()}
+  }else if(background.pattern==="grid"){
+   for(let x=0;x<canvas.width;x+=55){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,canvas.height);ctx.stroke()}
+   for(let y=0;y<canvas.height;y+=55){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(canvas.width,y);ctx.stroke()}
+  }else{
+   for(let x=-canvas.height;x<canvas.width;x+=55){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+canvas.height,canvas.height);ctx.stroke()}
+  }
   ctx.restore();
+ }
+ ctx.restore();
 }
-
-function drawImageCover(img,x,y,w,h){
-  const scale=Math.max(w/img.width,h/img.height);
-  const sw=w/scale,sh=h/scale;
-  const sx=(img.width-sw)/2,sy=(img.height-sh)/2;
-  ctx.drawImage(img,sx,sy,sw,sh,x,y,w,h);
+function textMetrics(o){
+ const scale=(o.scale||100)/100,size=o.fontSize*scale;
+ ctx.save();ctx.font=`${o.italic?"italic ":""}${o.bold?"900 ":"600 "}${size}px "${o.font}"`;
+ const lines=String(o.text||"").split("\n");
+ let max=0;
+ lines.forEach(line=>{max=Math.max(max,ctx.measureText(line||" ").width+Math.max(0,line.length-1)*(o.letterSpacing||0)*scale)});
+ ctx.restore();
+ return {w:Math.max(30,max+24),h:Math.max(size,lines.length*size*(o.lineSpacing||1.1))+22};
 }
-
-function objectDimensions(o){
-  const scale=(o.scale||100)/100;
-  if(o.type==="text"){
-    ctx.save();
-    ctx.font=`${o.italic?"italic ":""}${o.bold?"900 ":"600 "}${o.fontSize*scale}px "${o.font}"`;
-    const lines=String(o.text||"").split("\n");
-    const width=Math.max(...lines.map(line=>ctx.measureText(line||" ").width),30)+20;
-    const height=lines.length*o.fontSize*1.12*scale+20;
-    ctx.restore();
-    return {w:width,h:height};
-  }
-  if(o.type==="emoji"){
-    const s=o.size*scale;
-    return {w:s,h:s};
-  }
-  if(o.type==="shape"){
-    return {w:o.width*scale,h:o.height*scale};
-  }
-  if(o.type==="image"){
-    const s=o.scale/100;
-    return {w:o.width*s,h:o.height*s};
-  }
-  return {w:100,h:100};
+function dimensions(o){
+ const s=(o.scale||100)/100;
+ if(o.type==="text")return textMetrics(o);
+ if(o.type==="emoji")return {w:o.size*s,h:o.size*s};
+ if(o.type==="shape")return {w:o.width*s,h:o.height*s};
+ if(o.type==="image")return {w:o.width*s,h:o.height*s};
+ return {w:100,h:100};
 }
-
+function roundedRect(x,y,w,h,r){
+ r=Math.min(r,w/2,h/2);
+ ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+ ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+ ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+ ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();
+}
+function drawText(o,scale){
+ const lines=String(o.text||"").split("\n"),size=o.fontSize*scale,lineHeight=size*(o.lineSpacing||1.1);
+ ctx.font=`${o.italic?"italic ":""}${o.bold?"900 ":"600 "}${size}px "${o.font}"`;
+ ctx.textAlign=o.align||"center";ctx.textBaseline="middle";
+ const start=-(lines.length-1)*lineHeight/2;
+ lines.forEach((line,i)=>{
+  const y=start+i*lineHeight;
+  if(o.textBgEnabled){
+   const m=ctx.measureText(line).width;
+   ctx.fillStyle=o.textBackground;ctx.globalAlpha*=.85;
+   ctx.fillRect(-m/2-12,y-size*.55,m+24,size*1.1);
+   ctx.globalAlpha=o.opacity/100;
+  }
+  if(o.shadow){
+   ctx.shadowColor=o.shadowColor||"#000000";ctx.shadowBlur=(o.shadowBlur||14)*scale;
+   ctx.shadowOffsetX=4*scale;ctx.shadowOffsetY=5*scale;
+  }
+  if(o.outlineWidth>0){
+   ctx.lineJoin="round";ctx.lineWidth=o.outlineWidth*scale;
+   ctx.strokeStyle=o.outlineColor;
+   ctx.strokeText(line,0,y);
+  }
+  ctx.shadowColor="transparent";ctx.shadowBlur=0;
+  ctx.fillStyle=o.color;
+  if(!o.letterSpacing){ctx.fillText(line,0,y)}
+  else{
+   const chars=[...line],widths=chars.map(c=>ctx.measureText(c).width);
+   const total=widths.reduce((a,b)=>a+b,0)+(chars.length-1)*o.letterSpacing*scale;
+   let x=o.align==="left"?-total/2:o.align==="right"?total/2:-total/2;
+   if(o.align==="right")x=-total;
+   chars.forEach((c,j)=>{ctx.fillText(c,x+widths[j]/2,y);x+=widths[j]+o.letterSpacing*scale});
+  }
+ });
+}
 function drawObject(o){
-  const scale=(o.scale||100)/100;
-  const d=objectDimensions(o);
-  ctx.save();
-  ctx.translate(o.x,o.y);
-  ctx.rotate((o.rotation||0)*Math.PI/180);
-  ctx.globalAlpha=o.opacity===undefined?1:o.opacity/100;
-
-  if(o.type==="text"){
-    const fontSize=o.fontSize*scale;
-    const lines=String(o.text||"").split("\n");
-    ctx.font=`${o.italic?"italic ":""}${o.bold?"900 ":"600 "}${fontSize}px "${o.font}"`;
-    ctx.textAlign=o.align||"center";
-    ctx.textBaseline="middle";
-    const lineHeight=fontSize*1.12;
-    const startY=-((lines.length-1)*lineHeight)/2;
-
-    lines.forEach((line,i)=>{
-      const y=startY+i*lineHeight;
-      if(o.shadow){
-        ctx.shadowColor="rgba(0,0,0,.75)";
-        ctx.shadowBlur=14*scale;
-        ctx.shadowOffsetX=5*scale;
-        ctx.shadowOffsetY=7*scale;
-      }
-      if(o.outlineWidth>0){
-        ctx.lineJoin="round";
-        ctx.lineWidth=o.outlineWidth*scale;
-        ctx.strokeStyle=o.outlineColor;
-        ctx.strokeText(line,0,y);
-      }
-      ctx.shadowColor="transparent";
-      ctx.fillStyle=o.color;
-      ctx.fillText(line,0,y);
-    });
+ const scale=(o.scale||100)/100,d=dimensions(o);
+ ctx.save();ctx.translate(o.x,o.y);ctx.rotate((o.rotation||0)*Math.PI/180);
+ ctx.scale(o.flipH?-1:1,o.flipV?-1:1);ctx.globalAlpha=(o.opacity===undefined?100:o.opacity)/100;
+ if(o.type==="text")drawText(o,scale);
+ if(o.type==="shape"){
+  const w=o.width*scale,h=o.height*scale;
+  ctx.fillStyle=o.color;
+  if(o.shape==="circle"){ctx.beginPath();ctx.ellipse(0,0,w/2,h/2,0,0,Math.PI*2);ctx.fill()}
+  else if(o.shape==="triangle"){ctx.beginPath();ctx.moveTo(0,-h/2);ctx.lineTo(w/2,h/2);ctx.lineTo(-w/2,h/2);ctx.closePath();ctx.fill()}
+  else if(o.shape==="line"){ctx.beginPath();ctx.moveTo(-w/2,0);ctx.lineTo(w/2,0);ctx.strokeStyle=o.color;ctx.lineWidth=Math.max(2,h);ctx.stroke()}
+  else{roundedRect(-w/2,-h/2,w,h,(o.cornerRadius||0)*scale);ctx.fill()}
+  if(o.strokeWidth>0&&o.shape!=="line"){
+   ctx.strokeStyle=o.stroke;ctx.lineWidth=o.strokeWidth*scale;ctx.stroke()
   }
-
-  if(o.type==="shape"){
-    const w=o.width*scale,h=o.height*scale;
-    ctx.fillStyle=o.color;
-    if(o.shape==="circle"){
-      ctx.beginPath();ctx.ellipse(0,0,w/2,h/2,0,0,Math.PI*2);ctx.fill();
-    }else if(o.shape==="triangle"){
-      ctx.beginPath();ctx.moveTo(0,-h/2);ctx.lineTo(w/2,h/2);ctx.lineTo(-w/2,h/2);ctx.closePath();ctx.fill();
-    }else{
-      ctx.fillRect(-w/2,-h/2,w,h);
-    }
-  }
-
-  if(o.type==="emoji"){
-    ctx.font=`${o.size*scale}px "Apple Color Emoji","Segoe UI Emoji",sans-serif`;
-    ctx.textAlign="center";ctx.textBaseline="middle";
-    ctx.fillText(o.emoji,0,0);
-  }
-
-  if(o.type==="image" && o.image){
-    const w=o.width*scale,h=o.height*scale;
-    ctx.drawImage(o.image,-w/2,-h/2,w,h);
-  }
-
+ }
+ if(o.type==="emoji"){
+  ctx.font=`${o.size*scale}px "Apple Color Emoji","Segoe UI Emoji",sans-serif`;
+  ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(o.emoji,0,0);
+ }
+ if(o.type==="image"&&o.image){
+  ctx.filter=o.filter&&o.filter!=="none"?o.filter:"none";
+  ctx.drawImage(o.image,-o.width*scale/2,-o.height*scale/2,o.width*scale,o.height*scale);
+  ctx.filter="none";
+ }
+ ctx.restore();
+ if(o.id===selectedId&&o.id!==null){
+  ctx.save();ctx.translate(o.x,o.y);ctx.rotate((o.rotation||0)*Math.PI/180);
+  ctx.strokeStyle="#ffffff";ctx.lineWidth=2;ctx.setLineDash([9,6]);
+  ctx.strokeRect(-d.w/2,-d.h/2,d.w,d.h);ctx.setLineDash([]);
+  ctx.fillStyle="#8f70ff";ctx.fillRect(d.w/2-6,d.h/2-6,12,12);
   ctx.restore();
-
-  if(o.id===selectedId){
-    ctx.save();
-    ctx.translate(o.x,o.y);
-    ctx.rotate((o.rotation||0)*Math.PI/180);
-    ctx.strokeStyle="#ffffff";
-    ctx.lineWidth=2;
-    ctx.setLineDash([9,6]);
-    ctx.strokeRect(-d.w/2,-d.h/2,d.w,d.h);
-    ctx.setLineDash([]);
-    ctx.fillStyle="#8f70ff";
-    ctx.fillRect(d.w/2-6,d.h/2-6,12,12);
-    ctx.restore();
-  }
+ }
 }
-
 function draw(){
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  drawBackground();
-  objects.forEach(drawObject);
+ ctx.clearRect(0,0,canvas.width,canvas.height);drawBackground();
+ objects.forEach(drawObject);
+ if(showGrid){
+  ctx.save();ctx.strokeStyle="rgba(255,255,255,.22)";ctx.lineWidth=1;
+  for(let x=0;x<canvas.width;x+=80){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,canvas.height);ctx.stroke()}
+  for(let y=0;y<canvas.height;y+=80){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(canvas.width,y);ctx.stroke()}
+  ctx.restore();
+ }
 }
-
-function addObject(obj){
-  obj.id=makeId();
-  obj.scale=obj.scale||100;
-  obj.rotation=obj.rotation||0;
-  objects.push(obj);
-  selectedId=obj.id;
-  saveHistory();
-  draw();
-  updateLayers();
-  updateInspector();
+function syncBackgroundUI(){
+ $("bgColor1").value=background.color1||"#121b4d";
+ $("bgColor2").value=background.color2||"#8b35d6";
+ $("gradientDirection").value=background.direction||"diagonal";
+ $("bgAngle").value=background.angle||45;$("bgAngleValue").textContent=($("bgAngle").value)+"°";
+ $("bgOverlay").value=background.overlay||0;$("bgOverlayValue").textContent=($("bgOverlay").value)+"%";
+ $("bgBlur").value=background.blur||0;$("bgBlurValue").textContent=$("bgBlur").value;
+ $("bgPattern").value=background.pattern||"none";
 }
-
-function addText(text="YOUR TEXT",size=90){
-  addObject({
-    type:"text",text,x:canvas.width/2,y:canvas.height/2,
-    font:"Outfit",fontSize:size,color:"#ffffff",
-    outlineColor:"#111111",outlineWidth:5,
-    align:"center",bold:true,italic:false,shadow:true,
-    scale:100,rotation:0
-  });
-}
-
-function addShape(shape="rect"){
-  addObject({
-    type:"shape",shape,x:canvas.width/2,y:canvas.height/2,
-    width:300,height:100,color:"#ffcc00",opacity:100,
-    scale:100,rotation:0
-  });
-}
-
-function addEmoji(emoji="🔥"){
-  addObject({
-    type:"emoji",emoji,x:canvas.width*.75,y:canvas.height*.45,
-    size:110,scale:100,rotation:0
-  });
-}
-
 function updateLayers(){
-  const list=$("layersList");
-  list.innerHTML="";
-  if(!objects.length){
-    list.innerHTML='<div class="empty-state">No elements added yet.</div>';
-    return;
-  }
-  [...objects].reverse().forEach(o=>{
-    const row=document.createElement("div");
-    row.className="layer-item"+(o.id===selectedId?" selected":"");
-    const name=o.type==="text"?("T · "+o.text):o.type==="image"?"▧ Image":o.type==="emoji"?("★ "+o.emoji):"▰ "+o.shape;
-    const label=document.createElement("span");
-    label.className="layer-name";
-    label.textContent=name;
-    const del=document.createElement("button");
-    del.className="layer-delete";
-    del.textContent="×";
-    del.title="Delete layer";
-    del.addEventListener("click",e=>{
-      e.stopPropagation();
-      objects=objects.filter(x=>x.id!==o.id);
-      if(selectedId===o.id) selectedId=null;
-      saveHistory();draw();updateLayers();updateInspector();
-    });
-    row.append(label,del);
-    row.addEventListener("click",()=>{
-      selectedId=o.id;draw();updateLayers();updateInspector();
-    });
-    list.appendChild(row);
-  });
+ const list=$("layersList");list.innerHTML="";$("layerCount").textContent=objects.length;
+ if(!objects.length){list.innerHTML='<div style="color:#999;font-size:10px">No elements added yet.</div>';return}
+ [...objects].reverse().forEach(o=>{
+  const row=document.createElement("div");
+  row.className="layer-item"+(o.id===selectedId?" selected":"")+(o.locked?" locked":"");
+  const name=document.createElement("span");name.className="layer-name";
+  name.textContent=o.type==="text"?"T · "+o.text:o.type==="image"?"▧ Image":o.type==="emoji"?"★ "+o.emoji:"▰ "+o.shape;
+  const actions=document.createElement("span");actions.className="layer-actions";
+  const lock=document.createElement("button");lock.textContent=o.locked?"🔒":"🔓";lock.title="Toggle lock";
+  lock.onclick=e=>{e.stopPropagation();o.locked=!o.locked;saveHistory();updateLayers();updateInspector()};
+  const del=document.createElement("button");del.textContent="×";del.title="Delete layer";
+  del.onclick=e=>{e.stopPropagation();deleteObject(o.id)};
+  actions.append(lock,del);row.append(name,actions);
+  row.onclick=()=>{selectedId=o.id;draw();updateLayers();updateInspector()};
+  list.appendChild(row);
+ });
 }
-
-function showControl(id,show){
-  $(id).classList.toggle("hidden",!show);
-}
-
+function show(id,yes){$(id).classList.toggle("hidden",!yes)}
 function updateInspector(){
-  const o=selected();
-  $("noSelection").classList.toggle("hidden",!!o);
-  ["textControls","shapeControls","imageControls","emojiControls","commonControls"].forEach(id=>showControl(id,false));
-
-  if(!o){
-    $("selectionLabel").textContent="Select an element on the canvas";
-    return;
-  }
-  $("selectionLabel").textContent="Selected: "+o.type;
-  showControl("commonControls",true);
-
-  $("elementRotation").value=o.rotation||0;
-  $("elementRotationValue").textContent=(o.rotation||0)+"°";
-  $("elementScale").value=o.scale||100;
-  $("elementScaleValue").textContent=(o.scale||100)+"%";
-
-  if(o.type==="text"){
-    showControl("textControls",true);
-    $("textValue").value=o.text;
-    $("fontFamily").value=o.font;
-    $("fontSize").value=o.fontSize;
-    $("fontSizeValue").textContent=o.fontSize+" px";
-    $("textColor").value=o.color;
-    $("outlineColor").value=o.outlineColor;
-    $("outlineWidth").value=o.outlineWidth;
-    $("outlineValue").textContent=o.outlineWidth;
-    $("textAlign").value=o.align;
-    $("textRotation").value=o.rotation||0;
-    $("rotationValue").textContent=(o.rotation||0)+"°";
-    $("boldText").checked=!!o.bold;
-    $("italicText").checked=!!o.italic;
-    $("shadowText").checked=!!o.shadow;
-  }
-  if(o.type==="shape"){
-    showControl("shapeControls",true);
-    $("shapeColor").value=o.color;
-    $("shapeOpacity").value=o.opacity||100;
-    $("shapeOpacityValue").textContent=(o.opacity||100)+"%";
-  }
-  if(o.type==="image"){
-    showControl("imageControls",true);
-    $("imageOpacity").value=o.opacity||100;
-    $("imageOpacityValue").textContent=(o.opacity||100)+"%";
-    $("imageRotation").value=o.rotation||0;
-    $("imageRotationValue").textContent=(o.rotation||0)+"°";
-  }
-  if(o.type==="emoji"){
-    showControl("emojiControls",true);
-    $("emojiSize").value=o.size;
-    $("emojiSizeValue").textContent=o.size+" px";
-  }
+ const o=selected();
+ $("noSelection").classList.toggle("hidden",!!o);
+ ["textControls","shapeControls","imageControls","emojiControls","commonControls"].forEach(k=>show(k,false));
+ if(!o){$("selectionLabel").textContent="Select an element on the canvas";return}
+ $("selectionLabel").textContent="Selected: "+o.type.toUpperCase()+(o.locked?" · LOCKED":"");
+ show("commonControls",true);
+ $("elementRotation").value=o.rotation||0;$("elementRotationValue").textContent=(o.rotation||0)+"°";
+ $("elementScale").value=o.scale||100;$("elementScaleValue").textContent=(o.scale||100)+"%";
+ $("positionX").value=Math.round(o.x);$("positionY").value=Math.round(o.y);
+ $("lockBtn").textContent=o.locked?"Unlock Layer":"Lock Layer";
+ if(o.type==="text"){
+  show("textControls",true);
+  $("textValue").value=o.text;$("fontFamily").value=o.font;
+  $("fontSize").value=o.fontSize;$("fontSizeValue").textContent=o.fontSize+" px";
+  $("textColor").value=o.color;$("outlineColor").value=o.outlineColor;
+  $("outlineWidth").value=o.outlineWidth;$("outlineValue").textContent=o.outlineWidth;
+  $("textAlign").value=o.align;$("textRotation").value=o.rotation||0;
+  $("rotationValue").textContent=(o.rotation||0)+"°";
+  $("letterSpacing").value=o.letterSpacing||0;$("letterSpacingValue").textContent=o.letterSpacing||0;
+  $("lineSpacing").value=Math.round((o.lineSpacing||1.1)*10);$("lineSpacingValue").textContent=(o.lineSpacing||1.1).toFixed(1);
+  $("textOpacity").value=o.opacity;$("textOpacityValue").textContent=o.opacity+"%";
+  $("boldText").checked=!!o.bold;$("italicText").checked=!!o.italic;$("shadowText").checked=!!o.shadow;
+  $("shadowColor").value=o.shadowColor||"#000000";
+  $("shadowBlur").value=o.shadowBlur||14;$("shadowBlurValue").textContent=o.shadowBlur||14;
+  $("textBackground").value=o.textBackground||"#000000";$("textBgEnabled").checked=!!o.textBgEnabled;
+ }
+ if(o.type==="shape"){
+  show("shapeControls",true);$("shapeColor").value=o.color;$("shapeStroke").value=o.stroke||"#ffffff";
+  $("shapeStrokeWidth").value=o.strokeWidth||0;$("shapeStrokeWidthValue").textContent=o.strokeWidth||0;
+  $("shapeOpacity").value=o.opacity;$("shapeOpacityValue").textContent=o.opacity+"%";
+  $("shapeWidth").value=o.width;$("shapeWidthValue").textContent=o.width;
+  $("shapeHeight").value=o.height;$("shapeHeightValue").textContent=o.height;
+  $("cornerRadius").value=o.cornerRadius||0;$("cornerRadiusValue").textContent=o.cornerRadius||0;
+ }
+ if(o.type==="image"){
+  show("imageControls",true);$("imageOpacity").value=o.opacity;$("imageOpacityValue").textContent=o.opacity+"%";
+  $("imageRotation").value=o.rotation||0;$("imageRotationValue").textContent=(o.rotation||0)+"°";
+  $("imageWidth").value=Math.min(1280,o.width);$("imageWidthValue").textContent=o.width;
+  $("imageHeight").value=Math.min(720,o.height);$("imageHeightValue").textContent=o.height;
+  $("imageFilter").value=o.filter||"none";
+ }
+ if(o.type==="emoji"){
+  show("emojiControls",true);$("emojiValue").value=o.emoji;
+  $("emojiSize").value=o.size;$("emojiSizeValue").textContent=o.size+" px";
+ }
 }
-
-function syncBackgroundControls(){
-  $("bgColor1").value=background.color1;
-  $("bgColor2").value=background.color2;
-  $("gradientDirection").value=background.direction;
+function updateSelected(fn){
+ const o=selected();if(!o||o.locked)return;
+ fn(o);draw();updateLayers();
 }
-
-function updateSelected(mutator){
-  const o=selected();
-  if(!o)return;
-  mutator(o);
-  draw();
-  updateLayers();
+function commit(fn){
+ const o=selected();if(!o||o.locked)return;
+ fn(o);saveHistory();draw();updateLayers();updateInspector();
 }
-
-function commitSelected(mutator){
-  const o=selected();
-  if(!o)return;
-  mutator(o);
-  saveHistory();
-  draw();
-  updateLayers();
-  updateInspector();
+function deleteObject(objectId){
+ objects=objects.filter(o=>o.id!==objectId);
+ if(selectedId===objectId)selectedId=null;
+ saveHistory();draw();updateLayers();updateInspector();
 }
-
-function addUploadedImage(img){
-  const maxW=canvas.width*.58,maxH=canvas.height*.72;
-  const scale=Math.min(maxW/img.width,maxH/img.height,1);
-  addObject({
-    type:"image",image:img,
-    width:img.width*scale,height:img.height*scale,
-    x:canvas.width/2,y:canvas.height/2,
-    opacity:100,scale:100,rotation:0
-  });
+function deleteSelected(){if(selected())deleteObject(selectedId)}
+function duplicateSelected(){
+ const o=selected();if(!o)return;
+ const copy={...o,id:id(),x:o.x+35,y:o.y+35,locked:false};
+ objects.push(copy);selectedId=copy.id;saveHistory();draw();updateLayers();updateInspector();
 }
-
 function setBackgroundImage(img){
-  background.image=img;
-  background.type="image";
-  saveHistory();
-  draw();
-  notify("Background image applied");
+ background.image=img;background.type="image";saveHistory();draw();notify("Background image applied");
 }
-
+function addImage(img){
+ const maxW=canvas.width*.58,maxH=canvas.height*.72;
+ const s=Math.min(maxW/img.width,maxH/img.height,1);
+ addObject({type:"image",image:img,width:img.width*s,height:img.height*s,x:canvas.width/2,y:canvas.height/2,opacity:100,filter:"none",scale:100,rotation:0});
+}
+function loadImageFile(file,callback){
+ if(!["image/png","image/jpeg","image/webp"].includes(file.type)){notify("Choose JPG, PNG or WEBP.");return}
+ if(file.size>15*1024*1024){notify("Image must be smaller than 15 MB.");return}
+ const reader=new FileReader();
+ reader.onload=()=>{
+  const img=new Image();
+  img.onload=()=>{uploadedImage=img;callback(img)};
+  img.onerror=()=>notify("Could not load this image.");
+  img.src=reader.result;
+ };
+ reader.onerror=()=>notify("Could not read this file.");
+ reader.readAsDataURL(file);
+}
 function applyTemplate(name){
-  objects=[];
-  selectedId=null;
-  background.image=null;
-  const presets={
-    gaming:{a:"#ff512f",b:"#8e0e00",t:"EPIC GAME!",sub:"YOU WON'T BELIEVE THIS",font:"Impact",color:"#fff000"},
-    tech:{a:"#091b4a",b:"#087ca7",t:"NEW TECH",sub:"THE FUTURE IS HERE",font:"Outfit",color:"#ffffff"},
-    vlog:{a:"#ff9a44",b:"#fc6076",t:"MY VLOG",sub:"A DAY TO REMEMBER",font:"Outfit",color:"#ffffff"},
-    tutorial:{a:"#00b09b",b:"#96c93d",t:"HOW TO DO IT",sub:"EASY STEP BY STEP",font:"Outfit",color:"#ffffff"},
-    news:{a:"#161616",b:"#b31217",t:"BREAKING NEWS",sub:"LATEST UPDATE",font:"Impact",color:"#ffffff"},
-    fitness:{a:"#141e30",b:"#ff512f",t:"LEVEL UP",sub:"YOUR NEXT CHALLENGE",font:"Impact",color:"#ffffff"},
-    travel:{a:"#134e5e",b:"#71b280",t:"TRAVEL DIARY",sub:"EXPLORE THE WORLD",font:"Outfit",color:"#ffffff"},
-    minimal:{a:"#232526",b:"#414345",t:"THE STORY",sub:"WATCH TILL THE END",font:"Georgia",color:"#ffffff"}
-  };
-  const p=presets[name];
-  if(!p)return;
-  background={type:"gradient",color1:p.a,color2:p.b,direction:"diagonal",image:null};
-  objects.push({
-    id:makeId(),type:"text",text:p.t,x:canvas.width/2,y:canvas.height*.46,
-    font:p.font,fontSize:105,color:p.color,outlineColor:"#000000",
-    outlineWidth:5,align:"center",bold:true,italic:false,shadow:true,
-    scale:100,rotation:0
-  });
-  objects.push({
-    id:makeId(),type:"text",text:p.sub,x:canvas.width/2,y:canvas.height*.67,
-    font:"Outfit",fontSize:34,color:"#ffffff",outlineColor:"#000000",
-    outlineWidth:2,align:"center",bold:true,italic:false,shadow:true,
-    scale:100,rotation:0
-  });
-  selectedId=objects[0].id;
-  syncBackgroundControls();
-  saveHistory();draw();updateLayers();updateInspector();
-  notify("Template applied. Customize the text!");
+ const presets={
+  gaming:["#ff512f","#8e0e00","EPIC GAME!","YOU WON'T BELIEVE THIS","Anton","#fff000"],
+  tech:["#091b4a","#087ca7","NEW TECH","THE FUTURE IS HERE","Outfit","#ffffff"],
+  vlog:["#ff9a44","#fc6076","MY VLOG","A DAY TO REMEMBER","Bebas Neue","#ffffff"],
+  tutorial:["#00b09b","#96c93d","HOW TO DO IT","EASY STEP BY STEP","Outfit","#ffffff"],
+  news:["#161616","#b31217","BREAKING NEWS","LATEST UPDATE","Anton","#ffffff"],
+  fitness:["#141e30","#ff512f","LEVEL UP","YOUR NEXT CHALLENGE","Anton","#ffffff"],
+  travel:["#134e5e","#71b280","TRAVEL DIARY","EXPLORE THE WORLD","Bebas Neue","#ffffff"],
+  minimal:["#232526","#414345","THE STORY","WATCH TILL THE END","Georgia","#ffffff"],
+  education:["#42275a","#734b6d","LEARN FAST","SIMPLE EXPLANATIONS","Outfit","#ffe45c"],
+  reaction:["#f12711","#f5af19","OMG! WHAT?","YOU NEED TO SEE THIS","Anton","#ffffff"],
+  podcast:["#141e30","#243b55","THE PODCAST","REAL TALK STARTS HERE","Bebas Neue","#ffffff"],
+  food:["#cb2d3e","#ef473a","TASTY FOOD","THE ULTIMATE RECIPE","Outfit","#ffffff"]
+ };
+ const p=presets[name];if(!p)return;
+ background={...background,type:"gradient",color1:p[0],color2:p[1],direction:"diagonal",angle:45,image:null,overlay:0,blur:0,pattern:"none"};
+ objects=[];
+ objects.push({id:id(),type:"text",text:p[2],x:canvas.width/2,y:canvas.height*.44,font:p[4],fontSize:115,color:p[5],outlineColor:"#000000",outlineWidth:6,align:"center",bold:true,italic:false,shadow:true,shadowColor:"#000000",shadowBlur:15,letterSpacing:1,lineSpacing:1.1,textBgEnabled:false,textBackground:"#000000",scale:100,rotation:0,opacity:100,locked:false});
+ objects.push({id:id(),type:"text",text:p[3],x:canvas.width/2,y:canvas.height*.68,font:"Outfit",fontSize:36,color:"#ffffff",outlineColor:"#000000",outlineWidth:3,align:"center",bold:true,italic:false,shadow:true,shadowColor:"#000000",shadowBlur:12,letterSpacing:1,lineSpacing:1.1,textBgEnabled:false,textBackground:"#000000",scale:100,rotation:0,opacity:100,locked:false});
+ selectedId=objects[0].id;syncBackgroundUI();saveHistory();draw();updateLayers();updateInspector();notify("Template applied!");
 }
 
-// Pointer coordinates account for responsive canvas scaling.
+// Canvas pointer and drag support
 function pointerPosition(e){
-  const rect=canvas.getBoundingClientRect();
-  return {
-    x:(e.clientX-rect.left)*(canvas.width/rect.width),
-    y:(e.clientY-rect.top)*(canvas.height/rect.height)
-  };
+ const r=canvas.getBoundingClientRect();
+ return {x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};
 }
-
 function hitTest(o,p){
-  const d=objectDimensions(o);
-  const angle=-(o.rotation||0)*Math.PI/180;
-  const dx=p.x-o.x,dy=p.y-o.y;
-  const x=dx*Math.cos(angle)-dy*Math.sin(angle);
-  const y=dx*Math.sin(angle)+dy*Math.cos(angle);
-  return Math.abs(x)<=d.w/2+8 && Math.abs(y)<=d.h/2+8;
+ const d=dimensions(o),a=-(o.rotation||0)*Math.PI/180;
+ const dx=p.x-o.x,dy=p.y-o.y;
+ const x=dx*Math.cos(a)-dy*Math.sin(a),y=dx*Math.sin(a)+dy*Math.cos(a);
+ return Math.abs(x)<=d.w/2+8&&Math.abs(y)<=d.h/2+8;
 }
-
 canvas.addEventListener("pointerdown",e=>{
-  const p=pointerPosition(e);
-  let found=null;
-  for(let i=objects.length-1;i>=0;i--){
-    if(hitTest(objects[i],p)){found=objects[i];break;}
-  }
-  selectedId=found?found.id:null;
-  if(found){
-    dragging=true;
-    dragOffset={x:p.x-found.x,y:p.y-found.y};
-    canvas.setPointerCapture(e.pointerId);
-  }
-  draw();updateLayers();updateInspector();
+ const p=pointerPosition(e);let found=null;
+ for(let i=objects.length-1;i>=0;i--)if(hitTest(objects[i],p)){found=objects[i];break}
+ selectedId=found?found.id:null;
+ if(found&&!found.locked){dragging=true;dragOffset={x:p.x-found.x,y:p.y-found.y};canvas.setPointerCapture(e.pointerId)}
+ draw();updateLayers();updateInspector();
 });
-
 canvas.addEventListener("pointermove",e=>{
-  if(!dragging)return;
-  const o=selected();
-  if(!o)return;
-  const p=pointerPosition(e);
-  o.x=Math.max(0,Math.min(canvas.width,p.x-dragOffset.x));
-  o.y=Math.max(0,Math.min(canvas.height,p.y-dragOffset.y));
-  draw();
+ if(!dragging)return;
+ const o=selected();if(!o)return;
+ const p=pointerPosition(e);
+ let x=p.x-dragOffset.x,y=p.y-dragOffset.y;
+ if(snapEnabled){x=Math.round(x/20)*20;y=Math.round(y/20)*20}
+ o.x=Math.max(0,Math.min(canvas.width,x));o.y=Math.max(0,Math.min(canvas.height,y));
+ draw();
 });
-
 canvas.addEventListener("pointerup",()=>{
-  if(dragging){dragging=false;saveHistory();updateLayers();updateInspector();}
+ if(dragging){dragging=false;saveHistory();updateLayers();updateInspector()}
 });
-canvas.addEventListener("pointercancel",()=>{dragging=false;});
+canvas.addEventListener("pointercancel",()=>{dragging=false});
 
+// Add buttons and template actions
 $("addTextBtn").onclick=()=>addText("YOUR TEXT",75);
 $("addHeadingBtn").onclick=()=>addText("YOUR BIG TITLE",115);
+$("addSubheadingBtn").onclick=()=>addText("ADD YOUR SUBTITLE",38);
 $("addShapeBtn").onclick=()=>addShape("rect");
+$("addCircleBtn").onclick=()=>addShape("circle");
+$("addTriangleBtn").onclick=()=>addShape("triangle");
+$("addLineBtn").onclick=()=>addShape("line");
 $("addEmojiBtn").onclick=()=>addEmoji();
+document.querySelectorAll("[data-emoji]").forEach(b=>b.onclick=()=>addEmoji(b.dataset.emoji));
+document.querySelectorAll("[data-template]").forEach(b=>b.onclick=()=>applyTemplate(b.dataset.template));
 
-document.querySelectorAll("[data-emoji]").forEach(btn=>{
-  btn.addEventListener("click",()=>addEmoji(btn.dataset.emoji));
-});
-document.querySelectorAll("[data-template]").forEach(btn=>{
-  btn.addEventListener("click",()=>applyTemplate(btn.dataset.template));
-});
-
-$("imageUpload").addEventListener("change",e=>{
-  const file=e.target.files[0];
-  if(!file)return;
-  if(!["image/png","image/jpeg","image/webp"].includes(file.type)){
-    notify("Please choose a JPG, PNG or WEBP image.");return;
-  }
-  if(file.size>15*1024*1024){
-    notify("Please choose an image smaller than 15 MB.");return;
-  }
-  const reader=new FileReader();
-  reader.onload=()=>{
-    const img=new Image();
-    img.onload=()=>{
-      uploadedImage=img;
-      addUploadedImage(img);
-      notify("Image added to canvas");
-    };
-    img.onerror=()=>notify("Could not load this image.");
-    img.src=reader.result;
-  };
-  reader.readAsDataURL(file);
-  e.target.value="";
-});
-
-$("setBackgroundBtn").onclick=()=>{
-  if(!uploadedImage){notify("Upload an image first.");return;}
-  setBackgroundImage(uploadedImage);
+$("imageUpload").onchange=e=>{
+ const files=[...e.target.files];
+ files.forEach(file=>loadImageFile(file,img=>{addImage(img);notify("Image added")}));
+ e.target.value="";
 };
+$("setBackgroundBtn").onclick=()=>uploadedImage?setBackgroundImage(uploadedImage):notify("Upload an image first.");
+$("removeBgImageBtn").onclick=()=>{
+ background.image=null;background.type="gradient";saveHistory();draw();notify("Background photo removed");
+};
+
+// Background
 $("applyGradientBtn").onclick=()=>{
-  background={
-    type:"gradient",
-    color1:$("bgColor1").value,
-    color2:$("bgColor2").value,
-    direction:$("gradientDirection").value,
-    image:null
-  };
-  saveHistory();draw();notify("Gradient applied");
+ background.type="gradient";background.color1=$("bgColor1").value;background.color2=$("bgColor2").value;
+ background.direction=$("gradientDirection").value;background.angle=+$("bgAngle").value;background.image=null;
+ saveHistory();draw();notify("Gradient applied");
 };
-$("clearBackgroundBtn").onclick=()=>{
-  background.image=null;background.type="gradient";
-  saveHistory();draw();notify("Background image removed");
+document.querySelectorAll("[data-bg]").forEach(b=>b.onclick=()=>{
+ background.type="solid";background.color1=b.dataset.bg;background.image=null;
+ $("bgColor1").value=b.dataset.bg;saveHistory();draw();notify("Background color applied");
+});
+$("bgAngle").oninput=e=>{$("bgAngleValue").textContent=e.target.value+"°";background.angle=+e.target.value;draw()};
+$("bgAngle").onchange=()=>saveHistory();
+$("bgOverlay").oninput=e=>{$("bgOverlayValue").textContent=e.target.value+"%";background.overlay=+e.target.value;draw()};
+$("bgOverlay").onchange=()=>saveHistory();
+$("bgBlur").oninput=e=>{$("bgBlurValue").textContent=e.target.value;background.blur=+e.target.value;draw()};
+$("bgBlur").onchange=()=>saveHistory();
+$("bgPattern").onchange=e=>{background.pattern=e.target.value;saveHistory();draw()};
+$("clearBgEffectsBtn").onclick=()=>{
+ background.overlay=0;background.blur=0;background.pattern="none";syncBackgroundUI();saveHistory();draw();
 };
 
-["bgColor1","bgColor2","gradientDirection"].forEach(id=>{
-  $(id).addEventListener("change",()=>{
-    background.color1=$("bgColor1").value;
-    background.color2=$("bgColor2").value;
-    background.direction=$("gradientDirection").value;
-    if(!background.image)background.type="gradient";
-    saveHistory();draw();
-  });
-});
-
-// Text editor fields
-$("textValue").addEventListener("input",e=>{
-  updateSelected(o=>{if(o.type==="text")o.text=e.target.value;});
-});
-$("fontFamily").addEventListener("change",e=>commitSelected(o=>{if(o.type==="text")o.font=e.target.value;}));
-$("fontSize").addEventListener("input",e=>{
-  $("fontSizeValue").textContent=e.target.value+" px";
-  updateSelected(o=>{if(o.type==="text")o.fontSize=+e.target.value;});
-});
-$("fontSize").addEventListener("change",()=>saveHistory());
-$("textColor").addEventListener("input",e=>updateSelected(o=>{if(o.type==="text")o.color=e.target.value;}));
-$("textColor").addEventListener("change",()=>saveHistory());
-$("outlineColor").addEventListener("input",e=>updateSelected(o=>{if(o.type==="text")o.outlineColor=e.target.value;}));
-$("outlineColor").addEventListener("change",()=>saveHistory());
-$("outlineWidth").addEventListener("input",e=>{
-  $("outlineValue").textContent=e.target.value;
-  updateSelected(o=>{if(o.type==="text")o.outlineWidth=+e.target.value;});
-});
-$("outlineWidth").addEventListener("change",()=>saveHistory());
-$("textAlign").addEventListener("change",e=>commitSelected(o=>{if(o.type==="text")o.align=e.target.value;}));
-$("textRotation").addEventListener("input",e=>{
-  $("rotationValue").textContent=e.target.value+"°";
-  updateSelected(o=>{if(o.type==="text")o.rotation=+e.target.value;});
-});
-$("textRotation").addEventListener("change",()=>{saveHistory();updateInspector();});
-$("boldText").addEventListener("change",e=>commitSelected(o=>{if(o.type==="text")o.bold=e.target.checked;}));
-$("italicText").addEventListener("change",e=>commitSelected(o=>{if(o.type==="text")o.italic=e.target.checked;}));
-$("shadowText").addEventListener("change",e=>commitSelected(o=>{if(o.type==="text")o.shadow=e.target.checked;}));
+// Text controls
+$("textValue").oninput=e=>updateSelected(o=>{if(o.type==="text")o.text=e.target.value});
+$("textValue").onchange=()=>saveHistory();
+$("fontFamily").onchange=e=>commit(o=>{if(o.type==="text")o.font=e.target.value});
+$("fontSize").oninput=e=>{$("fontSizeValue").textContent=e.target.value+" px";updateSelected(o=>{if(o.type==="text")o.fontSize=+e.target.value})};
+$("fontSize").onchange=()=>saveHistory();
+$("textColor").oninput=e=>updateSelected(o=>{if(o.type==="text")o.color=e.target.value});
+$("textColor").onchange=()=>saveHistory();
+$("outlineColor").oninput=e=>updateSelected(o=>{if(o.type==="text")o.outlineColor=e.target.value});
+$("outlineColor").onchange=()=>saveHistory();
+$("outlineWidth").oninput=e=>{$("outlineValue").textContent=e.target.value;updateSelected(o=>{if(o.type==="text")o.outlineWidth=+e.target.value})};
+$("outlineWidth").onchange=()=>saveHistory();
+$("textAlign").onchange=e=>commit(o=>{if(o.type==="text")o.align=e.target.value});
+$("textRotation").oninput=e=>{$("rotationValue").textContent=e.target.value+"°";updateSelected(o=>{if(o.type==="text")o.rotation=+e.target.value})};
+$("textRotation").onchange=()=>saveHistory();
+$("letterSpacing").oninput=e=>{$("letterSpacingValue").textContent=e.target.value;updateSelected(o=>{if(o.type==="text")o.letterSpacing=+e.target.value})};
+$("letterSpacing").onchange=()=>saveHistory();
+$("lineSpacing").oninput=e=>{const v=(+e.target.value/10).toFixed(1);$("lineSpacingValue").textContent=v;updateSelected(o=>{if(o.type==="text")o.lineSpacing=+v})};
+$("lineSpacing").onchange=()=>saveHistory();
+$("textOpacity").oninput=e=>{$("textOpacityValue").textContent=e.target.value+"%";updateSelected(o=>{if(o.type==="text")o.opacity=+e.target.value})};
+$("textOpacity").onchange=()=>saveHistory();
+$("boldText").onchange=e=>commit(o=>{if(o.type==="text")o.bold=e.target.checked});
+$("italicText").onchange=e=>commit(o=>{if(o.type==="text")o.italic=e.target.checked});
+$("shadowText").onchange=e=>commit(o=>{if(o.type==="text")o.shadow=e.target.checked});
+$("shadowColor").oninput=e=>updateSelected(o=>{if(o.type==="text")o.shadowColor=e.target.value});
+$("shadowColor").onchange=()=>saveHistory();
+$("shadowBlur").oninput=e=>{$("shadowBlurValue").textContent=e.target.value;updateSelected(o=>{if(o.type==="text")o.shadowBlur=+e.target.value})};
+$("shadowBlur").onchange=()=>saveHistory();
+$("textBackground").oninput=e=>updateSelected(o=>{if(o.type==="text")o.textBackground=e.target.value});
+$("textBackground").onchange=()=>saveHistory();
+$("textBgEnabled").onchange=e=>commit(o=>{if(o.type==="text")o.textBgEnabled=e.target.checked});
 
 // Shape controls
-$("shapeColor").addEventListener("input",e=>updateSelected(o=>{if(o.type==="shape")o.color=e.target.value;}));
-$("shapeColor").addEventListener("change",()=>saveHistory());
-$("shapeOpacity").addEventListener("input",e=>{
-  $("shapeOpacityValue").textContent=e.target.value+"%";
-  updateSelected(o=>{if(o.type==="shape")o.opacity=+e.target.value;});
-});
-$("shapeOpacity").addEventListener("change",()=>saveHistory());
+$("shapeColor").oninput=e=>updateSelected(o=>{if(o.type==="shape")o.color=e.target.value});
+$("shapeColor").onchange=()=>saveHistory();
+$("shapeStroke").oninput=e=>updateSelected(o=>{if(o.type==="shape")o.stroke=e.target.value});
+$("shapeStroke").onchange=()=>saveHistory();
+$("shapeStrokeWidth").oninput=e=>{$("shapeStrokeWidthValue").textContent=e.target.value;updateSelected(o=>{if(o.type==="shape")o.strokeWidth=+e.target.value})};
+$("shapeStrokeWidth").onchange=()=>saveHistory();
+$("shapeOpacity").oninput=e=>{$("shapeOpacityValue").textContent=e.target.value+"%";updateSelected(o=>{if(o.type==="shape")o.opacity=+e.target.value})};
+$("shapeOpacity").onchange=()=>saveHistory();
+$("shapeWidth").oninput=e=>{$("shapeWidthValue").textContent=e.target.value;updateSelected(o=>{if(o.type==="shape")o.width=+e.target.value})};
+$("shapeWidth").onchange=()=>saveHistory();
+$("shapeHeight").oninput=e=>{$("shapeHeightValue").textContent=e.target.value;updateSelected(o=>{if(o.type==="shape")o.height=+e.target.value})};
+$("shapeHeight").onchange=()=>saveHistory();
+$("cornerRadius").oninput=e=>{$("cornerRadiusValue").textContent=e.target.value;updateSelected(o=>{if(o.type==="shape")o.cornerRadius=+e.target.value})};
+$("cornerRadius").onchange=()=>saveHistory();
 
 // Image controls
-$("imageOpacity").addEventListener("input",e=>{
-  $("imageOpacityValue").textContent=e.target.value+"%";
-  updateSelected(o=>{if(o.type==="image")o.opacity=+e.target.value;});
-});
-$("imageOpacity").addEventListener("change",()=>saveHistory());
-$("imageRotation").addEventListener("input",e=>{
-  $("imageRotationValue").textContent=e.target.value+"°";
-  updateSelected(o=>{if(o.type==="image")o.rotation=+e.target.value;});
-});
-$("imageRotation").addEventListener("change",()=>saveHistory());
+$("imageOpacity").oninput=e=>{$("imageOpacityValue").textContent=e.target.value+"%";updateSelected(o=>{if(o.type==="image")o.opacity=+e.target.value})};
+$("imageOpacity").onchange=()=>saveHistory();
+$("imageRotation").oninput=e=>{$("imageRotationValue").textContent=e.target.value+"°";updateSelected(o=>{if(o.type==="image")o.rotation=+e.target.value})};
+$("imageRotation").onchange=()=>saveHistory();
+$("imageWidth").oninput=e=>{$("imageWidthValue").textContent=e.target.value;updateSelected(o=>{if(o.type==="image")o.width=+e.target.value})};
+$("imageWidth").onchange=()=>saveHistory();
+$("imageHeight").oninput=e=>{$("imageHeightValue").textContent=e.target.value;updateSelected(o=>{if(o.type==="image")o.height=+e.target.value})};
+$("imageHeight").onchange=()=>saveHistory();
+$("imageFilter").onchange=e=>commit(o=>{if(o.type==="image")o.filter=e.target.value});
 $("imageFitBtn").onclick=()=>{
-  const o=selected();
-  if(!o||o.type!=="image")return;
-  const s=Math.min(canvas.width*.7/o.width,canvas.height*.7/o.height);
-  o.scale=Math.round(s*100);
-  saveHistory();draw();updateInspector();
+ const o=selected();if(!o||o.type!=="image")return;
+ const s=Math.min(canvas.width*.7/o.width,canvas.height*.7/o.height);
+ o.scale=Math.round(s*100);saveHistory();draw();updateInspector();
+};
+$("imageCoverBtn").onclick=()=>{
+ const o=selected();if(!o||o.type!=="image")return;
+ o.width=canvas.width;o.height=canvas.height;o.x=canvas.width/2;o.y=canvas.height/2;
+ o.scale=100;saveHistory();draw();updateInspector();
 };
 
-// Emoji controls
-$("emojiSize").addEventListener("input",e=>{
-  $("emojiSizeValue").textContent=e.target.value+" px";
-  updateSelected(o=>{if(o.type==="emoji")o.size=+e.target.value;});
-});
-$("emojiSize").addEventListener("change",()=>saveHistory());
+// Emoji
+$("emojiValue").oninput=e=>updateSelected(o=>{if(o.type==="emoji")o.emoji=e.target.value});
+$("emojiValue").onchange=()=>saveHistory();
+$("emojiSize").oninput=e=>{$("emojiSizeValue").textContent=e.target.value+" px";updateSelected(o=>{if(o.type==="emoji")o.size=+e.target.value})};
+$("emojiSize").onchange=()=>saveHistory();
 
-// Shared controls
-$("elementRotation").addEventListener("input",e=>{
-  $("elementRotationValue").textContent=e.target.value+"°";
-  updateSelected(o=>o.rotation=+e.target.value);
-});
-$("elementRotation").addEventListener("change",()=>saveHistory());
-$("elementScale").addEventListener("input",e=>{
-  $("elementScaleValue").textContent=e.target.value+"%";
-  updateSelected(o=>o.scale=+e.target.value);
-});
-$("elementScale").addEventListener("change",()=>saveHistory());
-
+// Common selected element actions
+$("elementRotation").oninput=e=>{$("elementRotationValue").textContent=e.target.value+"°";updateSelected(o=>o.rotation=+e.target.value)};
+$("elementRotation").onchange=()=>saveHistory();
+$("elementScale").oninput=e=>{$("elementScaleValue").textContent=e.target.value+"%";updateSelected(o=>o.scale=+e.target.value)};
+$("elementScale").onchange=()=>saveHistory();
+$("positionX").onchange=e=>commit(o=>o.x=Math.max(0,Math.min(canvas.width,+e.target.value||0)));
+$("positionY").onchange=e=>commit(o=>o.y=Math.max(0,Math.min(canvas.height,+e.target.value||0)));
 $("deleteBtn").onclick=deleteSelected;
-function deleteSelected(){
-  if(!selected())return;
-  objects=objects.filter(o=>o.id!==selectedId);
-  selectedId=null;saveHistory();draw();updateLayers();updateInspector();
-}
-$("duplicateBtn").onclick=()=>{
-  const o=selected();
-  if(!o)return;
-  const copy={...o,id:makeId(),x:o.x+35,y:o.y+35};
-  objects.push(copy);selectedId=copy.id;
-  saveHistory();draw();updateLayers();updateInspector();
-};
+$("duplicateBtn").onclick=duplicateSelected;
+$("lockBtn").onclick=()=>{const o=selected();if(!o)return;o.locked=!o.locked;saveHistory();updateLayers();updateInspector()};
+$("centerXBtn").onclick=()=>commit(o=>o.x=canvas.width/2);
+$("centerYBtn").onclick=()=>commit(o=>o.y=canvas.height/2);
+$("flipHBtn").onclick=()=>commit(o=>o.flipH=!o.flipH);
+$("flipVBtn").onclick=()=>commit(o=>o.flipV=!o.flipV);
 $("bringForwardBtn").onclick=()=>{
-  const i=objects.findIndex(o=>o.id===selectedId);
-  if(i<0||i===objects.length-1)return;
-  [objects[i],objects[i+1]]=[objects[i+1],objects[i]];
-  saveHistory();draw();updateLayers();
+ const i=objects.findIndex(o=>o.id===selectedId);if(i<0||i===objects.length-1)return;
+ [objects[i],objects[i+1]]=[objects[i+1],objects[i]];saveHistory();draw();updateLayers();
 };
 $("sendBackwardBtn").onclick=()=>{
-  const i=objects.findIndex(o=>o.id===selectedId);
-  if(i<=0)return;
-  [objects[i],objects[i-1]]=[objects[i-1],objects[i]];
-  saveHistory();draw();updateLayers();
+ const i=objects.findIndex(o=>o.id===selectedId);if(i<=0)return;
+ [objects[i],objects[i-1]]=[objects[i-1],objects[i]];saveHistory();draw();updateLayers();
 };
 
-$("undoBtn").onclick=()=>restoreHistory(historyIndex-1);
-$("redoBtn").onclick=()=>restoreHistory(historyIndex+1);
-
+// Undo, redo and keyboard shortcuts
+$("undoBtn").onclick=()=>restore(historyIndex-1);
+$("redoBtn").onclick=()=>restore(historyIndex+1);
 document.addEventListener("keydown",e=>{
-  const tag=document.activeElement.tagName;
-  const editing=tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT";
-  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"&&!editing){
-    e.preventDefault();restoreHistory(historyIndex-1);
-  }else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="y"&&!editing){
-    e.preventDefault();restoreHistory(historyIndex+1);
-  }else if((e.key==="Delete"||e.key==="Backspace")&&!editing){
-    e.preventDefault();deleteSelected();
-  }else if(e.key==="Escape"){
-    selectedId=null;draw();updateLayers();updateInspector();
-  }
+ const tag=document.activeElement.tagName;
+ const editing=["INPUT","TEXTAREA","SELECT"].includes(tag);
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"&&!editing){e.preventDefault();restore(historyIndex-1)}
+ else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="y"&&!editing){e.preventDefault();restore(historyIndex+1)}
+ else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="d"&&!editing){e.preventDefault();duplicateSelected()}
+ else if((e.key==="Delete"||e.key==="Backspace")&&!editing){e.preventDefault();deleteSelected()}
+ else if(e.key==="Escape"){selectedId=null;draw();updateLayers();updateInspector()}
+ else if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.key)&&!editing){
+  const o=selected();if(!o||o.locked)return;e.preventDefault();
+  const step=e.shiftKey?10:1;
+  if(e.key==="ArrowUp")o.y-=step;if(e.key==="ArrowDown")o.y+=step;
+  if(e.key==="ArrowLeft")o.x-=step;if(e.key==="ArrowRight")o.x+=step;
+  draw();updateInspector();saveHistory();
+ }
 });
 
-$("canvasPreset").addEventListener("change",e=>{
-  const preset=e.target.value;
-  if(preset==="youtube")currentCanvas={width:1280,height:720};
-  if(preset==="square")currentCanvas={width:1080,height:1080};
-  if(preset==="story")currentCanvas={width:1080,height:1920};
-  canvas.width=currentCanvas.width;
-  canvas.height=currentCanvas.height;
-  objects.forEach(o=>{
-    o.x=Math.min(o.x,canvas.width);
-    o.y=Math.min(o.y,canvas.height);
-  });
-  saveHistory();draw();updateInspector();
-  notify("Canvas size changed");
-});
-
-$("fitCanvasBtn").onclick=()=>{
-  canvas.style.maxWidth="850px";
-  canvas.style.width="100%";
-  notify("Canvas fitted to workspace");
+// Canvas sizes
+$("canvasPreset").onchange=e=>{
+ const p=e.target.value;
+ const sizes={youtube:[1280,720],square:[1080,1080],story:[1080,1920],wide:[1920,1080]};
+ if(p==="custom"){notify("Use Custom Size to enter dimensions.");return}
+ currentCanvas={width:sizes[p][0],height:sizes[p][1]};
+ canvas.width=currentCanvas.width;canvas.height=currentCanvas.height;
+ objects.forEach(o=>{o.x=Math.min(o.x,canvas.width);o.y=Math.min(o.y,canvas.height)});
+ $("canvasDimensions").textContent=canvas.width+" × "+canvas.height+" px";
+ saveHistory();draw();updateInspector();notify("Canvas size updated");
 };
+$("customSizeBtn").onclick=()=>{
+ const w=Number(prompt("Enter canvas width (200–3000 px):","1280"));
+ if(!Number.isFinite(w)||w<200||w>3000)return;
+ const h=Number(prompt("Enter canvas height (200–3000 px):","720"));
+ if(!Number.isFinite(h)||h<200||h>3000)return;
+ currentCanvas={width:Math.round(w),height:Math.round(h)};
+ canvas.width=currentCanvas.width;canvas.height=currentCanvas.height;
+ $("canvasPreset").value="custom";$("canvasDimensions").textContent=w+" × "+h+" px";
+ saveHistory();draw();updateInspector();notify("Custom canvas created");
+};
+$("fitCanvasBtn").onclick=()=>{zoom=100;canvas.style.width="100%";$("zoomLabel").textContent="100%";notify("Canvas fitted")};
+function setZoom(v){zoom=Math.max(30,Math.min(160,v));canvas.style.width=zoom+"%";$("zoomLabel").textContent=zoom+"%"}
+$("zoomInBtn").onclick=()=>setZoom(zoom+10);
+$("zoomOutBtn").onclick=()=>setZoom(zoom-10);
+$("gridBtn").onclick=()=>{showGrid=!showGrid;$("gridBtn").classList.toggle("active",showGrid);draw()};
+$("snapBtn").onclick=()=>{snapEnabled=!snapEnabled;$("snapBtn").textContent="Snap: "+(snapEnabled?"ON":"OFF");$("snapBtn").classList.toggle("active",snapEnabled)};
 
+// Export
+function renderExport(){
+ const out=document.createElement("canvas");
+ const mult=+$("exportScale").value;
+ out.width=canvas.width*mult;out.height=canvas.height*mult;
+ const octx=out.getContext("2d");
+ octx.scale(mult,mult);
+ octx.drawImage(canvas,0,0);
+ return out;
+}
 function downloadCanvas(){
-  const format=$("exportFormat").value;
-  const quality=+$("jpgQuality").value/100;
-  const mime=format==="jpeg"?"image/jpeg":"image/png";
-  const filename="toolora-youtube-thumbnail."+(format==="jpeg"?"jpg":"png");
-  const output=document.createElement("canvas");
-  output.width=canvas.width;
-  output.height=canvas.height;
-  const out=output.getContext("2d");
-  out.fillStyle="#ffffff";
-  out.fillRect(0,0,output.width,output.height);
-  // Draw without editor selection handles.
-  const oldSelected=selectedId;
-  selectedId=null;
-  draw();
-  out.drawImage(canvas,0,0);
-  selectedId=oldSelected;
-  draw();
-  output.toBlob(blob=>{
-    if(!blob){notify("Export failed. Please try again.");return;}
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement("a");
-    a.href=url;a.download=filename;
-    document.body.appendChild(a);a.click();a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),1500);
-    notify("Your thumbnail is ready!");
-  },mime,quality);
+ const format=$("exportFormat").value;
+ const mime=format==="jpeg"?"image/jpeg":format==="webp"?"image/webp":"image/png";
+ const quality=+$("jpgQuality").value/100;
+ const output=renderExport();
+ output.toBlob(blob=>{
+  if(!blob){notify("Export failed. Please try again.");return}
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="toolora-youtube-thumbnail."+(format==="jpeg"?"jpg":format);
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);notify("Thumbnail exported successfully!");
+ },mime,quality);
 }
 $("downloadBtn").onclick=downloadCanvas;
 $("exportBtn").onclick=downloadCanvas;
-$("exportFormat").addEventListener("change",()=>{
-  $("qualityField").classList.toggle("hidden",$("exportFormat").value!=="jpeg");
-});
-$("jpgQuality").addEventListener("input",e=>{
-  $("qualityValue").textContent=e.target.value+"%";
-});
+$("exportFormat").onchange=()=>{
+ $("qualityField").classList.toggle("hidden",$("exportFormat").value==="png");
+};
+$("jpgQuality").oninput=e=>$("qualityValue").textContent=e.target.value+"%";
 
+// Preview modal
 $("previewBtn").onclick=()=>{
-  const old=selectedId;
-  selectedId=null;draw();
-  const win=window.open("","_blank");
-  if(!win){selectedId=old;draw();notify("Allow pop-ups to preview your thumbnail.");return;}
-  const url=canvas.toDataURL("image/png");
-  win.document.write(`
-    <!DOCTYPE html><html><head><title>Thumbnail Preview</title>
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <style>body{margin:0;background:#080817;display:grid;place-items:center;min-height:100vh}
-    img{width:min(96vw,1280px);height:auto;box-shadow:0 15px 60px #000}</style>
-    </head><body><img src="${url}" alt="Thumbnail preview"></body></html>
-  `);
-  win.document.close();
-  selectedId=old;draw();
+ const old=selectedId;selectedId=null;draw();
+ $("previewImage").src=canvas.toDataURL("image/png");
+ $("previewModal").classList.add("show");
+ selectedId=old;draw();
 };
+$("closePreview").onclick=()=>$("previewModal").classList.remove("show");
+$("previewModal").onclick=e=>{if(e.target===$("previewModal"))$("previewModal").classList.remove("show")};
 
-$("saveProjectBtn").onclick=()=>{
+// Project image serialization
+function imageToData(img){
+ const c=document.createElement("canvas");c.width=img.width;c.height=img.height;
+ c.getContext("2d").drawImage(img,0,0);return c.toDataURL("image/png");
+}
+function saveProjectFile(){
+ try{
+  const project={
+   version:2,canvas:currentCanvas,
+   background:{...background,image:background.image?imageToData(background.image):null},
+   objects:objects.map(o=>{
+    const c={...o};
+    if(c.type==="image"&&c.image){c.imageData=imageToData(c.image);delete c.image}
+    return c;
+   })
+  };
+  const blob=new Blob([JSON.stringify(project)],{type:"application/json"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="toolora-thumbnail-project.json";a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);notify("Project downloaded");
+ }catch(err){console.error(err);notify("Could not save project. Try smaller images.")}
+}
+$("saveProjectBtn").onclick=saveProjectFile;
+$("importProjectBtn").onclick=()=>$("projectUpload").click();
+$("projectUpload").onchange=e=>{
+ const file=e.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
   try{
-    const project={
-      version:1,
-      canvas:currentCanvas,
-      background:{
-        type:background.type,color1:background.color1,
-        color2:background.color2,direction:background.direction,
-        imageData:null
-      },
-      objects:objects.map(o=>{
-        const copy={...o};
-        if(copy.type==="image"&&copy.image){
-          const temp=document.createElement("canvas");
-          temp.width=copy.image.width;temp.height=copy.image.height;
-          temp.getContext("2d").drawImage(copy.image,0,0);
-          copy.imageData=temp.toDataURL("image/png");
-          delete copy.image;
-        }
-        return copy;
-      })
-    };
-    if(background.image){
-      const temp=document.createElement("canvas");
-      temp.width=background.image.width;temp.height=background.image.height;
-      temp.getContext("2d").drawImage(background.image,0,0);
-      project.background.imageData=temp.toDataURL("image/png");
+   const p=JSON.parse(reader.result);
+   if(!p.canvas||!Array.isArray(p.objects)||!p.background)throw new Error("Invalid project");
+   const loaded={...p.background};
+   const imageJobs=[];
+   if(typeof loaded.image==="string"){
+    imageJobs.push(new Promise((resolve,reject)=>{
+     const im=new Image();im.onload=()=>{loaded.image=im;resolve()};im.onerror=reject;im.src=loaded.image;
+    }));
+   }else loaded.image=null;
+   const newObjects=p.objects.map(o=>{
+    const c={...o};
+    if(c.type==="image"&&c.imageData){
+     imageJobs.push(new Promise((resolve,reject)=>{
+      const im=new Image();im.onload=()=>{c.image=im;delete c.imageData;resolve()};im.onerror=reject;im.src=c.imageData;
+     }));
     }
-    const blob=new Blob([JSON.stringify(project)],{type:"application/json"});
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement("a");
-    a.href=url;a.download="toolora-thumbnail-project.json";a.click();
-    URL.revokeObjectURL(url);
-    notify("Project file saved");
-  }catch(err){
-    console.error(err);
-    notify("Could not save project. Try using smaller images.");
-  }
+    return c;
+   });
+   Promise.all(imageJobs).then(()=>{
+    background=loaded;objects=newObjects;currentCanvas=p.canvas;
+    canvas.width=currentCanvas.width;canvas.height=currentCanvas.height;
+    selectedId=objects.length?objects[0].id:null;
+    nextId=Math.max(1,...objects.map(o=>o.id+1));
+    syncBackgroundUI();saveHistory();draw();updateLayers();updateInspector();
+    $("canvasDimensions").textContent=canvas.width+" × "+canvas.height+" px";
+    notify("Project imported successfully");
+   }).catch(()=>notify("Could not load one or more project images."));
+  }catch(err){notify("Invalid project file.")}
+ };
+ reader.readAsText(file);e.target.value="";
 };
 
+// Browser local save/load
+$("saveLocalBtn").onclick=()=>{
+ try{
+  const p={
+   canvas:currentCanvas,
+   background:{...background,image:background.image?imageToData(background.image):null},
+   objects:objects.map(o=>{
+    const c={...o};if(c.type==="image"&&c.image){c.imageData=imageToData(c.image);delete c.image}return c;
+   })
+  };
+  localStorage.setItem("toolora_thumbnail_project",JSON.stringify(p));
+  notify("Project saved in this browser");
+ }catch(e){notify("Browser storage is full. Download project instead.")}
+};
+$("loadLocalBtn").onclick=()=>{
+ const raw=localStorage.getItem("toolora_thumbnail_project");
+ if(!raw){notify("No browser-saved project found.");return}
+ try{
+  const p=JSON.parse(raw);
+  const loadJobs=[];
+  if(typeof p.background.image==="string"){
+   const src=p.background.image;
+   p.background.image=null;
+   loadJobs.push(new Promise(resolve=>{const im=new Image();im.onload=()=>{p.background.image=im;resolve()};im.onerror=resolve;im.src=src}));
+  }
+  p.objects.forEach(o=>{
+   if(o.type==="image"&&o.imageData){
+    const src=o.imageData;
+    loadJobs.push(new Promise(resolve=>{const im=new Image();im.onload=()=>{o.image=im;delete o.imageData;resolve()};im.onerror=resolve;im.src=src}));
+   }
+  });
+  Promise.all(loadJobs).then(()=>{
+   background=p.background;objects=p.objects;currentCanvas=p.canvas;
+   canvas.width=currentCanvas.width;canvas.height=currentCanvas.height;
+   selectedId=objects.length?objects[0].id:null;syncBackgroundUI();
+   saveHistory();draw();updateLayers();updateInspector();notify("Saved project loaded");
+  });
+ }catch(e){notify("Could not load saved project.")}
+};
+$("clearSelectionBtn").onclick=()=>{selectedId=null;draw();updateLayers();updateInspector()};
+$("deleteAllBtn").onclick=()=>{
+ if(!objects.length)return;
+ if(!confirm("Delete all design layers?"))return;
+ objects=[];selectedId=null;saveHistory();draw();updateLayers();updateInspector();notify("All layers cleared");
+};
+
+// Reset project
 $("resetBtn").onclick=()=>{
-  if(!confirm("Start a new blank thumbnail? Your current canvas will be cleared."))return;
-  objects=[];selectedId=null;
-  background={type:"gradient",color1:"#121b4d",color2:"#8b35d6",direction:"diagonal",image:null};
-  currentCanvas={width:1280,height:720};
-  canvas.width=1280;canvas.height=720;
-  $("canvasPreset").value="youtube";
-  syncBackgroundControls();
-  saveHistory();draw();updateLayers();updateInspector();
-  notify("New blank canvas ready");
+ if(!confirm("Start a new blank thumbnail?"))return;
+ objects=[];selectedId=null;
+ background={type:"gradient",color1:"#121b4d",color2:"#8b35d6",direction:"diagonal",angle:45,image:null,overlay:0,blur:0,pattern:"none"};
+ currentCanvas={width:1280,height:720};canvas.width=1280;canvas.height=720;
+ $("canvasPreset").value="youtube";$("canvasDimensions").textContent="1280 × 720 px · 16:9";
+ syncBackgroundUI();saveHistory();draw();updateLayers();updateInspector();notify("New blank canvas ready");
 };
 
-// Start with a polished example design.
-background={
-  type:"gradient",color1:"#111a49",color2:"#712eb7",
-  direction:"diagonal",image:null
-};
+// Initial sample composition
+background={type:"gradient",color1:"#111a49",color2:"#712eb7",direction:"diagonal",angle:45,image:null,overlay:0,blur:0,pattern:"none"};
 objects=[
-  {
-    id:makeId(),type:"text",text:"YOUR NEXT",x:canvas.width/2,y:canvas.height*.39,
-    font:"Outfit",fontSize:112,color:"#ffffff",outlineColor:"#16102c",
-    outlineWidth:5,align:"center",bold:true,italic:false,shadow:true,
-    scale:100,rotation:0
-  },
-  {
-    id:makeId(),type:"text",text:"BIG IDEA!",x:canvas.width/2,y:canvas.height*.59,
-    font:"Impact",fontSize:125,color:"#ffe45c",outlineColor:"#22132e",
-    outlineWidth:7,align:"center",bold:true,italic:false,shadow:true,
-    scale:100,rotation:0
-  },
-  {
-    id:makeId(),type:"emoji",emoji:"⚡",x:canvas.width*.18,y:canvas.height*.5,
-    size:105,scale:100,rotation:-12
-  },
-  {
-    id:makeId(),type:"emoji",emoji:"🔥",x:canvas.width*.82,y:canvas.height*.5,
-    size:105,scale:100,rotation:12
-  }
+ {id:id(),type:"text",text:"YOUR NEXT",x:640,y:280,font:"Outfit",fontSize:112,color:"#ffffff",outlineColor:"#16102c",outlineWidth:5,align:"center",bold:true,italic:false,shadow:true,shadowColor:"#000000",shadowBlur:14,letterSpacing:1,lineSpacing:1.1,textBgEnabled:false,textBackground:"#000000",scale:100,rotation:0,opacity:100,locked:false},
+ {id:id(),type:"text",text:"BIG IDEA!",x:640,y:430,font:"Anton",fontSize:125,color:"#ffe45c",outlineColor:"#22132e",outlineWidth:7,align:"center",bold:true,italic:false,shadow:true,shadowColor:"#000000",shadowBlur:15,letterSpacing:1,lineSpacing:1.1,textBgEnabled:false,textBackground:"#000000",scale:100,rotation:0,opacity:100,locked:false},
+ {id:id(),type:"emoji",emoji:"⚡",x:230,y:360,size:105,scale:100,rotation:-12,opacity:100,locked:false},
+ {id:id(),type:"emoji",emoji:"🔥",x:1050,y:360,size:105,scale:100,rotation:12,opacity:100,locked:false}
 ];
 selectedId=objects[0].id;
-syncBackgroundControls();
-saveHistory();
-draw();
-updateLayers();
-updateInspector();
+syncBackgroundUI();saveHistory();draw();updateLayers();updateInspector();
 
 })();
 </script>
-
 </body>
 </html>
