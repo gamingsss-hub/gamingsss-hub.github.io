@@ -4,97 +4,438 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Check website health, SEO metadata, HTTPS and mobile readiness with Toolora Website Health Checker.">
-<title>Website Health Checker | Toolora AI</title>
+<meta name="theme-color" content="#070711">
+<meta name="description" content="Free Website Health Checker by Toolora AI. Check website availability, HTTPS usage, page title, meta description and basic SEO metadata online.">
+<meta name="keywords" content="website health checker, website checker online, SEO checker, website availability checker, HTTPS checker, meta tag checker, website analysis tool">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://gamingsss-hub.github.io/website-health-checker.html">
+<title>Website Health Checker Online Free | SEO & HTTPS Checker - Toolora AI</title>
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Website Health Checker Online Free | Toolora AI">
+<meta property="og:description" content="Check website availability, HTTPS, page title and meta description with Toolora AI's free Website Health Checker.">
+<meta property="og:url" content="https://gamingsss-hub.github.io/website-health-checker.html">
+<meta property="og:site_name" content="Toolora AI">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Website Health Checker | Toolora AI">
+<meta name="twitter:description" content="Analyze basic website health and SEO metadata for free.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"WebApplication",
+ "name":"Toolora Website Health Checker",
+ "url":"https://gamingsss-hub.github.io/website-health-checker.html",
+ "applicationCategory":"DeveloperApplication",
+ "operatingSystem":"Any",
+ "description":"Free online tool to inspect basic website availability, HTTPS usage, page title and meta description using an external metadata service.",
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+ "publisher":{"@type":"Organization","name":"Toolora AI","url":"https://gamingsss-hub.github.io/"}
+}
+</script>
+
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"FAQPage",
+ "mainEntity":[
+  {"@type":"Question","name":"What does the Website Health Checker test?","acceptedAnswer":{"@type":"Answer","text":"It checks whether an external metadata service can retrieve public website information, reads the page title and meta description when available, and identifies whether the submitted URL uses HTTPS."}},
+  {"@type":"Question","name":"Is this a complete SEO audit?","acceptedAnswer":{"@type":"Answer","text":"No. This is a basic website metadata and retrieval check. It does not replace a complete technical SEO, performance, accessibility or security audit."}},
+  {"@type":"Question","name":"Does this tool check website loading speed?","acceptedAnswer":{"@type":"Answer","text":"No. The displayed duration measures the request to the external metadata service, not the website's actual page loading speed."}},
+  {"@type":"Question","name":"Is my website URL sent to another service?","acceptedAnswer":{"@type":"Answer","text":"Yes. The submitted public URL is sent to Microlink's metadata API to retrieve publicly accessible page information. Do not submit private or confidential URLs."}},
+  {"@type":"Question","name":"Can I check any website?","acceptedAnswer":{"@type":"Answer","text":"You can submit public HTTP or HTTPS URLs. Some websites may block automated requests, require authentication, or be unavailable to the external service."}}
+ ]
+}
+</script>
+
 <style>
-:root{--bg:#070711;--panel:#121326;--panel2:#191a30;--blue:#4f7cff;--purple:#9b5cff;--cyan:#00e5ff;--text:#f6f6ff;--muted:#999bb7;--border:rgba(255,255,255,.09);--green:#46dfaa;--red:#ff697d;--yellow:#ffc66d}
+:root{
+ --bg:#070711;
+ --panel:#121326;
+ --panel2:#191a30;
+ --blue:#4f7cff;
+ --purple:#9b5cff;
+ --cyan:#00e5ff;
+ --text:#f6f6ff;
+ --muted:#999bb7;
+ --border:rgba(255,255,255,.09);
+ --green:#46dfaa;
+ --red:#ff697d;
+ --yellow:#ffc66d;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#17224b 0,transparent 38%),radial-gradient(ellipse at 95% 20%,#28133d 0,transparent 32%),var(--bg);color:var(--text);font-family:Poppins,sans-serif}
-header{height:74px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);background:#070711b8;backdrop-filter:blur(16px);position:sticky;top:0;z-index:5}
-.logo{font:800 23px Outfit,sans-serif}.logo span{color:var(--cyan)}.logo i{color:var(--purple);margin-right:8px}
-.header-pill{font-size:11px;color:#b7c4ff;border:1px solid #4f7cff55;background:#4f7cff18;padding:8px 13px;border-radius:30px}
-main{max-width:1000px;margin:auto;padding:50px 20px 70px}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+ min-height:100vh;
+ background:
+ radial-gradient(ellipse at 15% 0%,#17224b 0,transparent 38%),
+ radial-gradient(ellipse at 95% 20%,#28133d 0,transparent 32%),
+ var(--bg);
+ color:var(--text);
+ font-family:Poppins,sans-serif;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.55}
+a{color:inherit;text-decoration:none}
+header{
+ min-height:74px;
+ padding:0 6%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ border-bottom:1px solid var(--border);
+ background:#070711e8;
+ backdrop-filter:blur(16px);
+ position:sticky;
+ top:0;
+ z-index:10;
+}
+.logo{font:800 23px Outfit,sans-serif;white-space:nowrap}
+.logo span{color:var(--cyan)}
+.logo i{color:var(--purple);margin-right:8px}
+.header-pill{
+ font-size:11px;
+ color:#b7c4ff;
+ border:1px solid #4f7cff55;
+ background:#4f7cff18;
+ padding:8px 13px;
+ border-radius:30px;
+}
+main{max-width:1000px;margin:auto;padding:44px 20px 70px}
 .hero{text-align:center;margin-bottom:32px}
-.eyebrow{display:inline-block;padding:8px 13px;border-radius:30px;background:#4f7cff19;border:1px solid #4f7cff55;color:#b9c9ff;font-size:11px}
-h1{font:800 clamp(34px,6vw,54px) Outfit;margin:18px 0 10px;letter-spacing:-1.5px}
-h1 span{background:linear-gradient(90deg,var(--cyan),#8b79ff,var(--purple));background-clip:text;color:transparent}
-.hero p{color:var(--muted);font-size:13px;line-height:1.8;max-width:610px;margin:auto}
-.search-card,.result-card,.info-card{background:linear-gradient(145deg,#17182d,#10111f);border:1px solid var(--border);border-radius:20px}
+.eyebrow{
+ display:inline-block;
+ padding:8px 13px;
+ border-radius:30px;
+ background:#4f7cff19;
+ border:1px solid #4f7cff55;
+ color:#b9c9ff;
+ font-size:11px;
+}
+h1{
+ font:800 clamp(34px,6vw,54px) Outfit,sans-serif;
+ margin:18px 0 10px;
+ letter-spacing:-1.5px;
+}
+h1 span{
+ background:linear-gradient(90deg,var(--cyan),#8b79ff,var(--purple));
+ background-clip:text;
+ -webkit-background-clip:text;
+ color:transparent;
+}
+.hero p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.8;
+ max-width:640px;
+ margin:auto;
+}
+.breadcrumbs{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:8px;
+ margin-bottom:22px;
+ color:var(--muted);
+ font-size:11px;
+}
+.breadcrumbs a{color:#a9baff}
+.breadcrumbs a:hover{color:var(--cyan)}
+.search-card,.result-card,.info-card,.score-card,.site-card{
+ background:linear-gradient(145deg,#17182d,#10111f);
+ border:1px solid var(--border);
+ border-radius:20px;
+}
 .search-card{padding:24px;margin-bottom:20px}
-.search-card label{font:600 15px Outfit;display:block;margin-bottom:12px}
+.search-card label{
+ font:600 15px Outfit,sans-serif;
+ display:block;
+ margin-bottom:12px;
+}
 .url-row{display:flex;gap:10px}
-.url-input{flex:1;min-width:0;background:#090a17;border:1px solid #343650;border-radius:11px;padding:15px;color:white;outline:none;font-size:13px}
-.url-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #4f7cff22}
-.check-btn{border:0;border-radius:11px;padding:0 22px;background:linear-gradient(110deg,var(--blue),var(--purple));color:white;font-weight:700;font-size:13px;white-space:nowrap}
-.check-btn:disabled{opacity:.6;cursor:wait}
+.url-input{
+ flex:1;
+ min-width:0;
+ background:#090a17;
+ border:1px solid #343650;
+ border-radius:11px;
+ padding:15px;
+ color:white;
+ outline:none;
+ font-size:13px;
+}
+.url-input:focus{
+ border-color:var(--blue);
+ box-shadow:0 0 0 3px #4f7cff22;
+}
+.check-btn{
+ border:0;
+ border-radius:11px;
+ padding:0 22px;
+ background:linear-gradient(110deg,var(--blue),var(--purple));
+ color:white;
+ font-weight:700;
+ font-size:13px;
+ white-space:nowrap;
+ transition:filter .2s,transform .2s;
+}
+.check-btn:hover:not(:disabled){filter:brightness(1.12);transform:translateY(-1px)}
 .hint{font-size:11px;color:var(--muted);margin-top:11px;line-height:1.7}
-.loading{display:none;text-align:center;padding:25px;color:#bdcaff;font-size:13px}
-.spinner{width:30px;height:30px;border:3px solid #343653;border-top-color:var(--cyan);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 12px}
+.loading{
+ display:none;
+ text-align:center;
+ padding:25px;
+ color:#bdcaff;
+ font-size:13px;
+}
+.spinner{
+ width:30px;height:30px;
+ border:3px solid #343653;
+ border-top-color:var(--cyan);
+ border-radius:50%;
+ animation:spin .8s linear infinite;
+ margin:0 auto 12px;
+}
 @keyframes spin{to{transform:rotate(360deg)}}
-.error{display:none;margin-top:15px;background:#421b2a;border:1px solid #9b4055;color:#ffb5c1;padding:13px;border-radius:10px;font-size:12px;line-height:1.7}
+.error{
+ display:none;
+ margin-top:15px;
+ background:#421b2a;
+ border:1px solid #9b4055;
+ color:#ffb5c1;
+ padding:13px;
+ border-radius:10px;
+ font-size:12px;
+ line-height:1.7;
+}
 .results{display:none}
-.summary{display:grid;grid-template-columns:180px 1fr;gap:16px;margin-bottom:17px}
-.score-card,.site-card{background:linear-gradient(145deg,#17182d,#10111f);border:1px solid var(--border);border-radius:18px;padding:21px}
-.score-card{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.score-circle{width:100px;height:100px;border-radius:50%;display:grid;place-items:center;border:6px solid #4f7cff;background:#4f7cff13;font:800 29px Outfit;color:var(--cyan)}
+.summary{
+ display:grid;
+ grid-template-columns:180px 1fr;
+ gap:16px;
+ margin-bottom:17px;
+}
+.score-card,.site-card{padding:21px}
+.score-card{
+ text-align:center;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+}
+.score-circle{
+ width:100px;height:100px;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ border:6px solid #4f7cff;
+ background:#4f7cff13;
+ font:800 29px Outfit,sans-serif;
+ color:var(--cyan);
+}
 .score-label{font-size:11px;color:var(--muted);margin-top:10px}
+.score-note{font-size:10px;color:var(--muted);margin-top:5px}
 .site-card{min-width:0}
-.site-card h2{font:700 20px Outfit;overflow-wrap:anywhere;margin-bottom:8px}
-.site-card p{font-size:12px;color:var(--muted);line-height:1.8;overflow-wrap:anywhere}
+.site-card h2{
+ font:700 20px Outfit,sans-serif;
+ overflow-wrap:anywhere;
+ margin-bottom:8px;
+}
+.site-card p{
+ font-size:12px;
+ color:var(--muted);
+ line-height:1.8;
+ overflow-wrap:anywhere;
+}
 .site-url{color:#9bb8ff!important;margin-bottom:8px}
+.site-url a{color:inherit;text-decoration:underline;overflow-wrap:anywhere}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-.result-card{padding:18px}
-.result-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px}
-.result-top h3{font:600 14px Outfit}
-.icon{height:34px;width:34px;border-radius:10px;display:grid;place-items:center;background:#4f7cff20;color:#9bb6ff}
-.status{font-size:10px;padding:6px 9px;border-radius:30px;background:#25302c;color:var(--green);white-space:nowrap}
+.result-card{padding:18px;min-width:0}
+.result-top{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+ margin-bottom:13px;
+}
+.result-top h3{font:600 14px Outfit,sans-serif}
+.icon{
+ height:34px;width:34px;
+ border-radius:10px;
+ display:grid;
+ place-items:center;
+ background:#4f7cff20;
+ color:#9bb6ff;
+ flex-shrink:0;
+}
+.status{
+ display:inline-block;
+ font-size:10px;
+ padding:6px 9px;
+ border-radius:30px;
+ background:#25302c;
+ color:var(--green);
+ white-space:nowrap;
+}
 .status.warn{background:#3a3020;color:var(--yellow)}
 .status.bad{background:#3b2029;color:#ff91a1}
 .status.info{background:#252c43;color:#b9caff}
+.metric{
+ font:700 22px Outfit,sans-serif;
+ margin-bottom:5px;
+ overflow-wrap:anywhere;
+}
 .result-card p{font-size:12px;color:var(--muted);line-height:1.7;overflow-wrap:anywhere}
-.metric{font:700 22px Outfit;margin-bottom:5px;overflow-wrap:anywhere}
 .report-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
-.secondary{border:1px solid var(--border);background:#191a30;color:white;padding:11px 15px;border-radius:10px;font-size:12px}
-.disclaimer{margin-top:18px;padding:15px;border:1px solid #8b6b334a;background:#382b171c;border-radius:12px;color:#d6c49c;font-size:11px;line-height:1.8}
-.info-card{padding:19px;margin-top:20px}
-.info-card h3{font:700 16px Outfit;margin-bottom:10px}
-.info-card p{font-size:12px;color:var(--muted);line-height:1.8}
-footer{text-align:center;color:#777993;font-size:11px;border-top:1px solid var(--border);padding:22px}
-@media(max-width:650px){header{padding:0 17px}.header-pill{font-size:9px}main{padding:34px 13px 55px}.url-row{flex-direction:column}.check-btn{padding:14px}.summary{grid-template-columns:1fr}.score-card{padding:18px}.grid{grid-template-columns:1fr}.search-card{padding:17px}}
+.secondary{
+ border:1px solid var(--border);
+ background:#191a30;
+ color:white;
+ padding:11px 15px;
+ border-radius:10px;
+ font-size:12px;
+ transition:background .2s,border-color .2s;
+}
+.secondary:hover{background:#242642;border-color:#6677bb}
+.disclaimer{
+ margin-top:18px;
+ padding:15px;
+ border:1px solid #8b6b334a;
+ background:#382b171c;
+ border-radius:12px;
+ color:#d6c49c;
+ font-size:11px;
+ line-height:1.8;
+}
+.info-card{padding:20px;margin-top:20px}
+.info-card h3{font:700 16px Outfit,sans-serif;margin-bottom:10px}
+.info-card p,.info-card li{
+ font-size:12px;
+ color:var(--muted);
+ line-height:1.9;
+}
+.info-card ul{padding-left:19px;margin-top:9px}
+.info-card li{margin:4px 0}
+.faq-item{
+ border-top:1px solid var(--border);
+ padding:13px 0;
+}
+.faq-item:first-of-type{border-top:0}
+.faq-item h4{font:600 13px Outfit,sans-serif;margin-bottom:6px}
+.faq-item p{font-size:12px;color:var(--muted);line-height:1.8}
+.related-links{
+ display:flex;
+ flex-wrap:wrap;
+ gap:10px;
+ margin-top:12px;
+}
+.related-links a{
+ border:1px solid var(--border);
+ background:#191a30;
+ color:#b9c9ff;
+ padding:9px 12px;
+ border-radius:9px;
+ font-size:11px;
+}
+.related-links a:hover{border-color:var(--blue);color:white}
+footer{
+ text-align:center;
+ color:#777993;
+ font-size:11px;
+ border-top:1px solid var(--border);
+ padding:22px 15px;
+ line-height:1.8;
+}
+footer a{color:#aabaff}
+.print-only{display:none}
+@media(max-width:650px){
+ header{padding:0 15px;min-height:66px}
+ .logo{font-size:20px}
+ .header-pill{font-size:9px;padding:7px 9px}
+ main{padding:34px 13px 55px}
+ .url-row{flex-direction:column}
+ .check-btn{padding:14px}
+ .summary{grid-template-columns:1fr}
+ .score-card{padding:18px}
+ .grid{grid-template-columns:1fr}
+ .search-card{padding:17px}
+ .report-actions>*{flex:1 1 100%}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+@media print{
+ body{background:#fff!important;color:#111!important}
+ header,.hero,.search-card,.report-actions,.info-card,footer,.breadcrumbs{display:none!important}
+ main{padding:0;max-width:none}
+ .results{display:block!important}
+ .score-card,.site-card,.result-card{
+  background:#fff!important;
+  color:#111!important;
+  border:1px solid #ddd!important;
+  break-inside:avoid;
+ }
+ .result-card p,.site-card p,.score-label,.score-note{color:#444!important}
+ .metric,.site-card h2,.result-top h3{color:#111!important}
+ .score-circle{color:#111!important}
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .disclaimer{color:#444!important;background:#fff!important;border:1px solid #ddd!important}
+ .print-only{display:block}
+}
 </style>
 </head>
+
 <body>
 <header>
- <div class="logo"><i class="fa-solid fa-shield-halved"></i>TOOLORA<span> AI</span></div>
+ <a class="logo" href="https://gamingsss-hub.github.io/" aria-label="Toolora AI Home">
+  <i class="fa-solid fa-shield-halved"></i>TOOLORA<span> AI</span>
+ </a>
  <div class="header-pill"><i class="fa-solid fa-globe"></i> WEBSITE HEALTH CHECKER</div>
 </header>
 
 <main>
+ <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="https://gamingsss-hub.github.io/">Home</a>
+  <span>/</span>
+  <span aria-current="page">Website Health Checker</span>
+ </nav>
+
  <section class="hero">
   <div class="eyebrow"><i class="fa-solid fa-wand-magic-sparkles"></i> SMART WEBSITE ANALYSIS</div>
   <h1>Check Your Website <span>Health.</span></h1>
-  <p>Enter a website URL to inspect basic availability, security and SEO metadata using an external website data service.</p>
+  <p>Inspect basic website availability, HTTPS usage and SEO metadata in one place. Enter a public website URL to generate a simple website health report.</p>
  </section>
 
- <section class="search-card">
-  <label for="website"><i class="fa-solid fa-link" style="color:var(--cyan)"></i> Enter Website URL</label>
+ <section class="search-card" aria-labelledby="inputHeading">
+  <label for="website" id="inputHeading"><i class="fa-solid fa-link" style="color:var(--cyan)"></i> Enter Website URL</label>
   <div class="url-row">
-   <input id="website" class="url-input" type="text" placeholder="https://example.com" autocomplete="url">
-   <button class="check-btn" id="checkBtn" onclick="runCheck()"><i class="fa-solid fa-magnifying-glass"></i> Analyze Website</button>
+   <input id="website" class="url-input" type="text" placeholder="https://example.com" autocomplete="url" inputmode="url" spellcheck="false" maxlength="2048" aria-describedby="urlHint">
+   <button class="check-btn" id="checkBtn" type="button">
+    <i class="fa-solid fa-magnifying-glass"></i> Analyze Website
+   </button>
   </div>
-  <p class="hint">Example: https://example.com · Enter a public website address.</p>
-  <div class="loading" id="loading"><div class="spinner"></div>Analyzing website data... Please wait.</div>
-  <div class="error" id="error"></div>
+  <p class="hint" id="urlHint">Example: https://example.com · Enter a public website address. Private or confidential URLs should not be submitted.</p>
+
+  <div class="loading" id="loading" role="status" aria-live="polite">
+   <div class="spinner" aria-hidden="true"></div>
+   Analyzing website data... Please wait.
+  </div>
+  <div class="error" id="error" role="alert"></div>
  </section>
 
- <section class="results" id="results">
+ <section class="results" id="results" aria-live="polite">
   <div class="summary">
    <div class="score-card">
     <div class="score-circle" id="score">--</div>
     <div class="score-label">Basic Check Score</div>
+    <div class="score-note">Out of 100</div>
    </div>
    <div class="site-card">
     <h2 id="siteTitle">Website Analysis</h2>
@@ -105,172 +446,530 @@ footer{text-align:center;color:#777993;font-size:11px;border-top:1px solid var(-
 
   <div class="grid">
    <article class="result-card">
-    <div class="result-top"><h3>Website Availability</h3><div class="icon"><i class="fa-solid fa-globe"></i></div></div>
+    <div class="result-top">
+     <h3>Website Availability</h3>
+     <div class="icon"><i class="fa-solid fa-globe"></i></div>
+    </div>
     <div class="metric" id="availability">--</div>
     <p id="availabilityText">Availability result</p>
    </article>
+
    <article class="result-card">
-    <div class="result-top"><h3>HTTPS Security</h3><div class="icon"><i class="fa-solid fa-lock"></i></div></div>
+    <div class="result-top">
+     <h3>HTTPS Security</h3>
+     <div class="icon"><i class="fa-solid fa-lock"></i></div>
+    </div>
     <div class="metric" id="httpsResult">--</div>
-    <p id="httpsText">Security result</p>
+    <p id="httpsText">HTTPS result</p>
    </article>
+
    <article class="result-card">
-    <div class="result-top"><h3>Website Title</h3><div class="icon"><i class="fa-solid fa-heading"></i></div></div>
+    <div class="result-top">
+     <h3>Website Title</h3>
+     <div class="icon"><i class="fa-solid fa-heading"></i></div>
+    </div>
     <div class="metric" id="titleResult">--</div>
     <p id="titleText">Page title information</p>
    </article>
+
    <article class="result-card">
-    <div class="result-top"><h3>Meta Description</h3><div class="icon"><i class="fa-solid fa-align-left"></i></div></div>
+    <div class="result-top">
+     <h3>Meta Description</h3>
+     <div class="icon"><i class="fa-solid fa-align-left"></i></div>
+    </div>
     <div class="metric" id="descriptionResult">--</div>
     <p id="descriptionText">Meta description information</p>
    </article>
+
    <article class="result-card">
-    <div class="result-top"><h3>Mobile Viewport</h3><div class="icon"><i class="fa-solid fa-mobile-screen"></i></div></div>
+    <div class="result-top">
+     <h3>Mobile Viewport</h3>
+     <div class="icon"><i class="fa-solid fa-mobile-screen"></i></div>
+    </div>
     <div class="metric" id="mobileResult">Not verified</div>
     <p id="mobileText">The external data service does not provide reliable viewport-tag verification.</p>
    </article>
+
    <article class="result-card">
-    <div class="result-top"><h3>Analysis Duration</h3><div class="icon"><i class="fa-solid fa-stopwatch"></i></div></div>
+    <div class="result-top">
+     <h3>Analysis Duration</h3>
+     <div class="icon"><i class="fa-solid fa-stopwatch"></i></div>
+    </div>
     <div class="metric" id="duration">--</div>
     <p>Time taken by the external data service to return its result. This is not a direct server response-time measurement.</p>
    </article>
   </div>
 
   <div class="report-actions">
-   <button class="secondary" onclick="copyReport()"><i class="fa-solid fa-copy"></i> Copy Report</button>
-   <button class="secondary" onclick="window.print()"><i class="fa-solid fa-file-pdf"></i> Print / Save PDF</button>
-   <button class="secondary" onclick="resetChecker()"><i class="fa-solid fa-rotate"></i> New Check</button>
+   <button class="secondary" id="copyBtn" type="button"><i class="fa-solid fa-copy"></i> Copy Report</button>
+   <button class="secondary" id="printBtn" type="button"><i class="fa-solid fa-file-pdf"></i> Print / Save PDF</button>
+   <button class="secondary" id="resetBtn" type="button"><i class="fa-solid fa-rotate"></i> New Check</button>
   </div>
-  <div class="disclaimer"><i class="fa-solid fa-circle-info"></i> This is a basic metadata and availability check, not a full technical SEO or security audit. A successful response from the data service does not guarantee that every visitor can access the website. Mobile viewport is not verified in this version.</div>
+
+  <div class="disclaimer">
+   <i class="fa-solid fa-circle-info"></i>
+   This is a basic metadata and retrieval check, not a full technical SEO, speed or security audit. A successful response from the data service does not guarantee that every visitor can access the website. Mobile viewport is not verified by this version.
+  </div>
  </section>
 
  <section class="info-card">
   <h3><i class="fa-solid fa-circle-question" style="color:var(--cyan)"></i> What does this tool check?</h3>
-  <p>It requests public website metadata from Microlink. It checks whether the service can retrieve the page, reads its title and description when available, and identifies whether the submitted URL uses HTTPS. The duration shown measures the external service request, not the website's raw loading speed.</p>
+  <p>Toolora Website Health Checker requests publicly available website metadata through Microlink. It checks whether the external service can retrieve page information, reads the page title and meta description when available, and identifies whether the submitted URL uses HTTPS.</p>
+  <ul>
+   <li><strong>Availability:</strong> Whether the external service successfully retrieved website data.</li>
+   <li><strong>HTTPS:</strong> Whether the submitted URL uses HTTPS. Certificate validity is not independently audited.</li>
+   <li><strong>Page title:</strong> Whether a title was returned by the metadata service.</li>
+   <li><strong>Meta description:</strong> Whether a description was returned by the metadata service.</li>
+   <li><strong>Mobile viewport:</strong> Displayed as not verified because this version cannot reliably inspect the viewport tag.</li>
+  </ul>
+ </section>
+
+ <section class="info-card">
+  <h3><i class="fa-solid fa-chart-line" style="color:var(--cyan)"></i> How to improve your website health</h3>
+  <ul>
+   <li>Use HTTPS and keep your SSL/TLS configuration up to date.</li>
+   <li>Write a unique and descriptive title for every important page.</li>
+   <li>Add a useful meta description that accurately summarizes each page.</li>
+   <li>Make your website responsive and test it on different screen sizes.</li>
+   <li>Improve loading performance by optimizing images, scripts and stylesheets.</li>
+   <li>Use Google Search Console to monitor indexing and search performance.</li>
+  </ul>
+ </section>
+
+ <section class="info-card">
+  <h3><i class="fa-solid fa-shield-halved" style="color:var(--cyan)"></i> Privacy and data handling</h3>
+  <p>The URL you enter is sent to Microlink's external metadata API so it can retrieve public page information. Toolora does not need your website password or hosting credentials. Do not submit private, internal, or confidential URLs. The external provider's own processing and privacy policies apply to requests sent to its service.</p>
+ </section>
+
+ <section class="info-card">
+  <h3><i class="fa-solid fa-circle-question" style="color:var(--cyan)"></i> Frequently Asked Questions</h3>
+
+  <div class="faq-item">
+   <h4>1. Is this a complete SEO audit?</h4>
+   <p>No. This tool checks a small set of basic website signals. It does not inspect backlinks, indexing, structured data, canonical errors, Core Web Vitals, crawlability or the complete technical SEO setup.</p>
+  </div>
+
+  <div class="faq-item">
+   <h4>2. Does the tool measure website loading speed?</h4>
+   <p>No. The duration shown is the time taken for the external metadata service request. It should not be interpreted as your website's actual loading speed or server response time.</p>
+  </div>
+
+  <div class="faq-item">
+   <h4>3. Why might a website check fail?</h4>
+   <p>A website may block automated requests, require authentication, have bot protection, be temporarily unavailable or not be accessible to the external metadata provider.</p>
+  </div>
+
+  <div class="faq-item">
+   <h4>4. Does HTTPS mean my website is completely secure?</h4>
+   <p>No. HTTPS encrypts the connection when correctly configured, but this checker does not perform a certificate, vulnerability, malware or server security audit.</p>
+  </div>
+
+  <div class="faq-item">
+   <h4>5. Why does mobile viewport show not verified?</h4>
+   <p>The current external metadata response does not reliably provide the page's viewport tag. This checker therefore avoids presenting an unverified mobile result as a confirmed pass or failure.</p>
+  </div>
+
+  <div class="faq-item">
+   <h4>6. Is the Website Health Checker free?</h4>
+   <p>Yes. You can use this Toolora AI checker without creating an account. Requests are subject to the external metadata provider's availability and usage limits.</p>
+  </div>
+ </section>
+
+ <section class="info-card">
+  <h3><i class="fa-solid fa-toolbox" style="color:var(--cyan)"></i> Explore more free tools</h3>
+  <p>Discover more useful online tools from Toolora AI.</p>
+  <div class="related-links">
+   <a href="https://gamingsss-hub.github.io/"><i class="fa-solid fa-house"></i> Toolora Home</a>
+   <a href="https://gamingsss-hub.github.io/percentage-calculator.html"><i class="fa-solid fa-calculator"></i> Percentage Calculator</a>
+   <a href="https://gamingsss-hub.github.io/word-counter.html"><i class="fa-solid fa-file-lines"></i> Word Counter</a>
+   <a href="https://gamingsss-hub.github.io/qr-generator.html"><i class="fa-solid fa-qrcode"></i> QR Code Generator</a>
+  </div>
  </section>
 </main>
 
-<footer>© 2026 TOOLORA AI · SMART TOOLS FOR EVERYONE</footer>
+<footer>
+ © 2026 <a href="https://gamingsss-hub.github.io/">TOOLORA AI</a> · SMART TOOLS FOR EVERYONE
+</footer>
 
 <script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+
 let lastReport = "";
+let activeController = null;
+let requestId = 0;
 
 function normalizeUrl(value){
  let input = value.trim();
+
  if(!input) throw new Error("Please enter a website URL.");
- if(!/^https?:\/\//i.test(input)) input = "https://" + input;
+
+ if(input.length > 2048) {
+  throw new Error("The URL is too long. Please enter a shorter public website URL.");
+ }
+
+ if(!/^https?:\/\//i.test(input)){
+  input = "https://" + input;
+ }
+
  let parsed;
- try{parsed = new URL(input)}catch(e){throw new Error("Please enter a valid website URL.")}
- if(!["http:","https:"].includes(parsed.protocol)) throw new Error("Only HTTP and HTTPS website URLs are supported.");
- if(!parsed.hostname.includes(".") || parsed.hostname.includes(" ")) throw new Error("Please enter a valid public domain name.");
+
+ try{
+  parsed = new URL(input);
+ }catch(e){
+  throw new Error("Please enter a valid website URL, such as https://example.com.");
+ }
+
+ if(!["http:","https:"].includes(parsed.protocol)){
+  throw new Error("Only HTTP and HTTPS website URLs are supported.");
+ }
+
+ if(!parsed.hostname || !parsed.hostname.includes(".")){
+  throw new Error("Please enter a valid public domain name.");
+ }
+
+ if(parsed.username || parsed.password){
+  throw new Error("URLs containing usernames or passwords are not supported.");
+ }
+
+ if(parsed.hostname === "localhost" ||
+    parsed.hostname.endsWith(".localhost") ||
+    parsed.hostname.endsWith(".local")){
+  throw new Error("Please enter a publicly accessible website address.");
+ }
+
  return parsed;
 }
 
-function setStatus(id,text,type=""){
- const el=document.getElementById(id);
- el.textContent=text;
- el.className="status "+type;
+function showError(message){
+ const box = $("error");
+ box.textContent = message;
+ box.style.display = "block";
 }
 
-function showError(message){
- const box=document.getElementById("error");
- box.style.display="block";
- box.textContent=message;
+function clearError(){
+ $("error").textContent = "";
+ $("error").style.display = "none";
+}
+
+function setLoading(isLoading){
+ $("loading").style.display = isLoading ? "block" : "none";
+ $("checkBtn").disabled = isLoading;
+ $("checkBtn").innerHTML = isLoading
+  ? '<i class="fa-solid fa-spinner fa-spin"></i> Analyzing...'
+  : '<i class="fa-solid fa-magnifying-glass"></i> Analyze Website';
+}
+
+function setText(id,value){
+ $(id).textContent = value;
+}
+
+function setResult(id,value,type=""){
+ const element = $(id);
+ element.textContent = value;
+ element.className = "metric";
+
+ if(type === "good") element.style.color = "var(--green)";
+ else if(type === "warn") element.style.color = "var(--yellow)";
+ else if(type === "bad") element.style.color = "var(--red)";
+ else element.style.color = "var(--text)";
+}
+
+function isValidExternalUrl(value){
+ try{
+  const parsed = new URL(value);
+  return ["http:","https:"].includes(parsed.protocol);
+ }catch(e){
+  return false;
+}
+
+}
+
+function buildReport(data){
+ const title = typeof data.title === "string" ? data.title.trim() : "";
+ const description = typeof data.description === "string" ? data.description.trim() : "";
+ const secure = data.secure;
+ const finalUrl = data.finalUrl;
+ const elapsed = data.elapsed;
+ const score = data.score;
+
+ return [
+  "TOOLORA WEBSITE HEALTH REPORT",
+  "Website: " + finalUrl,
+  "Title: " + (title || "Not returned"),
+  "Meta description: " + (description || "Not returned"),
+  "Availability: Data retrieved by external service",
+  "HTTPS: " + (secure ? "Yes" : "No"),
+  "Mobile viewport: Not verified",
+  "External service duration: " + elapsed + " seconds",
+  "Basic check score: " + score + "/100",
+  "",
+  "Note: This is a basic metadata and retrieval check, not a full SEO, speed or security audit."
+ ].join("\n");
+}
+
+function displayResults(data){
+ const title = typeof data.title === "string" ? data.title.trim() : "";
+ const description = typeof data.description === "string" ? data.description.trim() : "";
+ const finalUrl = data.finalUrl;
+ const secure = data.secure;
+ const elapsed = data.elapsed;
+
+ setText("siteTitle",title || "Title not found");
+
+ const urlElement = $("siteUrl");
+ urlElement.textContent = finalUrl;
+
+ setText("siteDescription",description || "No meta description was returned by the service.");
+
+ setResult("availability","Retrieved","good");
+ setText("availabilityText","The external service successfully retrieved website data. This does not guarantee universal availability.");
+
+ setResult("httpsResult",secure ? "HTTPS" : "HTTP",secure ? "good" : "warn");
+ setText("httpsText",secure
+  ? "The submitted URL uses HTTPS. Certificate validity and security configuration have not been independently audited."
+  : "The submitted URL does not use HTTPS. Consider enabling HTTPS.");
+
+ setResult("titleResult",title ? "Found" : "Missing",title ? "good" : "warn");
+ setText("titleText",title
+  ? title
+  : "A page title was not returned. Check the HTML title tag.");
+
+ setResult("descriptionResult",description ? "Found" : "Missing",description ? "good" : "warn");
+ setText("descriptionText",description
+  ? description
+  : "A meta description was not returned. Check the page's meta description tag.");
+
+ setResult("mobileResult","Not verified","info");
+ setText("mobileText","Viewport metadata is not reliably supplied by this service.");
+
+ setResult("duration",elapsed + " s");
+
+ const score = data.score;
+ setText("score",score);
+
+ $("score").style.borderColor =
+  score >= 75 ? "var(--green)" :
+  score >= 50 ? "var(--yellow)" :
+  "var(--red)";
+
+ lastReport = buildReport({
+  title,
+  description,
+  secure,
+  finalUrl,
+  elapsed,
+  score
+ });
+
+ $("results").style.display = "block";
 }
 
 async function runCheck(){
- const btn=document.getElementById("checkBtn");
- const loading=document.getElementById("loading");
- const error=document.getElementById("error");
- const results=document.getElementById("results");
- error.style.display="none";
- results.style.display="none";
+ if($("checkBtn").disabled) return;
+
+ clearError();
 
  let url;
- try{url=normalizeUrl(document.getElementById("website").value)}
- catch(e){showError(e.message);return}
-
- btn.disabled=true;
- loading.style.display="block";
- const started=performance.now();
 
  try{
-  const endpoint="https://api.microlink.io/?url="+encodeURIComponent(url.href);
-  const response=await fetch(endpoint,{method:"GET"});
-  if(!response.ok) throw new Error("The metadata service returned HTTP "+response.status+". Please try again later.");
-  const json=await response.json();
-  if(json.status!=="success" || !json.data) throw new Error(json.message || "The website information could not be retrieved.");
+  url = normalizeUrl($("website").value);
+ }catch(error){
+  showError(error.message);
+  $("website").focus();
+  return;
+ }
 
-  const data=json.data;
-  const elapsed=((performance.now()-started)/1000).toFixed(2);
-  const title=data.title || "";
-  const description=data.description || "";
-  const finalUrl=data.url || url.href;
-  const secure=url.protocol==="https:";
+ // Cancel any older request and invalidate its result.
+ requestId++;
+ const currentRequest = requestId;
 
-  document.getElementById("siteTitle").textContent=title || "Title not found";
-  document.getElementById("siteUrl").textContent=finalUrl;
-  document.getElementById("siteDescription").textContent=description || "No meta description was returned by the service.";
-  document.getElementById("availability").textContent="Retrieved";
-  document.getElementById("availabilityText").textContent="The external service successfully retrieved website data. This does not guarantee universal availability.";
-  document.getElementById("httpsResult").textContent=secure?"HTTPS":"HTTP";
-  document.getElementById("httpsText").textContent=secure?"The submitted URL uses HTTPS. Certificate validity and security configuration have not been independently audited.":"The submitted URL does not use HTTPS. Consider enabling HTTPS.";
-  document.getElementById("titleResult").textContent=title?"Found":"Missing";
-  document.getElementById("titleText").textContent=title?title:"A page title was not returned. Check the HTML title tag.";
-  document.getElementById("descriptionResult").textContent=description?"Found":"Missing";
-  document.getElementById("descriptionText").textContent=description?description:"A meta description was not returned. Check the page's meta description tag.";
-  document.getElementById("mobileResult").textContent="Not verified";
-  document.getElementById("mobileText").textContent="Viewport metadata is not reliably supplied by this service.";
-  document.getElementById("duration").textContent=elapsed+" s";
+ if(activeController){
+  activeController.abort();
+ }
 
-  const points=(secure?1:0)+(title?1:0)+(description?1:0)+1;
-  const score=Math.round(points/4*100);
-  document.getElementById("score").textContent=score;
-  lastReport=[
-   "TOOLORA WEBSITE HEALTH REPORT",
-   "Website: "+finalUrl,
-   "Title: "+(title||"Not returned"),
-   "Meta description: "+(description||"Not returned"),
-   "Availability: Data retrieved by external service",
-   "HTTPS: "+(secure?"Yes":"No"),
-   "Mobile viewport: Not verified",
-   "External service duration: "+elapsed+" seconds",
-   "Basic check score: "+score+"/100",
-   "Note: This is not a full SEO, speed or security audit."
-  ].join("\n");
+ activeController = new AbortController();
 
-  results.style.display="block";
-  results.scrollIntoView({behavior:"smooth",block:"start"});
- }catch(e){
-  showError("Unable to complete the check. "+e.message+" Check your internet connection, verify the URL, or try again later.");
+ $("results").style.display = "none";
+ lastReport = "";
+
+ setLoading(true);
+
+ const started = performance.now();
+ const timeout = setTimeout(() => {
+  if(activeController && currentRequest === requestId){
+   activeController.abort();
+  }
+ },20000);
+
+ try{
+  const endpoint = "https://api.microlink.io/?url=" + encodeURIComponent(url.href);
+
+  const response = await fetch(endpoint,{
+   method:"GET",
+   signal:activeController.signal,
+   headers:{"Accept":"application/json"}
+  });
+
+  if(currentRequest !== requestId) return;
+
+  if(!response.ok){
+   throw new Error("The metadata service returned HTTP " + response.status + ". Please try again later.");
+  }
+
+  const json = await response.json();
+
+  if(currentRequest !== requestId) return;
+
+  if(!json || json.status !== "success" || !json.data){
+   throw new Error(
+    json && typeof json.message === "string"
+     ? json.message
+     : "The website information could not be retrieved."
+   );
+  }
+
+  const data = json.data;
+
+  const title = typeof data.title === "string" ? data.title : "";
+  const description = typeof data.description === "string" ? data.description : "";
+
+  let finalUrl = url.href;
+
+  if(typeof data.url === "string" && isValidExternalUrl(data.url)){
+   finalUrl = data.url;
+  }
+
+  const secure = url.protocol === "https:";
+  const elapsed = ((performance.now() - started) / 1000).toFixed(2);
+
+  // Four basic signals are counted equally.
+  // Availability is confirmed by a successful metadata response.
+  const points =
+   1 +
+   (secure ? 1 : 0) +
+   (title.trim() ? 1 : 0) +
+   (description.trim() ? 1 : 0);
+
+  const score = Math.round(points / 4 * 100);
+
+  if(currentRequest !== requestId) return;
+
+  displayResults({
+   title,
+   description,
+   finalUrl,
+   secure,
+   elapsed,
+   score
+  });
+
+  $("results").scrollIntoView({
+   behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+   block:"start"
+  });
+
+ }catch(error){
+  if(currentRequest !== requestId) return;
+
+  if(error.name === "AbortError"){
+   showError("The request timed out or was cancelled. The external service may be slow or unable to access this website. Please try again.");
+  }else{
+   showError("Unable to complete the check. " + (error.message || "An unexpected error occurred.") + " Check your internet connection, verify the URL, or try again later.");
+  }
+
  }finally{
-  loading.style.display="none";
-  btn.disabled=false;
+  clearTimeout(timeout);
+
+  if(currentRequest === requestId){
+   activeController = null;
+   setLoading(false);
+  }
  }
 }
 
-function copyReport(){
- if(!lastReport)return;
- if(navigator.clipboard && window.isSecureContext){
-  navigator.clipboard.writeText(lastReport).then(()=>alert("Report copied!")).catch(()=>fallbackCopy());
- }else fallbackCopy();
+async function copyReport(){
+ if(!lastReport){
+  showError("Please analyze a website before copying a report.");
+  return;
+ }
+
+ const button = $("copyBtn");
+ const original = button.innerHTML;
+
+ try{
+  if(navigator.clipboard && window.isSecureContext){
+   await navigator.clipboard.writeText(lastReport);
+  }else{
+   const area = document.createElement("textarea");
+   area.value = lastReport;
+   area.setAttribute("readonly","");
+   area.style.position = "fixed";
+   area.style.opacity = "0";
+   area.style.left = "-9999px";
+   document.body.appendChild(area);
+   area.select();
+
+   const copied = document.execCommand("copy");
+   area.remove();
+
+   if(!copied) throw new Error("Clipboard copy was not supported.");
+  }
+
+  button.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+  setTimeout(() => {
+   button.innerHTML = original;
+  },1800);
+
+ }catch(error){
+  showError("Could not copy the report automatically. Please try again or use the Print / Save PDF option.");
+ }
 }
-function fallbackCopy(){
- const area=document.createElement("textarea");
- area.value=lastReport;
- document.body.appendChild(area);
- area.select();
- try{document.execCommand("copy");alert("Report copied!")}catch(e){alert("Could not copy. Please select and copy the report manually.")}
- area.remove();
-}
+
 function resetChecker(){
- document.getElementById("website").value="";
- document.getElementById("results").style.display="none";
- document.getElementById("error").style.display="none";
- document.getElementById("website").focus();
+ requestId++;
+
+ if(activeController){
+  activeController.abort();
+  activeController = null;
+ }
+
+ setLoading(false);
+ clearError();
+
+ $("website").value = "";
+ $("results").style.display = "none";
+ $("score").textContent = "--";
+ $("score").style.borderColor = "var(--blue)";
+
+ lastReport = "";
+
+ $("copyBtn").innerHTML = '<i class="fa-solid fa-copy"></i> Copy Report';
+ $("website").focus();
+
+ window.scrollTo({
+  top:0,
+  behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+ });
 }
-document.getElementById("website").addEventListener("keydown",e=>{
- if(e.key==="Enter")runCheck();
+
+$("checkBtn").addEventListener("click",runCheck);
+$("copyBtn").addEventListener("click",copyReport);
+$("printBtn").addEventListener("click",() => {
+ if(!lastReport){
+  showError("Please analyze a website before printing a report.");
+  return;
+ }
+ window.print();
+});
+$("resetBtn").addEventListener("click",resetChecker);
+
+$("website").addEventListener("keydown",event => {
+ if(event.key === "Enter"){
+  event.preventDefault();
+  runCheck();
+ }
 });
 </script>
 </body>
