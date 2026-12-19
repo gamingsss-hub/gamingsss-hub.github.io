@@ -1,16 +1,117 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080816">
+<meta name="color-scheme" content="dark">
 
-<title>AI Photo Studio | Toolora AI</title>
-<meta name="description" content="Edit photos with premium cinematic effects, creative filters and professional photo adjustments using Toolora AI Photo Studio.">
+<title>AI Photo Studio Online – Free Photo Editor & Filters | Toolora AI</title>
+<meta name="description" content="Edit photos online for free with Toolora AI Photo Studio. Apply cinematic, vintage, black and white filters, adjust brightness, contrast and saturation, rotate images and download HD photos.">
+<meta name="keywords" content="AI photo studio, online photo editor, free photo editor, photo filters online, cinematic photo filter, vintage photo editor, black and white photo filter, image brightness editor, photo enhancer online, Toolora AI">
+<meta name="author" content="Toolora AI">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://gamingsss-hub.github.io/ai-photo-studio.html">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Photo Studio – Free Online Photo Editor | Toolora AI">
+<meta property="og:description" content="Create beautiful photos with cinematic filters, creative presets and professional image adjustments.">
+<meta property="og:url" content="https://gamingsss-hub.github.io/ai-photo-studio.html">
+<meta property="og:site_name" content="Toolora AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Photo Studio | Toolora AI">
+<meta name="twitter:description" content="Edit photos online with creative filters and professional adjustments.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Toolora AI Photo Studio",
+  "url":"https://gamingsss-hub.github.io/ai-photo-studio.html",
+  "applicationCategory":"MultimediaApplication",
+  "operatingSystem":"Any",
+  "browserRequirements":"Requires a modern web browser with JavaScript enabled.",
+  "description":"A free browser-based photo editor with creative filters, image adjustments, rotation, flipping and HD image export.",
+  "offers":{
+    "@type":"Offer",
+    "price":"0",
+    "priceCurrency":"USD"
+  },
+  "featureList":[
+    "Cinematic photo filters",
+    "Black and white effects",
+    "Vintage photo effects",
+    "Brightness adjustment",
+    "Contrast adjustment",
+    "Saturation adjustment",
+    "Image rotation",
+    "Image flipping",
+    "HD PNG and JPG export",
+    "Local browser processing"
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {
+      "@type":"Question",
+      "name":"Is Toolora AI Photo Studio free?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"Yes. Toolora AI Photo Studio is free to use in your browser."
+      }
+    },
+    {
+      "@type":"Question",
+      "name":"Are my photos uploaded to a server?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"No. Image editing is performed locally in your browser. Your selected photo is not uploaded to a Toolora AI server by this editor."
+      }
+    },
+    {
+      "@type":"Question",
+      "name":"Can I download edited photos in HD?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"Yes. You can export your edited photo as a PNG or JPG image while retaining the original image dimensions."
+      }
+    },
+    {
+      "@type":"Question",
+      "name":"Which image formats are supported?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"The editor supports JPG, PNG and WEBP image uploads."
+      }
+    },
+    {
+      "@type":"Question",
+      "name":"Can I compare the original and edited photo?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"Yes. Use the Original button to switch between the original photo and your edited version."
+      }
+    },
+    {
+      "@type":"Question",
+      "name":"Does this tool use generative AI?",
+      "acceptedAnswer":{
+        "@type":"Answer",
+        "text":"This version uses browser-based image filters and adjustments. It does not generate new image content or use a cloud AI image-generation service."
+      }
+    }
+  ]
+}
+</script>
 
 <style>
 :root{
@@ -23,9 +124,13 @@
   --text:#f5f6ff;
   --muted:#9294ad;
   --border:rgba(255,255,255,.09);
+  --success:#4ade80;
+  --danger:#ff667d;
 }
 
 *{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth}
 
 body{
   background:
@@ -35,19 +140,24 @@ body{
   color:var(--text);
   font-family:'Outfit',sans-serif;
   min-height:100vh;
+  line-height:1.5;
 }
 
-button,input{font:inherit}
+button,input,select{font:inherit}
 button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{
+  outline:2px solid var(--cyan);
+  outline-offset:3px;
+}
 
 .navbar{
-  height:72px;
+  min-height:72px;
   padding:0 6%;
   display:flex;
   justify-content:space-between;
   align-items:center;
   border-bottom:1px solid var(--border);
-  background:rgba(8,8,22,.8);
+  background:rgba(8,8,22,.88);
   backdrop-filter:blur(18px);
   position:sticky;
   top:0;
@@ -58,7 +168,10 @@ button{cursor:pointer}
   font-size:23px;
   font-weight:800;
   letter-spacing:-1px;
+  color:white;
+  text-decoration:none;
 }
+
 .logo span{
   background:linear-gradient(90deg,var(--blue),var(--cyan));
   background-clip:text;
@@ -80,13 +193,35 @@ button{cursor:pointer}
   border:1px solid var(--border);
   padding:9px 15px;
   border-radius:10px;
+  transition:.2s;
+}
+
+.home-link:hover{
+  border-color:var(--blue);
+  background:rgba(79,124,255,.1);
 }
 
 main{
   max-width:1400px;
   margin:auto;
-  padding:42px 5% 70px;
+  padding:35px 5% 70px;
 }
+
+.breadcrumb{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:28px;
+}
+
+.breadcrumb a{
+  color:#aabaff;
+  text-decoration:none;
+}
+
+.breadcrumb a:hover{color:white}
 
 .hero{
   text-align:center;
@@ -110,6 +245,7 @@ main{
   font-size:clamp(34px,5vw,58px);
   font-weight:800;
   letter-spacing:-2px;
+  line-height:1.1;
 }
 
 .gradient-text{
@@ -121,8 +257,9 @@ main{
 
 .hero p{
   color:var(--muted);
-  margin-top:12px;
+  margin:13px auto 0;
   font-size:15px;
+  max-width:620px;
 }
 
 .workspace{
@@ -133,7 +270,7 @@ main{
 }
 
 .panel{
-  background:rgba(17,18,37,.85);
+  background:rgba(17,18,37,.88);
   border:1px solid var(--border);
   border-radius:19px;
   overflow:hidden;
@@ -145,6 +282,7 @@ main{
   display:flex;
   justify-content:space-between;
   align-items:center;
+  gap:12px;
 }
 
 .panel-heading h3{
@@ -155,6 +293,7 @@ main{
 .panel-heading small{
   color:var(--muted);
   font-size:11px;
+  text-align:right;
 }
 
 .canvas-area{
@@ -163,11 +302,13 @@ main{
   display:flex;
   justify-content:center;
   align-items:center;
-  background:
-    linear-gradient(45deg,#17182b 25%,transparent 25%),
-    linear-gradient(-45deg,#17182b 25%,transparent 25%),
-    linear-gradient(45deg,transparent 75%,#17182b 75%),
-    linear-gradient(-45deg,transparent 75%,#17182b 75%);
+  overflow:hidden;
+  background-color:#151629;
+  background-image:
+    linear-gradient(45deg,#202137 25%,transparent 25%),
+    linear-gradient(-45deg,#202137 25%,transparent 25%),
+    linear-gradient(45deg,transparent 75%,#202137 75%),
+    linear-gradient(-45deg,transparent 75%,#202137 75%);
   background-size:24px 24px;
   background-position:0 0,0 12px,12px -12px,-12px 0;
 }
@@ -184,7 +325,7 @@ main{
   align-items:center;
   text-align:center;
   padding:30px;
-  background:rgba(8,8,22,.7);
+  background:rgba(8,8,22,.85);
 }
 
 .upload-icon{
@@ -199,11 +340,12 @@ main{
 }
 
 .empty-state h2{font-size:21px}
+
 .empty-state p{
   color:var(--muted);
   font-size:13px;
   margin:10px 0 22px;
-  line-height:1.6;
+  line-height:1.7;
 }
 
 .primary-btn{
@@ -228,6 +370,17 @@ main{
   border:1px solid var(--border);
   border-radius:10px;
   padding:10px 14px;
+  transition:.2s;
+}
+
+.secondary-btn:hover:not(:disabled){
+  background:rgba(79,124,255,.13);
+  border-color:rgba(79,124,255,.5);
+}
+
+button:disabled{
+  opacity:.4;
+  cursor:not-allowed;
 }
 
 #photoCanvas{
@@ -248,9 +401,16 @@ main{
   border-top:1px solid var(--border);
 }
 
-.canvas-actions small{color:var(--muted)}
+.canvas-actions small{
+  color:var(--muted);
+  font-size:11px;
+}
 
-.action-group{display:flex;gap:9px;flex-wrap:wrap}
+.action-group{
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+}
 
 .editor-panel{padding-bottom:18px}
 
@@ -264,6 +424,8 @@ main{
 .section-title{
   display:flex;
   justify-content:space-between;
+  align-items:center;
+  gap:10px;
   margin-bottom:15px;
   font-size:14px;
   font-weight:600;
@@ -271,8 +433,9 @@ main{
 
 .section-title span{
   color:var(--muted);
-  font-size:11px;
+  font-size:10px;
   font-weight:400;
+  white-space:nowrap;
 }
 
 .upload-small{
@@ -284,6 +447,11 @@ main{
   border:1px solid rgba(79,124,255,.3);
   font-size:13px;
   font-weight:600;
+  transition:.2s;
+}
+
+.upload-small:hover{
+  background:rgba(79,124,255,.2);
 }
 
 .presets{
@@ -336,6 +504,42 @@ input[type=range]{
   cursor:pointer;
 }
 
+.transform-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:9px;
+}
+
+.transform-btn{
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.04);
+  color:#e3e4f4;
+  padding:10px 7px;
+  border-radius:9px;
+  font-size:12px;
+  transition:.2s;
+}
+
+.transform-btn:hover:not(:disabled){
+  border-color:var(--blue);
+  background:rgba(79,124,255,.13);
+}
+
+.export-select{
+  width:100%;
+  padding:11px;
+  color:white;
+  background:#1a1b32;
+  border:1px solid var(--border);
+  border-radius:9px;
+  margin-bottom:10px;
+}
+
+.export-select option{
+  background:#17182e;
+  color:white;
+}
+
 .download-btn{
   width:100%;
   padding:14px;
@@ -346,11 +550,12 @@ input[type=range]{
   font-size:14px;
   background:linear-gradient(100deg,#4f7cff,#925cff);
   margin-top:10px;
+  transition:.2s;
 }
 
-.download-btn:disabled{
-  opacity:.4;
-  cursor:not-allowed;
+.download-btn:hover:not(:disabled){
+  transform:translateY(-2px);
+  box-shadow:0 8px 25px rgba(79,124,255,.25);
 }
 
 .tip{
@@ -361,15 +566,121 @@ input[type=range]{
   background:rgba(0,229,255,.045);
   color:#aebbd4;
   font-size:11px;
-  line-height:1.6;
+  line-height:1.7;
+}
+
+.status-message{
+  min-height:18px;
+  margin-top:10px;
+  font-size:11px;
+  color:var(--success);
+  line-height:1.5;
+}
+
+.info-section{
+  margin-top:45px;
+  padding:28px;
+  background:rgba(17,18,37,.7);
+  border:1px solid var(--border);
+  border-radius:17px;
+}
+
+.info-section h2{
+  font-size:23px;
+  margin-bottom:13px;
+}
+
+.info-section h3{
+  font-size:16px;
+  margin:24px 0 8px;
+}
+
+.info-section p{
+  color:#a7a8bd;
+  font-size:13px;
+  line-height:1.85;
+}
+
+.feature-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+  margin-top:20px;
+}
+
+.feature-card{
+  padding:17px;
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.025);
+  border-radius:12px;
+}
+
+.feature-card strong{
+  display:block;
+  font-size:13px;
+  margin-bottom:7px;
+}
+
+.feature-card p{
+  font-size:11px;
+}
+
+.faq-list{
+  display:grid;
+  gap:10px;
+  margin-top:15px;
+}
+
+.faq-list details{
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.025);
+  border-radius:11px;
+  padding:14px 16px;
+}
+
+.faq-list summary{
+  cursor:pointer;
+  font-size:13px;
+  font-weight:600;
+}
+
+.faq-list details p{
+  margin-top:10px;
+  font-size:12px;
+}
+
+.related-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:15px;
+}
+
+.related-links a{
+  color:#b9c9ff;
+  text-decoration:none;
+  border:1px solid var(--border);
+  background:rgba(79,124,255,.06);
+  padding:9px 13px;
+  border-radius:9px;
+  font-size:12px;
+}
+
+.related-links a:hover{
+  border-color:var(--blue);
 }
 
 .footer{
   text-align:center;
-  padding:22px;
+  padding:24px;
   color:#74758e;
   font-size:12px;
   border-top:1px solid var(--border);
+}
+
+.footer a{
+  color:#aabaff;
+  text-decoration:none;
 }
 
 .hidden{display:none!important}
@@ -381,12 +692,12 @@ input[type=range]{
   .canvas-area{min-height:390px}
 }
 
-@media(max-width:600px){
+@media(max-width:650px){
   .navbar{padding:0 5%;height:62px}
   .logo{font-size:20px}
   .nav-right{gap:8px}
   .nav-right span{display:none}
-  main{padding:30px 4% 45px}
+  main{padding:25px 4% 45px}
   .hero{margin-bottom:25px}
   .hero h1{letter-spacing:-1.3px}
   .workspace{gap:14px}
@@ -395,6 +706,15 @@ input[type=range]{
   .section{border-right:0}
   .canvas-actions{align-items:flex-start;flex-direction:column}
   #photoCanvas{max-height:440px}
+  .feature-grid{grid-template-columns:1fr}
+  .info-section{padding:20px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
 }
 </style>
 </head>
@@ -402,7 +722,7 @@ input[type=range]{
 <body>
 
 <header class="navbar">
-  <div class="logo">TOOLORA<span> AI</span></div>
+  <a href="index.html" class="logo">TOOLORA<span> AI</span></a>
   <div class="nav-right">
     <span>Creative Studio</span>
     <a href="index.html" class="home-link">← Home</a>
@@ -411,10 +731,18 @@ input[type=range]{
 
 <main>
 
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">Home</a>
+    <span>›</span>
+    <a href="tools.html">Tools</a>
+    <span>›</span>
+    <span>AI Photo Studio</span>
+  </nav>
+
   <section class="hero">
-    <div class="eyebrow">✦ CREATIVE AI STUDIO</div>
+    <div class="eyebrow">✦ CREATIVE PHOTO EDITOR</div>
     <h1>AI Photo <span class="gradient-text">Studio</span></h1>
-    <p>Turn ordinary photos into extraordinary visuals.</p>
+    <p>Edit your photos with cinematic presets, creative filters and easy image adjustments. Create your look and export your finished photo in HD.</p>
   </section>
 
   <section class="workspace">
@@ -422,27 +750,28 @@ input[type=range]{
     <div class="panel">
       <div class="panel-heading">
         <h3>✦ Photo Workspace</h3>
-        <small id="imageStatus">No image uploaded</small>
+        <small id="imageStatus" aria-live="polite">No image uploaded</small>
       </div>
 
-      <div class="canvas-area">
+      <div class="canvas-area" id="dropArea">
 
         <div class="empty-state" id="emptyState">
           <div class="upload-icon">✧</div>
           <h2>Upload your photo</h2>
-          <p>Start creating. Upload a JPG, PNG or WEBP image to explore creative effects.</p>
-          <button class="primary-btn" id="mainUpload">Upload Image ↗</button>
+          <p>Start creating. Choose a JPG, PNG or WEBP image from your device. You can also drag and drop a photo here.</p>
+          <button class="primary-btn" id="mainUpload" type="button">Upload Image ↗</button>
+          <p style="font-size:11px;margin-bottom:0">Maximum file size: 20 MB</p>
         </div>
 
-        <canvas id="photoCanvas"></canvas>
+        <canvas id="photoCanvas" aria-label="Edited photo preview"></canvas>
 
       </div>
 
       <div class="canvas-actions">
         <small>Toolora Photo Editor · Browser processing</small>
         <div class="action-group">
-          <button class="secondary-btn" id="compareBtn" disabled>Original</button>
-          <button class="secondary-btn" id="resetBtn" disabled>↺ Reset</button>
+          <button class="secondary-btn" id="compareBtn" type="button" disabled>Original</button>
+          <button class="secondary-btn" id="resetBtn" type="button" disabled>↺ Reset</button>
         </div>
       </div>
     </div>
@@ -451,7 +780,7 @@ input[type=range]{
 
       <div class="section">
         <div class="section-title">Upload Image <span>01 / START</span></div>
-        <button class="upload-small" id="sideUpload">＋ Choose Photo</button>
+        <button class="upload-small" id="sideUpload" type="button">＋ Choose Photo</button>
         <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp" hidden>
       </div>
 
@@ -459,22 +788,22 @@ input[type=range]{
         <div class="section-title">Creative Presets <span>02 / STYLE</span></div>
 
         <div class="presets">
-          <button class="preset active" data-preset="original">
+          <button class="preset active" type="button" data-preset="original">
             <span class="emoji">◈</span>Original
           </button>
-          <button class="preset" data-preset="cinematic">
+          <button class="preset" type="button" data-preset="cinematic">
             <span class="emoji">🎬</span>Cinematic
           </button>
-          <button class="preset" data-preset="bw">
+          <button class="preset" type="button" data-preset="bw">
             <span class="emoji">◐</span>B&W
           </button>
-          <button class="preset" data-preset="vintage">
+          <button class="preset" type="button" data-preset="vintage">
             <span class="emoji">📷</span>Vintage
           </button>
-          <button class="preset" data-preset="warm">
+          <button class="preset" type="button" data-preset="warm">
             <span class="emoji">☀️</span>Warm
           </button>
-          <button class="preset" data-preset="cool">
+          <button class="preset" type="button" data-preset="cool">
             <span class="emoji">❄️</span>Cool
           </button>
         </div>
@@ -485,78 +814,215 @@ input[type=range]{
 
         <div class="range-row">
           <div class="range-label">
-            <span>Brightness</span><span id="brightnessValue">100%</span>
+            <label for="brightness">Brightness</label>
+            <span id="brightnessValue">100%</span>
           </div>
-          <input type="range" id="brightness" min="0" max="200" value="100">
+          <input type="range" id="brightness" min="0" max="200" value="100" disabled>
         </div>
 
         <div class="range-row">
           <div class="range-label">
-            <span>Contrast</span><span id="contrastValue">100%</span>
+            <label for="contrast">Contrast</label>
+            <span id="contrastValue">100%</span>
           </div>
-          <input type="range" id="contrast" min="0" max="200" value="100">
+          <input type="range" id="contrast" min="0" max="200" value="100" disabled>
         </div>
 
         <div class="range-row">
           <div class="range-label">
-            <span>Saturation</span><span id="saturationValue">100%</span>
+            <label for="saturation">Saturation</label>
+            <span id="saturationValue">100%</span>
           </div>
-          <input type="range" id="saturation" min="0" max="200" value="100">
+          <input type="range" id="saturation" min="0" max="200" value="100" disabled>
         </div>
       </div>
 
       <div class="section">
-        <div class="section-title">Export <span>04 / FINISH</span></div>
-        <button class="download-btn" id="downloadBtn" disabled>
+        <div class="section-title">Transform <span>04 / POSITION</span></div>
+        <div class="transform-grid">
+          <button class="transform-btn" id="rotateLeft" type="button" disabled>↶ Rotate Left</button>
+          <button class="transform-btn" id="rotateRight" type="button" disabled>↷ Rotate Right</button>
+          <button class="transform-btn" id="flipHorizontal" type="button" disabled>↔ Flip Horizontal</button>
+          <button class="transform-btn" id="flipVertical" type="button" disabled>↕ Flip Vertical</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Export <span>05 / FINISH</span></div>
+
+        <label for="exportFormat" style="display:block;color:#c5c6da;font-size:12px;margin-bottom:8px">Download format</label>
+        <select class="export-select" id="exportFormat" disabled>
+          <option value="image/png">PNG – High quality</option>
+          <option value="image/jpeg">JPG – Smaller file</option>
+        </select>
+
+        <div id="qualityWrap" class="hidden">
+          <div class="range-label">
+            <label for="quality">JPG quality</label>
+            <span id="qualityValue">92%</span>
+          </div>
+          <input type="range" id="quality" min="50" max="100" value="92">
+        </div>
+
+        <button class="download-btn" id="downloadBtn" type="button" disabled>
           ↓ Download HD Photo
         </button>
 
+        <div class="status-message" id="statusMessage" role="status" aria-live="polite"></div>
+
         <div class="tip">
-          ✦ Your photo is processed locally in your browser. This version does not upload your image to a server.
+          ✦ Your photo is processed locally in your browser. This editor does not upload your image to a Toolora AI server.
         </div>
       </div>
 
     </aside>
 
   </section>
+
+  <section class="info-section">
+    <h2>Free Online Photo Editor</h2>
+    <p>
+      Toolora AI Photo Studio is a browser-based photo editing tool that helps you apply creative looks to your images without installing editing software. Upload a photo, choose a preset, fine-tune the image and save your edited result.
+    </p>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <strong>🎬 Cinematic Filters</strong>
+        <p>Give photos a cinematic appearance with contrast and colour adjustments.</p>
+      </div>
+      <div class="feature-card">
+        <strong>🎨 Creative Presets</strong>
+        <p>Try vintage, warm, cool and black and white effects with one click.</p>
+      </div>
+      <div class="feature-card">
+        <strong>⚙️ Fine Adjustments</strong>
+        <p>Control brightness, contrast and saturation to create your preferred look.</p>
+      </div>
+      <div class="feature-card">
+        <strong>↻ Image Transform</strong>
+        <p>Rotate your photo and flip it horizontally or vertically.</p>
+      </div>
+      <div class="feature-card">
+        <strong>📥 HD Export</strong>
+        <p>Save your edited image in PNG or JPG format at its original pixel dimensions.</p>
+      </div>
+      <div class="feature-card">
+        <strong>🔒 Private Processing</strong>
+        <p>Image editing happens locally in your browser instead of uploading photos to our server.</p>
+      </div>
+    </div>
+
+    <h3>How to edit a photo online</h3>
+    <p>
+      First, select an image from your device. Choose one of the available creative presets or adjust brightness, contrast and saturation manually. Use the transform controls if you want to rotate or flip the photo. Compare your result with the original image and download the finished photo in your preferred format.
+    </p>
+
+    <h3>Frequently Asked Questions</h3>
+
+    <div class="faq-list">
+      <details>
+        <summary>Is Toolora AI Photo Studio free to use?</summary>
+        <p>Yes. You can use the photo editor for free in your web browser without creating an account.</p>
+      </details>
+
+      <details>
+        <summary>Are my photos uploaded to a server?</summary>
+        <p>No. The editor processes the selected image locally in your browser. Your photo is not uploaded to a Toolora AI server.</p>
+      </details>
+
+      <details>
+        <summary>Can I download my edited photo in HD?</summary>
+        <p>Yes. The editor exports the image using its current canvas dimensions. You can choose PNG or JPG format.</p>
+      </details>
+
+      <details>
+        <summary>Which image formats can I upload?</summary>
+        <p>You can upload JPG, JPEG, PNG and WEBP images up to 20 MB.</p>
+      </details>
+
+      <details>
+        <summary>Can I restore my original photo?</summary>
+        <p>Yes. Use the Original button to preview the unedited photo. The Reset button restores the original editing settings.</p>
+      </details>
+
+      <details>
+        <summary>Does this tool generate AI images?</summary>
+        <p>This version provides browser-based photo filters and editing controls. It does not generate new image content or use a cloud-based AI image-generation service.</p>
+      </details>
+    </div>
+
+    <h3>Explore more free tools</h3>
+    <p>Discover more useful browser-based tools from Toolora AI.</p>
+    <div class="related-links">
+      <a href="index.html">Toolora AI Home</a>
+      <a href="tools.html">All Tools</a>
+      <a href="pdf-tools.html">PDF Tools</a>
+      <a href="formula-hub.html">Formula Hub</a>
+      <a href="percentage-calculator.html">Percentage Calculator</a>
+    </div>
+  </section>
+
 </main>
 
 <footer class="footer">
-  © 2026 Toolora AI · Create Without Limits
+  <p>© 2026 Toolora AI · Create Without Limits</p>
+  <p style="margin-top:8px">
+    <a href="index.html">Home</a> ·
+    <a href="tools.html">Tools</a> ·
+    <a href="privacy.html">Privacy Policy</a> ·
+    <a href="contact.html">Contact</a>
+  </p>
 </footer>
 
 <script>
+"use strict";
+
 const fileInput = document.getElementById("fileInput");
 const canvas = document.getElementById("photoCanvas");
-const ctx = canvas.getContext("2d", { willReadFrequently: true });
+const ctx = canvas.getContext("2d");
 
 const emptyState = document.getElementById("emptyState");
 const imageStatus = document.getElementById("imageStatus");
 const downloadBtn = document.getElementById("downloadBtn");
 const compareBtn = document.getElementById("compareBtn");
 const resetBtn = document.getElementById("resetBtn");
+const statusMessage = document.getElementById("statusMessage");
+const dropArea = document.getElementById("dropArea");
+
+const defaults = {
+  brightness:100,
+  contrast:100,
+  saturation:100
+};
+
+const presets = {
+  original:{brightness:100,contrast:100,saturation:100},
+  cinematic:{brightness:92,contrast:125,saturation:82},
+  bw:{brightness:105,contrast:120,saturation:0},
+  vintage:{brightness:105,contrast:90,saturation:72},
+  warm:{brightness:108,contrast:105,saturation:120},
+  cool:{brightness:100,contrast:112,saturation:88}
+};
 
 let originalImage = null;
 let originalUrl = null;
-let showingOriginal = false;
-
-const defaults = {
-  brightness: 100,
-  contrast: 100,
-  saturation: 100
-};
-
 let settings = {...defaults};
 let preset = "original";
+let showingOriginal = false;
 
-const presets = {
-  original: {brightness:100,contrast:100,saturation:100},
-  cinematic: {brightness:92,contrast:125,saturation:82},
-  bw: {brightness:105,contrast:120,saturation:0},
-  vintage: {brightness:105,contrast:90,saturation:72},
-  warm: {brightness:108,contrast:105,saturation:120},
-  cool: {brightness:100,contrast:112,saturation:88}
-};
+let rotation = 0;
+let flipX = 1;
+let flipY = 1;
+let imageLoadId = 0;
+
+const MAX_FILE_SIZE = 20 * 1024 * 1024;
+const MAX_PIXELS = 40000000;
+
+function setStatus(message,type="success"){
+  statusMessage.textContent = message;
+  statusMessage.style.color =
+    type === "error" ? "var(--danger)" : "var(--success)";
+}
 
 function openPicker(){
   fileInput.click();
@@ -565,82 +1031,165 @@ function openPicker(){
 document.getElementById("mainUpload").addEventListener("click",openPicker);
 document.getElementById("sideUpload").addEventListener("click",openPicker);
 
-fileInput.addEventListener("change",event=>{
-  const file = event.target.files[0];
+function revokeOriginalUrl(){
+  if(originalUrl){
+    URL.revokeObjectURL(originalUrl);
+    originalUrl = null;
+  }
+}
+
+function setEditorEnabled(enabled){
+  const controls = [
+    compareBtn,
+    resetBtn,
+    downloadBtn,
+    document.getElementById("exportFormat"),
+    document.getElementById("brightness"),
+    document.getElementById("contrast"),
+    document.getElementById("saturation"),
+    document.getElementById("rotateLeft"),
+    document.getElementById("rotateRight"),
+    document.getElementById("flipHorizontal"),
+    document.getElementById("flipVertical")
+  ];
+
+  controls.forEach(control=>{
+    control.disabled = !enabled;
+  });
+}
+
+function resetTransform(){
+  rotation = 0;
+  flipX = 1;
+  flipY = 1;
+}
+
+function loadImageFile(file){
   if(!file) return;
 
-  if(!file.type.startsWith("image/")){
-    alert("Please choose a valid image.");
+  const validTypes = [
+    "image/jpeg",
+    "image/png",
+    "image/webp"
+  ];
+
+  if(!validTypes.includes(file.type)){
+    setStatus("Please select a JPG, PNG or WEBP image.","error");
+    alert("Please choose a JPG, PNG or WEBP image.");
     return;
   }
 
-  if(file.size > 20 * 1024 * 1024){
+  if(file.size > MAX_FILE_SIZE){
+    setStatus("The selected image is larger than 20 MB.","error");
     alert("Please choose an image smaller than 20 MB.");
     return;
   }
 
-  if(originalUrl) URL.revokeObjectURL(originalUrl);
-
-  originalUrl = URL.createObjectURL(file);
+  const currentLoadId = ++imageLoadId;
+  const temporaryUrl = URL.createObjectURL(file);
   const img = new Image();
 
+  setStatus("Loading your image...");
+
   img.onload = ()=>{
+    if(currentLoadId !== imageLoadId){
+      URL.revokeObjectURL(temporaryUrl);
+      return;
+    }
+
+    const width = img.naturalWidth;
+    const height = img.naturalHeight;
+
+    if(!width || !height || width * height > MAX_PIXELS){
+      URL.revokeObjectURL(temporaryUrl);
+      setStatus("This image is too large to process safely in this browser.","error");
+      alert("This image has too many pixels for this editor. Please try a smaller image.");
+      return;
+    }
+
+    revokeOriginalUrl();
+    originalUrl = temporaryUrl;
     originalImage = img;
 
-    canvas.width = img.naturalWidth;
-    canvas.height = img.naturalHeight;
-
-    emptyState.classList.add("hidden");
-    canvas.style.display = "block";
+    canvas.width = width;
+    canvas.height = height;
 
     settings = {...defaults};
     preset = "original";
     showingOriginal = false;
+    resetTransform();
+
+    emptyState.classList.add("hidden");
+    canvas.style.display = "block";
 
     updateControls();
     renderImage();
 
     imageStatus.textContent =
-      `${img.naturalWidth} × ${img.naturalHeight}`;
+      `${width.toLocaleString()} × ${height.toLocaleString()}`;
 
-    downloadBtn.disabled = false;
-    compareBtn.disabled = false;
-    resetBtn.disabled = false;
+    setEditorEnabled(true);
+    compareBtn.textContent = "Original";
+
+    setStatus("Photo loaded successfully.");
   };
 
   img.onerror = ()=>{
-    alert("Could not open this image. Please try another file.");
-    URL.revokeObjectURL(originalUrl);
-    originalUrl = null;
+    URL.revokeObjectURL(temporaryUrl);
+
+    if(currentLoadId === imageLoadId){
+      setStatus("Could not open this image. Try another file.","error");
+      alert("Could not open this image. Please try another file.");
+    }
   };
 
-  img.src = originalUrl;
+  img.src = temporaryUrl;
+}
+
+fileInput.addEventListener("change",event=>{
+  const file = event.target.files[0];
+  loadImageFile(file);
   fileInput.value = "";
 });
+
+function getCanvasFilter(){
+  if(showingOriginal) return "none";
+
+  return (
+    `brightness(${settings.brightness}%) ` +
+    `contrast(${settings.contrast}%) ` +
+    `saturate(${settings.saturation}%)`
+  );
+}
 
 function renderImage(){
   if(!originalImage) return;
 
+  ctx.save();
+  ctx.setTransform(1,0,0,1,0,0);
   ctx.clearRect(0,0,canvas.width,canvas.height);
 
-  if(showingOriginal){
-    ctx.filter = "none";
-    ctx.drawImage(originalImage,0,0,canvas.width,canvas.height);
-    return;
-  }
+  ctx.filter = getCanvasFilter();
 
-  ctx.filter =
-    `brightness(${settings.brightness}%) ` +
-    `contrast(${settings.contrast}%) ` +
-    `saturate(${settings.saturation}%)`;
+  ctx.translate(canvas.width/2,canvas.height/2);
+  ctx.rotate(rotation * Math.PI / 180);
+  ctx.scale(flipX,flipY);
 
-  ctx.drawImage(originalImage,0,0,canvas.width,canvas.height);
+  ctx.drawImage(
+    originalImage,
+    -originalImage.naturalWidth/2,
+    -originalImage.naturalHeight/2
+  );
+
+  ctx.restore();
   ctx.filter = "none";
 }
 
 function updateControls(){
   ["brightness","contrast","saturation"].forEach(key=>{
-    document.getElementById(key).value = settings[key];
+    const input = document.getElementById(key);
+    input.value = settings[key];
+
     document.getElementById(key+"Value").textContent =
       settings[key]+"%";
   });
@@ -655,9 +1204,14 @@ function updateControls(){
 
 ["brightness","contrast","saturation"].forEach(key=>{
   document.getElementById(key).addEventListener("input",event=>{
+    if(!originalImage) return;
+
     settings[key] = Number(event.target.value);
     preset = "custom";
     showingOriginal = false;
+
+    compareBtn.textContent = "Original";
+
     updateControls();
     renderImage();
   });
@@ -666,7 +1220,7 @@ function updateControls(){
 document.querySelectorAll(".preset").forEach(btn=>{
   btn.addEventListener("click",()=>{
     if(!originalImage){
-      alert("Upload a photo first.");
+      setStatus("Upload a photo first.","error");
       return;
     }
 
@@ -674,8 +1228,11 @@ document.querySelectorAll(".preset").forEach(btn=>{
     settings = {...presets[preset]};
     showingOriginal = false;
 
+    compareBtn.textContent = "Original";
+
     updateControls();
     renderImage();
+    setStatus(preset === "original" ? "Original settings restored." : "Preset applied.");
   });
 });
 
@@ -683,10 +1240,12 @@ compareBtn.addEventListener("click",()=>{
   if(!originalImage) return;
 
   showingOriginal = !showingOriginal;
+
   compareBtn.textContent =
     showingOriginal ? "Show Edited" : "Original";
 
   renderImage();
+  setStatus(showingOriginal ? "Showing original photo." : "Showing edited photo.");
 });
 
 resetBtn.addEventListener("click",()=>{
@@ -695,47 +1254,148 @@ resetBtn.addEventListener("click",()=>{
   settings = {...defaults};
   preset = "original";
   showingOriginal = false;
+  resetTransform();
 
   compareBtn.textContent = "Original";
+
   updateControls();
   renderImage();
+
+  setStatus("All adjustments and transforms have been reset.");
+});
+
+function rotateImage(degrees){
+  if(!originalImage) return;
+
+  rotation = (rotation + degrees + 360) % 360;
+
+  const oldWidth = canvas.width;
+  const oldHeight = canvas.height;
+
+  if(rotation % 180 !== 0){
+    canvas.width = oldHeight;
+    canvas.height = oldWidth;
+  }else{
+    canvas.width = oldWidth;
+    canvas.height = oldHeight;
+  }
+
+  renderImage();
+  setStatus("Photo rotated.");
+}
+
+document.getElementById("rotateLeft").addEventListener("click",()=>{
+  rotateImage(-90);
+});
+
+document.getElementById("rotateRight").addEventListener("click",()=>{
+  rotateImage(90);
+});
+
+document.getElementById("flipHorizontal").addEventListener("click",()=>{
+  if(!originalImage) return;
+
+  flipX *= -1;
+  renderImage();
+  setStatus("Horizontal flip applied.");
+});
+
+document.getElementById("flipVertical").addEventListener("click",()=>{
+  if(!originalImage) return;
+
+  flipY *= -1;
+  renderImage();
+  setStatus("Vertical flip applied.");
+});
+
+const exportFormat = document.getElementById("exportFormat");
+const qualityInput = document.getElementById("quality");
+const qualityWrap = document.getElementById("qualityWrap");
+
+exportFormat.addEventListener("change",()=>{
+  const isJpg = exportFormat.value === "image/jpeg";
+  qualityWrap.classList.toggle("hidden",!isJpg);
+});
+
+qualityInput.addEventListener("input",()=>{
+  document.getElementById("qualityValue").textContent =
+    qualityInput.value + "%";
 });
 
 downloadBtn.addEventListener("click",()=>{
   if(!originalImage) return;
 
-  const wasOriginal = showingOriginal;
+  downloadBtn.disabled = true;
+  downloadBtn.textContent = "Preparing download...";
+  setStatus("Preparing your edited photo...");
 
-  if(wasOriginal){
-    showingOriginal = false;
-    renderImage();
-  }
+  const format = exportFormat.value;
+  const quality = Number(qualityInput.value) / 100;
 
   canvas.toBlob(blob=>{
+    downloadBtn.disabled = false;
+    downloadBtn.textContent = "↓ Download HD Photo";
+
     if(!blob){
-      alert("Could not export this image.");
+      setStatus("Could not export this image. Try another format.","error");
+      alert("Could not export this image. Please try again.");
       return;
     }
 
+    const extension = format === "image/jpeg" ? "jpg" : "png";
     const link = document.createElement("a");
-    const imageName = "toolora-edited-photo.png";
-
     const downloadURL = URL.createObjectURL(blob);
+
     link.href = downloadURL;
-    link.download = imageName;
+    link.download = `toolora-edited-photo.${extension}`;
+
+    document.body.appendChild(link);
     link.click();
+    link.remove();
 
-    setTimeout(()=>URL.revokeObjectURL(downloadURL),1000);
+    setTimeout(()=>{
+      URL.revokeObjectURL(downloadURL);
+    },1500);
 
-    if(wasOriginal){
-      showingOriginal = true;
-      renderImage();
-    }
-  },"image/png");
+    setStatus("Your edited photo is ready. Download started.");
+  },format,format === "image/jpeg" ? quality : undefined);
+});
+
+/* Drag and drop upload */
+["dragenter","dragover"].forEach(eventName=>{
+  dropArea.addEventListener(eventName,event=>{
+    event.preventDefault();
+    event.stopPropagation();
+    dropArea.style.outline = "2px dashed var(--blue)";
+    dropArea.style.outlineOffset = "-8px";
+  });
+});
+
+["dragleave","drop"].forEach(eventName=>{
+  dropArea.addEventListener(eventName,event=>{
+    event.preventDefault();
+    event.stopPropagation();
+    dropArea.style.outline = "none";
+  });
+});
+
+dropArea.addEventListener("drop",event=>{
+  const file = event.dataTransfer.files[0];
+  if(file) loadImageFile(file);
+});
+
+/* Keyboard shortcuts */
+document.addEventListener("keydown",event=>{
+  if(!originalImage || event.target.matches("input,select,textarea")) return;
+
+  if((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "s"){
+    event.preventDefault();
+    downloadBtn.click();
+  }
 });
 
 window.addEventListener("beforeunload",()=>{
-  if(originalUrl) URL.revokeObjectURL(originalUrl);
+  revokeOriginalUrl();
 });
 </script>
 
