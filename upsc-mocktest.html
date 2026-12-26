@@ -1,949 +1,676 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UPSC Mock Test 2026 | Prelims Full Practice Exam | GS • CSAT • Current Affairs | Quiz Empire</title>
 
-<meta
-name="description"
-content="Take free UPSC Mock Test 2026 with Quiz Empire. Full-length practice exam for Prelims including GS, CSAT and Current Affairs. Improve your UPSC preparation with online tests.">
+<title>UPSC Mock Test 2026 | Full Prelims Practice Exam | Toolora</title>
+<meta name="description" content="Practice UPSC Prelims with a free mock test covering General Studies, Maths, Reasoning, CSAT, Science and Current Affairs.">
+<meta name="keywords" content="UPSC Mock Test 2026, UPSC Prelims, UPSC GS, CSAT Mock Test, Maths Quiz, Reasoning Practice, Toolora">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://gamingsss-hub.github.io/upsc-mocktest.html">
 
-<meta
-name="keywords"
-content="UPSC Mock Test 2026, UPSC Prelims Test, GS CSAT Mock Test, UPSC Full Practice Exam, Current Affairs UPSC Test, UPSC Online Quiz, Quiz Empire UPSC">
- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9899839569140080"
-     crossorigin="anonymous"></script> 
+<meta name="theme-color" content="#080808">
 
 <style>
-
+*{box-sizing:border-box}
 body{
 margin:0;
-font-family:Poppins,sans-serif;
-
-background:
-radial-gradient(circle at top,#1e3a8a,#050816 55%),
-linear-gradient(135deg,#020617,#0f172a);
-
+min-height:100vh;
+padding:20px;
+font-family:Arial,sans-serif;
+background:#080808;
+color:#fff;
 display:flex;
 justify-content:center;
 align-items:center;
-
-min-height:100vh;
-
-color:white;
-
-overflow:hidden;
 }
-
-body::before{
+body:before{
 content:"";
 position:fixed;
 inset:0;
-
-background:
-radial-gradient(#38bdf822 1px,transparent 1px);
-
-background-size:35px 35px;
-
-opacity:.3;
-
 pointer-events:none;
-}
-
-.box{
-
-width:95%;
-max-width:820px;
-
 background:
-rgba(17,24,39,.82);
-
-backdrop-filter:
-blur(20px);
-
-border:
-1px solid rgba(255,255,255,.08);
-
-padding:30px;
-
-border-radius:32px;
-
-box-shadow:
-0 0 60px #0ea5e922,
-0 0 120px #1d4ed822;
-
+radial-gradient(circle at 10% 10%,#e509141c,transparent 35%),
+radial-gradient(circle at 90% 90%,#e5091412,transparent 35%);
+}
+.box{
+width:100%;
+max-width:850px;
+background:#141414;
+border:1px solid #303030;
+border-radius:22px;
+padding:25px;
 position:relative;
-
-overflow:hidden;
+box-shadow:0 15px 60px #000;
 }
-
-.box::before{
-
-content:"";
-
-position:absolute;
-
-width:250px;
-height:250px;
-
-background:
-radial-gradient(
-#06b6d4,
-transparent
-);
-
-top:-120px;
-right:-120px;
-
-opacity:.25;
-}
-
-.top{
-
+.brand{
 display:flex;
-
 justify-content:space-between;
-
 align-items:center;
-
-gap:10px;
-
-margin-bottom:25px;
+gap:12px;
+margin-bottom:22px;
 }
-
-.top div{
-
-background:
-rgba(255,255,255,.05);
-
-padding:12px 18px;
-
-border-radius:16px;
-
-border:
-1px solid rgba(255,255,255,.08);
-
-font-weight:700;
-
-color:#67e8f9;
-
-min-width:100px;
-}
-
-#q{
-
-font-size:30px;
-
-line-height:1.5;
-
-margin-bottom:25px;
-
-color:#fff;
-
-text-shadow:
-0 0 20px #38bdf855;
-}
-
-.option{
-
-background:
-linear-gradient(
-135deg,
-#0f172a,
-#1e293b
-);
-
-padding:18px;
-
-margin-top:14px;
-
-border-radius:18px;
-
-cursor:pointer;
-
-font-size:18px;
-
-border:
-1px solid transparent;
-
-transition:.25s;
-}
-
-.option:hover{
-
-transform:
-translateX(8px);
-
-border-color:#22d3ee;
-
-background:
-linear-gradient(
-135deg,
-#0ea5e922,
-#1e293b
-);
-
-box-shadow:
-0 0 30px #06b6d433;
-}
-
-.correct{
-
-background:
-linear-gradient(
-135deg,
-#16a34a,
-#22c55e
-)!important;
-
-color:white;
-}
-
-.wrong{
-
-background:
-linear-gradient(
-135deg,
-#dc2626,
-#ef4444
-)!important;
-
-color:white;
-}
-
-button{
-
-margin-top:20px;
-
-padding:14px 24px;
-
-border:none;
-
-border-radius:16px;
-
-background:
-linear-gradient(
-90deg,
-#06b6d4,
-#2563eb
-);
-
-color:white;
-
-font-weight:900;
-
-cursor:pointer;
-
-transition:.3s;
-}
-
-button:hover{
-
-transform:
-scale(1.05);
-
-box-shadow:
-0 0 35px #38bdf8;
-}
-
-.previewBox{
-
-position:absolute;
-
-top:90px;
-
-left:0;
-right:0;
-
-background:
-rgba(2,6,23,.95);
-
-backdrop-filter:
-blur(20px);
-
-border:
-1px solid #38bdf855;
-
-max-height:350px;
-
-overflow:auto;
-
-padding:16px;
-
-border-radius:22px;
-
-display:none;
-
-z-index:999;
-}
-
-.previewItem{
-
-padding:12px;
-
-margin:10px 0;
-
-background:
-linear-gradient(
-90deg,
-#111827,
-#172554
-);
-
-border-radius:14px;
-
-cursor:pointer;
-
-font-size:14px;
-
-transition:.25s;
-}
-
-.previewItem:hover{
-
-transform:translateX(6px);
-
-background:
-linear-gradient(
-90deg,
-#0ea5e922,
-#1e293b
-);
-}
-
-#ansBox{
-
-margin-top:18px;
-
-font-size:18px;
-
-color:#22c55e;
-
-text-shadow:
-0 0 15px #22c55e;
-}
-
-.pop{
-
-position:fixed;
-
-top:30px;
-
-right:30px;
-
-padding:14px 20px;
-
-border-radius:14px;
-
-font-weight:900;
-
-box-shadow:
-0 0 30px rgba(0,0,0,.5);
-
-animation:fade .9s;
-}
-
-@keyframes fade{
-
-0%{
-opacity:0;
-transform:translateY(-20px);
-}
-
-50%{
-opacity:1;
-}
-
-100%{
-opacity:0;
-transform:translateY(-40px);
-}
-
-}
-
-::-webkit-scrollbar{
-width:8px;
-}
-
-::-webkit-scrollbar-thumb{
-background:#06b6d4;
-border-radius:20px;
-}
-
-/* PHONE OPTIMIZED SIZE */
-
-.box{
-
-width:94%;
-
-max-width:520px;
-
-padding:18px;
-
-border-radius:22px;
-
-}
-
-.top{
-
-gap:6px;
-
-margin-bottom:16px;
-
-}
-
-.top div{
-
-padding:8px 12px;
-
-font-size:13px;
-
-min-width:auto;
-
-border-radius:12px;
-
-}
-
-#q{
-
+.logo{
 font-size:21px;
-
-line-height:1.45;
-
-margin-bottom:18px;
-
+font-weight:900;
+letter-spacing:1px;
 }
-
-.option{
-
-padding:14px;
-
-font-size:15px;
-
-border-radius:14px;
-
-margin-top:10px;
-
-}
-
-button{
-
-padding:11px 18px;
-
-font-size:14px;
-
-border-radius:12px;
-
-}
-
-.previewBox{
-
-top:72px;
-
-max-height:240px;
-
-padding:10px;
-
-border-radius:16px;
-
-}
-
-.previewItem{
-
-padding:10px;
-
-font-size:12px;
-
-margin:6px 0;
-
-}
-
-#ansBox{
-
-font-size:15px;
-
-margin-top:12px;
-
-}
-
-.pop{
-
-top:14px;
-
-right:14px;
-
-padding:10px 14px;
-
+.logo span{color:#e50914}
+.home{
+color:#fff;
+text-decoration:none;
 font-size:13px;
-
+background:#252525;
+padding:10px 14px;
+border-radius:9px;
 }
-
-@media(max-width:480px){
-
-body{
-
-padding:10px;
-
-align-items:flex-start;
-
+.home:hover{background:#e50914}
+.heading{
+text-align:center;
+margin-bottom:20px;
 }
-
-.box{
-
-margin-top:12px;
-
+.heading h1{
+font-size:28px;
+margin:5px 0;
 }
-
-#q{
-
-font-size:18px;
-
-}
-
-.option{
-
+.heading p{
+color:#aaa;
 font-size:14px;
-
-padding:12px;
-
+line-height:1.6;
 }
-
+.stats{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:10px;
+margin:20px 0;
+}
+.stat{
+background:#202020;
+padding:13px 8px;
+border:1px solid #303030;
+border-radius:12px;
+text-align:center;
+}
+.stat small{
+display:block;
+color:#aaa;
+font-size:11px;
+margin-bottom:7px;
+}
+.stat strong{
+font-size:17px;
+color:#fff;
+}
+#timer{
+color:#ff5555;
+}
+.progress-wrap{
+height:7px;
+background:#303030;
+border-radius:20px;
+overflow:hidden;
+margin:18px 0 22px;
+}
+#progress{
+height:100%;
+width:0%;
+background:#e50914;
+transition:width .3s;
+}
+.question-meta{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+margin-bottom:12px;
+}
+.tag{
+background:#321012;
+color:#ff646b;
+padding:7px 12px;
+border-radius:20px;
+font-size:12px;
+font-weight:bold;
+}
+#q{
+font-size:23px;
+line-height:1.5;
+margin:12px 0 22px;
+}
+.option{
+background:#222;
+border:1px solid #383838;
+padding:16px;
+border-radius:12px;
+margin:11px 0;
+font-size:16px;
+cursor:pointer;
+transition:.2s;
+}
+.option:hover{
+border-color:#e50914;
+background:#2b1718;
+transform:translateX(4px);
+}
+.option.correct{
+background:#14532d!important;
+border-color:#22c55e!important;
+}
+.option.wrong{
+background:#7f1d1d!important;
+border-color:#ef4444!important;
+}
+.option:disabled{
+cursor:default;
+}
+#ansBox{
+margin-top:15px;
+padding:13px;
+border-radius:10px;
+background:#172719;
+color:#86efac;
+font-weight:bold;
+line-height:1.5;
+display:none;
+}
+.controls{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin-top:22px;
+}
+button{
+border:0;
+border-radius:10px;
+padding:12px 18px;
+font-size:14px;
+font-weight:bold;
+cursor:pointer;
+}
+.primary{
+background:#e50914;
+color:#fff;
+}
+.primary:hover{background:#b20710}
+.secondary{
+background:#292929;
+color:#fff;
+border:1px solid #444;
+}
+.secondary:hover{background:#383838}
+button:disabled{
+opacity:.4;
+cursor:not-allowed;
+}
+.previewBox{
+display:none;
+margin-top:15px;
+max-height:260px;
+overflow:auto;
+background:#101010;
+border:1px solid #333;
+border-radius:12px;
+padding:10px;
+}
+.previewItem{
+padding:12px;
+margin:6px 0;
+border-radius:9px;
+background:#242424;
+cursor:pointer;
+font-size:13px;
+line-height:1.5;
+}
+.previewItem:hover{background:#401619}
+.previewItem.answered{border-left:3px solid #22c55e}
+.previewItem.skipped{border-left:3px solid #e50914}
+.result{
+text-align:center;
+padding:25px 5px;
+}
+.result h2{font-size:30px}
+.result-score{
+font-size:48px;
+font-weight:900;
+color:#e50914;
+margin:15px;
+}
+.result-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+margin:20px 0;
+}
+.result-grid div{
+background:#242424;
+padding:15px 8px;
+border-radius:10px;
+}
+.result-grid strong{
+display:block;
+font-size:22px;
+margin-bottom:5px;
+}
+.result-grid small{color:#aaa}
+.notice{
+color:#999;
+font-size:12px;
+line-height:1.6;
+margin-top:20px;
+}
+.hidden{display:none!important}
+@media(max-width:600px){
+body{padding:10px;align-items:flex-start}
+.box{padding:16px;margin-top:8px;border-radius:16px}
+.heading h1{font-size:22px}
+#q{font-size:19px}
+.option{font-size:14px;padding:14px}
+.stats{grid-template-columns:repeat(2,1fr)}
+.stat strong{font-size:16px}
+.result-grid{grid-template-columns:repeat(3,1fr)}
+.controls button{flex:1}
 }
 </style>
 </head>
 
 <body>
+<main class="box">
 
-<div class="box">
-
-<div class="top">
-<div id="sec">START</div>
-<div>Score: <span id="score">0</span></div>
-<div id="timer">⏳ 15</div>
+<div class="brand">
+<div class="logo">TOOLORA<span> AI</span></div>
+<a class="home" href="index.html">← Home</a>
 </div>
 
-<h2 id="q"></h2>
+<div id="quizScreen">
+<div class="heading">
+<h1>UPSC Prelims Mock Test 2026</h1>
+<p>General Studies • Maths • Reasoning • CSAT • Science • Current Affairs</p>
+</div>
+
+<div class="stats">
+<div class="stat">
+<small>QUESTION</small>
+<strong id="questionNo">1 / 60</strong>
+</div>
+<div class="stat">
+<small>SCORE</small>
+<strong id="score">0</strong>
+</div>
+<div class="stat">
+<small>SUBJECT</small>
+<strong id="subjectName">GS</strong>
+</div>
+<div class="stat">
+<small>TIME LEFT</small>
+<strong id="timer">⏳ 15s</strong>
+</div>
+</div>
+
+<div class="progress-wrap">
+<div id="progress"></div>
+</div>
+
+<div class="question-meta">
+<span class="tag" id="subjectTag">GENERAL STUDIES</span>
+<span style="color:#999;font-size:12px" id="status">Not answered</span>
+</div>
+
+<h2 id="q">Loading question...</h2>
 <div id="opt"></div>
 
-<div id="ansBox" style="margin-top:10px;color:#22c55e;font-weight:bold;"></div>
+<div id="ansBox"></div>
 
-<button onclick="togglePreview()">👁 Preview</button>
-<div class="previewBox" id="preview"></div>
-
+<div class="controls">
+<button class="secondary" onclick="togglePreview()">👁 Preview</button>
+<button class="secondary" id="prevBtn" onclick="previousQuestion()">← Previous</button>
+<button class="primary" id="nextBtn" onclick="nextQuestion()">Next →</button>
 </div>
 
-<audio id="ok" src="https://assets.mixkit.co/active_storage/sfx/2018/2018-preview.mp3"></audio>
-<audio id="no" src="https://assets.mixkit.co/active_storage/sfx/2955/2955-preview.mp3"></audio>
+<div class="previewBox" id="preview"></div>
+</div>
+
+<div id="resultScreen" class="result hidden">
+<h2>Mock Test Completed!</h2>
+<p style="color:#aaa">Your UPSC practice result</p>
+<div class="result-score" id="finalScore">0</div>
+<p id="resultMessage"></p>
+
+<div class="result-grid">
+<div><strong id="correctCount">0</strong><small>Correct</small></div>
+<div><strong id="wrongCount">0</strong><small>Wrong</small></div>
+<div><strong id="skipCount">0</strong><small>Skipped</small></div>
+</div>
+
+<p id="accuracy" style="color:#aaa"></p>
+<button class="primary" onclick="restartQuiz()">↻ Restart Mock Test</button>
+<a class="home" href="index.html" style="display:inline-block;margin:10px">Home</a>
+</div>
+
+<p class="notice">
+Independent practice questions for learning purposes. This is not an official UPSC examination or official UPSC question paper.
+</p>
+</main>
+
+<audio id="ok" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2018/2018-preview.mp3"></audio>
+<audio id="no" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2955/2955-preview.mp3"></audio>
 
 <script>
+const quiz = [
+/* GENERAL STUDIES */
+{sec:"GS / POLITY",type:"GS",time:15,q:"When did the Constitution of India come into force?",o:["1947","1949","1950","1952"],c:2},
+{sec:"GS / POLITY",type:"GS",time:15,q:"Who is known as the chief architect of the Indian Constitution?",o:["Mahatma Gandhi","Jawaharlal Nehru","B. R. Ambedkar","Sardar Patel"],c:2},
+{sec:"GS / GEOGRAPHY",type:"GS",time:15,q:"Which is the largest Indian state by area?",o:["Uttar Pradesh","Madhya Pradesh","Rajasthan","Maharashtra"],c:2},
+{sec:"GS / INTERNATIONAL",type:"GS",time:15,q:"The United Nations was established in which year?",o:["1919","1945","1950","1935"],c:1},
+{sec:"GS / POLITY",type:"GS",time:15,q:"The President of India is elected for how many years?",o:["4 years","5 years","6 years","7 years"],c:1},
+{sec:"GS / GEOGRAPHY",type:"GS",time:15,q:"The Ganga originates from which glacier system?",o:["Yamunotri","Gangotri","Siachen","Zemu"],c:1},
+{sec:"GS / POLITY",type:"GS",time:15,q:"How many Houses are there in the Indian Parliament?",o:["One","Two","Three","Four"],c:1},
+{sec:"GS / ECONOMY",type:"GS",time:15,q:"The Reserve Bank of India was established in which year?",o:["1935","1947","1950","1965"],c:0},
+{sec:"GS / GEOGRAPHY",type:"GS",time:15,q:"Which is the largest continent?",o:["Africa","Asia","Europe","Australia"],c:1},
+{sec:"GS / HISTORY",type:"GS",time:15,q:"Who was the permanent President of the Constituent Assembly?",o:["Rajendra Prasad","Jawaharlal Nehru","Mahatma Gandhi","Sardar Patel"],c:0},
+{sec:"GS / HISTORY",type:"GS",time:15,q:"The Quit India Movement began in which year?",o:["1940","1942","1945","1930"],c:1},
+{sec:"GS / HISTORY",type:"GS",time:15,q:"The Revolt of 1857 began at which place?",o:["Delhi","Meerut","Lucknow","Kanpur"],c:1},
+{sec:"GS / POLITY",type:"GS",time:15,q:"How many Fundamental Rights are currently recognised in the Indian Constitution?",o:["5","6","7","8"],c:1},
+{sec:"GS / POLITY",type:"GS",time:15,q:"What is the normal term of the Lok Sabha?",o:["4 years","5 years","6 years","7 years"],c:1},
+{sec:"GS / POLITY",type:"GS",time:15,q:"What is the term of a Rajya Sabha member?",o:["4 years","5 years","6 years","7 years"],c:2},
+{sec:"GS / HISTORY",type:"GS",time:15,q:"Who was the first President of India?",o:["Jawaharlal Nehru","Rajendra Prasad","Sardar Patel","S. Radhakrishnan"],c:1},
+{sec:"GS / POLITY",type:"GS",time:15,q:"Article 21 of the Constitution deals with which right?",o:["Right to Education","Life and Personal Liberty","Right to Vote","Right to Property"],c:1},
+{sec:"GS / HISTORY",type:"GS",time:15,q:"Panchayati Raj was first inaugurated in India in which year?",o:["1959","1950","1975","1985"],c:0},
+{sec:"GS / GEOGRAPHY",type:"GS",time:15,q:"Which is the largest ocean on Earth?",o:["Atlantic","Indian","Pacific","Arctic"],c:2},
+{sec:"GS / GEOGRAPHY",type:"GS",time:15,q:"The Thar Desert is mainly located in which Indian state?",o:["Gujarat","Rajasthan","Punjab","Haryana"],c:1},
 
-let quiz=[];
+/* SCIENCE */
+{sec:"SCIENCE",type:"SCIENCE",time:15,q:"What is the chemical formula of water?",o:["H2O","CO2","O2","NaCl"],c:0},
+{sec:"SCIENCE",type:"SCIENCE",time:15,q:"How many bones are typically present in an adult human body?",o:["206","205","210","200"],c:0},
+{sec:"SCIENCE",type:"SCIENCE",time:15,q:"Blood is red mainly due to which substance?",o:["Plasma","Haemoglobin","Insulin","Platelets"],c:1},
+{sec:"SCIENCE",type:"SCIENCE",time:15,q:"Approximate speed of light in vacuum is:",o:["3 × 10⁸ m/s","3 × 10⁶ m/s","3 × 10⁵ m/s","3 × 10⁴ m/s"],c:0},
+{sec:"SCIENCE",type:"SCIENCE",time:15,q:"Photosynthesis mainly takes place in which cell organelle?",o:["Mitochondria","Chloroplast","Nucleus","Ribosome"],c:1},
+{sec:"SCIENCE",type:"SCIENCE",time:15,q:"What is the full form of DNA?",o:["Deoxyribonucleic Acid","Dynamic Nuclear Acid","Data Network Array","None"],c:0},
+{sec:"SCIENCE",type:"SCIENCE",time:15,q:"Which organ pumps blood throughout the human body?",o:["Lungs","Brain","Heart","Kidney"],c:2},
+{sec:"SCIENCE",type:"SCIENCE",time:15,q:"Which gas is essential for human respiration?",o:["Nitrogen","Oxygen","Carbon dioxide","Hydrogen"],c:1},
+{sec:"SCIENCE",type:"SCIENCE",time:15,q:"Which vitamin is produced in the skin with sunlight exposure?",o:["Vitamin A","Vitamin B12","Vitamin C","Vitamin D"],c:3},
+{sec:"SCIENCE",type:"SCIENCE",time:15,q:"What is the SI unit of force?",o:["Joule","Newton","Watt","Pascal"],c:1},
 
-function add(sec,arr){
-arr.forEach(q=>{
-quiz.push({sec,q:q.q,o:q.o,c:q.c});
-});
+/* CURRENT AFFAIRS / STATIC AWARENESS */
+{sec:"CURRENT AFFAIRS / AWARENESS",type:"CURRENT",time:15,q:"What does ISRO stand for?",o:["Indian Space Research Organisation","India Science Research Office","International Space Research Organisation","Indian Satellite Research Office"],c:0},
+{sec:"CURRENT AFFAIRS / AWARENESS",type:"CURRENT",time:15,q:"Digital India primarily aims to promote:",o:["Sports facilities","Digital services and connectivity","Military training","Traditional farming only"],c:1},
+{sec:"CURRENT AFFAIRS / AWARENESS",type:"CURRENT",time:15,q:"What does Atmanirbhar Bharat mean?",o:["Self-reliant India","Digital India","Green India","United India"],c:0},
+{sec:"CURRENT AFFAIRS / AWARENESS",type:"CURRENT",time:15,q:"GST was implemented in India in which year?",o:["2015","2016","2017","2018"],c:2},
+{sec:"CURRENT AFFAIRS / AWARENESS",type:"CURRENT",time:15,q:"Vande Bharat Express is a:",o:["Train","Aircraft","Ship","Bus"],c:0},
+{sec:"CURRENT AFFAIRS / AWARENESS",type:"CURRENT",time:15,q:"The United Nations has how many member states?",o:["150","180","193","210"],c:2},
+
+/* MATHEMATICS */
+{sec:"MATHEMATICS",type:"MATHS",time:30,q:"What is 25% of 240?",o:["40","50","60","80"],c:2},
+{sec:"MATHEMATICS",type:"MATHS",time:30,q:"If 5x = 45, what is x?",o:["5","7","9","11"],c:2},
+{sec:"MATHEMATICS",type:"MATHS",time:30,q:"The average of 10, 20, 30 and 40 is:",o:["20","25","30","35"],c:1},
+{sec:"MATHEMATICS",type:"MATHS",time:30,q:"A number is increased from 80 to 100. What is the percentage increase?",o:["20%","25%","30%","15%"],c:1},
+{sec:"MATHEMATICS",type:"MATHS",time:30,q:"What is the simple interest on ₹1000 at 10% per annum for 2 years?",o:["₹100","₹150","₹200","₹250"],c:2},
+{sec:"MATHEMATICS",type:"MATHS",time:30,q:"If the ratio is 2:3 and the total is 50, what is the smaller part?",o:["10","20","25","30"],c:1},
+{sec:"MATHEMATICS",type:"MATHS",time:30,q:"What is the square root of 144?",o:["10","11","12","14"],c:2},
+{sec:"MATHEMATICS",type:"MATHS",time:30,q:"A train travels 120 km in 2 hours. Its average speed is:",o:["40 km/h","50 km/h","60 km/h","80 km/h"],c:2},
+{sec:"MATHEMATICS",type:"MATHS",time:30,q:"What is 3/4 of 200?",o:["100","125","150","175"],c:2},
+{sec:"MATHEMATICS",type:"MATHS",time:30,q:"If a product costs ₹500 and is sold for ₹600, the profit percentage is:",o:["10%","15%","20%","25%"],c:2},
+
+/* REASONING */
+{sec:"REASONING",type:"REASONING",time:25,q:"Find the next number: 2, 4, 8, 16, __",o:["20","24","30","32"],c:3},
+{sec:"REASONING",type:"REASONING",time:25,q:"Choose the odd one out.",o:["Apple","Mango","Carrot","Banana"],c:2},
+{sec:"REASONING",type:"REASONING",time:25,q:"If CAT is coded as DBU, how is DOG coded?",o:["EPH","EOG","DPH","FPH"],c:0},
+{sec:"REASONING",type:"REASONING",time:25,q:"Find the missing number: 5, 10, 15, 20, __",o:["22","25","30","35"],c:1},
+{sec:"REASONING",type:"REASONING",time:25,q:"A is the brother of B. B is the sister of C. How is A related to C?",o:["Sister","Brother","Father","Uncle"],c:1},
+{sec:"REASONING",type:"REASONING",time:25,q:"Which direction is opposite to North-East?",o:["North-West","South-East","South-West","East"],c:2},
+{sec:"REASONING",type:"REASONING",time:25,q:"Complete the series: AZ, BY, CX, __",o:["DW","EV","FU","DX"],c:0},
+{sec:"REASONING",type:"REASONING",time:25,q:"If today is Monday, what day will it be after 10 days?",o:["Wednesday","Thursday","Friday","Saturday"],c:1},
+{sec:"REASONING",type:"REASONING",time:25,q:"Which number does not belong: 3, 5, 7, 9, 11?",o:["3","5","9","11"],c:2},
+{sec:"REASONING",type:"REASONING",time:25,q:"Book is related to Reading in the same way as Food is related to:",o:["Cooking","Eating","Buying","Serving"],c:1},
+
+/* CSAT / COMPREHENSION */
+{sec:"CSAT / COMPREHENSION",type:"CSAT",time:30,q:"A person travels 60 km at 30 km/h. How much time does the journey take?",o:["1 hour","2 hours","3 hours","4 hours"],c:1},
+{sec:"CSAT / COMPREHENSION",type:"CSAT",time:30,q:"If 12 workers complete a task in 10 days, how many worker-days are required?",o:["100","110","120","130"],c:2},
+{sec:"CSAT / COMPREHENSION",type:"CSAT",time:30,q:"A shop gives a 10% discount on ₹800. What is the selling price?",o:["₹700","₹720","₹740","₹760"],c:1},
+{sec:"CSAT / COMPREHENSION",type:"CSAT",time:30,q:"A number divided by 5 gives quotient 12 and remainder 3. What is the number?",o:["60","62","63","65"],c:2},
+{sec:"CSAT / COMPREHENSION",type:"CSAT",time:30,q:"Read the statement: All roses are flowers. Some flowers fade quickly. Which conclusion definitely follows?",o:["All roses fade quickly","Some roses fade quickly","All roses are flowers","No flowers fade quickly"],c:2},
+{sec:"CSAT / COMPREHENSION",type:"CSAT",time:30,q:"A person saves ₹2,000 from a monthly income of ₹10,000. What percentage of income is saved?",o:["10%","15%","20%","25%"],c:2},
+{sec:"CSAT / COMPREHENSION",type:"CSAT",time:30,q:"The average of five numbers is 18. Their total is:",o:["80","85","90","95"],c:2},
+{sec:"CSAT / COMPREHENSION",type:"CSAT",time:30,q:"If 40% of a number is 80, what is the number?",o:["160","180","200","220"],c:2}
+];
+
+let index=0;
+let score=0;
+let timerInterval=null;
+let timeLeft=15;
+let locked=false;
+let previewOpen=false;
+let answers={};
+let questionOrder=[];
+
+const $=id=>document.getElementById(id);
+
+function shuffleOptions(question){
+const correct=question.o[question.c];
+for(let j=question.o.length-1;j>0;j--){
+const k=Math.floor(Math.random()*(j+1));
+[question.o[j],question.o[k]]=[question.o[k],question.o[j]];
+}
+question.c=question.o.indexOf(correct);
 }
 
-
-/* ================= MOCKTEST 25 REAL ================= */
-add("MOCKTEST",[
-{
-q:"When did the Constitution of India come into force?",
-o:["1947","1949","1950","1952"],
-c:2
-},
-{
-q:"Who is known as the Father of the Indian Constitution?",
-o:["Mahatma Gandhi","Jawaharlal Nehru","B.R. Ambedkar","Sardar Patel"],
-c:2
-},
-{
-q:"Which is the largest state of India by area?",
-o:["UP","Madhya Pradesh","Rajasthan","Maharashtra"],
-c:2
-},
-{
-q:"UNO was established in which year?",
-o:["1919","1945","1950","1935"],
-c:1
-},
-{
-q:"President of India is elected for how many years?",
-o:["4","5","6","7"],
-c:1
-},
-{
-q:"Ganga river originates from?",
-o:["Yamunotri","Gangotri","Kedarnath","Badrinath"],
-c:1
-},
-{
-q:"How many houses are there in Indian Parliament?",
-o:["1","2","3","4"],
-c:1
-},
-{
-q:"RBI was established in which year?",
-o:["1935","1947","1950","1965"],
-c:0
-},
-{
-q:"Largest continent in the world?",
-o:["Africa","Asia","Europe","Australia"],
-c:1
-},
-{
-q:"Chairman of Constituent Assembly?",
-o:["Rajendra Prasad","Nehru","Gandhi","Patel"],
-c:0
-},
-
-{
-q:"Quit India Movement year?",
-o:["1940","1942","1945","1930"],
-c:1
-},
-{
-q:"Revolt of 1857 started from?",
-o:["Delhi","Meerut","Lucknow","Kanpur"],
-c:1
-},
-{
-q:"Fundamental Rights in Indian Constitution?",
-o:["5","6","7","8"],
-c:1
-},
-{
-q:"Lok Sabha term?",
-o:["4 years","5 years","6 years","7 years"],
-c:1
-},
-{
-q:"Rajya Sabha members term?",
-o:["4 years","5 years","6 years","7 years"],
-c:2
-},
-{
-q:"First President of India?",
-o:["Nehru","Rajendra Prasad","Patel","Radhakrishnan"],
-c:1
-},
-{
-q:"Article 21 relates to?",
-o:["Education","Life and liberty","Voting","Property"],
-c:1
-},
-{
-q:"Panchayati Raj started in?",
-o:["1959","1950","1975","1985"],
-c:0
-},
-{
-q:"Largest ocean?",
-o:["Atlantic","Indian","Pacific","Arctic"],
-c:2
-},
-{
-q:"Thar Desert is located in?",
-o:["Gujarat","Rajasthan","Punjab","Haryana"],
-c:1
-},
-
-{
-q:"Longest river in India?",
-o:["Yamuna","Ganga","Brahmaputra","Godavari"],
-c:1
-},
-{
-q:"Himalayas are which type of mountains?",
-o:["Volcanic","Fold","Block","Residual"],
-c:1
-},
-{
-q:"Highest peak in India?",
-o:["K2","Kanchenjunga","Everest","Nanda Devi"],
-c:1
-},
-{
-q:"Ozone layer is in?",
-o:["Troposphere","Stratosphere","Mesosphere","Core"],
-c:1
-},
-{
-q:"Hottest place on Earth?",
-o:["Death Valley","Sahara","Libya","Rajasthan"],
-c:0
-},
-
-{
-q:"Monsoon means?",
-o:["Wind system","Rain system","Storm","Cyclone"],
-c:0
-},
-{
-q:"Coal is which type of resource?",
-o:["Renewable","Non-renewable","Inexhaustible","None"],
-c:1
-},
-{
-q:"Narmada river flows in which direction?",
-o:["East","West","North","South"],
-c:1
-},
-{
-q:"Water formula?",
-o:["H2O","CO2","O2","NaCl"],
-c:0
-},
-{
-q:"Human body bones?",
-o:["206","205","210","200"],
-c:0
-},
-
-{
-q:"Blood is red due to?",
-o:["Plasma","Hemoglobin","Iron","Oxygen"],
-c:1
-},
-{
-q:"Speed of light?",
-o:["3x10^8 m/s","3x10^6","3x10^5","3x10^4"],
-c:0
-},
-{
-q:"Photosynthesis occurs in?",
-o:["Animals","Plants","Humans","Fungi"],
-c:1
-},
-{
-q:"DNA full form?",
-o:["Deoxyribonucleic Acid","Dynamic Acid","Data Network Array","None"],
-c:0
-},
-{
-q:"Electricity inventor?",
-o:["Newton","Edison","Einstein","Tesla"],
-c:1
-},
-
-{
-q:"Center of Solar System?",
-o:["Earth","Sun","Moon","Mars"],
-c:1
-},
-{
-q:"Human heart chambers?",
-o:["2","3","4","5"],
-c:2
-},
-{
-q:"Oxygen symbol?",
-o:["O","Ox","O2","Om"],
-c:0
-},
-{
-q:"ISRO full form?",
-o:["Indian Space Research Organisation","India Space Org","International Space Org","None"],
-c:0
-},
-{
-q:"Digital India aims at?",
-o:["Sports","Digital services","Army","Farming"],
-c:1
-},
-
-{
-q:"Atmanirbhar Bharat means?",
-o:["Self-reliant India","Rich India","Digital India","Green India"],
-c:0
-},
-{
-q:"GST implemented in?",
-o:["2015","2016","2017","2018"],
-c:2
-},
-{
-q:"Most populated state in India?",
-o:["UP","Bihar","Maharashtra","MP"],
-c:0
-},
-{
-q:"Startup India promotes?",
-o:["Business","Sports","Army","Education"],
-c:0
-},
-{
-q:"Vande Bharat is?",
-o:["Train","Plane","Ship","Bus"],
-c:0
-},
-
-{
-q:"Largest bank in India?",
-o:["SBI","HDFC","ICICI","PNB"],
-c:0
-},
-{
-q:"National game of India?",
-o:["Cricket","Hockey","Football","Kabaddi"],
-c:1
-},
-{
-q:"UNO members approx?",
-o:["150","180","193","210"],
-c:2
+function prepareQuiz(){
+quiz.forEach(shuffleOptions);
+questionOrder=quiz.map((_,i)=>i);
 }
-]);
 
+function loadQuestion(){
+clearInterval(timerInterval);
+locked=false;
 
-/* SHUFFLE */
-quiz.forEach(q=>{
-let correct=q.o[q.c];
-for(let i=q.o.length-1;i>0;i--){
-let j=Math.floor(Math.random()*i);
-[q.o[i],q.o[j]]=[q.o[j],q.o[i]];
-}
-q.c=q.o.indexOf(correct);
-});
-
-let i=0,score=0,timer,time=15;
-
-function load(){
-if(i>=quiz.length){
-document.body.innerHTML=`<h1>Finished</h1><h2>Score: ${score}</h2>`;
+if(index>=questionOrder.length){
+showResult();
 return;
 }
 
-let q=quiz[i];
-document.getElementById("sec").innerText=q.sec;
-document.getElementById("q").innerText=q.q;
-document.getElementById("score").innerText=score;
+const q=quiz[questionOrder[index]];
+const saved=answers[index];
 
-let box=document.getElementById("opt");
-box.innerHTML="";
+$("questionNo").textContent=(index+1)+" / "+questionOrder.length;
+$("score").textContent=score;
+$("subjectName").textContent=q.type;
+$("subjectTag").textContent=q.sec;
+$("q").textContent=q.q;
+$("progress").style.width=((index+1)/questionOrder.length*100)+"%";
+$("prevBtn").disabled=index===0;
+$("ansBox").style.display="none";
+$("ansBox").textContent="";
 
-q.o.forEach((op,idx)=>{
-let d=document.createElement("div");
-d.className="option";
-d.innerText=op;
-d.onclick=()=>check(idx);
-box.appendChild(d);
+const opt=$("opt");
+opt.innerHTML="";
+
+q.o.forEach((option,idx)=>{
+const button=document.createElement("button");
+button.className="option";
+button.style.width="100%";
+button.style.textAlign="left";
+button.textContent=String.fromCharCode(65+idx)+". "+option;
+button.onclick=()=>checkAnswer(idx);
+opt.appendChild(button);
 });
 
-startTimer();
+if(saved){
+locked=true;
+$("status").textContent=saved.status==="correct"?"Answered correctly":saved.status==="wrong"?"Answered incorrectly":"Skipped";
+showSavedAnswer(q,saved);
+}else{
+$("status").textContent="Not answered";
+startTimer(q.time);
+}
+updatePreview();
 }
 
-function startTimer(){
-clearInterval(timer);
-time=15;
-timer=setInterval(()=>{
-time--;
-document.getElementById("timer").innerText="⏳ "+time;
-if(time<=0) next();
+function startTimer(seconds){
+clearInterval(timerInterval);
+timeLeft=seconds;
+updateTimer();
+
+timerInterval=setInterval(()=>{
+timeLeft--;
+updateTimer();
+if(timeLeft<=0){
+clearInterval(timerInterval);
+if(!answers[index]){
+answers[index]={status:"skipped"};
+locked=true;
+$("status").textContent="Time up — skipped";
+showSavedAnswer(quiz[questionOrder[index]],answers[index]);
+updatePreview();
+}
 },1000);
 }
 
-function pop(msg,color){
-let d=document.createElement("div");
-d.className="pop";
-d.style.background=color;
-d.innerText=msg;
-document.body.appendChild(d);
-setTimeout(()=>d.remove(),800);
+function updateTimer(){
+$("timer").textContent="⏳ "+timeLeft+"s";
+$("timer").style.color=timeLeft<=5?"#ff3030":"#ff7777";
 }
 
-function check(ans){
+function checkAnswer(selected){
+if(locked||answers[index])return;
 
-clearInterval(timer);
+clearInterval(timerInterval);
+locked=true;
 
-let q=quiz[i];
-let correctText=q.o[q.c];
+const q=quiz[questionOrder[index]];
+const correct=selected===q.c;
 
-let opt=document.querySelectorAll(".option");
-
-opt.forEach(o=>o.style.pointerEvents="none");
-
-if(ans===q.c){
-
+if(correct){
 score++;
-
-document.getElementById("ok").play();
-
-pop("+1 Correct ✔","green");
-
-opt[ans].classList.add("correct");
-
+answers[index]={status:"correct",selected};
+playSound("ok");
 }else{
-
 score--;
-
-document.getElementById("no").play();
-
-pop("-1 Wrong ❌","red");
-
-opt[ans].classList.add("wrong");
-
-opt[q.c].classList.add("correct");
-
+answers[index]={status:"wrong",selected};
+playSound("no");
 }
 
-document.getElementById("score").innerText=score;
+$("score").textContent=score;
+$("status").textContent=correct?"Correct answer":"Wrong answer";
 
-/* show answer */
+const buttons=$("opt").querySelectorAll(".option");
+buttons.forEach((button,idx)=>{
+button.disabled=true;
+if(idx===q.c)button.classList.add("correct");
+if(idx===selected&&!correct)button.classList.add("wrong");
+});
 
-document.getElementById("ansBox").innerHTML=
-"✅ Correct Answer: "+correctText;
+$("ansBox").style.display="block";
+$("ansBox").textContent="✓ Correct Answer: "+q.o[q.c];
 
-setTimeout(()=>{
+updatePreview();
+}
 
-document.getElementById("ansBox").innerHTML="";
+function showSavedAnswer(q,saved){
+const buttons=$("opt").querySelectorAll(".option");
+buttons.forEach((button,idx)=>{
+button.disabled=true;
+if(idx===q.c)button.classList.add("correct");
+if(saved.status==="wrong"&&idx===saved.selected)button.classList.add("wrong");
+});
 
-i++;
+$("ansBox").style.display="block";
+$("ansBox").textContent=saved.status==="skipped"
+?"Time up / Skipped. Correct Answer: "+q.o[q.c]
+:"Correct Answer: "+q.o[q.c];
+}
 
-load();
+function playSound(id){
+const audio=$(id);
+if(!audio)return;
+audio.currentTime=0;
+audio.play().catch(()=>{});
+}
 
-},1500);
+function nextQuestion(){
+if(index<questionOrder.length-1){
+if(!answers[index]){
+answers[index]={status:"skipped"};
+}
+index++;
+loadQuestion();
+}else{
+if(!answers[index])answers[index]={status:"skipped"};
+showResult();
+}
+}
 
+function previousQuestion(){
+if(index>0){
+index--;
+loadQuestion();
+}
 }
 
 function togglePreview(){
-
-let p=document.getElementById("preview");
-
-if(p.style.display==="block"){
-p.style.display="none";
-return;
+previewOpen=!previewOpen;
+$("preview").style.display=previewOpen?"block":"none";
+updatePreview();
 }
 
-p.style.display="block";
-p.innerHTML="";
+function updatePreview(){
+const preview=$("preview");
+preview.innerHTML="";
 
 quiz.forEach((q,idx)=>{
+const item=document.createElement("div");
+item.className="previewItem";
 
-let d=document.createElement("div");
+const saved=answers[idx];
+if(saved){
+item.classList.add(saved.status==="skipped"?"skipped":"answered");
+}
 
-d.className="previewItem";
+const marker=saved?(saved.status==="correct"?" ✓":saved.status==="wrong"?" ✕":" —"):"";
+item.textContent=(idx+1)+". "+q.q+marker;
 
-d.innerText=(idx+1)+". "+q.q;
-
-d.onclick=()=>{
-i=idx;
-load();
-p.style.display="none";
+item.onclick=()=>{
+index=idx;
+previewOpen=false;
+preview.style.display="none";
+loadQuestion();
 };
 
-p.appendChild(d);
-
+preview.appendChild(item);
 });
-
 }
-  
-load();
 
+function showResult(){
+clearInterval(timerInterval);
+$("quizScreen").classList.add("hidden");
+$("resultScreen").classList.remove("hidden");
+
+const correct=Object.values(answers).filter(a=>a.status==="correct").length;
+const wrong=Object.values(answers).filter(a=>a.status==="wrong").length;
+const skipped=questionOrder.length-correct-wrong;
+const attempted=correct+wrong;
+const accuracy=attempted?Math.round(correct/attempted*100):0;
+
+$("finalScore").textContent=score;
+$("correctCount").textContent=correct;
+$("wrongCount").textContent=wrong;
+$("skipCount").textContent=skipped;
+$("accuracy").textContent="Accuracy: "+accuracy+"%";
+$("resultMessage").textContent=score>=20?"Excellent effort! Keep practising.":score>=0?"Good attempt! Revise and practise more.":"Keep learning and try again.";
+}
+
+function restartQuiz(){
+index=0;
+score=0;
+answers={};
+prepareQuiz();
+$("resultScreen").classList.add("hidden");
+$("quizScreen").classList.remove("hidden");
+loadQuestion();
+}
+
+prepareQuiz();
+loadQuestion();
 </script>
-
 </body>
 </html>
