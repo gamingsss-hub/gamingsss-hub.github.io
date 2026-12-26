@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10102b">
+<title>Ludo Arena | Toolora AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a href="../index.html" class="logo">TOOLORA<span> AI</span></a>
+  <div class="top-actions">
+    <button id="soundBtn">🔊 Sound ON</button>
+    <button id="homeBtn">⌂ Lobby</button>
+  </div>
+</header>
+
+<main>
+  <section class="heading">
+    <span class="tag">🎲 MULTIPLAYER BOARD GAME</span>
+    <h1>LUDO <span>ARENA</span></h1>
+    <p>Roll the dice. Move your tokens. Win the match!</p>
+  </section>
+
+  <section class="setup-panel" id="setupPanel">
+    <h2>Choose Your Match</h2>
+    <div class="setup-grid">
+      <label>
+        Players
+        <select id="playerCount">
+          <option value="2">2 Players</option>
+          <option value="3">3 Players</option>
+          <option value="4" selected>4 Players</option>
+        </select>
+      </label>
+      <label>
+        Match Mode
+        <select id="gameMode">
+          <option value="classic">Classic</option>
+          <option value="team">2 vs 2 Team Mode</option>
+        </select>
+      </label>
+    </div>
+    <button id="startBtn" class="primary-btn">Start Local Match →</button>
+    <p class="small-note">Local practice mode. Online room synchronization will be connected in the next stage.</p>
+  </section>
+
+  <section class="game-layout" id="gameLayout" hidden>
+    <div class="game-info">
+      <div class="turn-card">
+        <span class="muted">CURRENT TURN</span>
+        <h2 id="turnName">Red Player</h2>
+        <p id="turnMessage">Roll the dice to begin!</p>
+      </div>
+      <div class="dice-card">
+        <div id="dice">🎲</div>
+        <button id="rollBtn" class="primary-btn">ROLL DICE</button>
+      </div>
+    </div>
+
+    <div class="board-wrap">
+      <div id="board" class="board">
+        <div class="base red-base"></div>
+        <div class="base green-base"></div>
+        <div class="base yellow-base"></div>
+        <div class="base blue-base"></div>
+        <div class="center-home">
+          <span>🏆</span>
+          <strong>FINISH</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="players" id="players"></div>
+    <button id="newGameBtn" class="secondary-btn">↻ New Match</button>
+  </section>
+
+  <div class="toast" id="toast"></div>
+</main>
+
+<footer>TOOLORA AI • LUDO ARENA</footer>
+
+<script type="module" src="game.js"></script>
+</body>
+</html>
