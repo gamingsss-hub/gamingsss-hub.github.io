@@ -305,3 +305,114 @@ select{
   .base{border-width:4px}
   .setup-grid{grid-template-columns:1fr}
 }
+
+/* LUDO BOARD CELLS */
+.cell{
+  position:relative;
+  background:#fff;
+  border:1px solid #d4d4df;
+  min-width:0;
+  min-height:0;
+}
+
+.cell.safe-cell::after{
+  content:"★";
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  color:#8a79df;
+  font-size:clamp(7px,1.5vw,15px);
+}
+
+.home-cell.red{background:#ffb6bd}
+.home-cell.green{background:#a9f1d1}
+.home-cell.yellow{background:#ffe49a}
+.home-cell.blue{background:#b5d4ff}
+
+/* BASE INTERIOR */
+.base-inner{
+  position:absolute;
+  inset:10%;
+  background:#fff;
+  border-radius:12px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  color:#222;
+  font-size:clamp(7px,1.4vw,12px);
+  font-weight:800;
+}
+
+.base-slots{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+
+.base-token{
+  width:clamp(15px,4vw,28px);
+  aspect-ratio:1;
+  border:3px solid white;
+  border-radius:50%;
+  cursor:pointer;
+  box-shadow:0 2px 5px #0004;
+}
+
+.base-token.red{background:#ed485a}
+.base-token.green{background:#25c982}
+.base-token.yellow{background:#f4c344}
+.base-token.blue{background:#458df7}
+
+/* BOARD TOKENS */
+.board-token{
+  position:relative;
+  z-index:5;
+  width:85%;
+  height:85%;
+  min-width:0;
+  min-height:0;
+  align-self:center;
+  justify-self:center;
+  border:2px solid white;
+  border-radius:50%;
+  color:white;
+  font-size:clamp(8px,2vw,17px);
+  line-height:1;
+  cursor:pointer;
+  box-shadow:0 2px 5px #0006;
+  transition:transform .18s,box-shadow .18s;
+}
+
+.board-token.red{background:#ed485a}
+.board-token.green{background:#25c982}
+.board-token.yellow{background:#e5ad20}
+.board-token.blue{background:#458df7}
+
+.board-token.movable{
+  outline:3px solid #8c75ff;
+  animation:tokenPulse 1s infinite alternate;
+  cursor:pointer;
+}
+
+.board-token:hover{
+  transform:scale(1.18);
+  z-index:8;
+}
+
+@keyframes tokenPulse{
+  from{box-shadow:0 0 3px #8b78ff}
+  to{box-shadow:0 0 13px #a99aff}
+}
+
+.base-token.occupied{
+  outline:3px solid #8975ff;
+  animation:tokenPulse 1s infinite alternate;
+}
+
+button:disabled{
+  opacity:.55;
+  cursor:not-allowed;
+}
