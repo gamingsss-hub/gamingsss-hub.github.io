@@ -1,1783 +1,409 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
-
-<title>Indian Navy Fireman Quiz 2026 | Free Online Mock Test – Toolora</title>
-
-<meta name="description" content="Practice Indian Navy Fireman mock test with 25 free MCQs covering fire safety, general knowledge, reasoning, mathematics and science. Get instant answers, explanations and quiz results.">
-
-<meta name="keywords" content="Indian Navy Fireman Quiz 2026, Fireman Mock Test, Fireman GK Questions, Fire Safety Quiz, Fireman Practice Test, Navy Fireman Questions">
-
-<meta name="robots" content="index,follow">
-<link rel="canonical" href="https://gamingsss-hub.github.io/navy-fireman.html">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
+<meta name="description" content="Practice the Indian Navy Fireman mock test with 50 MCQs, timer, instant answers and explanations.">
+<title>Indian Navy Fireman Mock Test | VYRO</title>
 <style>
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
 :root{
---red:#e50914;
---red2:#ff343f;
---bg:#080808;
---panel:#171717;
---muted:#999;
---green:#22c55e;
+  --red:#e50914;
+  --bg:#080808;
+  --panel:#151515;
+  --muted:#aaa;
+  --green:#20c875;
 }
-
+*{box-sizing:border-box}
 body{
-font-family:'Outfit',sans-serif;
-background:#080808;
-color:#fff;
-min-height:100vh;
-overflow-x:hidden;
+  margin:0;background:var(--bg);color:#fff;
+  font-family:Inter,Arial,sans-serif;
 }
-
-button{
-font-family:inherit;
-cursor:pointer;
+header{
+  padding:18px 6%;display:flex;justify-content:space-between;
+  align-items:center;border-bottom:1px solid #292929;
+  background:#090909;position:sticky;top:0;z-index:5;
 }
-
-a{
-color:inherit;
-text-decoration:none;
+.logo{font-size:23px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--red)}
+header a{color:#ddd;text-decoration:none;font-size:13px}
+.hero{text-align:center;padding:35px 15px 20px}
+.tag{color:var(--red);font-size:12px;font-weight:800;letter-spacing:2px}
+h1{font-size:clamp(27px,5vw,43px);margin:12px 0}
+.hero p{color:var(--muted);font-size:14px;line-height:1.6}
+.container{width:min(900px,94%);margin:20px auto 60px}
+.panel{
+  background:var(--panel);border:1px solid #303030;
+  border-radius:15px;padding:22px;margin-bottom:17px;
 }
-
-.container{
-width:min(1100px,92%);
-margin:auto;
-}
-
-/* NAVBAR */
-
-.navbar{
-height:72px;
-display:flex;
-align-items:center;
-justify-content:space-between;
-border-bottom:1px solid #292929;
-}
-
-.logo{
-font-size:25px;
-font-weight:900;
-letter-spacing:1px;
-}
-
-.logo span{
-color:var(--red);
-}
-
-.nav-right{
-display:flex;
-align-items:center;
-gap:22px;
-}
-
-.nav-right a{
-font-size:13px;
-color:#bbb;
-}
-
-.nav-right a:hover{
-color:var(--red);
-}
-
-.sound-toggle{
-border:1px solid #333;
-background:#171717;
-color:#fff;
-padding:9px 13px;
-border-radius:6px;
-font-size:12px;
-}
-
-/* HERO */
-
-.hero{
-padding:38px 0 25px;
-}
-
-.hero-tag{
-display:inline-block;
-background:rgba(229,9,20,.14);
-border-left:3px solid var(--red);
-color:#ff747c;
-padding:8px 13px;
-font-size:11px;
-letter-spacing:2px;
-font-weight:800;
-margin-bottom:16px;
-}
-
-.hero h1{
-font-size:clamp(32px,6vw,53px);
-font-weight:900;
-line-height:1.1;
-}
-
-.hero h1 span{
-color:var(--red);
-}
-
-.hero p{
-max-width:700px;
-color:#aaa;
-font-size:14px;
-line-height:1.8;
-margin-top:13px;
-}
-
-.stats{
-display:flex;
-flex-wrap:wrap;
-gap:12px;
-margin-top:20px;
-}
-
-.stat{
-padding:10px 16px;
-background:#171717;
-border:1px solid #292929;
-border-radius:6px;
-font-size:12px;
-color:#ccc;
-}
-
-.stat strong{
-color:#fff;
-}
-
-/* QUIZ AREA */
-
-.quiz-layout{
-display:grid;
-grid-template-columns:minmax(0,1fr) 255px;
-gap:20px;
-align-items:start;
-margin:30px 0 55px;
-}
-
-.quiz-main{
-background:#151515;
-border:1px solid #303030;
-border-radius:10px;
-padding:25px;
-min-width:0;
-}
-
-.quiz-top{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:12px;
-flex-wrap:wrap;
-margin-bottom:20px;
-}
-
-.quiz-label{
-font-size:11px;
-letter-spacing:1.5px;
-font-weight:800;
-color:#ff5962;
-}
-
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#202020;border-radius:10px;padding:13px;text-align:center}
+.stat small{color:#aaa;font-size:11px}
+.stat strong{display:block;font-size:22px;margin-top:7px}
+.red{color:var(--red)}
+.progress-row{display:flex;justify-content:space-between;font-size:12px;color:#bbb;margin-bottom:9px}
+.progress{height:7px;background:#333;border-radius:20px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:var(--red);transition:.3s}
+.question-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.q-number{color:var(--red);font-size:12px;font-weight:800}
 .timer{
-padding:10px 15px;
-background:#252525;
-border:1px solid #444;
-border-radius:7px;
-font-size:14px;
-font-weight:800;
+  background:#292020;border:1px solid #633030;
+  padding:9px 13px;border-radius:9px;font-weight:800;
 }
-
-.timer.danger{
-color:#ff4d57;
-border-color:var(--red);
-animation:pulse .7s infinite alternate;
-}
-
-@keyframes pulse{
-from{opacity:1}
-to{opacity:.55}
-}
-
-.progress-info{
-display:flex;
-justify-content:space-between;
-font-size:12px;
-color:#aaa;
-margin-bottom:9px;
-}
-
-.progress-track{
-height:7px;
-background:#303030;
-border-radius:20px;
-overflow:hidden;
-margin-bottom:28px;
-}
-
-.progress-fill{
-height:100%;
-width:0;
-background:var(--red);
-transition:width .3s;
-}
-
-.question-number{
-font-size:12px;
-color:#ff626a;
-font-weight:800;
-margin-bottom:13px;
-}
-
-.question{
-font-size:23px;
-font-weight:800;
-line-height:1.5;
-margin-bottom:23px;
-}
-
-.options{
-display:grid;
-gap:12px;
-}
-
+.timer.warning{color:#ff4545;animation:pulse .7s infinite}
+@keyframes pulse{50%{opacity:.55}}
+#question{font-size:21px;line-height:1.5;margin:22px 0}
+.options{display:grid;gap:11px}
 .option{
-width:100%;
-text-align:left;
-display:flex;
-align-items:center;
-gap:13px;
-padding:15px;
-background:#222;
-border:1px solid #383838;
-border-radius:7px;
-color:white;
-font-size:14px;
-transition:.2s;
-}
-
-.option:hover:not(:disabled){
-background:#303030;
-border-color:#777;
-transform:translateX(3px);
-}
-
-.option .letter{
-width:29px;
-height:29px;
-flex-shrink:0;
-display:grid;
-place-items:center;
-border-radius:5px;
-background:#373737;
-font-weight:900;
-font-size:12px;
-}
-
-.option.correct{
-background:rgba(34,197,94,.12);
-border-color:var(--green);
-color:#72efa1;
-}
-
-.option.correct .letter{
-background:var(--green);
-color:#07140b;
-}
-
-.option.wrong{
-background:rgba(229,9,20,.12);
-border-color:var(--red);
-color:#ff747c;
-}
-
-.option.wrong .letter{
-background:var(--red);
-color:white;
-}
-
-.option:disabled{
-cursor:default;
-}
-
-/* ANSWER BOX */
-
-.answer-box{
-display:none;
-margin-top:20px;
-padding:17px;
-background:rgba(34,197,94,.08);
-border:1px solid rgba(34,197,94,.45);
-border-radius:7px;
-}
-
-.answer-box.wrong-box{
-background:rgba(229,9,20,.08);
-border-color:rgba(229,9,20,.5);
-}
-
-.answer-status{
-font-size:14px;
-font-weight:900;
-margin-bottom:9px;
-color:#65e998;
-}
-
-.wrong-box .answer-status{
-color:#ff626a;
-}
-
-.correct-answer{
-font-size:14px;
-font-weight:800;
-margin-bottom:7px;
-}
-
-.explanation{
-color:#bbb;
-font-size:13px;
-line-height:1.8;
-}
-
-.answer-box.show{
-display:block;
-animation:fadeIn .25s ease;
-}
-
-@keyframes fadeIn{
-from{opacity:0;transform:translateY(7px)}
-to{opacity:1;transform:translateY(0)}
-}
-
-/* BUTTONS */
-
-.controls{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:12px;
-flex-wrap:wrap;
-margin-top:25px;
-}
-
-.control-group{
-display:flex;
-gap:9px;
-}
-
-.btn{
-border:0;
-padding:12px 19px;
-border-radius:6px;
-font-size:12px;
-font-weight:900;
-transition:.2s;
-}
-
-.btn:disabled{
-opacity:.35;
-cursor:not-allowed;
-}
-
-.btn-prev{
-background:#303030;
-color:#fff;
-}
-
-.btn-next,.btn-primary{
-background:var(--red);
-color:white;
-}
-
-.btn:hover:not(:disabled){
-transform:translateY(-2px);
-filter:brightness(1.15);
-}
-
-.btn-finish{
-background:#fff;
-color:#111;
-}
-
-/* SIDEBAR */
-
-.sidebar{
-background:#151515;
-border:1px solid #303030;
-border-radius:10px;
-padding:20px;
-position:sticky;
-top:15px;
-}
-
-.sidebar h3{
-font-size:16px;
-margin-bottom:8px;
-}
-
-.sidebar p{
-font-size:11px;
-color:#999;
-line-height:1.7;
-margin-bottom:17px;
-}
-
-.palette{
-display:grid;
-grid-template-columns:repeat(5,1fr);
-gap:8px;
-}
-
-.palette button{
-aspect-ratio:1;
-border-radius:5px;
-border:1px solid #414141;
-background:#252525;
-color:#ddd;
-font-size:12px;
-font-weight:800;
-}
-
-.palette button.current{
-background:var(--red);
-border-color:var(--red);
-color:white;
-}
-
-.palette button.answered{
-background:#165b34;
-border-color:#22c55e;
-color:white;
-}
-
-.palette button.wrong-mark{
-background:#651b20;
-border-color:#e50914;
-color:white;
-}
-
-.palette-legend{
-display:grid;
-gap:9px;
-margin-top:20px;
-font-size:11px;
-color:#aaa;
-}
-
-.legend{
-display:flex;
-align-items:center;
-gap:8px;
-}
-
-.legend i{
-width:12px;
-height:12px;
-border-radius:3px;
-background:#252525;
-border:1px solid #555;
-}
-
-.legend .lg-green{
-background:#165b34;
-border-color:#22c55e;
-}
-
-.legend .lg-red{
-background:#651b20;
-border-color:#e50914;
-}
-
-/* START SCREEN */
-
-.start-screen{
-text-align:center;
-padding:65px 15px;
-}
-
-.start-icon{
-font-size:65px;
-margin-bottom:17px;
-}
-
-.start-screen h2{
-font-size:30px;
-margin-bottom:12px;
-}
-
-.start-screen p{
-max-width:530px;
-margin:0 auto 23px;
-color:#aaa;
-font-size:14px;
-line-height:1.9;
-}
-
-.start-details{
-display:flex;
-justify-content:center;
-gap:12px;
-flex-wrap:wrap;
-margin-bottom:25px;
-}
-
-.start-details span{
-padding:10px 14px;
-background:#242424;
-border-radius:5px;
-font-size:12px;
-color:#ddd;
-}
-
-/* RESULTS */
-
-.result-screen{
-display:none;
-padding:25px 0;
-text-align:center;
-}
-
-.result-icon{
-font-size:65px;
-margin-bottom:15px;
-}
-
-.result-screen h2{
-font-size:32px;
-margin-bottom:10px;
-}
-
-.result-screen>p{
-font-size:13px;
-color:#aaa;
-}
-
-.score-circle{
-width:145px;
-height:145px;
-margin:25px auto;
-border-radius:50%;
-display:grid;
-place-items:center;
-border:8px solid var(--red);
-background:#222;
-}
-
-.score-circle strong{
-font-size:38px;
-display:block;
-}
-
-.score-circle span{
-font-size:11px;
-color:#aaa;
-}
-
-.result-stats{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:10px;
-margin:25px 0;
-}
-
-.result-stat{
-padding:17px 8px;
-background:#222;
-border:1px solid #333;
-border-radius:7px;
-}
-
-.result-stat strong{
-display:block;
-font-size:25px;
-margin-bottom:5px;
-}
-
-.result-stat small{
-font-size:11px;
-color:#aaa;
-}
-
-.result-actions{
-display:flex;
-justify-content:center;
-gap:10px;
-flex-wrap:wrap;
-}
-
-.review-list{
-text-align:left;
-margin-top:30px;
-}
-
-.review-item{
-background:#202020;
-border:1px solid #333;
-border-radius:7px;
-padding:15px;
-margin-bottom:12px;
-}
-
-.review-item h4{
-font-size:13px;
-line-height:1.7;
-margin-bottom:9px;
-}
-
-.review-item p{
-font-size:12px;
-color:#aaa;
-line-height:1.8;
-}
-
-.review-item .review-good{
-color:#61e795;
-}
-
-.review-item .review-bad{
-color:#ff646d;
-}
-
-/* FOOTER */
-
-.footer{
-border-top:1px solid #292929;
-padding:27px 0;
-text-align:center;
-color:#777;
-font-size:12px;
-line-height:2;
-}
-
-.footer a{
-color:#ff555e;
-margin:0 7px;
-}
-
-@media(max-width:800px){
-
-.quiz-layout{
-grid-template-columns:1fr;
-}
-
-.sidebar{
-position:static;
-}
-
-.palette{
-grid-template-columns:repeat(10,1fr);
-}
-
-}
-
+  text-align:left;padding:15px;border-radius:10px;
+  border:1px solid #393939;background:#202020;color:#fff;
+  font-size:14px;cursor:pointer;transition:.2s;
+}
+.option:hover:not(:disabled){border-color:var(--red);background:#2b1718}
+.option:disabled{cursor:default;opacity:1}
+.option.correct{border-color:var(--green);background:#123525}
+.option.wrong{border-color:#e04444;background:#401c1c}
+.feedback{
+  display:none;margin-top:17px;padding:15px;
+  border-radius:10px;background:#202020;line-height:1.6;
+  font-size:13px;
+}
+.feedback.show{display:block}
+.feedback strong{display:block;margin-bottom:6px}
+.controls{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+button{
+  border:0;border-radius:8px;padding:12px 20px;
+  background:var(--red);color:#fff;font-weight:800;cursor:pointer;
+}
+button:disabled{opacity:.4;cursor:not-allowed}
+.secondary{background:#333}
+.sound-control{display:flex;align-items:center;gap:8px;color:#bbb;font-size:12px}
+.sound-control input{accent-color:var(--red)}
+#startScreen,#resultScreen{text-align:center}
+.big-btn{margin-top:15px;padding:15px 28px}
+.hidden{display:none!important}
+.result-score{font-size:55px;font-weight:900;color:var(--red);margin:15px}
+.review-item{padding:14px 0;border-bottom:1px solid #333;text-align:left}
+.review-item p{color:#ccc;font-size:13px;line-height:1.5}
+footer{text-align:center;color:#777;padding:25px;font-size:12px}
 @media(max-width:550px){
-
-.navbar{
-height:65px;
-}
-
-.nav-right{
-gap:10px;
-}
-
-.nav-right a{
-font-size:11px;
-}
-
-.logo{
-font-size:21px;
-}
-
-.hero{
-padding-top:28px;
-}
-
-.hero h1{
-font-size:36px;
-}
-
-.quiz-main{
-padding:17px;
-}
-
-.question{
-font-size:19px;
-}
-
-.option{
-padding:13px;
-font-size:13px;
-}
-
-.palette{
-grid-template-columns:repeat(5,1fr);
-}
-
-.controls{
-flex-direction:column;
-align-items:stretch;
-}
-
-.control-group{
-display:grid;
-grid-template-columns:1fr 1fr;
-}
-
-.controls>.btn{
-width:100%;
-}
-
-.result-stats{
-gap:6px;
-}
-
-.result-stat strong{
-font-size:21px;
-}
-
+ header{padding:15px 4%}
+ .logo{font-size:19px}
+ .panel{padding:16px}
+ #question{font-size:18px}
+ .option{padding:13px;font-size:13px}
+ .stats{gap:6px}
+ .stat strong{font-size:18px}
+ .controls button{padding:11px 14px}
 }
 </style>
 </head>
-
 <body>
 
-<div class="container">
-
-<!-- NAVBAR -->
-
-<nav class="navbar">
-
-<a href="index.html" class="logo">
-TOOL<span>ORA</span>
-</a>
-
-<div class="nav-right">
-
-<a href="index.html">Home</a>
-<a href="navy.html">Navy Zone</a>
-<a href="navy-gk.html">Navy GK</a>
-
-<button class="sound-toggle" id="soundToggle">
-🔊 Sound ON
-</button>
-
-</div>
-
-</nav>
-
-<!-- HERO -->
-
-<header class="hero">
-
-<div class="hero-tag">TOOLORA • DEFENCE QUIZ SERIES</div>
-
-<h1>INDIAN NAVY <span>FIREMAN</span><br>MOCK TEST 2026</h1>
-
-<p>
-Test your knowledge with Fireman-related MCQs covering fire safety
-awareness, general science, mathematics, reasoning and general knowledge.
-Get instant feedback and explanations after every answer.
-</p>
-
-<div class="stats">
-<div class="stat">📝 <strong>25 Questions</strong></div>
-<div class="stat">⏱ <strong>15 Seconds</strong> / Question</div>
-<div class="stat">🏆 <strong>25 Marks</strong></div>
-<div class="stat">🎯 <strong>Free Practice</strong></div>
-</div>
-
+<header>
+  <div class="logo">VYRO<span>.</span></div>
+  <a href="navy-fireman.html">← Fireman Quiz Home</a>
 </header>
 
-<!-- QUIZ -->
+<section class="hero">
+  <div class="tag">INDIAN NAVY • FIREMAN PRACTICE</div>
+  <h1>Fireman <span class="red">Mock Test</span></h1>
+  <p>Test your knowledge with 50 practice questions.<br>Stay focused. Beat the timer. Improve your score.</p>
+</section>
 
-<div class="quiz-layout">
+<main class="container">
 
-<main class="quiz-main">
+  <section class="panel" id="startScreen">
+    <h2>Ready for the challenge?</h2>
+    <p style="color:#aaa;line-height:1.8">
+      50 Questions · 15 Seconds Each · Instant Feedback<br>
+      Correct Answer · Explanation · Final Score
+    </p>
+    <button class="big-btn" onclick="startQuiz()">START MOCK TEST</button>
+  </section>
 
-<!-- START -->
+  <section id="quizScreen" class="hidden">
+    <div class="panel">
+      <div class="stats">
+        <div class="stat"><small>QUESTION</small><strong id="qStat">1/50</strong></div>
+        <div class="stat"><small>YOUR SCORE</small><strong id="scoreStat">0</strong></div>
+        <div class="stat"><small>TIME LEFT</small><strong id="timeStat">15s</strong></div>
+      </div>
+      <div style="margin-top:20px">
+        <div class="progress-row">
+          <span>TEST PROGRESS</span><span id="progressText">0%</span>
+        </div>
+        <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+    </div>
 
-<div class="start-screen" id="startScreen">
+    <div class="panel">
+      <div class="question-top">
+        <span class="q-number" id="category">FIRE SAFETY</span>
+        <span class="timer" id="timer">15 SEC</span>
+      </div>
+      <h2 id="question"></h2>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="controls">
+        <button class="secondary" id="prevBtn" onclick="previousQuestion()">← Previous</button>
+        <button id="nextBtn" onclick="nextQuestion()" disabled>Next →</button>
+      </div>
+    </div>
 
-<div class="start-icon">🚒</div>
+    <div class="panel" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+      <label class="sound-control">
+        <input type="checkbox" id="soundToggle" checked>
+        Sound effects ON
+      </label>
+      <span style="font-size:12px;color:#aaa">Ticking begins at 10 seconds</span>
+    </div>
+  </section>
 
-<h2>Fireman Challenge</h2>
-
-<p>
-Ready to test your knowledge?
-Answer 25 multiple-choice questions.
-Every question has a 15-second timer.
-Your correct answer and explanation will appear immediately.
-</p>
-
-<div class="start-details">
-<span>25 MCQs</span>
-<span>4 Options</span>
-<span>15 Sec Timer</span>
-<span>Instant Results</span>
-</div>
-
-<button class="btn btn-primary" id="startBtn">
-▶ START QUIZ
-</button>
-
-</div>
-
-<!-- QUESTION AREA -->
-
-<div id="quizScreen" style="display:none">
-
-<div class="quiz-top">
-<div class="quiz-label">🔥 FIREMAN KNOWLEDGE TEST</div>
-<div class="timer" id="timer">⏱ 15s</div>
-</div>
-
-<div class="progress-info">
-<span id="progressText">Question 1 of 25</span>
-<span id="scoreText">Score: 0</span>
-</div>
-
-<div class="progress-track">
-<div class="progress-fill" id="progressFill"></div>
-</div>
-
-<div class="question-number" id="questionNumber">
-QUESTION 01
-</div>
-
-<div class="question" id="questionText"></div>
-
-<div class="options" id="options"></div>
-
-<div class="answer-box" id="answerBox">
-
-<div class="answer-status" id="answerStatus"></div>
-
-<div class="correct-answer" id="correctAnswer"></div>
-
-<div class="explanation" id="explanation"></div>
-
-</div>
-
-<div class="controls">
-
-<button class="btn btn-prev" id="prevBtn">
-← PREVIOUS
-</button>
-
-<div class="control-group">
-<button class="btn btn-next" id="nextBtn">
-NEXT →
-</button>
-
-<button class="btn btn-finish" id="finishBtn">
-FINISH
-</button>
-</div>
-
-</div>
-
-</div>
-
-<!-- RESULTS -->
-
-<div class="result-screen" id="resultScreen">
-
-<div class="result-icon" id="resultIcon">🏆</div>
-
-<h2 id="resultTitle">Quiz Completed!</h2>
-
-<p id="resultMessage">Here is your performance report.</p>
-
-<div class="score-circle">
-<div>
-<strong id="finalScore">0</strong>
-<span>OUT OF 25</span>
-</div>
-</div>
-
-<div class="result-stats">
-
-<div class="result-stat">
-<strong id="correctCount" style="color:#22c55e">0</strong>
-<small>Correct</small>
-</div>
-
-<div class="result-stat">
-<strong id="wrongCount" style="color:#ff555e">0</strong>
-<small>Wrong</small>
-</div>
-
-<div class="result-stat">
-<strong id="percentage">0%</strong>
-<small>Percentage</small>
-</div>
-
-</div>
-
-<div class="result-actions">
-
-<button class="btn btn-primary" id="restartBtn">
-↻ RESTART QUIZ
-</button>
-
-<button class="btn btn-prev" id="reviewBtn">
-VIEW ANSWERS
-</button>
-
-</div>
-
-<div class="review-list" id="reviewList"></div>
-
-</div>
-
+  <section class="panel hidden" id="resultScreen">
+    <div class="tag">TEST COMPLETED</div>
+    <h2>Your Result</h2>
+    <div class="result-score" id="finalScore">0/50</div>
+    <p id="resultMessage" style="color:#bbb"></p>
+    <div class="stats">
+      <div class="stat"><small>CORRECT</small><strong id="correctCount">0</strong></div>
+      <div class="stat"><small>WRONG</small><strong id="wrongCount">0</strong></div>
+      <div class="stat"><small>UNANSWERED</small><strong id="skipCount">0</strong></div>
+    </div>
+    <button class="big-btn" onclick="showReview()">REVIEW ANSWERS</button>
+    <button class="big-btn secondary" onclick="restartQuiz()">RESTART TEST</button>
+    <div id="review" class="hidden" style="margin-top:25px"></div>
+  </section>
 </main>
 
-<!-- SIDEBAR -->
-
-<aside class="sidebar" id="sidebar">
-
-<h3>Question Navigator</h3>
-
-<p>Click any question number to preview or revisit it.</p>
-
-<div class="palette" id="palette"></div>
-
-<div class="palette-legend">
-
-<div class="legend">
-<i></i> Not attempted
-</div>
-
-<div class="legend">
-<i class="lg-green"></i> Correct
-</div>
-
-<div class="legend">
-<i class="lg-red"></i> Wrong / Timed out
-</div>
-
-</div>
-
-</aside>
-
-</div>
-
-</div>
-
-<!-- FOOTER -->
-
-<footer class="footer">
-
-<p>
-© 2026 Toolora • Independent Educational Platform
-</p>
-
-<p>
-<a href="index.html">Home</a>
-<a href="navy.html">Navy Zone</a>
-<a href="navy-gk.html">Navy GK</a>
-<a href="navy-mocktest.html">Navy Mock Test</a>
-</p>
-
-<p>
-This is an independent practice quiz, not an official Indian Navy examination.
-</p>
-
-</footer>
+<footer>VYRO • Educational Practice Platform • Independent mock test</footer>
 
 <script>
-
-/* =================================
-   FIREMAN QUESTION BANK
-================================= */
-
 const questions = [
-
-{
-q:"Which of the following is the main purpose of a fire extinguisher?",
-o:["To detect earthquakes","To control or extinguish small fires","To increase room temperature","To provide drinking water"],
-a:1,
-e:"A fire extinguisher is designed to control or extinguish suitable small fires during the early stage of an incident."
-},
-
-{
-q:"Which gas is essential for ordinary combustion?",
-o:["Oxygen","Nitrogen","Helium","Neon"],
-a:0,
-e:"Oxygen supports combustion. Fire generally requires fuel, heat and an oxidising agent."
-},
-
-{
-q:"Which instrument is commonly used to detect smoke?",
-o:["Thermometer","Smoke detector","Barometer","Speedometer"],
-a:1,
-e:"A smoke detector senses smoke particles and provides an early warning of a possible fire."
-},
-
-{
-q:"What does PASS commonly stand for in fire extinguisher training?",
-o:["Push, Alert, Stop, Save","Pull, Aim, Squeeze, Sweep","Press, Act, Shut, Start","Protect, Alert, Secure, Stop"],
-a:1,
-e:"PASS is a commonly taught mnemonic: Pull the pin, Aim at the base, Squeeze the handle and Sweep from side to side. Follow the extinguisher label and training."
-},
-
-{
-q:"Which type of fire involves ordinary combustible materials such as wood and paper?",
-o:["Class A","Class B","Class C","Class D"],
-a:0,
-e:"Class A fires involve ordinary solid combustible materials such as wood, paper and cloth."
-},
-
-{
-q:"Which fire safety device is installed on ceilings to detect smoke?",
-o:["Smoke detector","Water meter","Pressure gauge","Hygrometer"],
-a:0,
-e:"Smoke detectors are commonly installed on ceilings or high locations because smoke rises."
-},
-
-{
-q:"What should be done first when a fire emergency is discovered?",
-o:["Ignore it","Raise the alarm and alert others","Hide the incident","Use a lift"],
-a:1,
-e:"Raise the alarm, alert people and follow the established emergency evacuation procedure."
-},
-
-{
-q:"Which of the following should generally be avoided during a building fire evacuation?",
-o:["Using marked escape routes","Using stairs","Using lifts","Following emergency instructions"],
-a:2,
-e:"Lifts may fail or open onto dangerous areas during a fire. Use designated evacuation routes and stairs unless emergency personnel instruct otherwise."
-},
-
-{
-q:"Which gas is commonly associated with incomplete combustion?",
-o:["Carbon monoxide","Oxygen","Hydrogen","Argon"],
-a:0,
-e:"Carbon monoxide is a poisonous gas that can form during incomplete combustion."
-},
-
-{
-q:"What is the main purpose of a fire alarm system?",
-o:["Decorate a building","Warn occupants of fire danger","Control electricity bills","Measure rainfall"],
-a:1,
-e:"A fire alarm system alerts occupants so they can respond and evacuate safely."
-},
-
-{
-q:"Which extinguisher agent is commonly suitable for certain electrical equipment fires?",
-o:["Water jet","Carbon dioxide","Petrol","Cooking oil"],
-a:1,
-e:"CO2 extinguishers are commonly used for suitable electrical equipment fires. Always follow the equipment rating and local fire safety guidance."
-},
-
-{
-q:"What does the word 'evacuation' mean?",
-o:["Entering a restricted area","Moving people to a safe place","Closing all windows","Starting a vehicle"],
-a:1,
-e:"Evacuation means moving people away from danger to a designated safe location."
-},
-
-{
-q:"Which device measures temperature?",
-o:["Thermometer","Ammeter","Voltmeter","Altimeter"],
-a:0,
-e:"A thermometer is used to measure temperature."
-},
-
-{
-q:"Which of these is a good fire prevention practice?",
-o:["Overloading electrical sockets","Leaving cooking unattended","Keeping escape routes clear","Storing waste near heaters"],
-a:2,
-e:"Clear escape routes help people evacuate safely. Good housekeeping also reduces fire hazards."
-},
-
-{
-q:"Which number is commonly used as India's national emergency response number?",
-o:["100","101","112","108"],
-a:2,
-e:"112 is India's pan-India emergency response number. Fire service contact arrangements may also vary locally."
-},
-
-{
-q:"What is the chemical symbol for oxygen?",
-o:["O","Ox","Og","On"],
-a:0,
-e:"O is the chemical symbol for oxygen. Molecular oxygen in air is commonly present as O2."
-},
-
-{
-q:"Which of these is a combustible material?",
-o:["Stone","Glass","Dry paper","Concrete"],
-a:2,
-e:"Dry paper is combustible and can catch fire when exposed to sufficient heat."
-},
-
-{
-q:"What is the primary purpose of a fire drill?",
-o:["Entertainment","Practising emergency response and evacuation","Testing internet speed","Decorating corridors"],
-a:1,
-e:"Fire drills help occupants understand alarms, evacuation routes and assembly procedures."
-},
-
-{
-q:"Which of the following is a basic element of the fire triangle?",
-o:["Fuel","Sound","Gravity","Magnetism"],
-a:0,
-e:"The traditional fire triangle consists of heat, fuel and oxygen."
-},
-
-{
-q:"What should you do if smoke makes an escape route unsafe?",
-o:["Enter the smoke-filled area","Follow the designated alternative safe route and emergency instructions","Use an elevator","Ignore the alarm"],
-a:1,
-e:"Avoid entering smoke-filled areas. Follow the emergency plan, use a safe alternative route and contact emergency services."
-},
-
-{
-q:"Which instrument is used to measure electric current?",
-o:["Ammeter","Thermometer","Barometer","Lactometer"],
-a:0,
-e:"An ammeter measures electric current, usually in amperes."
-},
-
-{
-q:"What is the full form of PPE in workplace safety?",
-o:["Personal Protective Equipment","Public Protection Engine","Primary Power Element","Personal Prevention Exercise"],
-a:0,
-e:"PPE stands for Personal Protective Equipment, such as suitable helmets, gloves and protective clothing."
-},
-
-{
-q:"Which of the following is a common fire safety sign colour for emergency exits?",
-o:["Green","Purple","Black","Orange"],
-a:0,
-e:"Green is commonly used for safe-condition signs, including emergency exit signage."
-},
-
-{
-q:"Which method helps prevent the spread of fire in buildings?",
-o:["Blocking fire doors open","Maintaining fire doors and compartmentation","Storing waste in corridors","Disabling alarms"],
-a:1,
-e:"Properly maintained fire doors and compartmentation can help limit the spread of smoke and fire."
-},
-
-{
-q:"What should be the priority during a serious fire emergency?",
-o:["Saving furniture","Taking photographs","Protecting human life and calling for help","Collecting documents"],
-a:2,
-e:"Human safety comes first. Raise the alarm, evacuate safely and contact emergency services."
-}
-
+{c:"Fire Safety",q:"Which three elements form the fire triangle?",o:["Heat, fuel and oxygen","Water, air and smoke","Fuel, water and carbon dioxide","Heat, nitrogen and water"],a:0,e:"The fire triangle consists of heat, fuel and oxygen."},
+{c:"Fire Safety",q:"What is the safest first action when you discover a fire?",o:["Raise the alarm and move to safety","Hide in a room","Collect personal belongings","Use a lift"],a:0,e:"Raise the alarm, follow the emergency plan and evacuate safely."},
+{c:"Fire Safety",q:"Which device detects smoke in a building?",o:["Smoke detector","Thermometer","Barometer","Hygrometer"],a:0,e:"A smoke detector senses smoke and provides an early warning."},
+{c:"Fire Safety",q:"What does PASS commonly stand for in extinguisher training?",o:["Pull, Aim, Squeeze, Sweep","Push, Alert, Stop, Spray","Pull, Activate, Stop, Shut","Press, Aim, Secure, Switch"],a:0,e:"PASS is a common training mnemonic. Follow local training and instructions."},
+{c:"Fire Safety",q:"Which gas in air supports ordinary combustion?",o:["Oxygen","Helium","Neon","Argon"],a:0,e:"Oxygen supports combustion."},
+{c:"Fire Safety",q:"What should you use instead of a lift during a fire evacuation?",o:["Designated stairs","Passenger lift","Service lift","Escalator"],a:0,e:"Use designated evacuation stairs and follow building instructions."},
+{c:"Fire Safety",q:"What is the main purpose of a fire alarm?",o:["Warn people of danger","Cool a room","Remove smoke","Supply oxygen"],a:0,e:"A fire alarm warns occupants so they can respond and evacuate."},
+{c:"Fire Safety",q:"Which sign commonly indicates an emergency exit?",o:["Running person symbol","Flame symbol","Lightning symbol","Food symbol"],a:0,e:"Emergency exit signs commonly show a running person and an exit direction."},
+{c:"Fire Safety",q:"What should you do if smoke is present along your escape route?",o:["Avoid the smoke and follow a safer designated route","Run into the smoke","Use the lift","Stop to collect belongings"],a:0,e:"Avoid smoke, alert others and follow the emergency evacuation plan."},
+{c:"Fire Safety",q:"What is the safest response if your clothes catch fire?",o:["Stop, drop and roll","Run quickly","Stand near a fan","Hide under a table"],a:0,e:"Stop, drop and roll is a recognised emergency safety response."},
+{c:"Fire Safety",q:"Which extinguisher type is commonly associated with electrical equipment fires?",o:["CO₂ extinguisher","Water jet extinguisher","Cooking oil","Garden hose"],a:0,e:"CO₂ extinguishers are commonly used for certain electrical equipment fires. Follow the site safety plan."},
+{c:"Fire Safety",q:"What does PPE stand for?",o:["Personal Protective Equipment","Public Protection Engine","Personal Prevention Exercise","Primary Power Equipment"],a:0,e:"PPE means Personal Protective Equipment."},
+{c:"Fire Safety",q:"Why should emergency exits be kept clear?",o:["To allow safe evacuation","To store boxes","To park equipment","To improve decoration"],a:0,e:"Clear exits help people leave a building safely during emergencies."},
+{c:"Fire Safety",q:"What is the main danger of inhaling smoke?",o:["Toxic gases and reduced oxygen","Improved breathing","Better visibility","Lower temperature"],a:0,e:"Smoke may contain toxic gases and can make breathing difficult."},
+{c:"Fire Safety",q:"What should you do after reaching the assembly point?",o:["Stay there and follow instructions","Return inside immediately","Leave without informing anyone","Block the entrance"],a:0,e:"Remain at the assembly point so people can be accounted for."},
+{c:"General Science",q:"What is the chemical symbol for oxygen?",o:["O","Ox","O2 only","Og"],a:0,e:"O is the chemical symbol for the element oxygen."},
+{c:"General Science",q:"At standard atmospheric pressure, water boils at approximately:",o:["100°C","50°C","75°C","150°C"],a:0,e:"Water boils at about 100°C at standard atmospheric pressure."},
+{c:"General Science",q:"Which instrument measures temperature?",o:["Thermometer","Ammeter","Voltmeter","Compass"],a:0,e:"A thermometer measures temperature."},
+{c:"General Science",q:"What is the SI unit of force?",o:["Newton","Joule","Watt","Pascal"],a:0,e:"The SI unit of force is the newton (N)."},
+{c:"General Science",q:"Which part of the human body pumps blood?",o:["Heart","Lungs","Kidney","Stomach"],a:0,e:"The heart pumps blood through the circulatory system."},
+{c:"General Science",q:"Which gas do plants absorb during photosynthesis?",o:["Carbon dioxide","Oxygen","Hydrogen","Helium"],a:0,e:"Plants use carbon dioxide during photosynthesis."},
+{c:"General Science",q:"What is the SI unit of electric current?",o:["Ampere","Volt","Ohm","Watt"],a:0,e:"Electric current is measured in amperes."},
+{c:"General Science",q:"Which metal is liquid near room temperature?",o:["Mercury","Iron","Copper","Aluminium"],a:0,e:"Mercury is a metal that is liquid at typical room temperature."},
+{c:"General Science",q:"Which organ is mainly responsible for breathing?",o:["Lungs","Liver","Heart","Pancreas"],a:0,e:"The lungs exchange oxygen and carbon dioxide."},
+{c:"General Science",q:"What is the approximate speed of light in vacuum?",o:["3 × 10⁸ m/s","300 m/s","1500 m/s","3 × 10⁴ m/s"],a:0,e:"Light travels at approximately 300 million metres per second in vacuum."},
+{c:"General Science",q:"Which vitamin is produced in the skin with sunlight exposure?",o:["Vitamin D","Vitamin C","Vitamin B12","Vitamin K"],a:0,e:"Sunlight helps the skin produce vitamin D."},
+{c:"General Science",q:"What is the pH of pure water at around 25°C?",o:["7","1","10","14"],a:0,e:"Pure water is approximately neutral, with a pH of 7."},
+{c:"General Science",q:"Which state of matter has a fixed volume but no fixed shape?",o:["Liquid","Solid","Gas","Plasma only"],a:0,e:"A liquid has a definite volume but takes the shape of its container."},
+{c:"General Science",q:"Which device converts electrical energy into light?",o:["Electric lamp","Microphone","Motor only","Battery"],a:0,e:"An electric lamp converts electrical energy into light and heat."},
+{c:"General Science",q:"Which blood cells help the body fight infections?",o:["White blood cells","Red blood cells","Platelets","Plasma only"],a:0,e:"White blood cells are part of the immune system."},
+{c:"General Knowledge",q:"What is the capital of India?",o:["New Delhi","Mumbai","Kolkata","Chennai"],a:0,e:"New Delhi is the capital of India."},
+{c:"General Knowledge",q:"The Indian Navy headquarters is located in:",o:["New Delhi","Jaipur","Lucknow","Bhopal"],a:0,e:"The Indian Navy headquarters is in New Delhi."},
+{c:"General Knowledge",q:"What is the national animal of India?",o:["Bengal Tiger","Asiatic Lion","Elephant","Leopard"],a:0,e:"The Bengal tiger is India's national animal."},
+{c:"General Knowledge",q:"Which is the national aquatic animal of India?",o:["Ganges river dolphin","Blue whale","Shark","Sea turtle"],a:0,e:"The Ganges river dolphin is India's national aquatic animal."},
+{c:"General Knowledge",q:"Who wrote the Indian national anthem?",o:["Rabindranath Tagore","Bankim Chandra Chatterjee","Sarojini Naidu","Subhas Chandra Bose"],a:0,e:"Rabindranath Tagore wrote Jana Gana Mana."},
+{c:"General Knowledge",q:"Which is the largest Indian state by area?",o:["Rajasthan","Uttar Pradesh","Madhya Pradesh","Maharashtra"],a:0,e:"Rajasthan is the largest Indian state by area."},
+{c:"General Knowledge",q:"What is the currency of India?",o:["Indian Rupee","Taka","Riyal","Yen"],a:0,e:"The Indian rupee is India's currency."},
+{c:"General Knowledge",q:"Which ocean lies south of India?",o:["Indian Ocean","Atlantic Ocean","Arctic Ocean","Southern Ocean"],a:0,e:"The Indian Ocean lies to the south of India."},
+{c:"General Knowledge",q:"When is Indian Independence Day observed?",o:["15 August","26 January","2 October","14 November"],a:0,e:"India celebrates Independence Day on 15 August."},
+{c:"General Knowledge",q:"Which organisation is responsible for India's space programme?",o:["ISRO","DRDO","BIS","NITI Aayog"],a:0,e:"ISRO is the Indian Space Research Organisation."},
+{c:"Reasoning",q:"Find the next number: 2, 4, 6, 8, __",o:["10","11","12","14"],a:0,e:"The sequence increases by 2 each time."},
+{c:"Reasoning",q:"Find the odd one out.",o:["Apple","Mango","Banana","Carrot"],a:3,e:"Carrot is a vegetable; the others are commonly classified as fruits."},
+{c:"Reasoning",q:"If CAT is coded as DBU, how is DOG coded using the same pattern?",o:["EPH","CNG","FQI","EOG"],a:0,e:"Each letter moves forward by one: D→E, O→P, G→H."},
+{c:"Reasoning",q:"Which number is different: 4, 9, 16, 25, 30?",o:["30","9","16","25"],a:0,e:"4, 9, 16 and 25 are perfect squares; 30 is not."},
+{c:"Reasoning",q:"A week has how many days?",o:["7","5","6","8"],a:0,e:"A week has seven days."},
+{c:"Reasoning",q:"Complete the series: A, C, E, G, __",o:["I","H","J","K"],a:0,e:"The series skips one letter each time."},
+{c:"Reasoning",q:"If today is Monday, what day will it be after 3 days?",o:["Thursday","Wednesday","Friday","Sunday"],a:0,e:"Three days after Monday is Thursday."},
+{c:"Reasoning",q:"Which is the smallest number?",o:["0.25","0.5","0.75","1"],a:0,e:"0.25 is smaller than 0.5, 0.75 and 1."},
+{c:"Reasoning",q:"Find the next number: 5, 10, 20, 40, __",o:["80","60","70","100"],a:0,e:"Each number is multiplied by 2."},
+{c:"Reasoning",q:"A clock shows 3:00. What is the angle between its hands?",o:["90°","45°","120°","180°"],a:0,e:"At 3:00, the hands form a right angle of 90 degrees."}
 ];
 
-
-/* =================================
-   QUIZ VARIABLES
-================================= */
-
-let current=0;
-let score=0;
-let seconds=15;
-let timer=null;
-let started=false;
-let finished=false;
-let soundOn=true;
-
+let current=0,score=0,timer=null,timeLeft=15;
 let answers=Array(questions.length).fill(null);
-let results=Array(questions.length).fill(null);
-
-
-/* =================================
-   AUDIO SOUND ENGINE
-================================= */
-
+let locked=Array(questions.length).fill(false);
 let audioContext=null;
 
-function playSound(type){
-
-if(!soundOn)return;
-
-try{
-
-const AudioCtx=window.AudioContext||window.webkitAudioContext;
-
-if(!AudioCtx)return;
-
-if(!audioContext){
-audioContext=new AudioCtx();
+function audioReady(){
+  if(!audioContext){
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(AC) audioContext=new AC();
+  }
+  if(audioContext?.state==="suspended") audioContext.resume();
 }
 
-if(audioContext.state==="suspended"){
-audioContext.resume();
+function tone(freq=700,duration=.08,type="sine",volume=.055){
+  if(!document.getElementById("soundToggle").checked)return;
+  audioReady();
+  if(!audioContext)return;
+  const osc=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+  osc.type=type;
+  osc.frequency.value=freq;
+  gain.gain.setValueAtTime(volume,audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
+  osc.connect(gain);gain.connect(audioContext.destination);
+  osc.start();osc.stop(audioContext.currentTime+duration);
 }
+function tickSound(){tone(850,.055,"square",.035)}
+function correctSound(){tone(660,.12);setTimeout(()=>tone(880,.16),110)}
+function wrongSound(){tone(230,.22,"sawtooth",.04)}
 
-const now=audioContext.currentTime;
-
-const oscillator=audioContext.createOscillator();
-const gain=audioContext.createGain();
-
-oscillator.connect(gain);
-gain.connect(audioContext.destination);
-
-if(type==="correct"){
-
-oscillator.type="sine";
-oscillator.frequency.setValueAtTime(660,now);
-oscillator.frequency.setValueAtTime(880,now+.12);
-
-gain.gain.setValueAtTime(.15,now);
-gain.gain.exponentialRampToValueAtTime(.001,now+.32);
-
-oscillator.start(now);
-oscillator.stop(now+.32);
-
-}else{
-
-oscillator.type="triangle";
-oscillator.frequency.setValueAtTime(260,now);
-oscillator.frequency.exponentialRampToValueAtTime(130,now+.22);
-
-gain.gain.setValueAtTime(.15,now);
-gain.gain.exponentialRampToValueAtTime(.001,now+.28);
-
-oscillator.start(now);
-oscillator.stop(now+.28);
-
+function startQuiz(){
+  audioReady();
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("quizScreen").classList.remove("hidden");
+  renderQuestion();
 }
-
-}catch(error){
-console.log("Audio unavailable");
-}
-
-}
-
-const soundToggle=document.getElementById("soundToggle");
-
-soundToggle.addEventListener("click",function(){
-
-soundOn=!soundOn;
-
-soundToggle.textContent=soundOn?"🔊 Sound ON":"🔇 Sound OFF";
-
-if(soundOn)playSound("correct");
-
-});
-
-
-/* =================================
-   ELEMENTS
-================================= */
-
-const startScreen=document.getElementById("startScreen");
-const quizScreen=document.getElementById("quizScreen");
-const resultScreen=document.getElementById("resultScreen");
-
-const timerElement=document.getElementById("timer");
-const questionText=document.getElementById("questionText");
-const optionsElement=document.getElementById("options");
-
-const answerBox=document.getElementById("answerBox");
-const answerStatus=document.getElementById("answerStatus");
-const correctAnswer=document.getElementById("correctAnswer");
-const explanation=document.getElementById("explanation");
-
-const progressFill=document.getElementById("progressFill");
-const progressText=document.getElementById("progressText");
-const scoreText=document.getElementById("scoreText");
-const palette=document.getElementById("palette");
-
-
-/* =================================
-   PALETTE
-================================= */
-
-function createPalette(){
-
-palette.innerHTML="";
-
-questions.forEach((q,index)=>{
-
-const btn=document.createElement("button");
-
-btn.textContent=index+1;
-btn.addEventListener("click",()=>{
-
-if(!started||finished)return;
-
-stopTimer();
-current=index;
-loadQuestion();
-
-});
-
-palette.appendChild(btn);
-
-});
-
-updatePalette();
-
-}
-
-function updatePalette(){
-
-[...palette.children].forEach((btn,index)=>{
-
-btn.className="";
-
-if(index===current){
-btn.classList.add("current");
-}
-
-if(results[index]===true){
-btn.classList.add("answered");
-}
-
-if(results[index]===false){
-btn.classList.add("wrong-mark");
-}
-
-});
-
-}
-
-
-/* =================================
-   START QUIZ
-================================= */
-
-document.getElementById("startBtn").addEventListener("click",function(){
-
-started=true;
-finished=false;
-
-current=0;
-score=0;
-
-answers=Array(questions.length).fill(null);
-results=Array(questions.length).fill(null);
-
-startScreen.style.display="none";
-quizScreen.style.display="block";
-resultScreen.style.display="none";
-
-createPalette();
-loadQuestion();
-
-playSound("correct");
-
-});
-
-
-/* =================================
-   TIMER
-================================= */
-
-function stopTimer(){
-
-if(timer){
-clearInterval(timer);
-timer=null;
-}
-
-}
-
 function startTimer(){
-
-stopTimer();
-
-seconds=15;
-updateTimer();
-
-timer=setInterval(()=>{
-
-seconds--;
-updateTimer();
-
-if(seconds<=0){
-
-stopTimer();
-
-if(answers[current]===null){
-submitAnswer(-1);
+  clearInterval(timer);timeLeft=15;updateTimer();
+  timer=setInterval(()=>{
+    timeLeft--;
+    updateTimer();
+    if(timeLeft<=10 && timeLeft>0)tickSound();
+    if(timeLeft<=0){
+      clearInterval(timer);
+      if(!locked[current]) submitAnswer(null,true);
+    }
+  },1000);
 }
-
-}
-
-},1000);
-
-}
-
 function updateTimer(){
-
-timerElement.textContent="⏱ "+seconds+"s";
-
-timerElement.classList.toggle("danger",seconds<=5);
-
+  document.getElementById("timer").textContent=timeLeft+" SEC";
+  document.getElementById("timeStat").textContent=timeLeft+"s";
+  document.getElementById("timer").classList.toggle("warning",timeLeft<=10);
 }
-
-
-/* =================================
-   LOAD QUESTION
-================================= */
-
-function loadQuestion(){
-
-if(finished)return;
-
-stopTimer();
-
-const q=questions[current];
-
-progressText.textContent=
-"Question "+(current+1)+" of "+questions.length;
-
-scoreText.textContent="Score: "+score;
-
-progressFill.style.width=
-((current+1)/questions.length*100)+"%";
-
-document.getElementById("questionNumber").textContent=
-"QUESTION "+String(current+1).padStart(2,"0");
-
-questionText.textContent=q.q;
-
-optionsElement.innerHTML="";
-
-answerBox.className="answer-box";
-
-const letters=["A","B","C","D"];
-
-q.o.forEach((option,index)=>{
-
-const btn=document.createElement("button");
-
-btn.className="option";
-
-btn.innerHTML=
-'<span class="letter">'+letters[index]+'</span>'+
-'<span></span>';
-
-btn.children[1].textContent=option;
-
-btn.addEventListener("click",()=>{
-submitAnswer(index);
-});
-
-optionsElement.appendChild(btn);
-
-});
-
-document.getElementById("prevBtn").disabled=current===0;
-
-document.getElementById("nextBtn").textContent=
-current===questions.length-1?"LAST QUESTION →":"NEXT →";
-
-updatePalette();
-
-if(answers[current]!==null){
-
-showPreviousAnswer();
-
-}else{
-
-startTimer();
-
+function renderQuestion(){
+  clearInterval(timer);
+  const q=questions[current];
+  document.getElementById("qStat").textContent=(current+1)+"/"+questions.length;
+  document.getElementById("category").textContent=q.c.toUpperCase();
+  document.getElementById("question").textContent=q.q;
+  document.getElementById("scoreStat").textContent=score;
+  const percent=Math.round(current/questions.length*100);
+  document.getElementById("progressText").textContent=percent+"%";
+  document.getElementById("progressFill").style.width=percent+"%";
+  document.getElementById("prevBtn").disabled=current===0;
+  document.getElementById("nextBtn").textContent=current===questions.length-1?"Finish Test":"Next →";
+  const box=document.getElementById("options");
+  box.innerHTML="";
+  q.o.forEach((option,i)=>{
+    const btn=document.createElement("button");
+    btn.className="option";
+    btn.textContent=String.fromCharCode(65+i)+". "+option;
+    btn.onclick=()=>submitAnswer(i,false);
+    box.appendChild(btn);
+  });
+  document.getElementById("feedback").className="feedback";
+  document.getElementById("feedback").innerHTML="";
+  if(locked[current]){
+    showAnswer();
+    document.getElementById("timer").textContent="ANSWERED";
+    document.getElementById("timeStat").textContent="—";
+  }else{
+    startTimer();
+  }
 }
-
+function submitAnswer(choice,expired){
+  if(locked[current])return;
+  clearInterval(timer);
+  locked[current]=true;
+  answers[current]=choice;
+  const q=questions[current];
+  if(choice===q.a){
+    score++;
+    correctSound();
+  }else if(choice!==null){
+    wrongSound();
+  }
+  document.getElementById("scoreStat").textContent=score;
+  showAnswer(expired);
 }
-
-
-/* =================================
-   SUBMIT ANSWER
-================================= */
-
-function submitAnswer(selected){
-
-if(answers[current]!==null||finished)return;
-
-stopTimer();
-
-const q=questions[current];
-
-answers[current]=selected;
-
-const isCorrect=selected===q.a;
-
-results[current]=isCorrect;
-
-if(isCorrect){
-score++;
-playSound("correct");
-}else{
-playSound("wrong");
+function showAnswer(expired=false){
+  const q=questions[current];
+  const buttons=[...document.querySelectorAll(".option")];
+  buttons.forEach((btn,i)=>{
+    btn.disabled=true;
+    if(i===q.a)btn.classList.add("correct");
+    if(answers[current]===i && i!==q.a)btn.classList.add("wrong");
+  });
+  const feedback=document.getElementById("feedback");
+  const isCorrect=answers[current]===q.a;
+  let heading=isCorrect?"✓ Correct answer!":answers[current]===null?"Time is up!":"✕ Incorrect answer";
+  let color=isCorrect?"#20c875":"#ff5555";
+  feedback.innerHTML=
+    `<strong style="color:${color}">${heading}</strong>
+     <div><b>Correct answer:</b> ${q.o[q.a]}</div>
+     <div style="margin-top:7px"><b>Explanation:</b> ${q.e}</div>`;
+  feedback.classList.add("show");
+  document.getElementById("nextBtn").disabled=false;
+  document.getElementById("timer").textContent=expired?"TIME UP":"ANSWERED";
+  document.getElementById("timeStat").textContent="—";
 }
-
-renderAnswer(isCorrect,selected);
-
-updatePalette();
-
-scoreText.textContent="Score: "+score;
-
+function nextQuestion(){
+  if(!locked[current])return;
+  if(current===questions.length-1){finishQuiz();return;}
+  current++;renderQuestion();
 }
-
-
-/* =================================
-   SHOW ANSWER
-================================= */
-
-function renderAnswer(isCorrect,selected){
-
-const q=questions[current];
-
-const buttons=optionsElement.querySelectorAll(".option");
-
-buttons.forEach((btn,index)=>{
-
-btn.disabled=true;
-
-if(index===q.a){
-btn.classList.add("correct");
+function previousQuestion(){
+  if(current===0)return;
+  current--;renderQuestion();
 }
-
-if(index===selected&&selected!==q.a){
-btn.classList.add("wrong");
-}
-
-});
-
-answerBox.className="answer-box show";
-
-if(isCorrect){
-
-answerBox.classList.remove("wrong-box");
-answerStatus.textContent="✓ CORRECT ANSWER! WELL DONE";
-
-}else{
-
-answerBox.classList.add("wrong-box");
-
-answerStatus.textContent=
-selected===-1?"⏰ TIME UP!":"✕ INCORRECT ANSWER";
-
-}
-
-correctAnswer.textContent=
-"Correct Answer: "+q.o[q.a];
-
-explanation.textContent=
-"Explanation: "+q.e;
-
-}
-
-function showPreviousAnswer(){
-
-const q=questions[current];
-
-const selected=answers[current];
-
-renderAnswer(selected===q.a,selected);
-
-}
-
-
-/* =================================
-   NAVIGATION
-================================= */
-
-document.getElementById("prevBtn").addEventListener("click",()=>{
-
-if(current<=0||finished)return;
-
-stopTimer();
-
-current--;
-loadQuestion();
-
-});
-
-document.getElementById("nextBtn").addEventListener("click",()=>{
-
-if(finished)return;
-
-if(current<questions.length-1){
-
-stopTimer();
-
-current++;
-loadQuestion();
-
-}else{
-
-finishQuiz();
-
-}
-
-});
-
-document.getElementById("finishBtn").addEventListener("click",()=>{
-
-if(!finished){
-finishQuiz();
-}
-
-});
-
-
-/* =================================
-   FINISH QUIZ
-================================= */
-
 function finishQuiz(){
-
-if(finished)return;
-
-finished=true;
-
-stopTimer();
-
-const attempted=answers.filter(a=>a!==null).length;
-const wrong=attempted-score;
-const percent=Math.round(score/questions.length*100);
-
-quizScreen.style.display="none";
-startScreen.style.display="none";
-resultScreen.style.display="block";
-
-document.getElementById("finalScore").textContent=score;
-document.getElementById("correctCount").textContent=score;
-document.getElementById("wrongCount").textContent=
-questions.length-score;
-
-document.getElementById("percentage").textContent=
-percent+"%";
-
-let title="";
-let message="";
-let icon="📘";
-
-if(percent>=80){
-title="Excellent Performance!";
-message="Outstanding work! You have performed very well.";
-icon="🏆";
-}else if(percent>=60){
-title="Good Performance!";
-message="Good effort! Keep practising to improve your score.";
-icon="🥈";
-}else if(percent>=40){
-title="Keep Improving!";
-message="You are making progress. Revise the explanations and try again.";
-icon="📚";
-}else{
-title="Practice Makes Progress!";
-message="Review your answers and strengthen your preparation.";
-icon="🎯";
+  clearInterval(timer);
+  document.getElementById("quizScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.remove("hidden");
+  const attempted=answers.filter(a=>a!==null).length;
+  const wrong=answers.filter((a,i)=>a!==null&&a!==questions[i].a).length;
+  const skipped=questions.length-attempted;
+  document.getElementById("finalScore").textContent=score+"/"+questions.length;
+  document.getElementById("correctCount").textContent=score;
+  document.getElementById("wrongCount").textContent=wrong;
+  document.getElementById("skipCount").textContent=skipped;
+  document.getElementById("resultMessage").textContent=
+    score>=40?"Excellent work! Keep practising.":score>=25?"Good effort. Review your answers and improve.":"Keep learning. Practice makes progress.";
+  document.getElementById("review").classList.add("hidden");
 }
-
-document.getElementById("resultTitle").textContent=title;
-document.getElementById("resultMessage").textContent=
-message+" Attempted: "+attempted+"/"+questions.length+
-". Unattempted: "+(questions.length-attempted)+".";
-
-document.getElementById("resultIcon").textContent=icon;
-
-document.getElementById("reviewList").style.display="none";
-
-window.scrollTo({top:0,behavior:"smooth"});
-
+function showReview(){
+  const review=document.getElementById("review");
+  review.classList.remove("hidden");
+  review.innerHTML="<h3>Answer Review</h3>";
+  questions.forEach((q,i)=>{
+    const item=document.createElement("div");
+    item.className="review-item";
+    const userAnswer=answers[i]===null?"Not answered":q.o[answers[i]];
+    item.innerHTML=
+      `<b>${i+1}. ${q.q}</b>
+       <p>Your answer: ${userAnswer}</p>
+       <p style="color:#20c875">Correct: ${q.o[q.a]}</p>
+       <p>${q.e}</p>`;
+    review.appendChild(item);
+  });
 }
-
-
-/* =================================
-   REVIEW ANSWERS
-================================= */
-
-document.getElementById("reviewBtn").addEventListener("click",function(){
-
-const list=document.getElementById("reviewList");
-
-list.style.display="block";
-list.innerHTML="<h3 style='margin-bottom:15px'>Answer Review</h3>";
-
-questions.forEach((q,index)=>{
-
-const selected=answers[index];
-
-const item=document.createElement("div");
-
-item.className="review-item";
-
-const title=document.createElement("h4");
-title.textContent=(index+1)+". "+q.q;
-
-const your=document.createElement("p");
-your.className=selected===q.a?"review-good":"review-bad";
-
-your.textContent="Your answer: "+
-(selected===null?"Not attempted":selected===-1?"Time expired":q.o[selected]);
-
-const right=document.createElement("p");
-right.className="review-good";
-right.textContent="Correct answer: "+q.o[q.a];
-
-const exp=document.createElement("p");
-exp.textContent="Explanation: "+q.e;
-
-item.append(title,your,right,exp);
-
-list.appendChild(item);
-
-});
-
-list.scrollIntoView({behavior:"smooth",block:"start"});
-
-});
-
-
-/* =================================
-   RESTART
-================================= */
-
-document.getElementById("restartBtn").addEventListener("click",function(){
-
-stopTimer();
-
-current=0;
-score=0;
-started=true;
-finished=false;
-
-answers=Array(questions.length).fill(null);
-results=Array(questions.length).fill(null);
-
-resultScreen.style.display="none";
-quizScreen.style.display="block";
-
-document.getElementById("reviewList").innerHTML="";
-document.getElementById("reviewList").style.display="none";
-
-createPalette();
-loadQuestion();
-
-window.scrollTo({top:0,behavior:"smooth"});
-
-});
-
-
+function restartQuiz(){
+  clearInterval(timer);
+  current=0;score=0;
+  answers=Array(questions.length).fill(null);
+  locked=Array(questions.length).fill(false);
+  document.getElementById("resultScreen").classList.add("hidden");
+  document.getElementById("startScreen").classList.remove("hidden");
+  document.getElementById("quizScreen").classList.add("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
 </script>
-
 </body>
 </html>
-```
