@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Indian Navy Officer Quiz 2026 | Toolora AI</title>
+<meta name="description" content="Practice Indian Navy Officer entry with Maths, Physics, English, Reasoning and Navy GK MCQs.">
+<meta name="keywords" content="Navy Officer Quiz, Indian Navy Officer MCQ, Navy Officer Preparation">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://gamingsss-hub.github.io/navy-officer.html">
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+background:#080808;
+color:#fff;
+font-family:'Outfit',sans-serif;
+min-height:100vh;
+}
+
+header{
+background:#101010;
+border-bottom:1px solid #292929;
+padding:16px 6%;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:23px;
+font-weight:900;
+color:white;
+text-decoration:none;
+}
+
+.logo span{color:#ff3030}
+
+nav a{
+color:#ddd;
+text-decoration:none;
+margin-left:18px;
+font-size:13px;
+}
+
+.hero{
+text-align:center;
+padding:55px 20px 30px;
+background:radial-gradient(circle at top,#390b0b,#080808 70%);
+}
+
+.tag{
+color:#ff7777;
+border:1px solid #722222;
+background:#260d0d;
+padding:7px 15px;
+border-radius:30px;
+font-size:11px;
+letter-spacing:1px;
+}
+
+h1{
+font-size:clamp(32px,6vw,55px);
+margin:22px 0 12px;
+font-weight:900;
+}
+
+h1 span{color:#ff3030}
+
+.hero p{
+color:#aaa;
+max-width:650px;
+margin:auto;
+line-height:1.7;
+font-size:14px;
+}
+
+.stats{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:12px;
+margin-top:25px;
+}
+
+.stat{
+background:#151515;
+border:1px solid #333;
+padding:13px 22px;
+border-radius:12px;
+}
+
+.stat strong{
+display:block;
+font-size:21px;
+}
+
+.stat small{
+color:#999;
+font-size:11px;
+}
+
+main{
+max-width:1000px;
+margin:35px auto;
+padding:0 16px;
+}
+
+.quiz{
+background:#121212;
+border:1px solid #333;
+border-radius:16px;
+overflow:hidden;
+}
+
+.quiz-top{
+padding:17px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+flex-wrap:wrap;
+border-bottom:1px solid #333;
+}
+
+.timer{
+background:#290e0e;
+border:1px solid #7b2929;
+color:#ff7777;
+padding:10px 15px;
+border-radius:9px;
+font-weight:800;
+}
+
+.timer.warning{color:#ffbb55}
+.timer.urgent{color:red}
+
+.progress{
+height:5px;
+background:#292929;
+}
+
+.progress div{
+height:100%;
+width:0;
+background:#ff3030;
+transition:.3s;
+}
+
+.content{padding:23px}
+
+.meta{
+display:flex;
+justify-content:space-between;
+margin-bottom:20px;
+}
+
+.category{
+color:#ff8888;
+background:#291010;
+border:1px solid #522222;
+padding:6px 12px;
+border-radius:20px;
+font-size:11px;
+}
+
+.number{
+font-size:12px;
+color:#999;
+}
+
+.question{
+font-size:23px;
+line-height:1.5;
+margin-bottom:22px;
+}
+
+.options{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+}
+
+.option{
+background:#1c1c1c;
+border:1px solid #393939;
+border-radius:10px;
+padding:15px;
+color:white;
+text-align:left;
+font-size:14px;
+display:flex;
+gap:12px;
+align-items:center;
+}
+
+.option:hover:not(:disabled){
+border-color:#ff3030;
+background:#291010;
+}
+
+.option.correct{
+background:#103020;
+border-color:#20b878;
+}
+
+.option.wrong{
+background:#351010;
+border-color:#ff3030;
+}
+
+.option:disabled{cursor:default}
+
+.letter{
+background:#333;
+padding:7px 10px;
+border-radius:7px;
+font-weight:bold;
+}
+
+.explanation{
+display:none;
+margin-top:18px;
+padding:15px;
+background:#14251b;
+border:1px solid #28613d;
+border-radius:10px;
+font-size:13px;
+line-height:1.7;
+color:#d1f5dd;
+}
+
+.explanation.show{display:block}
+
+.controls{
+display:flex;
+justify-content:space-between;
+gap:10px;
+margin-top:23px;
+}
+
+.btn{
+padding:12px 18px;
+background:#222;
+border:1px solid #444;
+border-radius:9px;
+color:white;
+font-weight:bold;
+}
+
+.btn.primary{
+background:#c90000;
+border-color:#c90000;
+}
+
+.btn:disabled{
+opacity:.4;
+}
+
+.palette-wrap{
+padding:18px;
+border-top:1px solid #333;
+}
+
+.palette{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+margin-top:12px;
+}
+
+.pill{
+width:34px;
+height:34px;
+border-radius:8px;
+background:#252525;
+border:1px solid #444;
+color:#aaa;
+}
+
+.pill.current{
+background:#6a1111;
+color:white;
+border-color:red;
+}
+
+.pill.answered{
+background:#12432c;
+color:#9bffc5;
+border-color:#218b58;
+}
+
+@media(max-width:650px){
+.options{grid-template-columns:1fr}
+.question{font-size:19px}
+.content{padding:16px}
+nav a{margin-left:8px;font-size:11px}
+}
+</style>
+</head>
+<body>
+<header>
+<nav>
+<a href="index.html" class="logo">TOOLORA<span> AI</span></a>
+<div>
+<a href="index.html">Home</a>
+<a href="navy.html">Navy</a>
+<a href="navy-gk.html">Navy GK</a>
+<a href="navy-mocktest.html">Mock Test</a>
+</div>
+</nav>
+</header>
+
+<section class="hero">
+<span class="tag">OFFICER ENTRY PREPARATION</span>
+<h1>INDIAN NAVY <span>OFFICER</span> QUIZ</h1>
+<p>Prepare for Indian Navy Officer entry with Mathematics, Physics, English, Reasoning, Navy Knowledge and Leadership Aptitude questions.</p>
+
+<div class="stats">
+<div class="stat"><strong>50</strong><small>Questions</small></div>
+<div class="stat"><strong>15/30s</strong><small>Timer</small></div>
+<div class="stat"><strong>7</strong><small>Subjects</small></div>
+<div class="stat"><strong>FREE</strong><small>Practice</small></div>
+</div>
+</section>
+
+<main>
+<section class="quiz" id="quizShell">
+
+<div class="quiz-top">
+<strong>TOOLORA AI / OFFICER PRACTICE TEST</strong>
+<div style="display:flex;gap:10px">
+<button class="btn" id="soundBtn">🔊 Sound On</button>
+<div class="timer" id="timer">15 sec</div>
+</div>
+</div>
+
+<div class="progress"><div id="progressBar"></div></div>
+
+<div id="quizArea">
+<div class="content">
+
+<div class="meta">
+<span class="category" id="category">MATHEMATICS</span>
+<span class="number" id="qNumber">QUESTION 1 / 50</span>
+</div>
+
+<h2 class="question" id="question">Loading question...</h2>
+
+<div class="options" id="options"></div>
+
+<div class="explanation" id="explanation"></div>
+
+<div class="controls">
+<button class="btn" id="prevBtn">← Previous</button>
+<button class="btn primary" id="nextBtn">Next Question →</button>
+</div>
+
+</div>
+
+<div class="palette-wrap">
+<strong>QUESTION NAVIGATION</strong>
+<div class="palette" id="palette"></div>
+</div>
+</div>
+
+<div id="result" style="display:none;padding:25px;text-align:center">
+<h2>TEST COMPLETED</h2>
+<div id="score" style="font-size:55px;color:#ff3030;font-weight:900;margin:15px">0/50</div>
+<p id="resultMessage"></p>
+
+<div class="stats">
+<div class="stat"><strong id="correctCount">0</strong><small>Correct</small></div>
+<div class="stat"><strong id="wrongCount">0</strong><small>Incorrect</small></div>
+<div class="stat"><strong id="accuracy">0%</strong><small>Accuracy</small></div>
+</div>
+
+<br>
+<button class="btn primary" id="reviewBtn">Review Answers</button>
+<button class="btn" id="restartBtn">Restart Quiz</button>
+<div id="review" style="text-align:left;margin-top:20px"></div>
+</div>
+
+</section>
+
+<script>
+const originalQuestions = [
+
+{c:"Mathematics",q:"If 3x + 7 = 25, find x.",o:["4","5","6","7"],a:2,e:"3x = 18, therefore x = 6."},
+
+{c:"Mathematics",q:"What is sin 30°?",o:["1","1/2","√3/2","0"],a:1,e:"The standard value of sin 30° is 1/2."},
+
+{c:"Mathematics",q:"A vehicle covers 180 km in 3 hours. Find its average speed.",o:["50 km/h","55 km/h","60 km/h","65 km/h"],a:2,e:"Speed = Distance / Time = 180/3 = 60 km/h."},
+
+{c:"Mathematics",q:"What is the derivative of x²?",o:["x","2x","x³","2"],a:1,e:"Using the power rule, the derivative of x² is 2x."},
+
+{c:"Mathematics",q:"Find the sum of the first 10 natural numbers.",o:["45","50","55","60"],a:2,e:"10 × 11 / 2 = 55."},
+
+{c:"Mathematics",q:"Find the area of a circle with radius 7 cm. Use π = 22/7.",o:["144 cm²","154 cm²","164 cm²","174 cm²"],a:1,e:"Area = πr² = 154 cm²."},
+
+{c:"Mathematics",q:"What is the probability of getting a head when a fair coin is tossed?",o:["1/4","1/3","1/2","1"],a:2,e:"There are two equally likely outcomes, so probability is 1/2."},
+
+{c:"Mathematics",q:"Solve: 2x - 5 = 13.",o:["7","8","9","10"],a:2,e:"2x = 18, so x = 9."},
+
+{c:"Mathematics",q:"What is log₁₀ 1000?",o:["1","2","3","10"],a:2,e:"10³ = 1000, therefore log₁₀ 1000 = 3."},
+
+{c:"Mathematics",q:"A price of ₹800 increases by 10%. Find the new price.",o:["₹840","₹860","₹880","₹900"],a:2,e:"10% of 800 is 80. New price = ₹880."},
+
+{c:"Physics",q:"What is the SI unit of force?",o:["Joule","Newton","Watt","Pascal"],a:1,e:"Force is measured in newtons."},
+
+{c:"Physics",q:"Which law explains F = ma?",o:["Newton's First Law","Newton's Second Law","Newton's Third Law","Law of Gravitation"],a:1,e:"Newton's Second Law states F = ma."},
+
+{c:"Physics",q:"What is the approximate speed of light in vacuum?",o:["3 × 10⁶ m/s","3 × 10⁷ m/s","3 × 10⁸ m/s","3 × 10⁹ m/s"],a:2,e:"The speed of light is approximately 3 × 10⁸ m/s."},
+
+{c:"Physics",q:"Which instrument measures electric current?",o:["Voltmeter","Ammeter","Barometer","Thermometer"],a:1,e:"An ammeter measures electric current."},
+
+{c:"Physics",q:"What is the SI unit of electrical resistance?",o:["Volt","Ampere","Ohm","Watt"],a:2,e:"Electrical resistance is measured in ohms."},
+
+{c:"Physics",q:"Which mirror is commonly used as a vehicle rear-view mirror?",o:["Plane","Concave","Convex","Cylindrical"],a:2,e:"A convex mirror provides a wider field of view."},
+
+{c:"Physics",q:"Which quantity is measured in hertz?",o:["Energy","Frequency","Force","Power"],a:1,e:"Hertz is the SI unit of frequency."},
+
+{c:"Physics",q:"What generally happens to the resistance of a metal when its temperature increases?",o:["Decreases","Increases","Becomes zero","Remains fixed"],a:1,e:"For most metallic conductors, resistance increases with temperature."},
+
+{c:"English",q:"Choose the synonym of Brave.",o:["Cowardly","Courageous","Careless","Weak"],a:1,e:"Courageous means brave."},
+
+{c:"English",q:"Choose the grammatically correct sentence.",o:["He go to school.","He going school.","He goes to school.","He gone to school."],a:2,e:"He goes to school is correct simple present tense."},
+
+{c:"English",q:"Choose the antonym of Ancient.",o:["Old","Historic","Modern","Traditional"],a:2,e:"Modern is the opposite of ancient."},
+
+{c:"English",q:"Identify the noun: The sailor reads a book.",o:["Reads","The","Sailor","A"],a:2,e:"Sailor is a noun naming a person."},
+
+{c:"English",q:"Choose the passive voice: The teacher praised the student.",o:["The student praised the teacher.","The student was praised by the teacher.","The teacher was praised.","The student is praising."],a:1,e:"The student was praised by the teacher is the passive form."},
+
+{c:"English",q:"She has been studying _____ two hours.",o:["Since","For","From","At"],a:1,e:"For is used to describe a duration."},
+
+{c:"English",q:"What is the plural of Criterion?",o:["Criterions","Criteria","Criterias","Criterion"],a:1,e:"Criteria is the plural of criterion."},
+
+{c:"Reasoning",q:"Find the next number: 2, 4, 8, 16, __.",o:["20","24","30","32"],a:3,e:"Each number is multiplied by 2."},
+
+{c:"Reasoning",q:"If CAT is coded as DBU, how is DOG coded?",o:["EPH","EOG","FPI","DPH"],a:0,e:"Each letter moves one position forward."},
+
+{c:"Reasoning",q:"Find the odd one out.",o:["Triangle","Square","Circle","Rectangle"],a:2,e:"A circle has no straight sides."},
+
+{c:"Reasoning",q:"A is taller than B. B is taller than C. Who is shortest?",o:["A","B","C","Cannot determine"],a:2,e:"C is shorter than both A and B."},
+
+{c:"Reasoning",q:"Find the next letter: A, C, E, G, __.",o:["H","I","J","K"],a:1,e:"The sequence skips one letter each time."},
+
+{c:"Reasoning",q:"If today is Monday, what day will it be after 10 days?",o:["Wednesday","Thursday","Friday","Saturday"],a:1,e:"Ten days after Monday is Thursday."},
+
+{c:"Reasoning",q:"Book is related to Reading as Fork is related to:",o:["Writing","Eating","Drawing","Sleeping"],a:1,e:"A fork is used for eating."},
+
+{c:"Navy Knowledge",q:"Where is the headquarters of the Indian Navy?",o:["Mumbai","New Delhi","Kochi","Visakhapatnam"],a:1,e:"Indian Navy Headquarters is located in New Delhi."},
+
+{c:"Navy Knowledge",q:"What is the motto of the Indian Navy?",o:["Service Before Self","Sham No Varunah","Jai Hind","Touch the Sky with Glory"],a:1,e:"The Indian Navy motto is Sham No Varunah."},
+
+{c:"Navy Knowledge",q:"When is Indian Navy Day observed?",o:["15 January","26 January","4 December","8 October"],a:2,e:"Indian Navy Day is observed on 4 December."},
+
+{c:"Navy Knowledge",q:"Where is the Indian Naval Academy located?",o:["Ezhimala","Mumbai","New Delhi","Chennai"],a:0,e:"The Indian Naval Academy is located at Ezhimala in Kerala."},
+
+{c:"Navy Knowledge",q:"Which is a major responsibility of a navy?",o:["Managing railways","Maritime security","Conducting elections","Managing airports"],a:1,e:"Maritime security is a major naval responsibility."},
+
+{c:"Navy Knowledge",q:"Where is the Western Naval Command headquartered?",o:["Mumbai","Kochi","Chennai","Kolkata"],a:0,e:"The Western Naval Command is headquartered in Mumbai."},
+
+{c:"Navy Knowledge",q:"Where is the Eastern Naval Command headquartered?",o:["Mumbai","Visakhapatnam","Kochi","Goa"],a:1,e:"The Eastern Naval Command is headquartered in Visakhapatnam."},
+
+{c:"Navy Knowledge",q:"Where is the Southern Naval Command headquartered?",o:["Kochi","Mumbai","Chennai","Goa"],a:0,e:"The Southern Naval Command is headquartered in Kochi."},
+
+{c:"Navy Knowledge",q:"What does INA stand for?",o:["Indian National Academy","Indian Naval Academy","International Naval Association","Indian Navigation Academy"],a:1,e:"INA stands for Indian Naval Academy."},
+
+{c:"Navy Knowledge",q:"Which colour is traditionally associated with naval uniforms?",o:["Navy blue","Bright yellow","Orange","Purple"],a:0,e:"Navy blue is traditionally associated with naval identity."},
+
+{c:"Leadership",q:"A team member makes a mistake. What is the most constructive response?",o:["Blame them publicly","Ignore it","Discuss respectfully and help improve the work","Stop cooperating"],a:2,e:"Respectful feedback and teamwork help everyone improve."},
+
+{c:"Leadership",q:"What is an important quality of a responsible leader?",o:["Avoiding responsibility","Clear communication","Ignoring others","Deciding without facts"],a:1,e:"Clear communication helps a leader guide a team."},
+
+{c:"Leadership",q:"When faced with an unfamiliar problem, what should you do first?",o:["Panic","Gather relevant information","Guess immediately","Avoid it"],a:1,e:"Gathering information helps you understand the situation."},
+
+{c:"Leadership",q:"Which behaviour demonstrates teamwork?",o:["Taking all credit","Listening and contributing fairly","Ignoring members","Refusing feedback"],a:1,e:"Teamwork requires cooperation and shared contribution."},
+
+{c:"Leadership",q:"Why is punctuality important?",o:["It wastes time","It demonstrates reliability and respect","It avoids responsibility","It replaces preparation"],a:1,e:"Punctuality shows discipline and respect for others."},
+
+{c:"General Awareness",q:"What is the capital of India?",o:["Mumbai","New Delhi","Kolkata","Chennai"],a:1,e:"New Delhi is the capital of India."},
+
+{c:"General Awareness",q:"Which is the largest ocean on Earth?",o:["Atlantic","Indian","Pacific","Arctic"],a:2,e:"The Pacific Ocean is the largest ocean."},
+
+{c:"General Awareness",q:"Which organisation is responsible for India's space programme?",o:["DRDO","ISRO","RBI","NITI Aayog"],a:1,e:"ISRO is the Indian Space Research Organisation."},
+
+{c:"General Awareness",q:"What is India's national aquatic animal?",o:["Blue whale","Ganges river dolphin","Sea turtle","Shark"],a:1,e:"The Ganges river dolphin is India's national aquatic animal."},
+
+{c:"General Awareness",q:"Which document is the supreme law of India?",o:["Parliamentary handbook","The Constitution","State policy","National anthem"],a:1,e:"The Constitution of India is the supreme law of the country."}
+
+];
+</script>
+
+<script>
+const TOTAL = originalQuestions.length;
+
+let questions = [];
+let current = 0;
+let answers = [];
+let remaining = [];
+let timerInterval = null;
+let timeLeft = 15;
+let soundOn = true;
+let finished = false;
+let reviewMode = false;
+let audioContext = null;
+
+const $ = id => document.getElementById(id);
+
+function shuffle(array) {
+  const copy = [...array];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function prepareQuestions() {
+  questions = shuffle(originalQuestions).map(q => {
+    const options = q.o.map((text, index) => ({
+      text,
+      correct: index === q.a
+    }));
+
+    const mixed = shuffle(options);
+
+    return {
+      ...q,
+      o: mixed.map(item => item.text),
+      a: mixed.findIndex(item => item.correct)
+    };
+  });
+
+  answers = Array(TOTAL).fill(null);
+  remaining = Array(TOTAL).fill(null);
+}
+
+function playTone(frequency, duration = 0.12, type = "sine") {
+  if (!soundOn) return;
+
+  try {
+    audioContext = audioContext || new (
+      window.AudioContext || window.webkitAudioContext
+    )();
+
+    if (audioContext.state === "suspended") {
+      audioContext.resume();
+    }
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = type;
+    oscillator.frequency.value = frequency;
+
+    gain.gain.setValueAtTime(0.08, audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(
+      0.001,
+      audioContext.currentTime + duration
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + duration);
+  } catch (error) {
+    console.log("Audio unavailable");
+  }
+}
+
+function correctSound() {
+  playTone(660, 0.12);
+  setTimeout(() => playTone(880, 0.16), 120);
+}
+
+function wrongSound() {
+  playTone(220, 0.22, "triangle");
+}
+
+function tickSound() {
+  playTone(900, 0.055);
+}
+
+function getDuration(question) {
+  return question.c === "Mathematics" ? 30 : 15;
+}
+
+function stopTimer() {
+  clearInterval(timerInterval);
+  timerInterval = null;
+}
+
+function startTimer() {
+  stopTimer();
+
+  if (finished || reviewMode || answers[current] !== null) {
+    return;
+  }
+
+  timeLeft = remaining[current] === null
+    ? getDuration(questions[current])
+    : remaining[current];
+
+  updateTimer();
+
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    remaining[current] = timeLeft;
+
+    updateTimer();
+
+    if (timeLeft > 0 && timeLeft <= 10) {
+      tickSound();
+    }
+
+    if (timeLeft <= 0) {
+      stopTimer();
+      remaining[current] = 0;
+      renderQuestion();
+    }
+  }, 1000);
+}
+
+function updateTimer() {
+  $("timer").textContent = timeLeft + " sec";
+  $("timer").classList.toggle("urgent", timeLeft <= 5);
+}
+
+function renderPalette() {
+  const palette = $("palette");
+  palette.innerHTML = "";
+
+  questions.forEach((q, index) => {
+    const button = document.createElement("button");
+    button.className = "palette-btn";
+    button.textContent = index + 1;
+
+    if (answers[index] !== null) {
+      button.classList.add(
+        answers[index] === q.a ? "correct" : "wrong"
+      );
+    } else if (remaining[index] === 0) {
+      button.classList.add("skipped");
+    }
+
+    if (index === current) {
+      button.classList.add("active");
+    }
+
+    button.addEventListener("click", () => {
+      current = index;
+      renderQuestion();
+    });
+
+    palette.appendChild(button);
+  });
+}
+
+function renderQuestion() {
+  stopTimer();
+
+  if (finished && !reviewMode) return;
+
+  const q = questions[current];
+
+  $("category").textContent = q.c.toUpperCase();
+  $("qNumber").textContent =
+    `QUESTION ${current + 1} / ${TOTAL}`;
+
+  $("question").textContent = q.q;
+
+  $("progressBar").style.width =
+    ((current + 1) / TOTAL * 100) + "%";
+
+  const optionsBox = $("options");
+  optionsBox.innerHTML = "";
+
+  q.o.forEach((option, index) => {
+    const button = document.createElement("button");
+    button.className = "option";
+    button.textContent =
+      String.fromCharCode(65 + index) + ". " + option;
+
+    if (answers[current] !== null || reviewMode) {
+      button.disabled = true;
+
+      if (index === q.a) {
+        button.classList.add("correct");
+      }
+
+      if (
+        answers[current] === index &&
+        index !== q.a
+      ) {
+        button.classList.add("wrong");
+      }
+    } else {
+      button.addEventListener("click", () => selectAnswer(index));
+    }
+
+    optionsBox.appendChild(button);
+  });
+
+  const explanation = $("explanation");
+
+  if (answers[current] !== null || reviewMode) {
+    if (answers[current] === null) {
+      explanation.textContent =
+        "Time expired. Correct answer: " +
+        q.o[q.a] + ". " + q.e;
+    } else {
+      explanation.textContent =
+        (answers[current] === q.a
+          ? "Correct! "
+          : "Incorrect. ") +
+        "Correct answer: " + q.o[q.a] + ". " + q.e;
+    }
+
+    explanation.style.display = "block";
+  } else {
+    explanation.style.display = "none";
+  }
+
+  $("prevBtn").disabled = current === 0;
+
+  $("nextBtn").textContent =
+    current === TOTAL - 1
+      ? "Finish Test →"
+      : "Next Question →";
+
+  renderPalette();
+
+  if (answers[current] === null && remaining[current] !== 0) {
+    startTimer();
+  } else {
+    timeLeft = remaining[current] === null
+      ? getDuration(q)
+      : remaining[current];
+
+    updateTimer();
+  }
+}
+
+function selectAnswer(index) {
+  if (answers[current] !== null || finished || reviewMode) return;
+
+  stopTimer();
+
+  answers[current] = index;
+
+  if (index === questions[current].a) {
+    correctSound();
+  } else {
+    wrongSound();
+  }
+
+  renderQuestion();
+}
+
+function nextQuestion() {
+  if (current < TOTAL - 1) {
+    current++;
+    renderQuestion();
+  } else {
+    finishTest();
+  }
+}
+
+function previousQuestion() {
+  if (current > 0) {
+    current--;
+    renderQuestion();
+  }
+}
+
+function finishTest() {
+  stopTimer();
+  finished = true;
+  reviewMode = false;
+
+  const correct = answers.filter(
+    (answer, index) => answer === questions[index].a
+  ).length;
+
+  const wrong = answers.filter(
+    (answer, index) =>
+      answer !== null && answer !== questions[index].a
+  ).length;
+
+  const skipped = answers.filter(
+    answer => answer === null
+  ).length;
+
+  const accuracy = Math.round((correct / TOTAL) * 100);
+
+  $("quizArea").style.display = "none";
+  $("result").style.display = "block";
+
+  $("score").textContent = `${correct}/${TOTAL}`;
+  $("correctCount").textContent = correct;
+  $("wrongCount").textContent = wrong;
+  $("accuracy").textContent = accuracy + "%";
+
+  $("resultMessage").textContent =
+    `You completed the test. Correct: ${correct}, Incorrect: ${wrong}, Unanswered: ${skipped}.`;
+
+  $("review").innerHTML = "";
+}
+
+function showReview() {
+  stopTimer();
+  reviewMode = true;
+  $("quizArea").style.display = "block";
+  $("result").style.display = "none";
+
+  current = 0;
+  renderQuestion();
+
+  $("nextBtn").textContent =
+    current === TOTAL - 1 ? "Back to Result" : "Next Review →";
+}
+
+function restartQuiz() {
+  stopTimer();
+
+  current = 0;
+  finished = false;
+  reviewMode = false;
+
+  prepareQuestions();
+
+  $("quizArea").style.display = "block";
+  $("result").style.display = "none";
+
+  renderQuestion();
+}
+
+$("nextBtn").addEventListener("click", () => {
+  if (reviewMode && current === TOTAL - 1) {
+    reviewMode = false;
+    finished = true;
+    $("quizArea").style.display = "none";
+    $("result").style.display = "block";
+    return;
+  }
+
+  nextQuestion();
+});
+
+$("prevBtn").addEventListener("click", previousQuestion);
+
+$("restartBtn").addEventListener("click", restartQuiz);
+
+$("reviewBtn").addEventListener("click", showReview);
+
+$("soundBtn").addEventListener("click", () => {
+  soundOn = !soundOn;
+  $("soundBtn").textContent =
+    soundOn ? "🔊 Sound On" : "🔇 Sound Off";
+
+  if (soundOn) playTone(600, 0.1);
+});
+
+prepareQuestions();
+renderQuestion();
+</script>
+
+</main>
+
+<footer>
+  <p>© 2026 Toolora AI | Independent Educational Practice Resource</p>
+  <p>This website is not affiliated with or endorsed by the Indian Navy.</p>
+  <a href="index.html">Home</a> |
+  <a href="navy.html">Navy Preparation</a> |
+  <a href="navy-gk.html">Navy GK</a>
+</footer>
+
+</body>
+</html>
