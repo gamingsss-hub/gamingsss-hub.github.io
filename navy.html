@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#061426">
 
-<title>Indian Navy Mock Test 2026 | SSR, MR & Agniveer Free Quiz - QuizEmpire</title>
+<title>Indian Navy Mock Test 2026 – SSR, MR, Agniveer Free Practice | Toolora</title>
 
-<meta name="description" content="Prepare for Indian Navy exams with free online mock tests for SSR, MR and Agniveer. Practice Navy GK, Maths, Science, English and Reasoning questions with QuizEmpire.">
+<meta name="description" content="Prepare for Indian Navy exams with free online mock tests, SSR, MR, Fireman, Apprentice, Chargeman, Tradesman Mate and Navy GK quizzes. Practice online with Toolora.">
 
-<meta name="keywords" content="Indian Navy Quiz 2026, Indian Navy Mock Test, Navy SSR Mock Test, Navy MR Mock Test, Indian Navy Agniveer Mock Test, Navy Practice Test, Indian Navy Free Mock Test">
+<meta name="keywords" content="Indian Navy Quiz 2026, Indian Navy Mock Test, Navy SSR Mock Test, Navy MR Mock Test, Navy Fireman Mock Test, Navy Apprentice Mock Test, Navy Chargeman Mock Test, Navy Tradesman Mate Mock Test, Indian Navy Free Mock Test">
 
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://gamingsss-hub.github.io/navy.html">
@@ -20,33 +20,35 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Outfit',sans-serif;
-}
+*{margin:0;padding:0;box-sizing:border-box}
 
 :root{
---navy:#061426;
---blue:#0b2545;
+--bg:#030b17;
+--panel:#0b2038;
 --cyan:#42d9f5;
---light:#d9f5ff;
---muted:#a9c4d8;
+--blue:#168bff;
+--text:#f3f9ff;
+--muted:#a6bdd1;
+--border:rgba(115,207,255,.17);
 }
 
+html{scroll-behavior:smooth}
+
 body{
+font-family:'Outfit',sans-serif;
 background:
-radial-gradient(circle at 15% 10%,#123b63 0,transparent 35%),
-radial-gradient(circle at 90% 80%,#063d55 0,transparent 35%),
-linear-gradient(140deg,#030b17,#071c32,#061426);
-color:white;
+radial-gradient(ellipse at 15% 5%,#123b63 0,transparent 35%),
+radial-gradient(ellipse at 90% 60%,#07354c 0,transparent 38%),
+linear-gradient(145deg,#030b17,#071a30,#061426);
+color:var(--text);
 min-height:100vh;
 overflow-x:hidden;
 }
 
+a{color:inherit}
+
 .container{
-width:min(1150px,92%);
+width:min(1180px,92%);
 margin:auto;
 }
 
@@ -54,31 +56,42 @@ margin:auto;
 display:flex;
 justify-content:space-between;
 align-items:center;
-padding:24px 0;
-border-bottom:1px solid rgba(255,255,255,.1);
+padding:20px 0;
+border-bottom:1px solid var(--border);
 }
 
 .brand{
-font-size:22px;
+font-size:25px;
 font-weight:900;
 letter-spacing:1px;
-color:white;
+text-decoration:none;
 }
 
 .brand span{color:var(--cyan)}
 
 .nav-tag{
 font-size:12px;
-color:var(--light);
-border:1px solid rgba(66,217,245,.35);
-padding:8px 14px;
+padding:9px 15px;
+border:1px solid var(--border);
 border-radius:30px;
+color:var(--cyan);
 background:rgba(66,217,245,.07);
+}
+
+.breadcrumb{
+padding-top:22px;
+font-size:13px;
+color:var(--muted);
+}
+
+.breadcrumb a{
+text-decoration:none;
+color:var(--cyan);
 }
 
 .hero{
 text-align:center;
-padding:75px 10px 55px;
+padding:75px 10px 65px;
 }
 
 .anchor{
@@ -92,12 +105,11 @@ color:var(--cyan);
 font-size:12px;
 font-weight:800;
 letter-spacing:3px;
-text-transform:uppercase;
-margin-bottom:15px;
+margin-bottom:17px;
 }
 
 .hero h1{
-font-size:clamp(34px,6vw,65px);
+font-size:clamp(35px,6vw,68px);
 line-height:1.08;
 font-weight:900;
 letter-spacing:-1.5px;
@@ -110,8 +122,8 @@ background:linear-gradient(90deg,#42d9f5,#8beaff);
 }
 
 .hero p{
-max-width:680px;
-margin:20px auto 0;
+max-width:720px;
+margin:20px auto;
 color:var(--muted);
 font-size:16px;
 line-height:1.8;
@@ -122,42 +134,89 @@ width:75px;
 height:4px;
 background:var(--cyan);
 border-radius:10px;
-margin:28px auto 0;
+margin:28px auto;
 box-shadow:0 0 20px var(--cyan);
 }
 
+.hero-stats{
+display:flex;
+justify-content:center;
+gap:12px;
+flex-wrap:wrap;
+margin-top:30px;
+}
+
+.stat{
+padding:11px 17px;
+border:1px solid var(--border);
+background:rgba(255,255,255,.035);
+border-radius:12px;
+font-size:12px;
+color:var(--muted);
+}
+
+.stat strong{color:var(--cyan)}
+
+.search-area{
+max-width:550px;
+margin:0 auto 48px;
+}
+
+.search-box{
+display:flex;
+align-items:center;
+gap:12px;
+background:rgba(255,255,255,.06);
+border:1px solid var(--border);
+border-radius:14px;
+padding:5px 17px;
+}
+
+.search-box input{
+width:100%;
+padding:14px 0;
+background:none;
+border:none;
+outline:none;
+color:white;
+font-family:inherit;
+font-size:14px;
+}
+
+.search-box input::placeholder{color:#8da6ba}
+
 .section-heading{
 text-align:center;
-margin-bottom:28px;
+margin-bottom:30px;
 }
 
 .section-heading h2{
-font-size:28px;
-margin-bottom:8px;
+font-size:29px;
+margin-bottom:9px;
 }
 
 .section-heading p{
-color:var(--muted);
 font-size:14px;
+color:var(--muted);
 }
 
 .cards{
 display:grid;
-grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-gap:22px;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
 }
 
 .card{
 position:relative;
 display:flex;
 flex-direction:column;
+min-height:275px;
+padding:27px;
 text-decoration:none;
 color:white;
-padding:30px;
-min-height:280px;
-border-radius:22px;
-background:linear-gradient(145deg,rgba(19,57,91,.85),rgba(5,20,38,.95));
-border:1px solid rgba(112,216,255,.18);
+border-radius:20px;
+background:linear-gradient(145deg,rgba(19,57,91,.85),rgba(5,20,38,.96));
+border:1px solid var(--border);
 transition:.3s ease;
 overflow:hidden;
 }
@@ -176,38 +235,55 @@ background:rgba(66,217,245,.09);
 .card:hover{
 transform:translateY(-7px);
 border-color:var(--cyan);
-box-shadow:0 18px 45px rgba(0,0,0,.3),0 0 22px rgba(66,217,245,.12);
+box-shadow:0 18px 40px rgba(0,0,0,.3),0 0 22px rgba(66,217,245,.12);
 }
 
 .card-icon{
-font-size:46px;
-margin-bottom:20px;
+font-size:42px;
+margin-bottom:17px;
 }
 
 .card h3{
-font-size:23px;
-margin-bottom:10px;
-color:var(--light);
+font-size:21px;
+margin-bottom:11px;
+color:#d9f5ff;
 }
 
 .card p{
-font-size:14px;
-line-height:1.7;
+font-size:13px;
+line-height:1.8;
 color:var(--muted);
 }
 
 .card-bottom{
 margin-top:auto;
-padding-top:24px;
+padding-top:22px;
 color:var(--cyan);
-font-size:13px;
-font-weight:700;
+font-size:12px;
+font-weight:800;
+letter-spacing:.5px;
+}
+
+.card-label{
+display:inline-block;
+width:max-content;
+margin-bottom:12px;
+padding:5px 10px;
+border-radius:30px;
+background:rgba(66,217,245,.1);
+color:var(--cyan);
+font-size:10px;
+font-weight:800;
+}
+
+.section{
+margin-top:65px;
 }
 
 .info{
-margin:65px 0 30px;
+margin:65px 0 35px;
 padding:35px;
-border:1px solid rgba(112,216,255,.16);
+border:1px solid var(--border);
 border-radius:22px;
 background:rgba(9,35,58,.65);
 }
@@ -215,26 +291,47 @@ background:rgba(9,35,58,.65);
 .info h2{
 font-size:25px;
 margin-bottom:17px;
-color:var(--light);
 }
 
 .info h3{
 font-size:18px;
-margin:24px 0 8px;
+margin:25px 0 9px;
 color:var(--cyan);
 }
 
-.info p{
+.info p,.info li{
 color:var(--muted);
 font-size:14px;
 line-height:1.9;
 }
 
 .info ul{
-padding-left:20px;
+padding-left:22px;
+}
+
+.faq{
+margin:65px 0;
+}
+
+.faq details{
+padding:19px;
+margin-bottom:12px;
+border:1px solid var(--border);
+background:rgba(10,35,57,.7);
+border-radius:13px;
+}
+
+.faq summary{
+cursor:pointer;
+font-weight:700;
+font-size:15px;
+}
+
+.faq details p{
 color:var(--muted);
-font-size:14px;
-line-height:2;
+font-size:13px;
+line-height:1.8;
+margin-top:13px;
 }
 
 .back{
@@ -255,23 +352,34 @@ transform:translateY(-3px);
 box-shadow:0 8px 25px rgba(66,217,245,.25);
 }
 
+.no-results{
+display:none;
+grid-column:1/-1;
+padding:35px;
+text-align:center;
+color:var(--muted);
+border:1px dashed var(--border);
+border-radius:15px;
+}
+
 footer{
 text-align:center;
-padding:22px;
-border-top:1px solid rgba(255,255,255,.08);
+padding:25px;
+border-top:1px solid var(--border);
 color:#7997ad;
 font-size:12px;
 }
 
 @media(max-width:600px){
-.navbar{padding:18px 0}
-.brand{font-size:18px}
+.navbar{padding:17px 0}
+.brand{font-size:20px}
 .hero{padding:55px 5px 40px}
 .anchor{font-size:52px}
 .hero p{font-size:14px}
-.card{min-height:245px;padding:25px}
-.info{padding:24px;margin-top:45px}
+.card{min-height:245px;padding:24px}
+.info{padding:24px}
 .section-heading h2{font-size:24px}
+.stat{font-size:11px}
 }
 </style>
 </head>
@@ -281,56 +389,132 @@ font-size:12px;
 <div class="container">
 
 <nav class="navbar">
-<div class="brand">QUIZ<span>EMPIRE</span></div>
+<a href="index.html" class="brand">TOOL<span>ORA</span></a>
 <div class="nav-tag">⚓ NAVY EXAM ZONE</div>
 </nav>
+
+<div class="breadcrumb">
+<a href="index.html">Home</a> / Defence Preparation / Indian Navy
+</div>
 
 <header class="hero">
 
 <div class="anchor">⚓</div>
 
-<div class="eyebrow">Indian Navy Preparation 2026</div>
+<div class="eyebrow">INDIAN NAVY PREPARATION 2026</div>
 
 <h1>INDIAN NAVY<br><span>MOCK TEST & QUIZ</span></h1>
 
 <p>
-Prepare for Indian Navy SSR and MR examinations with free online practice tests.
-Improve your knowledge through Maths, Science, English, General Knowledge and Reasoning quizzes.
+Prepare for Indian Navy recruitment examinations with free online practice quizzes.
+Explore SSR, MR, Fireman, Apprentice, Chargeman, Tradesman Mate and more.
+Improve your knowledge with interactive practice tests.
 </p>
 
 <div class="hero-line"></div>
+
+<div class="hero-stats">
+<div class="stat">📚 <strong>Multiple</strong> Categories</div>
+<div class="stat">⚡ <strong>Instant</strong> Results</div>
+<div class="stat">🎯 <strong>Free</strong> Practice</div>
+</div>
 
 </header>
 
 <section>
 
 <div class="section-heading">
-<h2>Choose Your Navy Practice Test</h2>
-<p>Select an exam category and start practising.</p>
+<h2>Explore Navy Mock Tests</h2>
+<p>Choose your examination category and start practising.</p>
 </div>
 
-<div class="cards">
+<div class="search-area">
+<div class="search-box">
+<span>🔍</span>
+<input type="search" id="examSearch"
+placeholder="Search Navy exam, mock test or quiz..."
+aria-label="Search Navy mock tests">
+</div>
+</div>
 
-<a href="navy-ssr.html" class="card">
+<div class="cards" id="examCards">
+
+<a href="navy-ssr.html" class="card" data-search="ssr agniveer senior secondary recruitment maths science english">
 <div class="card-icon">⚓</div>
+<div class="card-label">POPULAR PRACTICE</div>
 <h3>Navy SSR Mock Test</h3>
-<p>Practice Maths, Science and English questions for Navy SSR exam preparation.</p>
+<p>Practise Mathematics, Science, English and other relevant subjects for SSR-level preparation.</p>
 <div class="card-bottom">START SSR PRACTICE →</div>
 </a>
 
-<a href="navy-mr.html" class="card">
+<a href="navy-mr.html" class="card" data-search="mr matric recruit science gk reasoning">
 <div class="card-icon">🚢</div>
+<div class="card-label">MR PRACTICE</div>
 <h3>Navy MR Mock Test</h3>
-<p>Improve your General Knowledge, Science and Reasoning through MR practice questions.</p>
+<p>Improve your General Awareness, Science and other relevant skills through practice questions.</p>
 <div class="card-bottom">START MR PRACTICE →</div>
 </a>
 
-<a href="navy-mocktest.html" class="card">
+<a href="navy-mocktest.html" class="card" data-search="full navy agniveer complete mock test">
 <div class="card-icon">🏆</div>
+<div class="card-label">FULL PRACTICE</div>
 <h3>Indian Navy Full Mock Test</h3>
-<p>Attempt a complete Navy practice test and evaluate your preparation with instant results.</p>
-<div class="card-bottom">START MOCK TEST →</div>
+<p>Attempt a combined practice test and evaluate your preparation with instant results.</p>
+<div class="card-bottom">START FULL MOCK TEST →</div>
 </a>
+
+<a href="navy-gk.html" class="card" data-search="navy general knowledge gk current affairs history">
+<div class="card-icon">🧠</div>
+<h3>Navy GK Quiz</h3>
+<p>Practise Indian Navy awareness, general knowledge, history and relevant current affairs.</p>
+<div class="card-bottom">START GK QUIZ →</div>
+</a>
+
+<a href="navy-fireman.html" class="card" data-search="fireman indian navy fireman mock test">
+<div class="card-icon">🛟</div>
+<h3>Navy Fireman Mock Test</h3>
+<p>Prepare with general awareness, reasoning and relevant subject practice for Fireman recruitment.</p>
+<div class="card-bottom">START FIREMAN PRACTICE →</div>
+</a>
+
+<a href="navy-apprentice.html" class="card" data-search="navy apprentice recruitment mock test">
+<div class="card-icon">🎓</div>
+<h3>Navy Apprentice Mock Test</h3>
+<p>Explore technical knowledge, aptitude and general awareness practice for apprentice preparation.</p>
+<div class="card-bottom">START APPRENTICE PRACTICE →</div>
+</a>
+
+<a href="navy-chargeman.html" class="card" data-search="navy chargeman technical mock test">
+<div class="card-icon">⚙️</div>
+<h3>Navy Chargeman Mock Test</h3>
+<p>Practise technical subjects, reasoning and general awareness relevant to your trade.</p>
+<div class="card-bottom">START CHARGEMAN PRACTICE →</div>
+</a>
+
+<a href="navy-tradesman.html" class="card" data-search="tradesman mate navy mate mock test">
+<div class="card-icon">🧰</div>
+<h3>Navy Tradesman Mate</h3>
+<p>Prepare through general awareness, numerical aptitude and reasoning practice.</p>
+<div class="card-bottom">START TRADESMAN PRACTICE →</div>
+</a>
+
+<a href="navy-medical.html" class="card" data-search="ssr medical assistant navy medical assistant mock test">
+<div class="card-icon">🩺</div>
+<h3>SSR Medical Assistant</h3>
+<p>Explore relevant science and general awareness practice for Medical Assistant preparation.</p>
+<div class="card-bottom">START MEDICAL PRACTICE →</div>
+</a>
+
+<a href="navy-officer.html" class="card" data-search="navy ssc officer officer entry mock test">
+<div class="card-icon">🎖️</div>
+<h3>Navy SSC Officer Practice</h3>
+<p>Explore aptitude, reasoning, English and general awareness practice for officer-entry preparation.</p>
+<div class="card-bottom">EXPLORE OFFICER PRACTICE →</div>
+</a>
+
+<div class="no-results" id="noResults">
+No matching practice category found. Try another search.
+</div>
 
 </div>
 </section>
@@ -340,31 +524,76 @@ Improve your knowledge through Maths, Science, English, General Knowledge and Re
 <h2>Indian Navy Mock Test 2026 – Free Online Practice</h2>
 
 <p>
-QuizEmpire provides online practice quizzes for students preparing for Indian Navy examinations. You can explore different question categories and test your knowledge through interactive practice tests.
+Toolora provides independent online practice resources for students preparing for Indian Navy recruitment examinations. Explore different practice categories and improve your subject knowledge through interactive quizzes.
 </p>
 
-<h3>Indian Navy SSR Practice</h3>
+<h3>Indian Navy SSR Preparation</h3>
 <p>
-Practise Mathematics, Science and English questions to strengthen your subject knowledge for SSR-level preparation.
+Practise Mathematics, Science and English questions to strengthen your subject knowledge and improve your preparation.
 </p>
 
-<h3>Indian Navy MR Practice</h3>
+<h3>Indian Navy MR Preparation</h3>
 <p>
-Test your General Knowledge, Science and Reasoning skills with MR practice questions.
+Build your knowledge through relevant Science, General Awareness and other practice questions.
 </p>
 
-<h3>Why Practise Online?</h3>
+<h3>Other Navy Recruitment Practice</h3>
+<p>
+You can also explore practice resources for Fireman, Apprentice, Chargeman, Tradesman Mate and Medical Assistant categories. Choose questions relevant to the particular recruitment notification and syllabus.
+</p>
+
+<h3>Why Use Online Mock Tests?</h3>
 <ul>
-<li>Free online practice questions.</li>
-<li>Separate SSR and MR quiz categories.</li>
-<li>Instant quiz results.</li>
-<li>Practice at your own pace.</li>
-<li>Useful for revising important subjects.</li>
+<li>Free online practice resources.</li>
+<li>Separate examination categories.</li>
+<li>Interactive quizzes and instant results where available.</li>
+<li>Subject-wise revision.</li>
+<li>Mobile-friendly practice experience.</li>
+<li>Useful for identifying topics that need further revision.</li>
 </ul>
 
-<p style="margin-top:20px">
-Note: These are independent practice quizzes, not official Indian Navy examinations or government recruitment services. Always verify exam eligibility, syllabus and recruitment updates through official Indian Navy sources.
+<h3>Important Preparation Advice</h3>
+<p>
+Always check the latest recruitment notification, eligibility requirements, examination pattern and official syllabus before preparing for any Indian Navy recruitment examination.
 </p>
+
+<p style="margin-top:20px">
+<strong>Disclaimer:</strong> Toolora is an independent educational platform. It is not affiliated with, endorsed by or operated by the Indian Navy or the Government of India. These are practice resources and not official recruitment examinations.
+</p>
+
+</section>
+
+<section class="faq">
+
+<div class="section-heading">
+<h2>Frequently Asked Questions</h2>
+<p>Common questions about Indian Navy online practice.</p>
+</div>
+
+<details>
+<summary>1. Where can I practise Indian Navy mock tests online?</summary>
+<p>You can explore the SSR, MR, full mock test and other Navy practice categories available on this Toolora page.</p>
+</details>
+
+<details>
+<summary>2. Are Indian Navy mock tests free on Toolora?</summary>
+<p>The practice resources provided on Toolora are intended to be freely accessible. Check individual quiz pages for their available features.</p>
+</details>
+
+<details>
+<summary>3. Can I practise Navy SSR and MR questions?</summary>
+<p>Yes. Separate SSR and MR practice categories are provided to help students organise their preparation.</p>
+</details>
+
+<details>
+<summary>4. Does Toolora provide official Indian Navy examinations?</summary>
+<p>No. Toolora provides independent educational practice resources and is not an official Indian Navy recruitment website.</p>
+</details>
+
+<details>
+<summary>5. Where can I check the latest Indian Navy recruitment details?</summary>
+<p>Visit the official Indian Navy recruitment website at joinindiannavy.gov.in for authentic recruitment notifications and eligibility information.</p>
+</details>
 
 </section>
 
@@ -373,8 +602,43 @@ Note: These are independent practice quizzes, not official Indian Navy examinati
 </div>
 
 <footer>
-© 2026 QuizEmpire | Indian Navy Online Practice Zone
+© 2026 Toolora | Independent Online Learning & Practice Platform
 </footer>
+
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+
+const search=document.getElementById("examSearch");
+const cards=document.querySelectorAll(".card");
+const noResults=document.getElementById("noResults");
+
+search.addEventListener("input",function(){
+
+const query=this.value.toLowerCase().trim();
+let visible=0;
+
+cards.forEach(function(card){
+
+const text=(
+card.innerText+" "+
+(card.dataset.search || "")
+).toLowerCase();
+
+const match=text.includes(query);
+
+card.style.display=match?"flex":"none";
+
+if(match) visible++;
+
+});
+
+noResults.style.display=visible===0?"block":"none";
+
+});
+
+});
+</script>
 
 </body>
 </html>
+```
