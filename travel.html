@@ -2,1229 +2,1224 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Travel & Places Explorer | Toolora AI</title>
-  <meta name="description" content="Discover amazing destinations, explore nearby places, find travel guides and plan your next trip with Toolora AI.">
-  <meta name="keywords" content="travel explorer, best places to visit, travel planner, destination guides, nearby places">
-  <meta name="author" content="Toolora AI">
-  <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#080808">
-  <link rel="canonical" href="https://gamingsss-hub.github.io/travel.html">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --bg: #080808;
-      --panel: #141414;
-      --panel2: #1b1b1b;
-      --red: #e50914;
-      --text: #ffffff;
-      --muted: #a5a5a5;
-      --border: rgba(255,255,255,.09);
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Outfit', sans-serif;
-      line-height: 1.6;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    button, input {
-      font: inherit;
-    }
-
-    .navbar {
-      height: 72px;
-      padding: 0 7%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: rgba(8,8,8,.96);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .logo {
-      font-size: 25px;
-      font-weight: 800;
-      letter-spacing: -.8px;
-    }
-
-    .logo span { color: var(--red); }
-
-    .nav-links {
-      display: flex;
-      gap: 25px;
-      align-items: center;
-      color: #ccc;
-      font-size: 14px;
-    }
-
-    .nav-links a:hover { color: white; }
-
-    .back-link {
-      color: white;
-      background: var(--red);
-      padding: 9px 17px;
-      border-radius: 7px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .hero {
-      min-height: 440px;
-      padding: 85px 8%;
-      display: flex;
-      align-items: center;
-      background:
-        radial-gradient(ellipse at 80% 30%, rgba(229,9,20,.20), transparent 42%),
-        linear-gradient(120deg, #111 0%, #080808 65%);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .hero-content { max-width: 760px; }
-
-    .eyebrow {
-      color: #ff555d;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    .hero h1 {
-      font-size: clamp(38px, 6vw, 68px);
-      line-height: 1.08;
-      margin: 17px 0;
-      font-weight: 800;
-    }
-
-    .hero h1 span { color: var(--red); }
-
-    .hero p {
-      color: #bbb;
-      font-size: 16px;
-      max-width: 600px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 13px;
-      margin-top: 28px;
-    }
-
-    .btn {
-      border: 0;
-      border-radius: 7px;
-      padding: 12px 21px;
-      cursor: pointer;
-      font-weight: 600;
-      transition: .2s;
-    }
-
-    .btn-primary {
-      background: var(--red);
-      color: white;
-    }
-
-    .btn-secondary {
-      background: #292929;
-      color: white;
-      border: 1px solid var(--border);
-    }
-
-    .btn:hover { transform: translateY(-2px); }
-
-    .container {
-      width: min(1180px, 88%);
-      margin: auto;
-    }
-
-    .section { padding: 65px 0 10px; }
-
-    .section-heading { margin-bottom: 25px; }
-
-    .section-heading h2 {
-      font-size: 29px;
-      margin: 5px 0;
-    }
-
-    .section-heading p {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .search-panel {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 25px;
-      margin-top: -35px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .search-row {
-      display: flex;
-      gap: 12px;
-    }
-
-    .search-row input {
-      min-width: 0;
-      flex: 1;
-      padding: 14px 16px;
-      border: 1px solid #383838;
-      border-radius: 8px;
-      background: #090909;
-      color: white;
-      outline: none;
-    }
-
-    .search-row input:focus {
-      border-color: var(--red);
-    }
-
-    .search-hint {
-      color: var(--muted);
-      font-size: 12px;
-      margin-top: 12px;
-    }
-
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .feature-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-      transition: .25s;
-    }
-
-    .feature-card:hover {
-      border-color: rgba(229,9,20,.7);
-      transform: translateY(-4px);
-    }
-
-    .feature-icon {
-      width: 48px;
-      height: 48px;
-      display: grid;
-      place-items: center;
-      border-radius: 10px;
-      background: rgba(229,9,20,.13);
-      font-size: 24px;
-      margin-bottom: 16px;
-    }
-
-    .feature-card h3 { font-size: 18px; }
-
-    .feature-card p {
-      color: var(--muted);
-      font-size: 13px;
-      margin: 8px 0 14px;
-    }
-
-    .card-link {
-      color: #ff626a;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .destination-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .destination-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-    }
-
-    .destination-visual {
-      height: 155px;
-      display: grid;
-      place-items: center;
-      font-size: 55px;
-      background:
-        radial-gradient(circle at 75% 25%, rgba(229,9,20,.32), transparent 35%),
-        linear-gradient(135deg, #282828, #101010);
-    }
-
-    .destination-info { padding: 17px; }
-
-    .destination-info h3 { font-size: 19px; }
-
-    .destination-info p {
-      color: var(--muted);
-      font-size: 13px;
-      margin: 6px 0 13px;
-    }
-
-    .destination-info a {
-      color: #ff626a;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .results {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 15px;
-      margin-top: 22px;
-    }
-
-    .result-card {
-      background: var(--panel2);
-      padding: 17px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-
-    .result-card h3 { font-size: 17px; }
-
-    .result-card p {
-      color: var(--muted);
-      font-size: 13px;
-      margin: 7px 0;
-    }
-
-    .result-card img {
-      width: 100%;
-      height: 150px;
-      object-fit: cover;
-      border-radius: 7px;
-      margin-bottom: 10px;
-    }
-
-    .result-card a {
-      color: #ff626a;
-      font-size: 13px;
-    }
-
-    .status {
-      color: var(--muted);
-      font-size: 13px;
-      margin-top: 14px;
-    }
-
-    .planner {
-      background: linear-gradient(120deg, #191919, #100b0b);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 27px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 25px;
-    }
-
-    .planner h3 { font-size: 22px; }
-
-    .planner p {
-      color: var(--muted);
-      font-size: 14px;
-      margin-top: 5px;
-    }
-
-    .footer {
-      margin-top: 75px;
-      border-top: 1px solid var(--border);
-      padding: 30px 6%;
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .footer a { color: white; }
-
-    @media (max-width: 800px) {
-      .feature-grid, .destination-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .nav-links { display: none; }
-      .hero { padding: 70px 6%; }
-    }
-
-    @media (max-width: 550px) {
-      .feature-grid, .destination-grid, .results {
-        grid-template-columns: 1fr;
-      }
-
-      .search-row, .planner {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .search-row .btn { width: 100%; }
-      .container { width: 90%; }
-      .hero h1 { font-size: 42px; }
-      .navbar { padding: 0 5%; }
-    }
-    
-/* ===== TRAVEL EXPLORER PART 2 ===== */
-
-.travel-gallery {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Worldwide Travel Explorer | Toolora AI</title>
+<meta name="description" content="Explore destinations worldwide with photos, travel guides, nearby places, weather, trip planning and budget tools on Toolora AI.">
+<meta name="keywords" content="world travel explorer, destinations, travel photos, country guides, city guides, trip planner, travel budget">
+<meta name="author" content="Toolora AI">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#080808">
+<link rel="canonical" href="https://gamingsss-hub.github.io/travel.html">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#080808;
+  --panel:#151515;
+  --panel2:#1d1d1d;
+  --red:#e50914;
+  --red2:#ff4b55;
+  --text:#fff;
+  --muted:#aaa;
+  --border:rgba(255,255,255,.09);
 }
 
-.travel-place {
-  background: #151515;
-  border: 1px solid rgba(255,255,255,.09);
-  border-radius: 13px;
-  overflow: hidden;
-  transition: .25s;
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Outfit',sans-serif;
+  line-height:1.6;
 }
+a {color:inherit;text-decoration:none}
+button,input,select,textarea {font:inherit}
+button {cursor:pointer}
+img {max-width:100%}
 
-.travel-place:hover {
-  transform: translateY(-5px);
-  border-color: #e50914;
+.navbar {
+  min-height:70px;
+  padding:12px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  background:rgba(8,8,8,.96);
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:100;
+  backdrop-filter:blur(15px);
 }
-
-.travel-place img {
-  width: 100%;
-  height: 205px;
-  object-fit: cover;
-  display: block;
+.logo {font-size:25px;font-weight:800;white-space:nowrap}
+.logo span {color:var(--red)}
+.nav-links {display:flex;gap:22px;font-size:13px;color:#ccc}
+.nav-links a:hover {color:var(--red2)}
+.back-link,.primary-btn {
+  background:var(--red);
+  color:white;
+  border:0;
+  border-radius:7px;
+  padding:11px 17px;
+  font-weight:700;
 }
-
-.travel-place-content {
-  padding: 18px;
+.container {width:min(1200px,90%);margin:auto}
+.hero {
+  min-height:440px;
+  display:flex;
+  align-items:center;
+  padding:75px 8%;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.42)),
+    url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1900&q=85") center/cover;
+  border-bottom:1px solid var(--border);
 }
-
-.travel-place-content h3 {
-  font-size: 19px;
-  margin-bottom: 5px;
+.hero-content {max-width:760px}
+.eyebrow {
+  color:#ff5961;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:2px;
 }
-
-.travel-place-content p {
-  font-size: 13px;
-  color: #aaa;
-  margin-bottom: 13px;
+.hero h1 {
+  font-size:clamp(38px,6vw,68px);
+  line-height:1.08;
+  margin:15px 0;
 }
-
-.travel-place-content a {
-  color: #ff626a;
-  font-size: 13px;
-  font-weight: 600;
+.hero h1 span {color:var(--red)}
+.hero p {color:#ddd;max-width:600px}
+.hero-actions {display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.secondary-btn {
+  background:#262626;
+  color:white;
+  border:1px solid #444;
+  border-radius:7px;
+  padding:11px 17px;
+  font-weight:600;
 }
-
-.travel-tag {
-  display: inline-block;
-  background: rgba(229,9,20,.15);
-  color: #ff626a;
-  padding: 4px 9px;
-  border-radius: 5px;
-  font-size: 11px;
-  margin-bottom: 9px;
+.primary-btn:hover,.secondary-btn:hover {transform:translateY(-2px)}
+.section {padding:58px 0 5px}
+.section-heading {margin-bottom:23px}
+.section-heading h2 {font-size:29px;margin:4px 0}
+.section-heading p {color:var(--muted);font-size:14px}
+.search-panel {
+  position:relative;
+  margin-top:-35px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:23px;
+  z-index:2;
 }
-
-.travel-planner-box {
-  background: #151515;
-  border: 1px solid rgba(255,255,255,.1);
-  border-radius: 13px;
-  padding: 25px;
+.search-row {display:flex;gap:10px}
+.search-row input,.field input,.field select,.field textarea {
+  width:100%;
+  min-width:0;
+  background:#090909;
+  color:white;
+  border:1px solid #393939;
+  border-radius:7px;
+  padding:13px;
+  outline:none;
 }
-
-.travel-form {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 13px;
-  margin-top: 18px;
+input:focus,select:focus,textarea:focus {border-color:var(--red)!important}
+.search-row input {flex:1}
+.search-hint,.status {font-size:12px;color:var(--muted);margin-top:10px}
+.results,.destination-grid,.travel-gallery,.feature-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
 }
-
-.travel-form input {
-  width: 100%;
-  background: #090909;
-  border: 1px solid #383838;
-  color: white;
-  padding: 13px;
-  border-radius: 7px;
-  outline: none;
+.result-card,.destination-card,.travel-place,.feature-card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+  transition:.22s;
 }
-
-.travel-form input:focus {
-  border-color: #e50914;
+.result-card:hover,.destination-card:hover,.travel-place:hover,.feature-card:hover {
+  transform:translateY(-4px);
+  border-color:var(--red);
 }
-
-.itinerary-list {
-  margin-top: 20px;
-  display: grid;
-  gap: 10px;
+.result-card img,.destination-card img,.travel-place img {
+  width:100%;
+  height:190px;
+  object-fit:cover;
+  display:block;
+  background:#222;
 }
-
+.result-info,.destination-info,.travel-place-content {padding:16px}
+.result-info h3,.destination-info h3,.travel-place-content h3 {font-size:18px}
+.result-info p,.destination-info p,.travel-place-content p {
+  color:var(--muted);
+  font-size:13px;
+  margin:7px 0 12px;
+}
+.card-action {
+  color:#ff626a;
+  background:none;
+  border:0;
+  font-size:13px;
+  font-weight:700;
+  text-align:left;
+}
+.card-action:hover {color:white}
+.tag {
+  display:inline-block;
+  background:rgba(229,9,20,.15);
+  color:#ff6971;
+  border-radius:5px;
+  padding:3px 8px;
+  font-size:10px;
+  font-weight:700;
+  margin-bottom:8px;
+}
+.feature-card {padding:20px}
+.feature-icon {font-size:29px;margin-bottom:8px}
+.feature-card h3 {font-size:17px}
+.feature-card p {font-size:13px;color:var(--muted);margin:5px 0 13px}
+.filter-row {display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
+.filter-btn {
+  background:#202020;
+  border:1px solid #383838;
+  color:#ddd;
+  border-radius:20px;
+  padding:8px 14px;
+  font-size:12px;
+}
+.filter-btn.active,.filter-btn:hover {
+  background:var(--red);
+  border-color:var(--red);
+  color:white;
+}
+.destination-card {cursor:pointer}
+.destination-card img {height:180px}
+.destination-info small {color:#ff6971;font-size:10px;font-weight:700}
+.detail-panel {
+  display:none;
+  margin-top:35px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  overflow:hidden;
+}
+.detail-panel.show {display:block}
+.detail-cover {
+  width:100%;
+  height:340px;
+  object-fit:cover;
+  background:#222;
+}
+.detail-body {padding:25px}
+.detail-body h2 {font-size:30px;margin:5px 0}
+.detail-body p {color:#bbb;margin:10px 0}
+.detail-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+  margin-top:20px;
+}
+.detail-box {
+  padding:15px;
+  background:#202020;
+  border-radius:9px;
+}
+.detail-box h3 {font-size:15px;margin-bottom:5px}
+.detail-box p {font-size:13px;margin:0}
+.close-detail {float:right}
+.gallery-note {color:var(--muted);font-size:12px;margin-top:12px}
+.planner-box {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:24px;
+}
+.form-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+  margin-top:17px;
+}
+.field label {display:block;font-size:12px;color:#ccc;margin-bottom:6px}
+.field textarea {min-height:85px;resize:vertical}
+.itinerary-list {display:grid;gap:10px;margin-top:18px}
 .itinerary-item {
-  background: #222;
-  border: 1px solid #333;
-  border-radius: 8px;
-  padding: 13px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
+  background:#222;
+  border:1px solid #333;
+  padding:13px;
+  border-radius:8px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
 }
-
-.itinerary-item small {
-  color: #aaa;
-  display: block;
+.itinerary-item small {display:block;color:var(--muted)}
+.remove-btn {
+  background:#b50811;
+  border:0;
+  color:white;
+  border-radius:5px;
+  padding:7px 10px;
 }
-
-.remove-stop {
-  background: #e50914;
-  border: none;
-  color: white;
-  border-radius: 5px;
-  padding: 7px 10px;
-  cursor: pointer;
+.budget-result {
+  display:none;
+  margin-top:20px;
+  background:#202020;
+  border:1px solid #383838;
+  border-radius:10px;
+  padding:20px;
 }
+.budget-result.show {display:block}
+.budget-total {font-size:32px;color:#ff626a;font-weight:800}
+.budget-lines {margin-top:12px;color:#ccc;font-size:13px}
+.budget-lines div {display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #333}
+.weather-result {
+  margin-top:15px;
+  padding:18px;
+  background:#202020;
+  border-radius:9px;
+  display:none;
+}
+.weather-result.show {display:block}
+.weather-result strong {font-size:24px}
+.nearby-list {display:grid;gap:10px;margin-top:15px}
+.nearby-item {padding:13px;background:#202020;border-radius:8px}
+.nearby-item small {color:var(--muted)}
+.empty-state {
+  grid-column:1/-1;
+  padding:25px;
+  text-align:center;
+  background:#171717;
+  border:1px dashed #444;
+  border-radius:10px;
+  color:var(--muted);
+}
+.footer {
+  border-top:1px solid var(--border);
+  margin-top:65px;
+  padding:30px 6%;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+.footer a {color:white}
+.hidden {display:none!important}
 
-@media(max-width:800px) {
-  .travel-gallery {
-    grid-template-columns: repeat(2,1fr);
+@media(max-width:850px) {
+  .results,.destination-grid,.travel-gallery,.feature-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
   }
+  .nav-links {display:none}
 }
-
 @media(max-width:550px) {
-  .travel-gallery,
-  .travel-form {
-    grid-template-columns: 1fr;
+  .results,.destination-grid,.travel-gallery,.feature-grid,.form-grid,.detail-grid {
+    grid-template-columns:1fr;
   }
+  .search-row {flex-direction:column}
+  .search-row button {width:100%}
+  .hero {padding:65px 6%;min-height:390px}
+  .hero h1 {font-size:42px}
+  .container {width:92%}
+  .navbar {padding:12px 4%}
+  .detail-cover {height:220px}
+  .detail-body {padding:17px}
+  .itinerary-item {align-items:flex-start}
 }
-
-  </style>
+</style>
 </head>
 
 <body>
 
 <header class="navbar">
   <a href="index.html" class="logo">TOOLORA<span> AI</span></a>
-
   <nav class="nav-links">
     <a href="index.html">Home</a>
     <a href="#explore">Explore</a>
     <a href="#destinations">Destinations</a>
-    <a href="#planner">Trip Planner</a>
+    <a href="#nearby">Nearby</a>
+    <a href="#trip-planner">Trip Planner</a>
   </nav>
-
   <a href="index.html" class="back-link">← Home</a>
 </header>
 
 <main>
 
-  <section class="hero">
-    <div class="hero-content">
-      <span class="eyebrow">TOOLORA AI · TRAVEL EXPLORER</span>
-      <h1>Discover the World.<br><span>Plan Your Journey.</span></h1>
-      <p>
-        Explore destinations, discover interesting places,
-        find travel inspiration and organize your next adventure.
-      </p>
-
-      <div class="hero-actions">
-        <a href="#explore" class="btn btn-primary">Explore Places →</a>
-        <a href="#planner" class="btn btn-secondary">Plan a Trip</a>
-      </div>
+<section class="hero">
+  <div class="hero-content">
+    <span class="eyebrow">TOOLORA AI · WORLDWIDE EXPLORER</span>
+    <h1>Explore the World.<br><span>Discover Somewhere New.</span></h1>
+    <p>Discover cities, countries, islands, mountains, beaches and amazing places around the world. Explore destination information and photos in one place.</p>
+    <div class="hero-actions">
+      <a class="primary-btn" href="#explore">Explore Worldwide →</a>
+      <a class="secondary-btn" href="#trip-planner">Plan Your Trip</a>
     </div>
-  </section>
-
-  <div class="container">
-
-    <section class="search-panel" id="explore">
-      <div class="search-row">
-        <input
-          type="search"
-          id="destinationSearch"
-          placeholder="Search a city, country or destination..."
-          aria-label="Search destination"
-        >
-        <button class="btn btn-primary" id="searchButton">
-          Search Places
-        </button>
-      </div>
-      <p class="search-hint">
-        Search destination information using Wikipedia. You can also explore
-        locations and directions using Google Maps.
-      </p>
-      <div id="searchStatus" class="status" aria-live="polite"></div>
-      <div id="searchResults" class="results"></div>
-    </section>
-
-    <section class="section">
-      <div class="section-heading">
-        <span class="eyebrow">EXPLORE MORE</span>
-        <h2>Your Travel Toolkit</h2>
-        <p>Useful tools to help organize your journey.</p>
-      </div>
-
-      <div class="feature-grid">
-
-        <article class="feature-card">
-          <div class="feature-icon">📍</div>
-          <h3>Explore Nearby</h3>
-          <p>Find nearby attractions and places through Google Maps.</p>
-          <button class="btn btn-secondary" id="nearbyButton">
-            Find Nearby Places
-          </button>
-        </article>
-
-        <article class="feature-card">
-          <div class="feature-icon">🗺️</div>
-          <h3>Map Explorer</h3>
-          <p>Search destinations, landmarks and routes on an interactive map.</p>
-          <a class="card-link" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">
-            Open Maps →
-          </a>
-        </article>
-
-        <article class="feature-card">
-          <div class="feature-icon">🌤️</div>
-          <h3>Travel Weather</h3>
-          <p>Check weather conditions for your chosen destination.</p>
-          <a class="card-link" href="https://weather.com/" target="_blank" rel="noopener noreferrer">
-            Check Weather →
-          </a>
-        </article>
-
-        <article class="feature-card">
-          <div class="feature-icon">🏙️</div>
-          <h3>City Guides</h3>
-          <p>Discover cities, attractions and useful destination information.</p>
-          <a class="card-link" href="#destinations">Explore Guides →</a>
-        </article>
-
-        <article class="feature-card">
-          <div class="feature-icon">💰</div>
-          <h3>Trip Budget</h3>
-          <p>Organize your estimated travel expenses.</p>
-          <a class="card-link" href="#planner">Plan Budget →</a>
-        </article>
-
-        <article class="feature-card">
-          <div class="feature-icon">🧳</div>
-          <h3>Trip Planner</h3>
-          <p>Start organizing destinations and travel ideas.</p>
-          <a class="card-link" href="#planner">Start Planning →</a>
-        </article>
-
-      </div>
-    </section>
-
-    <section class="section" id="destinations">
-      <div class="section-heading">
-        <span class="eyebrow">TRAVEL INSPIRATION</span>
-        <h2>Popular Destinations</h2>
-        <p>Some well-known places to start exploring.</p>
-      </div>
-
-      <div class="destination-grid">
-
-        <article class="destination-card">
-          <div class="destination-visual">🏔️</div>
-          <div class="destination-info">
-            <h3>Manali, India</h3>
-            <p>Mountain scenery, local culture and outdoor attractions.</p>
-            <a href="https://www.google.com/maps/search/?api=1&query=Manali+India" target="_blank" rel="noopener noreferrer">Explore on Map →</a>
-          </div>
-        </article>
-
-        <article class="destination-card">
-          <div class="destination-visual">🏝️</div>
-          <div class="destination-info">
-            <h3>Bali, Indonesia</h3>
-            <p>Island landscapes, temples and cultural attractions.</p>
-            <a href="https://www.google.com/maps/search/?api=1&query=Bali+Indonesia" target="_blank" rel="noopener noreferrer">Explore on Map →</a>
-          </div>
-        </article>
-
-        <article class="destination-card">
-          <div class="destination-visual">🗼</div>
-          <div class="destination-info">
-            <h3>Paris, France</h3>
-            <p>Architecture, museums and famous city landmarks.</p>
-            <a href="https://www.google.com/maps/search/?api=1&query=Paris+France" target="_blank" rel="noopener noreferrer">Explore on Map →</a>
-          </div>
-        </article>
-
-        <article class="destination-card">
-          <div class="destination-visual">🏯</div>
-          <div class="destination-info">
-            <h3>Kyoto, Japan</h3>
-            <p>Historic temples, gardens and traditional culture.</p>
-            <a href="https://www.google.com/maps/search/?api=1&query=Kyoto+Japan" target="_blank" rel="noopener noreferrer">Explore on Map →</a>
-          </div>
-        </article>
-
-        <article class="destination-card">
-          <div class="destination-visual">🌆</div>
-          <div class="destination-info">
-            <h3>Dubai, UAE</h3>
-            <p>Modern architecture, shopping and city attractions.</p>
-            <a href="https://www.google.com/maps/search/?api=1&query=Dubai+UAE" target="_blank" rel="noopener noreferrer">Explore on Map →</a>
-          </div>
-        </article>
-
-        <article class="destination-card">
-          <div class="destination-visual">🏛️</div>
-          <div class="destination-info">
-            <h3>Rome, Italy</h3>
-            <p>Ancient history, architecture and cultural landmarks.</p>
-            <a href="https://www.google.com/maps/search/?api=1&query=Rome+Italy" target="_blank" rel="noopener noreferrer">Explore on Map →</a>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    
-<!-- PREMIUM DESTINATION GALLERY -->
-
-<section class="section" id="premium-destinations">
-
-  <div class="section-heading">
-    <span class="eyebrow">EXPLORE THE PLANET</span>
-    <h2>Discover Amazing Places</h2>
-    <p>Explore destinations across different countries.</p>
-  </div>
-
-  <div class="travel-gallery">
-
-    <article class="travel-place">
-      <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=900&q=85"
-           alt="Mountain scenery in Manali" loading="lazy">
-      <div class="travel-place-content">
-        <span class="travel-tag">INDIA</span>
-        <h3>Manali</h3>
-        <p>Mountain landscapes, valleys and Himalayan scenery.</p>
-        <a href="https://www.google.com/maps/search/?api=1&query=Manali+India"
-           target="_blank" rel="noopener noreferrer">Explore Destination →</a>
-      </div>
-    </article>
-
-    <article class="travel-place">
-      <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=85"
-           alt="Bali island scenery" loading="lazy">
-      <div class="travel-place-content">
-        <span class="travel-tag">INDONESIA</span>
-        <h3>Bali</h3>
-        <p>Discover tropical landscapes and cultural attractions.</p>
-        <a href="https://www.google.com/maps/search/?api=1&query=Bali+Indonesia"
-           target="_blank" rel="noopener noreferrer">Explore Destination →</a>
-      </div>
-    </article>
-
-    <article class="travel-place">
-      <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=900&q=85"
-           alt="Paris city and Eiffel Tower" loading="lazy">
-      <div class="travel-place-content">
-        <span class="travel-tag">FRANCE</span>
-        <h3>Paris</h3>
-        <p>Explore famous architecture, museums and landmarks.</p>
-        <a href="https://www.google.com/maps/search/?api=1&query=Paris+France"
-           target="_blank" rel="noopener noreferrer">Explore Destination →</a>
-      </div>
-    </article>
-
-    <article class="travel-place">
-      <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=85"
-           alt="Traditional Kyoto Japan scenery" loading="lazy">
-      <div class="travel-place-content">
-        <span class="travel-tag">JAPAN</span>
-        <h3>Kyoto</h3>
-        <p>Discover traditional streets, temples and gardens.</p>
-        <a href="https://www.google.com/maps/search/?api=1&query=Kyoto+Japan"
-           target="_blank" rel="noopener noreferrer">Explore Destination →</a>
-      </div>
-    </article>
-
-    <article class="travel-place">
-      <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=85"
-           alt="Dubai city skyline" loading="lazy">
-      <div class="travel-place-content">
-        <span class="travel-tag">UAE</span>
-        <h3>Dubai</h3>
-        <p>Explore modern architecture and famous city attractions.</p>
-        <a href="https://www.google.com/maps/search/?api=1&query=Dubai+UAE"
-           target="_blank" rel="noopener noreferrer">Explore Destination →</a>
-      </div>
-    </article>
-
-    <article class="travel-place">
-      <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=900&q=85"
-           alt="Italian coastal scenery" loading="lazy">
-      <div class="travel-place-content">
-        <span class="travel-tag">ITALY</span>
-        <h3>Italy</h3>
-        <p>Discover beautiful historic towns and coastal landscapes.</p>
-        <a href="https://www.google.com/maps/search/?api=1&query=Italy"
-           target="_blank" rel="noopener noreferrer">Explore Destination →</a>
-      </div>
-    </article>
-
   </div>
 </section>
 
-<!-- INTERACTIVE TRIP PLANNER -->
+<div class="container">
 
-<section class="section" id="interactive-planner">
+<section class="search-panel" id="explore">
+  <div class="section-heading">
+    <span class="eyebrow">WORLDWIDE SEARCH</span>
+    <h2>Where Do You Want to Explore?</h2>
+    <p>Search any destination around the world.</p>
+  </div>
+  <div class="search-row">
+    <input id="destinationSearch" type="search" placeholder="Try: Switzerland, Tokyo, Himachal Pradesh, Maldives..." aria-label="Search worldwide destinations">
+    <button class="primary-btn" id="searchButton">Search Places</button>
+  </div>
+  <p class="search-hint">Search results and available destination photos are loaded from Wikipedia's public information service.</p>
+  <div id="searchStatus" class="status" aria-live="polite"></div>
+  <div id="searchResults" class="results"></div>
+</section>
 
+<section class="section">
+  <div class="section-heading">
+    <span class="eyebrow">EXPLORE YOUR WAY</span>
+    <h2>Travel Discovery Tools</h2>
+    <p>Everything you need to discover and organize travel ideas.</p>
+  </div>
+  <div class="feature-grid">
+    <article class="feature-card">
+      <div class="feature-icon">🌍</div>
+      <h3>Worldwide Explorer</h3>
+      <p>Search countries, cities, landmarks and destinations.</p>
+      <a class="card-action" href="#explore">Explore Worldwide →</a>
+    </article>
+    <article class="feature-card">
+      <div class="feature-icon">📍</div>
+      <h3>Explore Nearby</h3>
+      <p>Discover nearby places using your browser location permission.</p>
+      <a class="card-action" href="#nearby">Find Nearby →</a>
+    </article>
+    <article class="feature-card">
+      <div class="feature-icon">📸</div>
+      <h3>Destination Gallery</h3>
+      <p>Explore destination photos and open their details on this website.</p>
+      <a class="card-action" href="#destinations">View Gallery →</a>
+    </article>
+    <article class="feature-card">
+      <div class="feature-icon">🌤️</div>
+      <h3>Travel Weather</h3>
+      <p>Look up current weather for a destination.</p>
+      <a class="card-action" href="#weather">Check Weather →</a>
+    </article>
+    <article class="feature-card">
+      <div class="feature-icon">💰</div>
+      <h3>Trip Budget</h3>
+      <p>Calculate an estimated travel expense.</p>
+      <a class="card-action" href="#budget">Calculate Budget →</a>
+    </article>
+    <article class="feature-card">
+      <div class="feature-icon">🧳</div>
+      <h3>Trip Planner</h3>
+      <p>Save destinations and organize your itinerary.</p>
+      <a class="card-action" href="#trip-planner">Plan Your Trip →</a>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="destinations">
+  <div class="section-heading">
+    <span class="eyebrow">DISCOVER THE PLANET</span>
+    <h2>Explore Amazing Destinations</h2>
+    <p>Choose a category or open a destination to see more information.</p>
+  </div>
+
+  <div class="filter-row" id="destinationFilters">
+    <button class="filter-btn active" data-filter="all">All Places</button>
+    <button class="filter-btn" data-filter="mountains">Mountains</button>
+    <button class="filter-btn" data-filter="beaches">Beaches & Islands</button>
+    <button class="filter-btn" data-filter="cities">Cities</button>
+    <button class="filter-btn" data-filter="nature">Nature</button>
+    <button class="filter-btn" data-filter="history">History & Culture</button>
+  </div>
+
+  <div class="destination-grid" id="destinationGrid"></div>
+</section>
+
+<section class="section" id="destinationDetail">
+  <div class="detail-panel" id="detailPanel">
+    <img class="detail-cover" id="detailImage" src="" alt="Destination photograph">
+    <div class="detail-body">
+      <button class="secondary-btn close-detail" id="closeDetail">Close ×</button>
+      <span class="eyebrow" id="detailCategory">DESTINATION GUIDE</span>
+      <h2 id="detailTitle">Destination</h2>
+      <p id="detailDescription"></p>
+      <div class="detail-grid">
+        <div class="detail-box">
+          <h3>About this place</h3>
+          <p id="detailAbout"></p>
+        </div>
+        <div class="detail-box">
+          <h3>Explore</h3>
+          <p id="detailExplore"></p>
+        </div>
+      </div>
+      <p class="gallery-note">Destination information and photos may vary by availability. Check official local information before making travel decisions.</p>
+      <button class="primary-btn" id="addDetailToTrip" style="margin-top:18px">+ Add to My Trip</button>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="nearby">
+  <div class="section-heading">
+    <span class="eyebrow">DISCOVER AROUND YOU</span>
+    <h2>Explore Nearby Places</h2>
+    <p>Allow location access to discover nearby places inside Toolora AI.</p>
+  </div>
+  <div class="planner-box">
+    <button class="primary-btn" id="nearbyButton">📍 Find Places Near Me</button>
+    <p class="status" id="nearbyStatus" aria-live="polite">Your location is only requested when you press the button.</p>
+    <div class="nearby-list" id="nearbyResults"></div>
+  </div>
+</section>
+
+<section class="section" id="weather">
+  <div class="section-heading">
+    <span class="eyebrow">DESTINATION CONDITIONS</span>
+    <h2>Travel Weather</h2>
+    <p>Look up current weather conditions for a city or destination.</p>
+  </div>
+  <div class="planner-box">
+    <div class="search-row">
+      <input id="weatherCity" type="text" placeholder="Enter city e.g. Tokyo, Delhi, Paris">
+      <button class="primary-btn" id="weatherButton">Check Weather</button>
+    </div>
+    <p class="status" id="weatherStatus" aria-live="polite"></p>
+    <div class="weather-result" id="weatherResult"></div>
+  </div>
+</section>
+
+<section class="section" id="trip-planner">
   <div class="section-heading">
     <span class="eyebrow">BUILD YOUR JOURNEY</span>
     <h2>My Personal Trip Planner</h2>
-    <p>Add destinations and organize your travel itinerary.</p>
+    <p>Add destinations, dates and notes to organize your travel ideas.</p>
   </div>
-
-  <div class="travel-planner-box">
-
-    <h3>📍 Add a Destination</h3>
-
-    <div class="travel-form">
-      <input id="tripDestination"
-             type="text"
-             placeholder="Enter destination">
-
-      <input id="tripDate"
-             type="date">
-
-      <input id="tripNote"
-             type="text"
-             placeholder="Travel notes (optional)">
-
-      <button class="btn btn-primary"
-              type="button"
-              id="addTripStop">
-        + Add to My Trip
-      </button>
+  <div class="planner-box">
+    <div class="form-grid">
+      <div class="field">
+        <label for="tripDestination">Destination</label>
+        <input id="tripDestination" type="text" placeholder="Enter destination">
+      </div>
+      <div class="field">
+        <label for="tripDate">Travel Date</label>
+        <input id="tripDate" type="date">
+      </div>
+      <div class="field">
+        <label for="tripNote">Travel Notes</label>
+        <input id="tripNote" type="text" placeholder="Optional notes">
+      </div>
+      <div class="field">
+        <label>&nbsp;</label>
+        <button class="primary-btn" id="addTripStop">+ Add Destination</button>
+      </div>
     </div>
-
-    <div class="itinerary-list" id="itineraryList">
-      <p class="status">Your itinerary is empty. Add your first destination.</p>
-    </div>
-
-    <button class="btn btn-secondary"
-            type="button"
-            id="clearTrip"
-            style="margin-top:18px">
-      Clear Itinerary
-    </button>
-
+    <div class="itinerary-list" id="itineraryList"></div>
+    <button class="secondary-btn" id="clearTrip" style="margin-top:17px">Clear Itinerary</button>
   </div>
 </section>
 
-
-    <section class="section" id="planner">
-      <div class="planner">
-        <div>
-          <span class="eyebrow">YOUR NEXT ADVENTURE</span>
-          <h3>Ready to plan your journey?</h3>
-          <p>Choose a destination and start exploring routes and places.</p>
-        </div>
-        <a href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-          Start Exploring →
-        </a>
-      </div>
-    </section>
-
+<section class="section" id="budget">
+  <div class="section-heading">
+    <span class="eyebrow">SMART TRAVEL PLANNING</span>
+    <h2>Travel Budget Calculator</h2>
+    <p>Estimate the total cost of your planned trip.</p>
   </div>
+  <div class="planner-box">
+    <div class="form-grid">
+      <div class="field">
+        <label for="budgetDestination">Destination</label>
+        <input id="budgetDestination" placeholder="e.g. Manali">
+      </div>
+      <div class="field">
+        <label for="budgetTravelers">Number of Travelers</label>
+        <input id="budgetTravelers" type="number" min="1" max="100" value="1">
+      </div>
+      <div class="field">
+        <label for="budgetDays">Trip Duration (Days)</label>
+        <input id="budgetDays" type="number" min="1" max="365" value="3">
+      </div>
+      <div class="field">
+        <label for="budgetTransport">Transport Cost (₹)</label>
+        <input id="budgetTransport" type="number" min="0" value="0">
+      </div>
+      <div class="field">
+        <label for="budgetStay">Hotel / Stay Cost (₹)</label>
+        <input id="budgetStay" type="number" min="0" value="0">
+      </div>
+      <div class="field">
+        <label for="budgetFood">Food Cost (₹)</label>
+        <input id="budgetFood" type="number" min="0" value="0">
+      </div>
+      <div class="field">
+        <label for="budgetActivities">Activities & Sightseeing (₹)</label>
+        <input id="budgetActivities" type="number" min="0" value="0">
+      </div>
+      <div class="field">
+        <label for="budgetOther">Other Expenses (₹)</label>
+        <input id="budgetOther" type="number" min="0" value="0">
+      </div>
+    </div>
+    <button class="primary-btn" id="calculateBudget" style="margin-top:18px">Calculate Trip Budget</button>
+    <div class="budget-result" id="budgetResult" aria-live="polite"></div>
+  </div>
+</section>
+
+</div>
 </main>
 
 <footer class="footer">
-  <p>© 2026 <a href="index.html">Toolora AI</a> · Travel & Places Explorer</p>
-  <p>Explore responsibly. Verify travel information before your journey.</p>
+  <p>© 2026 <a href="index.html">Toolora AI</a> · Worldwide Travel Explorer</p>
+  <p>Explore responsibly. Confirm local travel conditions and official information before travelling.</p>
 </footer>
 
 <script>
-  const destinationInput = document.getElementById("destinationSearch");
-  const searchButton = document.getElementById("searchButton");
-  const searchResults = document.getElementById("searchResults");
-  const searchStatus = document.getElementById("searchStatus");
+"use strict";
 
-  async function searchDestination() {
-    const query = destinationInput.value.trim();
+/* =====================================
+   TOOLORA AI — WORLDWIDE TRAVEL EXPLORER
+===================================== */
 
-    if (!query) {
-      searchStatus.textContent = "Please enter a city or destination.";
+const $ = id => document.getElementById(id);
+
+const destinationData = [
+  {
+    name:"Manali",country:"India",category:"mountains",
+    description:"A Himalayan destination known for mountain landscapes, valleys and local culture.",
+    image:"https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    name:"Bali",country:"Indonesia",category:"beaches",
+    description:"An island destination known for tropical landscapes, temples and cultural attractions.",
+    image:"https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    name:"Paris",country:"France",category:"cities",
+    description:"A historic city with famous architecture, museums and cultural landmarks.",
+    image:"https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    name:"Kyoto",country:"Japan",category:"history",
+    description:"A city known for traditional architecture, gardens and historic temples.",
+    image:"https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    name:"Dubai",country:"United Arab Emirates",category:"cities",
+    description:"A modern city with distinctive architecture, cultural sites and urban attractions.",
+    image:"https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    name:"Rome",country:"Italy",category:"history",
+    description:"A historic city with ancient architecture, museums and cultural landmarks.",
+    image:"https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    name:"Swiss Alps",country:"Switzerland",category:"mountains",
+    description:"A mountain region known for alpine scenery, valleys and outdoor landscapes.",
+    image:"https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    name:"Maldives",country:"Maldives",category:"beaches",
+    description:"An island country known for its ocean scenery and tropical environment.",
+    image:"https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    name:"Iceland",country:"Iceland",category:"nature",
+    description:"An island country with volcanic landscapes, waterfalls and dramatic natural scenery.",
+    image:"https://images.unsplash.com/photo-1476610182048-b716b8518aae?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    name:"New York",country:"United States",category:"cities",
+    description:"A major city known for its skyline, museums, neighbourhoods and cultural attractions.",
+    image:"https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    name:"Cappadocia",country:"Türkiye",category:"nature",
+    description:"A region known for unusual rock formations and distinctive landscapes.",
+    image:"https://images.unsplash.com/photo-1570939274717-7eda259b50ed?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    name:"Great Wall",country:"China",category:"history",
+    description:"A historic fortification and one of the best-known landmarks in China.",
+    image:"https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=900&q=85"
+  }
+];
+
+let activeFilter = "all";
+let currentDestination = null;
+
+function safeImage(image) {
+  return image || "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=80";
+}
+
+function createDestinationCard(place) {
+  const card = document.createElement("article");
+  card.className = "destination-card";
+
+  const img = document.createElement("img");
+  img.src = safeImage(place.image);
+  img.alt = place.name + " destination";
+  img.loading = "lazy";
+  img.onerror = () => {
+    img.src = safeImage("");
+  };
+
+  const info = document.createElement("div");
+  info.className = "destination-info";
+
+  const country = document.createElement("small");
+  country.textContent = place.country || "WORLDWIDE";
+
+  const title = document.createElement("h3");
+  title.textContent = place.name;
+
+  const desc = document.createElement("p");
+  desc.textContent = place.description || "Discover information about this destination.";
+
+  const button = document.createElement("button");
+  button.className = "card-action";
+  button.textContent = "Explore Destination →";
+  button.addEventListener("click", () => openDestination(place));
+
+  info.append(country,title,desc,button);
+  card.append(img,info);
+  card.addEventListener("click", event => {
+    if (event.target !== button) openDestination(place);
+  });
+
+  return card;
+}
+
+function renderDestinations() {
+  const grid = $("destinationGrid");
+  grid.replaceChildren();
+
+  const filtered = destinationData.filter(place =>
+    activeFilter === "all" || place.category === activeFilter
+  );
+
+  if (!filtered.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty-state";
+    empty.textContent = "No destinations found in this category.";
+    grid.appendChild(empty);
+    return;
+  }
+
+  filtered.forEach(place => grid.appendChild(createDestinationCard(place)));
+}
+
+$("destinationFilters").addEventListener("click", event => {
+  const button = event.target.closest("[data-filter]");
+  if (!button) return;
+
+  activeFilter = button.dataset.filter;
+
+  document.querySelectorAll(".filter-btn").forEach(item =>
+    item.classList.toggle("active",item === button)
+  );
+
+  renderDestinations();
+});
+
+/* INTERNAL DESTINATION DETAIL VIEW */
+
+function openDestination(place) {
+  currentDestination = place;
+
+  $("detailImage").src = safeImage(place.image);
+  $("detailImage").alt = place.name + " photograph";
+  $("detailTitle").textContent = place.name + (place.country ? ", " + place.country : "");
+  $("detailCategory").textContent = (place.category || "DESTINATION").toUpperCase();
+  $("detailDescription").textContent = place.description || "Explore this destination and learn more about its attractions and surroundings.";
+  $("detailAbout").textContent = place.extract || place.description || "Destination information is available through the worldwide search.";
+  $("detailExplore").textContent = "Discover local attractions, landscapes, culture and places of interest. Check official local sources for current visitor information.";
+
+  $("detailPanel").classList.add("show");
+  $("destinationDetail").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+$("closeDetail").addEventListener("click",() => {
+  $("detailPanel").classList.remove("show");
+});
+
+$("addDetailToTrip").addEventListener("click",() => {
+  if (!currentDestination) return;
+  $("tripDestination").value = currentDestination.name +
+    (currentDestination.country ? ", " + currentDestination.country : "");
+  $("trip-planner").scrollIntoView({behavior:"smooth"});
+});
+
+/* WORLDWIDE WIKIPEDIA SEARCH */
+
+async function wikipediaSearch(query,limit=12) {
+  const url = "https://en.wikipedia.org/w/api.php?action=query" +
+    "&generator=search&gsrsearch=" + encodeURIComponent(query) +
+    "&gsrlimit=" + limit +
+    "&prop=pageimages%7Cextracts&exintro=1&explaintext=1" +
+    "&piprop=thumbnail&pithumbsize=800&format=json&origin=*";
+
+  const response = await fetch(url);
+  if (!response.ok) throw new Error("Destination search unavailable");
+
+  const data = await response.json();
+  return Object.values(data.query?.pages || {});
+}
+
+function renderSearchResults(pages) {
+  const results = $("searchResults");
+  results.replaceChildren();
+
+  pages.forEach(page => {
+    const place = {
+      name:page.title,
+      country:"Worldwide search result",
+      category:"destination",
+      description:page.extract?.slice(0,300) || "Explore this destination.",
+      extract:page.extract || "",
+      image:page.thumbnail?.source || ""
+    };
+
+    const card = document.createElement("article");
+    card.className = "result-card";
+
+    if (place.image) {
+      const img = document.createElement("img");
+      img.src = place.image;
+      img.alt = place.name;
+      img.loading = "lazy";
+      img.onerror = () => img.remove();
+      card.appendChild(img);
+    }
+
+    const info = document.createElement("div");
+    info.className = "result-info";
+
+    const heading = document.createElement("h3");
+    heading.textContent = place.name;
+
+    const description = document.createElement("p");
+    description.textContent = place.description;
+
+    const button = document.createElement("button");
+    button.className = "card-action";
+    button.textContent = "View Details →";
+    button.addEventListener("click",() => openDestination(place));
+
+    info.append(heading,description,button);
+    card.appendChild(info);
+    results.appendChild(card);
+  });
+}
+
+async function searchDestination() {
+  const query = $("destinationSearch").value.trim();
+  const button = $("searchButton");
+
+  if (!query) {
+    $("searchStatus").textContent = "Please enter a destination.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Searching...";
+  $("searchStatus").textContent = "Searching worldwide destination information...";
+  $("searchResults").replaceChildren();
+
+  try {
+    const pages = await wikipediaSearch(query,12);
+
+    if (!pages.length) {
+      $("searchStatus").textContent = "No matching results found. Try another spelling or destination.";
       return;
     }
 
-    searchButton.disabled = true;
-    searchStatus.textContent = "Searching destination information...";
-    searchResults.replaceChildren();
+    $("searchStatus").textContent = pages.length + " results found. Select a place to explore it here.";
+    renderSearchResults(pages);
+
+  } catch (error) {
+    $("searchStatus").textContent = "Search is temporarily unavailable. Please try again.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "Search Places";
+  }
+}
+
+$("searchButton").addEventListener("click",searchDestination);
+$("destinationSearch").addEventListener("keydown",event => {
+  if (event.key === "Enter") searchDestination();
+});
+
+/* NEARBY DISCOVERY */
+
+$("nearbyButton").addEventListener("click",() => {
+  const status = $("nearbyStatus");
+  const results = $("nearbyResults");
+
+  results.replaceChildren();
+
+  if (!navigator.geolocation) {
+    status.textContent = "Location services are not supported by this browser.";
+    return;
+  }
+
+  status.textContent = "Waiting for your permission to access location...";
+
+  navigator.geolocation.getCurrentPosition(async position => {
+    const lat = position.coords.latitude;
+    const lon = position.coords.longitude;
+
+    status.textContent = "Finding nearby places...";
 
     try {
-      const url =
-        "https://en.wikipedia.org/w/api.php?action=query" +
-        "&generator=search&gsrsearch=" + encodeURIComponent(query) +
-        "&gsrlimit=6&prop=pageimages%7Cextracts" +
-        "&exintro=1&explaintext=1&piprop=thumbnail" +
-        "&pithumbsize=500&format=json&origin=*";
+      const url = "https://en.wikipedia.org/w/api.php?action=query" +
+        "&list=geosearch&gscoord=" + lat + "%7C" + lon +
+        "&gsradius=10000&gslimit=15&format=json&origin=*";
 
       const response = await fetch(url);
-
-      if (!response.ok) throw new Error("Search unavailable");
+      if (!response.ok) throw new Error("Nearby search unavailable");
 
       const data = await response.json();
-      const pages = Object.values(data.query?.pages || {});
+      const places = data.query?.geosearch || [];
 
-      if (!pages.length) {
-        searchStatus.textContent = "No results found. Try another destination.";
+      if (!places.length) {
+        status.textContent = "No nearby indexed places were found. Try searching your city above.";
         return;
       }
 
-      searchStatus.textContent = "Destination information found.";
+      status.textContent = places.length + " nearby indexed places found.";
 
-      pages.forEach(page => {
-        const card = document.createElement("article");
-        card.className = "result-card";
+      places.forEach(place => {
+        const item = document.createElement("div");
+        item.className = "nearby-item";
 
-        if (page.thumbnail?.source) {
-          const img = document.createElement("img");
-          img.src = page.thumbnail.source;
-          img.alt = page.title;
-          img.loading = "lazy";
-          card.appendChild(img);
-        }
+        const title = document.createElement("strong");
+        title.textContent = place.title;
 
-        const heading = document.createElement("h3");
-        heading.textContent = page.title;
+        const distance = document.createElement("small");
+        distance.textContent = "Approx. " + (place.dist/1000).toFixed(1) + " km from your location";
 
-        const description = document.createElement("p");
-        description.textContent =
-          page.extract?.slice(0, 350) || "Explore this destination.";
+        const open = document.createElement("button");
+        open.className = "card-action";
+        open.style.display = "block";
+        open.style.marginTop = "7px";
+        open.textContent = "View Details →";
 
-        const link = document.createElement("a");
-        link.href = "https://en.wikipedia.org/?curid=" + page.pageid;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = "Read destination guide →";
+        open.addEventListener("click",async () => {
+          try {
+            const pages = await wikipediaSearch(place.title,1);
+            const page = pages.find(p => p.title === place.title) || pages[0];
+            if (page) {
+              openDestination({
+                name:page.title,
+                description:page.extract || "Nearby place information.",
+                extract:page.extract || "",
+                image:page.thumbnail?.source || "",
+                category:"nearby place"
+              });
+            } else {
+              $("destinationSearch").value = place.title;
+              searchDestination();
+            }
+          } catch {
+            $("destinationSearch").value = place.title;
+            searchDestination();
+          }
+        });
 
-        card.append(heading, description, link);
-        searchResults.appendChild(card);
+        item.append(title,distance,open);
+        results.appendChild(item);
       });
 
-    } catch (error) {
-      searchStatus.textContent =
-        "Destination search is temporarily unavailable. Please try again.";
-    } finally {
-      searchButton.disabled = false;
+    } catch {
+      status.textContent = "Nearby search is unavailable right now. Try searching your city.";
     }
+
+  },() => {
+    status.textContent = "Location permission was unavailable. You can search for a city manually.";
+  },{enableHighAccuracy:false,timeout:12000});
+});
+
+/* WEATHER LOOKUP — OPEN-METEO */
+
+const weatherCodes = {
+  0:"Clear sky",
+  1:"Mainly clear",
+  2:"Partly cloudy",
+  3:"Overcast",
+  45:"Fog",
+  48:"Depositing rime fog",
+  51:"Light drizzle",
+  53:"Drizzle",
+  55:"Heavy drizzle",
+  61:"Light rain",
+  63:"Rain",
+  65:"Heavy rain",
+  71:"Light snow",
+  73:"Snow",
+  75:"Heavy snow",
+  80:"Rain showers",
+  81:"Rain showers",
+  82:"Heavy rain showers",
+  95:"Thunderstorm"
+};
+
+async function getWeather() {
+  const city = $("weatherCity").value.trim();
+  const status = $("weatherStatus");
+  const result = $("weatherResult");
+  const button = $("weatherButton");
+
+  if (!city) {
+    status.textContent = "Enter a destination or city first.";
+    return;
   }
 
-  searchButton.addEventListener("click", searchDestination);
+  button.disabled = true;
+  status.textContent = "Looking up destination...";
+  result.classList.remove("show");
 
-  destinationInput.addEventListener("keydown", event => {
-    if (event.key === "Enter") searchDestination();
-  });
+  try {
+    const geoURL = "https://geocoding-api.open-meteo.com/v1/search?name=" +
+      encodeURIComponent(city) + "&count=1&language=en&format=json";
 
-  document.getElementById("nearbyButton").addEventListener("click", () => {
-    if (!navigator.geolocation) {
-      alert("Location is not supported by this browser. Please search a city on Google Maps.");
+    const geoResponse = await fetch(geoURL);
+    if (!geoResponse.ok) throw new Error("Location lookup failed");
+
+    const geoData = await geoResponse.json();
+    const location = geoData.results?.[0];
+
+    if (!location) {
+      status.textContent = "Location not found. Try a different city name.";
       return;
     }
 
-    searchStatus.textContent = "Waiting for your location permission...";
+    const weatherURL = "https://api.open-meteo.com/v1/forecast?latitude=" +
+      location.latitude + "&longitude=" + location.longitude +
+      "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m";
 
-    navigator.geolocation.getCurrentPosition(
-      position => {
-        const lat = position.coords.latitude;
-        const lon = position.coords.longitude;
+    const weatherResponse = await fetch(weatherURL);
+    if (!weatherResponse.ok) throw new Error("Weather lookup failed");
 
-        const mapURL =
-          "https://www.google.com/maps/search/tourist+attractions/@" +
-          lat + "," + lon + ",13z";
+    const weatherData = await weatherResponse.json();
+    const current = weatherData.current;
 
-        window.open(mapURL, "_blank", "noopener,noreferrer");
-        searchStatus.textContent = "Opening nearby places on Google Maps.";
-      },
-      () => {
-        searchStatus.textContent =
-          "Location unavailable. Enter a city in the search box instead.";
-      },
-      { enableHighAccuracy: false, timeout: 10000 }
-    );
-  });
-  
-/* ===== TOOLORA TRAVEL PLANNER ===== */
+    result.replaceChildren();
 
-const tripDestination = document.getElementById("tripDestination");
-const tripDate = document.getElementById("tripDate");
-const tripNote = document.getElementById("tripNote");
-const tripList = document.getElementById("itineraryList");
+    const heading = document.createElement("h3");
+    heading.textContent = location.name + (location.country ? ", " + location.country : "");
 
-const TRIP_STORAGE_KEY = "toolora_travel_itinerary_v1";
+    const temperature = document.createElement("strong");
+    temperature.textContent = Math.round(current.temperature_2m) + "°C";
 
+    const condition = document.createElement("p");
+    condition.textContent = weatherCodes[current.weather_code] || "Weather conditions";
+
+    const extra = document.createElement("p");
+    extra.textContent = "Feels like " + Math.round(current.apparent_temperature) +
+      "°C · Humidity " + current.relative_humidity_2m +
+      "% · Wind " + current.wind_speed_10m + " km/h";
+
+    result.append(heading,temperature,condition,extra);
+    result.classList.add("show");
+    status.textContent = "Current weather information loaded.";
+
+  } catch {
+    status.textContent = "Weather service is temporarily unavailable. Please try again.";
+  } finally {
+    button.disabled = false;
+  }
+}
+
+$("weatherButton").addEventListener("click",getWeather);
+$("weatherCity").addEventListener("keydown",event => {
+  if (event.key === "Enter") getWeather();
+});
+
+/* TRIP PLANNER — SINGLE IMPLEMENTATION */
+
+const TRIP_KEY = "toolora_worldwide_travel_itinerary_v2";
 let travelStops = [];
 
 try {
-  const savedStops = JSON.parse(
-    localStorage.getItem(TRIP_STORAGE_KEY) || "[]"
-  );
-
-  if (Array.isArray(savedStops)) {
-    travelStops = savedStops.filter(item =>
+  const saved = JSON.parse(localStorage.getItem(TRIP_KEY) || "[]");
+  if (Array.isArray(saved)) {
+    travelStops = saved.filter(item =>
       item &&
       typeof item.destination === "string" &&
       typeof item.date === "string" &&
       typeof item.note === "string"
     );
   }
-} catch (error) {
+} catch {
   travelStops = [];
 }
 
 function saveTravelStops() {
   try {
-    localStorage.setItem(
-      TRIP_STORAGE_KEY,
-      JSON.stringify(travelStops)
-    );
-  } catch (error) {
-    console.warn("Could not save itinerary.", error);
+    localStorage.setItem(TRIP_KEY,JSON.stringify(travelStops));
+  } catch {
+    $("itineraryList").textContent = "Browser storage is unavailable. Your changes may not be saved.";
   }
 }
 
 function renderTravelStops() {
-  tripList.replaceChildren();
+  const list = $("itineraryList");
+  list.replaceChildren();
 
-  if (travelStops.length === 0) {
+  if (!travelStops.length) {
     const empty = document.createElement("p");
     empty.className = "status";
-    empty.textContent =
-      "Your itinerary is empty. Add your first destination.";
-
-    tripList.appendChild(empty);
+    empty.textContent = "Your itinerary is empty. Add your first destination.";
+    list.appendChild(empty);
     return;
   }
 
-  travelStops.forEach((stop, index) => {
+  travelStops.forEach((stop,index) => {
     const item = document.createElement("div");
     item.className = "itinerary-item";
 
     const details = document.createElement("div");
-
-    const heading = document.createElement("strong");
-    heading.textContent = stop.destination;
+    const title = document.createElement("strong");
+    title.textContent = stop.destination;
 
     const date = document.createElement("small");
-    date.textContent = stop.date
-      ? "Date: " + stop.date
-      : "Date not selected";
+    date.textContent = stop.date ? "Date: " + stop.date : "Date not selected";
 
     const note = document.createElement("small");
     note.textContent = stop.note || "No additional notes";
 
-    details.append(heading, date, note);
+    details.append(title,date,note);
 
-    const removeButton = document.createElement("button");
-    removeButton.className = "remove-stop";
-    removeButton.textContent = "Remove";
-    removeButton.type = "button";
+    const remove = document.createElement("button");
+    remove.className = "remove-btn";
+    remove.textContent = "Remove";
+    remove.type = "button";
 
-    removeButton.addEventListener("click", () => {
-      travelStops.splice(index, 1);
+    remove.addEventListener("click",() => {
+      travelStops.splice(index,1);
       saveTravelStops();
       renderTravelStops();
     });
 
-    item.append(details, removeButton);
-    tripList.appendChild(item);
+    item.append(details,remove);
+    list.appendChild(item);
   });
 }
 
-document.getElementById("addTripStop")
-  .addEventListener("click", () => {
+$("addTripStop").addEventListener("click",() => {
+  const destination = $("tripDestination").value.trim();
 
-    const destination = tripDestination.value.trim();
-
-    if (!destination) {
-      tripDestination.focus();
-      return;
-    }
-
-    travelStops.push({
-      destination,
-      date: tripDate.value,
-      note: tripNote.value.trim()
-    });
-
-    saveTravelStops();
-    renderTravelStops();
-
-    tripDestination.value = "";
-    tripDate.value = "";
-    tripNote.value = "";
-  });
-
-document.getElementById("clearTrip")
-  .addEventListener("click", () => {
-
-    if (!travelStops.length) return;
-
-    if (!confirm("Clear your entire travel itinerary?")) return;
-
-    travelStops = [];
-    saveTravelStops();
-    renderTravelStops();
-  });
-
-renderTravelStops();
-
-  
-/* ==========================================
-   TOOLORA AI — INTERACTIVE TRIP PLANNER
-========================================== */
-
-const tripDestination = document.getElementById("tripDestination");
-const tripDate = document.getElementById("tripDate");
-const tripNote = document.getElementById("tripNote");
-const tripList = document.getElementById("itineraryList");
-
-const TRIP_STORAGE_KEY = "toolora_travel_itinerary_v1";
-
-let travelStops = [];
-
-try {
-  const savedStops = JSON.parse(
-    localStorage.getItem(TRIP_STORAGE_KEY) || "[]"
-  );
-
-  if (Array.isArray(savedStops)) {
-    travelStops = savedStops.filter(item =>
-      item &&
-      typeof item.destination === "string" &&
-      typeof item.date === "string" &&
-      typeof item.note === "string"
-    );
+  if (!destination) {
+    $("tripDestination").focus();
+    return;
   }
-} catch (error) {
+
+  travelStops.push({
+    destination,
+    date:$("tripDate").value,
+    note:$("tripNote").value.trim()
+  });
+
+  saveTravelStops();
+  renderTravelStops();
+
+  $("tripDestination").value = "";
+  $("tripDate").value = "";
+  $("tripNote").value = "";
+});
+
+$("clearTrip").addEventListener("click",() => {
+  if (!travelStops.length) return;
+  if (!confirm("Clear your entire itinerary?")) return;
+
   travelStops = [];
+  saveTravelStops();
+  renderTravelStops();
+});
+
+renderTravelStops();
+
+/* TRAVEL BUDGET CALCULATOR */
+
+function readAmount(id) {
+  const value = Number($(id).value);
+  return Number.isFinite(value) && value >= 0 ? value : 0;
 }
 
-function saveTravelStops() {
-  try {
-    localStorage.setItem(
-      TRIP_STORAGE_KEY,
-      JSON.stringify(travelStops)
-    );
-  } catch (error) {
-    console.warn("Could not save itinerary.", error);
-  }
-}
+$("calculateBudget").addEventListener("click",() => {
+  const destination = $("budgetDestination").value.trim();
+  const travelers = Math.floor(Number($("budgetTravelers").value));
+  const days = Math.floor(Number($("budgetDays").value));
 
-function renderTravelStops() {
-  tripList.replaceChildren();
-
-  if (travelStops.length === 0) {
-    const empty = document.createElement("p");
-    empty.className = "status";
-    empty.textContent =
-      "Your itinerary is empty. Add your first destination.";
-
-    tripList.appendChild(empty);
+  if (!destination) {
+    $("budgetDestination").focus();
     return;
   }
 
-  travelStops.forEach((stop, index) => {
-    const item = document.createElement("div");
-    item.className = "itinerary-item";
+  if (!Number.isFinite(travelers) || travelers < 1 || travelers > 100 ||
+      !Number.isFinite(days) || days < 1 || days > 365) {
+    $("budgetResult").classList.add("show");
+    $("budgetResult").textContent = "Enter valid traveler and trip duration values.";
+    return;
+  }
 
-    const details = document.createElement("div");
+  const costs = {
+    "Transport":readAmount("budgetTransport"),
+    "Stay":readAmount("budgetStay"),
+    "Food":readAmount("budgetFood"),
+    "Activities":readAmount("budgetActivities"),
+    "Other":readAmount("budgetOther")
+  };
 
-    const heading = document.createElement("strong");
-    heading.textContent = stop.destination;
+  const total = Object.values(costs).reduce((sum,value) => sum + value,0);
+  const perPerson = total / travelers;
+  const result = $("budgetResult");
 
-    const date = document.createElement("small");
-    date.textContent = stop.date
-      ? "Date: " + stop.date
-      : "Date not selected";
+  result.replaceChildren();
 
-    const note = document.createElement("small");
-    note.textContent = stop.note || "No additional notes";
+  const heading = document.createElement("h3");
+  heading.textContent = "Estimated Budget — " + destination;
 
-    details.append(heading, date, note);
+  const totalLabel = document.createElement("p");
+  totalLabel.textContent = "Total estimated expenses";
 
-    const removeButton = document.createElement("button");
-    removeButton.className = "remove-stop";
-    removeButton.textContent = "Remove";
-    removeButton.type = "button";
+  const amount = document.createElement("div");
+  amount.className = "budget-total";
+  amount.textContent = "₹" + total.toLocaleString("en-IN",{maximumFractionDigits:2});
 
-    removeButton.addEventListener("click", () => {
-      travelStops.splice(index, 1);
-      saveTravelStops();
-      renderTravelStops();
-    });
+  const info = document.createElement("p");
+  info.textContent = travelers + " traveler(s) · " + days + " day(s) · Approx. ₹" +
+    perPerson.toLocaleString("en-IN",{maximumFractionDigits:2}) + " per person";
 
-    item.append(details, removeButton);
-    tripList.appendChild(item);
-  });
-}
+  const lines = document.createElement("div");
+  lines.className = "budget-lines";
 
-document.getElementById("addTripStop")
-  .addEventListener("click", () => {
-
-    const destination = tripDestination.value.trim();
-
-    if (!destination) {
-      tripDestination.focus();
-      return;
-    }
-
-    travelStops.push({
-      destination,
-      date: tripDate.value,
-      note: tripNote.value.trim()
-    });
-
-    saveTravelStops();
-    renderTravelStops();
-
-    tripDestination.value = "";
-    tripDate.value = "";
-    tripNote.value = "";
+  Object.entries(costs).forEach(([name,value]) => {
+    const row = document.createElement("div");
+    const label = document.createElement("span");
+    label.textContent = name;
+    const price = document.createElement("strong");
+    price.textContent = "₹" + value.toLocaleString("en-IN");
+    row.append(label,price);
+    lines.appendChild(row);
   });
 
-document.getElementById("clearTrip")
-  .addEventListener("click", () => {
+  result.append(heading,totalLabel,amount,info,lines);
+  result.classList.add("show");
+});
 
-    if (!travelStops.length) return;
+/* INITIAL PAGE */
 
-    if (!confirm("Clear your entire travel itinerary?")) return;
-
-    travelStops = [];
-    saveTravelStops();
-    renderTravelStops();
-  });
-
-renderTravelStops();
+renderDestinations();
 
 </script>
-
 </body>
 </html>
