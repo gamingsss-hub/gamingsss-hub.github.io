@@ -249,15 +249,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ]);
 
    
-    registerFiles("category-travel", [
-        "travel.html",
-        "nearby-places.html",
-        "best-places.html",
-        "trip-planner.html",
-        "country-guides.html",
-        "travel-budget.html"
-    ]);
-
+  
     /* -----------------------------------------------------
        3. CATEGORY FALLBACK
        Exact file matching is preferred.
