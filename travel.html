@@ -1096,6 +1096,134 @@ document.getElementById("clearTrip")
 
 renderTravelStops();
 
+  
+/* ==========================================
+   TOOLORA AI — INTERACTIVE TRIP PLANNER
+========================================== */
+
+const tripDestination = document.getElementById("tripDestination");
+const tripDate = document.getElementById("tripDate");
+const tripNote = document.getElementById("tripNote");
+const tripList = document.getElementById("itineraryList");
+
+const TRIP_STORAGE_KEY = "toolora_travel_itinerary_v1";
+
+let travelStops = [];
+
+try {
+  const savedStops = JSON.parse(
+    localStorage.getItem(TRIP_STORAGE_KEY) || "[]"
+  );
+
+  if (Array.isArray(savedStops)) {
+    travelStops = savedStops.filter(item =>
+      item &&
+      typeof item.destination === "string" &&
+      typeof item.date === "string" &&
+      typeof item.note === "string"
+    );
+  }
+} catch (error) {
+  travelStops = [];
+}
+
+function saveTravelStops() {
+  try {
+    localStorage.setItem(
+      TRIP_STORAGE_KEY,
+      JSON.stringify(travelStops)
+    );
+  } catch (error) {
+    console.warn("Could not save itinerary.", error);
+  }
+}
+
+function renderTravelStops() {
+  tripList.replaceChildren();
+
+  if (travelStops.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "status";
+    empty.textContent =
+      "Your itinerary is empty. Add your first destination.";
+
+    tripList.appendChild(empty);
+    return;
+  }
+
+  travelStops.forEach((stop, index) => {
+    const item = document.createElement("div");
+    item.className = "itinerary-item";
+
+    const details = document.createElement("div");
+
+    const heading = document.createElement("strong");
+    heading.textContent = stop.destination;
+
+    const date = document.createElement("small");
+    date.textContent = stop.date
+      ? "Date: " + stop.date
+      : "Date not selected";
+
+    const note = document.createElement("small");
+    note.textContent = stop.note || "No additional notes";
+
+    details.append(heading, date, note);
+
+    const removeButton = document.createElement("button");
+    removeButton.className = "remove-stop";
+    removeButton.textContent = "Remove";
+    removeButton.type = "button";
+
+    removeButton.addEventListener("click", () => {
+      travelStops.splice(index, 1);
+      saveTravelStops();
+      renderTravelStops();
+    });
+
+    item.append(details, removeButton);
+    tripList.appendChild(item);
+  });
+}
+
+document.getElementById("addTripStop")
+  .addEventListener("click", () => {
+
+    const destination = tripDestination.value.trim();
+
+    if (!destination) {
+      tripDestination.focus();
+      return;
+    }
+
+    travelStops.push({
+      destination,
+      date: tripDate.value,
+      note: tripNote.value.trim()
+    });
+
+    saveTravelStops();
+    renderTravelStops();
+
+    tripDestination.value = "";
+    tripDate.value = "";
+    tripNote.value = "";
+  });
+
+document.getElementById("clearTrip")
+  .addEventListener("click", () => {
+
+    if (!travelStops.length) return;
+
+    if (!confirm("Clear your entire travel itinerary?")) return;
+
+    travelStops = [];
+    saveTravelStops();
+    renderTravelStops();
+  });
+
+renderTravelStops();
+
 </script>
 
 </body>
