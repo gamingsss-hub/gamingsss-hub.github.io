@@ -184,7 +184,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     registerFiles("category-games", [
         "skill-arena.html",
-        "board-games/index.html",
+        "chess.html",
         "reaction-test.html",
         "color-reflex.html",
         "black-hole-game.html",
