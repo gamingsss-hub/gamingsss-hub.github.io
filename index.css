@@ -3449,3 +3449,53 @@ summary:focus-visible {
 
 /* END OF TOOLORA PART 2 */
 
+/* ==========================================
+   TOOLORA AI — FULL WIDTH LAYOUT FIX
+   Append at the VERY END of index.css
+========================================== */
+
+/* Remove parent width restrictions */
+main,
+#main-content,
+#tool-categories,
+.tool-categories-section,
+#tool-categories > .container,
+#tool-categories .container {
+    width: 100% !important;
+    max-width: none !important;
+}
+
+/* Full-width category dashboard */
+#tool-categories {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+/* Proper spacing from both screen edges */
+#tool-categories .category-section {
+    width: 100% !important;
+    max-width: none !important;
+    padding-left: 5.5% !important;
+    padding-right: 5.5% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+/* Full-width horizontal card shelves */
+#tool-categories .category-grid {
+    width: 100% !important;
+    max-width: none !important;
+}
+
+/* Responsive spacing */
+@media (max-width: 768px) {
+    #tool-categories .category-section {
+        padding-left: 18px !important;
+        padding-right: 18px !important;
+    }
+}
+
+/* END FULL WIDTH FIX */
+
