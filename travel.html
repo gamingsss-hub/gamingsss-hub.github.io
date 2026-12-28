@@ -387,6 +387,138 @@
       .hero h1 { font-size: 42px; }
       .navbar { padding: 0 5%; }
     }
+    
+/* ===== TRAVEL EXPLORER PART 2 ===== */
+
+.travel-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.travel-place {
+  background: #151515;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 13px;
+  overflow: hidden;
+  transition: .25s;
+}
+
+.travel-place:hover {
+  transform: translateY(-5px);
+  border-color: #e50914;
+}
+
+.travel-place img {
+  width: 100%;
+  height: 205px;
+  object-fit: cover;
+  display: block;
+}
+
+.travel-place-content {
+  padding: 18px;
+}
+
+.travel-place-content h3 {
+  font-size: 19px;
+  margin-bottom: 5px;
+}
+
+.travel-place-content p {
+  font-size: 13px;
+  color: #aaa;
+  margin-bottom: 13px;
+}
+
+.travel-place-content a {
+  color: #ff626a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.travel-tag {
+  display: inline-block;
+  background: rgba(229,9,20,.15);
+  color: #ff626a;
+  padding: 4px 9px;
+  border-radius: 5px;
+  font-size: 11px;
+  margin-bottom: 9px;
+}
+
+.travel-planner-box {
+  background: #151515;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 13px;
+  padding: 25px;
+}
+
+.travel-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+  margin-top: 18px;
+}
+
+.travel-form input {
+  width: 100%;
+  background: #090909;
+  border: 1px solid #383838;
+  color: white;
+  padding: 13px;
+  border-radius: 7px;
+  outline: none;
+}
+
+.travel-form input:focus {
+  border-color: #e50914;
+}
+
+.itinerary-list {
+  margin-top: 20px;
+  display: grid;
+  gap: 10px;
+}
+
+.itinerary-item {
+  background: #222;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.itinerary-item small {
+  color: #aaa;
+  display: block;
+}
+
+.remove-stop {
+  background: #e50914;
+  border: none;
+  color: white;
+  border-radius: 5px;
+  padding: 7px 10px;
+  cursor: pointer;
+}
+
+@media(max-width:800px) {
+  .travel-gallery {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+@media(max-width:550px) {
+  .travel-gallery,
+  .travel-form {
+    grid-template-columns: 1fr;
+  }
+}
+
   </style>
 </head>
 
@@ -571,6 +703,142 @@
       </div>
     </section>
 
+    
+<!-- PREMIUM DESTINATION GALLERY -->
+
+<section class="section" id="premium-destinations">
+
+  <div class="section-heading">
+    <span class="eyebrow">EXPLORE THE PLANET</span>
+    <h2>Discover Amazing Places</h2>
+    <p>Explore destinations across different countries.</p>
+  </div>
+
+  <div class="travel-gallery">
+
+    <article class="travel-place">
+      <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=900&q=85"
+           alt="Mountain scenery in Manali" loading="lazy">
+      <div class="travel-place-content">
+        <span class="travel-tag">INDIA</span>
+        <h3>Manali</h3>
+        <p>Mountain landscapes, valleys and Himalayan scenery.</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=Manali+India"
+           target="_blank" rel="noopener noreferrer">Explore Destination →</a>
+      </div>
+    </article>
+
+    <article class="travel-place">
+      <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=85"
+           alt="Bali island scenery" loading="lazy">
+      <div class="travel-place-content">
+        <span class="travel-tag">INDONESIA</span>
+        <h3>Bali</h3>
+        <p>Discover tropical landscapes and cultural attractions.</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=Bali+Indonesia"
+           target="_blank" rel="noopener noreferrer">Explore Destination →</a>
+      </div>
+    </article>
+
+    <article class="travel-place">
+      <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=900&q=85"
+           alt="Paris city and Eiffel Tower" loading="lazy">
+      <div class="travel-place-content">
+        <span class="travel-tag">FRANCE</span>
+        <h3>Paris</h3>
+        <p>Explore famous architecture, museums and landmarks.</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=Paris+France"
+           target="_blank" rel="noopener noreferrer">Explore Destination →</a>
+      </div>
+    </article>
+
+    <article class="travel-place">
+      <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=85"
+           alt="Traditional Kyoto Japan scenery" loading="lazy">
+      <div class="travel-place-content">
+        <span class="travel-tag">JAPAN</span>
+        <h3>Kyoto</h3>
+        <p>Discover traditional streets, temples and gardens.</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=Kyoto+Japan"
+           target="_blank" rel="noopener noreferrer">Explore Destination →</a>
+      </div>
+    </article>
+
+    <article class="travel-place">
+      <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=85"
+           alt="Dubai city skyline" loading="lazy">
+      <div class="travel-place-content">
+        <span class="travel-tag">UAE</span>
+        <h3>Dubai</h3>
+        <p>Explore modern architecture and famous city attractions.</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=Dubai+UAE"
+           target="_blank" rel="noopener noreferrer">Explore Destination →</a>
+      </div>
+    </article>
+
+    <article class="travel-place">
+      <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=900&q=85"
+           alt="Italian coastal scenery" loading="lazy">
+      <div class="travel-place-content">
+        <span class="travel-tag">ITALY</span>
+        <h3>Italy</h3>
+        <p>Discover beautiful historic towns and coastal landscapes.</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=Italy"
+           target="_blank" rel="noopener noreferrer">Explore Destination →</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- INTERACTIVE TRIP PLANNER -->
+
+<section class="section" id="interactive-planner">
+
+  <div class="section-heading">
+    <span class="eyebrow">BUILD YOUR JOURNEY</span>
+    <h2>My Personal Trip Planner</h2>
+    <p>Add destinations and organize your travel itinerary.</p>
+  </div>
+
+  <div class="travel-planner-box">
+
+    <h3>📍 Add a Destination</h3>
+
+    <div class="travel-form">
+      <input id="tripDestination"
+             type="text"
+             placeholder="Enter destination">
+
+      <input id="tripDate"
+             type="date">
+
+      <input id="tripNote"
+             type="text"
+             placeholder="Travel notes (optional)">
+
+      <button class="btn btn-primary"
+              type="button"
+              id="addTripStop">
+        + Add to My Trip
+      </button>
+    </div>
+
+    <div class="itinerary-list" id="itineraryList">
+      <p class="status">Your itinerary is empty. Add your first destination.</p>
+    </div>
+
+    <button class="btn btn-secondary"
+            type="button"
+            id="clearTrip"
+            style="margin-top:18px">
+      Clear Itinerary
+    </button>
+
+  </div>
+</section>
+
+
     <section class="section" id="planner">
       <div class="planner">
         <div>
@@ -702,6 +970,132 @@
       { enableHighAccuracy: false, timeout: 10000 }
     );
   });
+  
+/* ===== TOOLORA TRAVEL PLANNER ===== */
+
+const tripDestination = document.getElementById("tripDestination");
+const tripDate = document.getElementById("tripDate");
+const tripNote = document.getElementById("tripNote");
+const tripList = document.getElementById("itineraryList");
+
+const TRIP_STORAGE_KEY = "toolora_travel_itinerary_v1";
+
+let travelStops = [];
+
+try {
+  const savedStops = JSON.parse(
+    localStorage.getItem(TRIP_STORAGE_KEY) || "[]"
+  );
+
+  if (Array.isArray(savedStops)) {
+    travelStops = savedStops.filter(item =>
+      item &&
+      typeof item.destination === "string" &&
+      typeof item.date === "string" &&
+      typeof item.note === "string"
+    );
+  }
+} catch (error) {
+  travelStops = [];
+}
+
+function saveTravelStops() {
+  try {
+    localStorage.setItem(
+      TRIP_STORAGE_KEY,
+      JSON.stringify(travelStops)
+    );
+  } catch (error) {
+    console.warn("Could not save itinerary.", error);
+  }
+}
+
+function renderTravelStops() {
+  tripList.replaceChildren();
+
+  if (travelStops.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "status";
+    empty.textContent =
+      "Your itinerary is empty. Add your first destination.";
+
+    tripList.appendChild(empty);
+    return;
+  }
+
+  travelStops.forEach((stop, index) => {
+    const item = document.createElement("div");
+    item.className = "itinerary-item";
+
+    const details = document.createElement("div");
+
+    const heading = document.createElement("strong");
+    heading.textContent = stop.destination;
+
+    const date = document.createElement("small");
+    date.textContent = stop.date
+      ? "Date: " + stop.date
+      : "Date not selected";
+
+    const note = document.createElement("small");
+    note.textContent = stop.note || "No additional notes";
+
+    details.append(heading, date, note);
+
+    const removeButton = document.createElement("button");
+    removeButton.className = "remove-stop";
+    removeButton.textContent = "Remove";
+    removeButton.type = "button";
+
+    removeButton.addEventListener("click", () => {
+      travelStops.splice(index, 1);
+      saveTravelStops();
+      renderTravelStops();
+    });
+
+    item.append(details, removeButton);
+    tripList.appendChild(item);
+  });
+}
+
+document.getElementById("addTripStop")
+  .addEventListener("click", () => {
+
+    const destination = tripDestination.value.trim();
+
+    if (!destination) {
+      tripDestination.focus();
+      return;
+    }
+
+    travelStops.push({
+      destination,
+      date: tripDate.value,
+      note: tripNote.value.trim()
+    });
+
+    saveTravelStops();
+    renderTravelStops();
+
+    tripDestination.value = "";
+    tripDate.value = "";
+    tripNote.value = "";
+  });
+
+document.getElementById("clearTrip")
+  .addEventListener("click", () => {
+
+    if (!travelStops.length) return;
+
+    if (!confirm("Clear your entire travel itinerary?")) return;
+
+    travelStops = [];
+    saveTravelStops();
+    renderTravelStops();
+  });
+
+renderTravelStops();
+
 </script>
 
 </body>
